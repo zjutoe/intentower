@@ -1,0 +1,497 @@
+{
+  "task_id": "T36",
+  "status": "done",
+  "phase": "model_technically_reviewed_and_frozen",
+  "parent_intent": {
+    "id": "INT-003",
+    "clauses": [
+      "I-01",
+      "I-02",
+      "I-03",
+      "I-04",
+      "I-05",
+      "I-06",
+      "I-07",
+      "I-08",
+      "S-01",
+      "S-02",
+      "S-03"
+    ],
+    "sha256": "36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848"
+  },
+  "parent_spec": {
+    "id": "SPEC-003",
+    "sections": [
+      "3",
+      "5",
+      "8.1",
+      "8.3"
+    ],
+    "sha256": "e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa"
+  },
+  "changed_files": [
+    "approvals/baseline.json",
+    "models/gate/m0.eventb",
+    "models/gate/models.json",
+    "models/gate/README.md",
+    "crates/intentower-cli/examples/t36_premise_consistency.rs",
+    "tasks/TASK-T36.md",
+    "evidence/examples/P5-T36-MODEL-007-report.json",
+    "evidence/examples/P5-T36-artifacts-v1.tar.gz",
+    "evidence/examples/P5-T36-evidence.json",
+    "evidence/examples/P5-T36-independent-review.json",
+    "evidence/examples/P5-T36-premise-consistency.json",
+    "evidence/examples/P5-T36-zero-po-mutant-report.json",
+    "tasks/T36-PIN-baseline.json",
+    "tasks/T36-PIN-apply.py",
+    "tasks/T36-PIN-proposal.md",
+    "tasks/T36-results.json"
+  ],
+  "model": {
+    "id": "MODEL-007",
+    "machine": "m0",
+    "source": "models/gate/m0.eventb",
+    "sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "invariants": 21,
+    "events": [
+      "INITIALISATION",
+      "assess_pass",
+      "assess_fail",
+      "assess_incomplete",
+      "invalidate"
+    ],
+    "technical_review_status": "reviewed",
+    "baseline_status": "frozen",
+    "new_model_008_created": false
+  },
+  "commands_run": [
+    {
+      "command": "timeout 10s target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 7 hashes, 3 model ids pinned (task entry; actual baseline unchanged throughout)"
+    },
+    {
+      "command": "timeout 5s rossi --version",
+      "exit_code": 0,
+      "result": "rossi 0.2.3"
+    },
+    {
+      "command": "timeout 5s cvc5 --version",
+      "exit_code": 0,
+      "result": "First stdout line cvc5 1.4.2 [git 282d5e0 on branch HEAD]"
+    },
+    {
+      "command": "timeout 20s rossi validate --deny-warnings models/gate/m0.eventb",
+      "exit_code": 0,
+      "result": "Valid Machine m0; no warnings"
+    },
+    {
+      "command": "timeout 90s cargo build --locked --offline --example t36_premise_consistency",
+      "exit_code": 0,
+      "result": "Task-specific helper compiled; initial and final witness-capable revisions both compiled"
+    },
+    {
+      "command": "rustfmt --check --edition 2024 crates/intentower-cli/examples/t36_premise_consistency.rs",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/intentower",
+        "verify",
+        "--model-id",
+        "MODEL-007",
+        "--policy",
+        "project.json",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive",
+        "models/gate"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1552425604313612,
+      "stdout": "PASS 96 obligations, inputs 3\nreport: \"/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/examples/t36_premise_consistency",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/premises"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3396023586392403,
+      "stdout": "HYPOTHESES SAT: 96/96; contradiction UNSAT\n",
+      "stderr": "",
+      "real_bpo_project": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007"
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/examples/t36_premise_consistency",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/premises-final"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5343604516237974,
+      "stdout": "HYPOTHESES SAT: 96/96; contradiction UNSAT\n",
+      "stderr": "",
+      "real_bpo_project": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007"
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/intentower",
+        "verify",
+        "--model-id",
+        "MODEL-007",
+        "--policy",
+        "project.json",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-mutant",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-source"
+      ],
+      "exit_code": 1,
+      "seconds": 1.1339156180620193,
+      "stdout": "FAIL 96 obligations, inputs 3\n  - 2 obligation(s) NOT_DISCHARGED (candidate counterexample): m0::assess_pass/other_incomplete/INV, m0::assess_pass/pass_nonempty/INV\nreport: \"/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-mutant/report.json\"\n",
+      "stderr": "",
+      "mutation": "Remove only assess_pass nonempty guard; production model unchanged"
+    },
+    {
+      "command": "python3 tasks/T36-PIN-apply.py --check",
+      "exit_code": 0,
+      "result": "No actual baseline write; fixed proposal inputs match"
+    },
+    {
+      "command": "Isolated T36-PIN writer positive and six input-drift controls",
+      "exit_code": 0,
+      "result": "Temporary copy only: apply0, real baseline8/4 exit0; six drift cases refused1 before writes; actual baseline unchanged"
+    },
+    {
+      "command": "Independent helper rebuild/replay and nine failure controls",
+      "exit_code": 0,
+      "result": "96 complete premises/12 witnesses SAT, false control UNSAT, scripts and JSON byte-identical; failure controls exit2, no success declaration"
+    },
+    {
+      "command": "Independent isolated pin writer controls",
+      "exit_code": 0,
+      "result": "Clone check0/no write, apply0/one allowed target, real baseline8/4; replay/missing archive/candidate and manifest drift refused1 with zero writes"
+    },
+    {
+      "command": "set -e\ncd /home/mye/src/llm/intentower\npython3 tasks/T36-PIN-apply.py --apply\ntimeout 10s ./target/debug/intentower baseline\ngit diff --check",
+      "exit_code": 2,
+      "result": "Pin writer succeeded and actual baseline passed: WROTE approvals/baseline.json f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98; BASELINE OK: 8 hashes, 4 model ids pinned. Final git diff --check returned 2 for approved candidate trailing whitespace on the MODEL-007 mapping line; approved bytes retained."
+    },
+    {
+      "command": "Python exact candidate, committed old baseline semantic extension, current pins, and original-input checks",
+      "exit_code": 0,
+      "result": "Only M0 SHA and MODEL-007 source mapping added; old 7 pins/3 mappings and original approval metadata preserved. M0 source and all 96 PO evidence unchanged; 123 original inputs unchanged."
+    },
+    {
+      "command": "git diff --check -- . ':(exclude)approvals/baseline.json'",
+      "exit_code": 0,
+      "result": "No remaining tracked whitespace warnings outside the exact approved baseline candidate."
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "Count/flag abstraction and all SPEC section5 targets explicitly mapped with stated set/source assumptions",
+      "status": "passed"
+    },
+    {
+      "check": "Strict Rossi static validation",
+      "status": "passed"
+    },
+    {
+      "check": "Complete nonempty real model PO inventory: 96/96 SMT_DISCHARGED",
+      "status": "passed"
+    },
+    {
+      "check": "All 96 complete premise queries SAT; 12 concrete event witnesses SAT; contradiction control UNSAT",
+      "status": "passed"
+    },
+    {
+      "check": "Real zero-guard mutation rejected by two NOT_DISCHARGED obligations",
+      "status": "passed"
+    },
+    {
+      "check": "Independent model-semantic review",
+      "status": "passed"
+    },
+    {
+      "check": "Independent helper/evidence/pin-proposal review",
+      "status": "passed"
+    },
+    {
+      "check": "Existing inputs preserved except the explicitly approved exact baseline extension; model/code proof boundaries preserved",
+      "status": "passed"
+    },
+    {
+      "check": "Concrete one-source/one-model-mapping pin proposal prepared, tested, independently reviewed and explicitly approved before exact execution",
+      "status": "passed"
+    }
+  ],
+  "proof_obligations": {
+    "status": "applicable",
+    "total": 96,
+    "discharged": 96,
+    "not_discharged": 0,
+    "unknown": 0,
+    "unsupported": 0,
+    "timeout": 0,
+    "tool_error": 0,
+    "missing": 0,
+    "stale": 0
+  },
+  "negative_control": {
+    "mutation": "Remove only assess_pass nonempty guard",
+    "exit_code": 1,
+    "total": 96,
+    "discharged": 94,
+    "not_discharged": 2,
+    "failed_ids": [
+      "m0::assess_pass/other_incomplete/INV",
+      "m0::assess_pass/pass_nonempty/INV"
+    ]
+  },
+  "premise_consistency": {
+    "query_kind": "SAT premises and witnesses; not proof discharge",
+    "real_sequent_queries": 96,
+    "sat": 96,
+    "event_witness_queries": 12,
+    "event_witnesses_sat": 12,
+    "contradiction_control": "Unsat"
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_t35_human_changes",
+      "verdict": "accept",
+      "scope": "Model semantics and declared abstraction assumptions",
+      "source": "Final thread message for T36",
+      "findings": [],
+      "checks": [
+        "All 10 core freezes and 124 initial input hashes match",
+        "37,440 finite concrete state combinations checked; this is not an infinite-domain formal proof",
+        "Reviewed 96 discharged real POs and the exact two-PO mutation rejection",
+        "Branch partition, seven target invariants, invalid-context and valid-counterexample priority consistent"
+      ],
+      "limits": "Set/cardinality bridge, external flag implementations, STALE normalization and Rust code are not proved by this model"
+    },
+    {
+      "reviewer": "/root/review_t35_alignment",
+      "verdict": "accept",
+      "scope": "Typed query helper, artifact evidence and concrete pin proposal",
+      "findings": [],
+      "record": "evidence/examples/P5-T36-independent-review.json",
+      "record_sha256": "941a3e9ca683880a6e9af387a084dceec2e8a57e8b9b8d0778e7aedc2a82de22",
+      "checks": [
+        "Independent current-source helper/library rebuilds succeeded; 109 replay scripts and JSON equal archived bytes",
+        "Complete H/types preserved; 12 witnesses append only expected typed equalities",
+        "Nine failure controls exit2 with no success; archive/source/report bytes match",
+        "Candidate adds only M0 SHA and MODEL-007 mapping; isolated writer/check8/4 and refusal controls passed",
+        "10 core freezes, 3 pin freezes and 124 start inputs match"
+      ],
+      "limits": "SAT replay is not extra model proof discharge; no actual baseline operation approval was granted"
+    }
+  ],
+  "frozen_reviewed_sha256": {
+    "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "models/gate/models.json": "b66d15ed7fc9cccd3485550a2773f44ae4dde3845b903835d71e3f3548182c34",
+    "models/gate/README.md": "3cc05ee618946655fe72c16c011aa2555904c58dc66c1c9a29a61590119b7ea2",
+    "crates/intentower-cli/examples/t36_premise_consistency.rs": "81698d854955339679974f2961b583c1d9d10cf253bb1c6f466532d0c9bfab7a",
+    "tasks/TASK-T36.md": "f55ecba6e1eb5411d6826199a9cb2bbb8591b36485ec358cc7e2204186bbd6fa",
+    "evidence/examples/P5-T36-MODEL-007-report.json": "4b0c98ddf501559bfb3cd2d74a2684d093a43b0f434ab4aeb21b097daa10bddb",
+    "evidence/examples/P5-T36-artifacts-v1.tar.gz": "b3b27f4f4334866cf5a1c83eb390c574bcc03d6c8a6fb7fd50256da72b0dd229",
+    "evidence/examples/P5-T36-evidence.json": "957c23187dd8cb22073855e5345ebd614054c9fa8246d9482c439db893c6ca16",
+    "evidence/examples/P5-T36-premise-consistency.json": "8dddc9527aa4a076335b0c882502f7efac7356baa633f9cf06cd7480d805a101",
+    "evidence/examples/P5-T36-zero-po-mutant-report.json": "ef41e9161c5512c6ccba5450ec097ead2b5b847519a1527224d35ab25e76637c",
+    "tasks/T36-PIN-baseline.json": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+    "tasks/T36-PIN-apply.py": "6f329a7a8798823aa9d015967a3fdeda55ce21381ea4bf018e8b74ee6d94b45a",
+    "tasks/T36-PIN-proposal.md": "f4d152fe2e9f2291e6349fbcf417862ac88d118eceeedb838e45653fbcdcbe60"
+  },
+  "post_review_record_sha256": {
+    "evidence/examples/P5-T36-independent-review.json": "941a3e9ca683880a6e9af387a084dceec2e8a57e8b9b8d0778e7aedc2a82de22"
+  },
+  "evidence_summary": "evidence/examples/P5-T36-evidence.json",
+  "evidence_archives": {
+    "evidence/examples/P5-T36-artifacts-v1.tar.gz": "b3b27f4f4334866cf5a1c83eb390c574bcc03d6c8a6fb7fd50256da72b0dd229",
+    "evidence/examples/P5-T36-MODEL-007-report.json": "4b0c98ddf501559bfb3cd2d74a2684d093a43b0f434ab4aeb21b097daa10bddb",
+    "evidence/examples/P5-T36-zero-po-mutant-report.json": "ef41e9161c5512c6ccba5450ec097ead2b5b847519a1527224d35ab25e76637c",
+    "evidence/examples/P5-T36-premise-consistency.json": "8dddc9527aa4a076335b0c882502f7efac7356baa633f9cf06cd7480d805a101"
+  },
+  "scope_preservation": {
+    "snapshot": "/tmp/intentower-t36-start-we58gxha",
+    "existing_input_hashes": 124,
+    "unchanged_existing_input_hashes": 123,
+    "existing_production_source_edits": 0,
+    "new_model_source_and_manifest": 2,
+    "new_task_specific_verification_example": 1,
+    "actual_baseline_writes": 1,
+    "policy_edits": 0,
+    "intent_spec_edits": 0,
+    "historical_evidence_rewrites": 0,
+    "raw_artifact_cache": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln",
+    "raw_cache_archived": true,
+    "baseline_extension": "Only the approved M0 SHA and MODEL-007 source mapping"
+  },
+  "baseline_operation": {
+    "status": "approved_and_applied",
+    "proposal": {
+      "new_source": "models/gate/m0.eventb",
+      "new_source_sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+      "new_model_id": "MODEL-007",
+      "new_model_mapping": [
+        "models/gate/m0.eventb"
+      ],
+      "old_counts": {
+        "hashes": 7,
+        "model_ids": 3
+      },
+      "new_counts": {
+        "hashes": 8,
+        "model_ids": 4
+      },
+      "old_baseline_sha256": "63ad8bbfdf17cd0f1abef4132fef1ece76c21af9fc36586e4056f4f2079a3214",
+      "new_baseline_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+      "candidate_path": "tasks/T36-PIN-baseline.json",
+      "script_path": "tasks/T36-PIN-apply.py",
+      "script_sha256": "6f329a7a8798823aa9d015967a3fdeda55ce21381ea4bf018e8b74ee6d94b45a",
+      "proposal_path": "tasks/T36-PIN-proposal.md",
+      "commands_after_approval": "set -e\ncd /home/mye/src/llm/intentower\npython3 tasks/T36-PIN-apply.py --apply\ntimeout 10s ./target/debug/intentower baseline\ngit diff --check",
+      "guarded_inputs": 24,
+      "actual_baseline_written": false,
+      "recorded_at_phase": "Original preapproval fixed proposal; actual_baseline_written=false is historical preparation metadata"
+    },
+    "isolated_rehearsal": {
+      "scope": "isolated pin rehearsal, not actual operation approval",
+      "positive": {
+        "apply_exit": 0,
+        "real_cli_exit": 0,
+        "stdout": "BASELINE OK: 8 hashes, 4 model ids pinned",
+        "candidate_bytes_match": true
+      },
+      "negative": [
+        {
+          "path": "models/gate/m0.eventb",
+          "exit_code": 1,
+          "writes": 0
+        },
+        {
+          "path": "models/gate/models.json",
+          "exit_code": 1,
+          "writes": 0
+        },
+        {
+          "path": "docs/INT-001.md",
+          "exit_code": 1,
+          "writes": 0
+        },
+        {
+          "path": "evidence/examples/P5-T36-MODEL-007-report.json",
+          "exit_code": 1,
+          "writes": 0
+        },
+        {
+          "path": "approvals/baseline.json",
+          "exit_code": 1,
+          "writes": 0
+        },
+        {
+          "path": "tasks/T36-PIN-baseline.json",
+          "exit_code": 1,
+          "writes": 0
+        }
+      ],
+      "actual_baseline_unchanged": true
+    },
+    "requested_human_model_content_approval": false,
+    "actual_workspace_apply": "executed",
+    "current_counts": {
+      "hashes": 8,
+      "model_ids": 4
+    },
+    "operation_task_id": "T36-PIN",
+    "user_message": "批准",
+    "approval_source": "Explicit user reply to the displayed T36-PIN proposal and complete command sequence",
+    "artifact_and_input_binding_verified_before_write": true,
+    "writer_exit_code": 0,
+    "baseline_check_exit_code": 0,
+    "complete_sequence_exit_code": 2,
+    "formatting_check": {
+      "command": "git diff --check",
+      "exit_code": 2,
+      "status": "warning_retained",
+      "path": "approvals/baseline.json",
+      "line": 20,
+      "reason": "Trailing whitespace is present in the exact human-approved candidate; no unapproved reformatting performed."
+    },
+    "post_apply_validation": {
+      "actual_baseline_matches_approved_candidate": true,
+      "actual_baseline_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+      "counts": {
+        "hashes": 8,
+        "model_ids": 4
+      },
+      "new_model_source_sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+      "new_model_mapping": [
+        "models/gate/m0.eventb"
+      ],
+      "old_input_and_model_entries_preserved": true,
+      "original_approval_metadata_preserved": true,
+      "all_current_pins_match": true,
+      "before_metadata_updates_reviewed_artifacts_match": 13,
+      "unrelated_start_input_hashes_unchanged": 123,
+      "only_start_input_changed": "approvals/baseline.json"
+    }
+  },
+  "checks_not_run": [
+    "Full source-code test suites (existing implementation unchanged)",
+    "T37 M1 refinement and eight-state counts",
+    "T38 Rust mutation/source conformance acceptance"
+  ],
+  "development": {
+    "model_repair_rounds": 0,
+    "positive_model_verifications": 1,
+    "intentional_negative_model_verifications": 1,
+    "helper_runs": 2,
+    "llm_calls_to_external_agents_for_model_generation": 0,
+    "committed": false
+  },
+  "remaining_risks": [
+    "Count-to-set and actual-report correspondence are stated interface assumptions, not separately machine-proved here.",
+    "External baseline/policy/version/freshness/build/inventory computations and Rust implementation are not proved by the abstract model.",
+    "Original reports retain the generic assumption-consistency issue; the extra SAT checks cover only these actual sequents and concrete witnesses.",
+    "Exact approved baseline candidate retains a trailing-whitespace warning; full git diff --check returned 2, while pin execution, baseline verification and all byte/semantic checks passed."
+  ],
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "Commit the T36 model, verification evidence and approved baseline extension if assigned; then separately assign T37. Do not start either automatically.",
+  "execution_turn_changed_files": [
+    "approvals/baseline.json",
+    "models/gate/README.md",
+    "tasks/T36-results.json"
+  ],
+  "post_pin_metadata_updates": {
+    "models/gate/README.md": {
+      "reviewed_before_pin_sha256": "3cc05ee618946655fe72c16c011aa2555904c58dc66c1c9a29a61590119b7ea2",
+      "current_sha256": "815fdf5025ca962d9b4d6ddfd05459e0e3361e9fbc247e1da38465914a63dbcc",
+      "change": "Only Baseline unfrozen->frozen and the closing execution-status sentence; mathematical content unchanged",
+      "basis": "Actual approved pin writer and baseline check succeeded",
+      "independent_rereview_required": false
+    }
+  },
+  "post_pin_current_metadata_sha256": {
+    "models/gate/README.md": "815fdf5025ca962d9b4d6ddfd05459e0e3361e9fbc247e1da38465914a63dbcc"
+  }
+}

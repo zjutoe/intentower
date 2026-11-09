@@ -1,0 +1,151 @@
+{
+  "task_id": "T36",
+  "model_id": "MODEL-007",
+  "proof_obligations": {
+    "total": 96,
+    "discharged": 96,
+    "not_discharged": 0,
+    "unknown": 0,
+    "unsupported": 0,
+    "timeout": 0,
+    "tool_error": 0,
+    "missing": 0,
+    "stale": 0
+  },
+  "positive_by_event": {
+    "INITIALISATION": 21,
+    "assess_fail": 21,
+    "assess_incomplete": 21,
+    "assess_pass": 21,
+    "invalidate": 12
+  },
+  "negative_control": {
+    "mutation": "Remove only assess_pass nonempty guard",
+    "exit_code": 1,
+    "total": 96,
+    "discharged": 94,
+    "not_discharged": 2,
+    "failed_ids": [
+      "m0::assess_pass/other_incomplete/INV",
+      "m0::assess_pass/pass_nonempty/INV"
+    ]
+  },
+  "premise_consistency": {
+    "query_kind": "SAT premises and witnesses; not proof discharge",
+    "real_sequent_queries": 96,
+    "sat": 96,
+    "event_witness_queries": 12,
+    "event_witnesses_sat": 12,
+    "contradiction_control": "Unsat"
+  },
+  "commands": [
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/intentower",
+        "verify",
+        "--model-id",
+        "MODEL-007",
+        "--policy",
+        "project.json",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive",
+        "models/gate"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1552425604313612,
+      "stdout": "PASS 96 obligations, inputs 3\nreport: \"/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/examples/t36_premise_consistency",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/premises"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3396023586392403,
+      "stdout": "HYPOTHESES SAT: 96/96; contradiction UNSAT\n",
+      "stderr": "",
+      "real_bpo_project": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007"
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/examples/t36_premise_consistency",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/premises-final"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5343604516237974,
+      "stdout": "HYPOTHESES SAT: 96/96; contradiction UNSAT\n",
+      "stderr": "",
+      "real_bpo_project": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/positive/pog/run-4-1794229560232970086/model-007"
+    },
+    {
+      "command": [
+        "timeout",
+        "150s",
+        "./target/debug/intentower",
+        "verify",
+        "--model-id",
+        "MODEL-007",
+        "--policy",
+        "project.json",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-mutant",
+        "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-source"
+      ],
+      "exit_code": 1,
+      "seconds": 1.1339156180620193,
+      "stdout": "FAIL 96 obligations, inputs 3\n  - 2 obligation(s) NOT_DISCHARGED (candidate counterexample): m0::assess_pass/other_incomplete/INV, m0::assess_pass/pass_nonempty/INV\nreport: \"/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln/zero-po-mutant/report.json\"\n",
+      "stderr": "",
+      "mutation": "Remove only assess_pass nonempty guard; production model unchanged"
+    }
+  ],
+  "provenance": {
+    "task_id": "T36",
+    "model_id": "MODEL-007",
+    "versions": {
+      "rossi": "rossi 0.2.3",
+      "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]"
+    },
+    "input_sha256": {
+      "AGENTS.md": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9",
+      "docs/INT-003.md": "36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848",
+      "docs/SPEC-003.md": "e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa",
+      "Intentower_Phase1_Research_Development_Plan.md": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e",
+      "project.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+      "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+      "models/gate/models.json": "b66d15ed7fc9cccd3485550a2773f44ae4dde3845b903835d71e3f3548182c34",
+      "crates/intentower-cli/examples/t36_premise_consistency.rs": "81698d854955339679974f2961b583c1d9d10cf253bb1c6f466532d0c9bfab7a",
+      "Cargo.lock": "ce2ea65e3bf607cb7e175b7bf6e327217a01794a5d6098abfa7e4bc8c84a899f"
+    },
+    "initial_baseline_result": "BASELINE OK: 7 hashes, 3 model ids pinned; exit 0",
+    "strict_validate_result": "rossi validate --deny-warnings models/gate/m0.eventb; exit 0, Valid Machine m0",
+    "helper_build_result": "cargo build --locked --offline --example t36_premise_consistency; exit 0",
+    "raw_tool_file_naming": "Canonical Rossi/CLI internal names preserved inside the P5-T36-prefixed archive",
+    "raw_cache_root": "/home/mye/src/llm/intentower/artifacts/P5-T36-e6lizwln",
+    "raw_cache_ignore": "Task-local .gitignore contains *; original tool outputs remain on disk and are archived, not deleted",
+    "model_verification_boundary": "No Rust Gate correctness proof; count/set relation and external flags are explicit interface assumptions"
+  },
+  "artifact_sha256": {
+    "evidence/examples/P5-T36-artifacts-v1.tar.gz": "b3b27f4f4334866cf5a1c83eb390c574bcc03d6c8a6fb7fd50256da72b0dd229",
+    "evidence/examples/P5-T36-MODEL-007-report.json": "4b0c98ddf501559bfb3cd2d74a2684d093a43b0f434ab4aeb21b097daa10bddb",
+    "evidence/examples/P5-T36-zero-po-mutant-report.json": "ef41e9161c5512c6ccba5450ec097ead2b5b847519a1527224d35ab25e76637c",
+    "evidence/examples/P5-T36-premise-consistency.json": "8dddc9527aa4a076335b0c882502f7efac7356baa633f9cf06cd7480d805a101"
+  },
+  "original_report_generic_consistency_issue_retained": true,
+  "source_test_suites_run": false,
+  "repair_rounds": 0,
+  "candidate_model_verifications": 2,
+  "scope": "Model/count abstraction and specified real queries only, not implementation proof"
+}

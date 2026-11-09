@@ -1,0 +1,136 @@
+{
+  "task_id": "T36",
+  "reviewer": "review_t35_alignment",
+  "author_of_reviewed_changes": false,
+  "verdict": "accept",
+  "scope": "Task-specific typed premise/witness checker, original/published evidence and archive/provenance, plus the separately frozen M0 pin proposal. Core model/Spec semantics are reviewed by another non-author. Repository read-only; all probes, compilation and isolated proposal writes are under /tmp.",
+  "frozen_core_sha256": {
+    "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "models/gate/models.json": "b66d15ed7fc9cccd3485550a2773f44ae4dde3845b903835d71e3f3548182c34",
+    "models/gate/README.md": "3cc05ee618946655fe72c16c011aa2555904c58dc66c1c9a29a61590119b7ea2",
+    "crates/intentower-cli/examples/t36_premise_consistency.rs": "81698d854955339679974f2961b583c1d9d10cf253bb1c6f466532d0c9bfab7a",
+    "tasks/TASK-T36.md": "f55ecba6e1eb5411d6826199a9cb2bbb8591b36485ec358cc7e2204186bbd6fa",
+    "evidence/examples/P5-T36-MODEL-007-report.json": "4b0c98ddf501559bfb3cd2d74a2684d093a43b0f434ab4aeb21b097daa10bddb",
+    "evidence/examples/P5-T36-artifacts-v1.tar.gz": "b3b27f4f4334866cf5a1c83eb390c574bcc03d6c8a6fb7fd50256da72b0dd229",
+    "evidence/examples/P5-T36-evidence.json": "957c23187dd8cb22073855e5345ebd614054c9fa8246d9482c439db893c6ca16",
+    "evidence/examples/P5-T36-premise-consistency.json": "8dddc9527aa4a076335b0c882502f7efac7356baa633f9cf06cd7480d805a101",
+    "evidence/examples/P5-T36-zero-po-mutant-report.json": "ef41e9161c5512c6ccba5450ec097ead2b5b847519a1527224d35ab25e76637c"
+  },
+  "frozen_pin_proposal_sha256": {
+    "tasks/T36-PIN-baseline.json": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+    "tasks/T36-PIN-apply.py": "6f329a7a8798823aa9d015967a3fdeda55ce21381ea4bf018e8b74ee6d94b45a",
+    "tasks/T36-PIN-proposal.md": "f4d152fe2e9f2291e6349fbcf417862ac88d118eceeedb838e45653fbcdcbe60"
+  },
+  "starting_files_unchanged": 124,
+  "findings": [],
+  "checks": {
+    "complete_typed_hypotheses_and_type_maps_preserved": true,
+    "encoded_assertions_match_all_real_hypotheses": 96,
+    "fresh_premise_queries_over_hash_checked_archived_pos": {
+      "Sat": 96
+    },
+    "fresh_witness_queries": {
+      "Sat": 12,
+      "first_eleven_add_before_state_and_nine_input_equalities": true,
+      "invalidate_adds_ten_pass_state_equalities": true
+    },
+    "fresh_contradiction_control": "Unsat; typed false remains in asserted hypotheses",
+    "all_109_fresh_scripts_and_report_exact_archive_bytes": true,
+    "archive_files_compared_with_raw_cache": 240,
+    "archive_source_snapshots_compared_with_current_files": 3,
+    "published_reports_exact_archive_copies": 3,
+    "evidence_provenance_input_hashes_match": 9,
+    "evidence_artifact_hashes_match": 4,
+    "mutant_diff": "Only assess_pass case_nonempty guard removed",
+    "original_generic_consistency_issue_retained": true,
+    "original_po_states_unmodified": true,
+    "pin_fixed_guards": 24,
+    "pin_candidate_delta": "Existing 7 pins/3 IDs and metadata retained; only m0 SHA and MODEL-007 mapping appended",
+    "pin_displayed_script_and_diff_exact": true,
+    "pin_isolated_apply_only_changes_cloned_baseline": true,
+    "actual_baseline_unchanged": true
+  },
+  "commands_run": [
+    {
+      "command": "python3 inline freeze/start SHA256 checker and safe archive extraction/comparison",
+      "exit_code": 0,
+      "result": "10 frozen core files, 124 starting files unchanged; 240 raw files + 3 source snapshots match; archive has no links."
+    },
+    {
+      "command": "rustc --version",
+      "exit_code": 0,
+      "result": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+    },
+    {
+      "command": "Current library rustc build under timeout60s, exact argv recorded in compile.json",
+      "exit_code": 0
+    },
+    {
+      "command": "Frozen helper rustc build under timeout60s, exact argv recorded in compile.json",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 60s python3 /tmp/intentower-t36-evidence-review-dy9or94h/run_helper_review.py",
+      "exit_code": 0,
+      "result": "Real helper replay exit0: 96 SAT premises, 12 SAT witnesses, contradiction UNSAT. Nine failure controls return2 without success announcement: existing output, missing project, corrupt/empty project, quantified typed H, solver unknown/unsupported/error/always-sat/always-unsat."
+    },
+    {
+      "command": "Temporary typed-inspection rustc build + execution + read-only assertion/declaration comparison (inline Python)",
+      "exit_code": 0,
+      "result": "96 full H/type encodings, 12 witness equality sets and explicit-false control checked."
+    },
+    {
+      "command": "python3 inline evidence input/artifact hash and mutant-source delta check",
+      "exit_code": 0,
+      "result": "9 provenance and 4 artifact hashes match; mutant removes only nonzero guard; reports keep96 discharge vs94+2 failure."
+    },
+    {
+      "command": "timeout 45s python3 /tmp/intentower-t36-evidence-review-dy9or94h/check_pin_proposal.py",
+      "exit_code": 0,
+      "result": "All3 pin proposal hashes/24 guards match; script/diff exact; isolated check0 and apply0, actual CLI8/4 exit0; repeatapply/missingarchive/changedcandidate/changedmanifest exit1 with no writes. Actual writer never executed against repository."
+    },
+    {
+      "command": "git diff --check && git diff HEAD --exit-code -- approvals docs AGENTS.md Intentower_Phase1_Research_Development_Plan.md project.json Cargo.lock Cargo.toml crates/intentower-cli/src crates/intentower-cli/tests scripts tests models/counter models/thermostat",
+      "exit_code": 0
+    },
+    {
+      "command": "Final read-only SHA256 comparison of core10/pin3/start124 paths",
+      "exit_code": 0
+    }
+  ],
+  "review_artifacts_sha256": {
+    "/tmp/intentower-t36-evidence-review-dy9or94h/archive-check.json": "276bcbc7b357053c83b6242d422665b282dbf104960f204146146a98db5a75eb",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/compile.json": "92c62605fd3619389e4ebf31d1b3555b2b0aa3678b7c1983a6119d8506ab6ebf",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/run_helper_review.py": "972f0e3932d975e31678d177a39e75e5e6917711f85dcfa80dddbc21855a4497",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/helper-review-results.json": "057d63f23ed8238a341f8eca2af94e67179129f948f2487255e1c62a94905213",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/inspect_complete_typed.rs": "0a869169599c877954977220be28e5eb71010ce880d6d101da7eae56a494d8b1",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/complete-typed-inspection.json": "903fb38a439751908d81f1dc8f425262dba4b1fc7dc4c02bee41660035206876",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/check_pin_proposal.py": "df8434df06389095f55a8a19112518002ebb2e820c1f4f38ec181f7c9c199d64",
+    "/tmp/intentower-t36-evidence-review-dy9or94h/pin-review-results.json": "2c928181d12470370442f7f75c4d74b53b89170a042fe0d5d0f2af41730509a4"
+  },
+  "proof_obligations": {
+    "status": "applicable",
+    "total": 96,
+    "discharged": 96,
+    "not_discharged": 0,
+    "unknown": 0,
+    "unsupported": 0,
+    "source": "Inspected original unmodified T36 MODEL-007 report and hash-bound POG; this reviewer reran SAT queries, not the whole model-proof command."
+  },
+  "negative_model_evidence": {
+    "total": 96,
+    "discharged": 94,
+    "not_discharged": 2,
+    "failed_ids": [
+      "m0::assess_pass/other_incomplete/INV",
+      "m0::assess_pass/pass_nonempty/INV"
+    ]
+  },
+  "limits": [
+    "Fresh SAT/witness queries are separate checks and are never counted as proof discharges or a new Gate PASS.",
+    "The original reports retain ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED; these96 specific SAT checks do not establish arbitrary-model or encoder soundness.",
+    "Helper checks supplied real sequents for this task; it is not an independent PO inventory Gate or source-code proof.",
+    "No full source suite or next model task was run; no repository file, actual baseline, metadata identity or approval record was written.",
+    "Accepting the pin preparation does not approve executing it; the displayed exact operation remains pending explicit human authorization."
+  ]
+}
