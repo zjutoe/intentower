@@ -141,3 +141,32 @@ pub fn count(rows: &[(String, Status)], status: Status) -> usize {
 pub fn ids(pos: &[Po]) -> Vec<String> {
     pos.iter().map(|po| po.id.clone()).collect()
 }
+
+/// Disposable Gate-only context; these baseline bytes are test fixtures.
+pub fn gate_root() -> &'static PathBuf {
+    static ROOT: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    ROOT.get_or_init(|| {
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "intentower-gate-context-{}-{nonce}",
+            std::process::id()
+        ));
+        std::fs::create_dir(&root).unwrap();
+        std::fs::create_dir(root.join("approvals")).unwrap();
+        let policy = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../project.json"),
+        )
+        .unwrap();
+        let hash = intentower_cli::gate::provenance::sha256(&policy);
+        std::fs::write(root.join("project.json"), policy).unwrap();
+        std::fs::write(
+            root.join("approvals/baseline.json"),
+            serde_json::json!({"sha256":{"project.json":hash},"model_ids":{}}).to_string(),
+        )
+        .unwrap();
+        root
+    })
+}

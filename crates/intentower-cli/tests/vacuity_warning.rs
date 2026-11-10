@@ -2,6 +2,8 @@
 //! All reports and satisfaction probes use real Rossi/cvc5. The test-only
 //! hypotheses probe is not a production consistency-checking capability.
 
+mod common;
+
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -27,7 +29,11 @@ fn cli(args: &[&str]) -> Output {
         .args(args)
         .env_remove("INTENTOWER_CVC5")
         .env_remove("INTENTOWER_TIMEOUT_SECS")
-        .current_dir(repo("."))
+        .current_dir(if args.first() == Some(&"gate") {
+            common::gate_root().clone()
+        } else {
+            repo(".")
+        })
         .output()
         .expect("the real CLI and tools must run")
 }

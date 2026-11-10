@@ -4,6 +4,8 @@
 //! batch against Python's independent Draft 2020-12 implementation and the
 //! existing three cross-field rules. No test creates a proof by editing JSON.
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -55,7 +57,11 @@ fn cli(args: &[&str], blocked_tools: Option<&Path>) -> Output {
     command
         .args(["--kill-after=2s", "30s", BIN])
         .args(args)
-        .current_dir(repo("."));
+        .current_dir(if args.first() == Some(&"gate") {
+            common::gate_root().clone()
+        } else {
+            repo(".")
+        });
     if let Some(path) = blocked_tools {
         command.env("PATH", path);
     }
@@ -552,7 +558,7 @@ fn real_pass_fail_and_incomplete_reports_remain_displayable_without_tools() {
     let generated = cli(
         &[
             "gate",
-            "models/counter",
+            repo("models/counter").to_str().unwrap(),
             "--model-id",
             "MODEL-004",
             "--out",

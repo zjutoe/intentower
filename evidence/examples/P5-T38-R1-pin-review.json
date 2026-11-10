@@ -1,0 +1,232 @@
+{
+  "task_id": "T38-R1-PIN preparation",
+  "reviewer": "review_t35_alignment",
+  "author_of_reviewed_changes": false,
+  "verdict": "accept",
+  "findings": [],
+  "scope": "Fixed candidate baseline payload,86-input writer, exact displayed operation/script/diff, and isolated rehearsal integrity. No actual repository writer invocation, no full-suite rerun, no model or policy change. Acceptance of preparation is not explicit human operation approval.",
+  "frozen_pin_sha256": {
+    "tasks/T38-R1-PIN-apply.py": "0a705c06c58c67ac3cb8bfc2350fe7c2ad091ff672daac2747732eab450b1955",
+    "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "tasks/T38-R1-PIN-proposal.md": "2bea04199db0cd8d571d219e6096479eadb4d1fa8c7305f63e22b6eaf4d5588d"
+  },
+  "runtime_freeze_61_still_match": true,
+  "fixed_guard_count": 86,
+  "all_guard_hashes_match_current_files": true,
+  "payload": {
+    "target": "approvals/baseline.json",
+    "old_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "candidate_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "changed_entries": {
+      "docs/INT-003.md": {
+        "old": "36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848",
+        "new": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3"
+      },
+      "docs/SPEC-003.md": {
+        "old": "e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa",
+        "new": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999"
+      }
+    },
+    "unchanged_other_pins": 7,
+    "unchanged_model_mappings": 5,
+    "counts_before_after": [
+      9,
+      5
+    ],
+    "historical_P1_metadata_unchanged": true,
+    "no_model_policy_or_manifest_pin_change": true
+  },
+  "writer_review": {
+    "all_guards_checked_before_single_write": true,
+    "cached_candidate_bytes_written_without_dynamic_repinning": true,
+    "displayed_python_block_matches_writer_bytes": true,
+    "displayed_unified_diff_matches_exact_candidate_bytes": true,
+    "displayed_shell_block_exact": "set -e\ncd /home/mye/src/llm/intentower\npython3 tasks/T38-R1-PIN-apply.py --apply\ntimeout 10s ./target/debug/intentower baseline\ntimeout 180s cargo test --locked --offline\ngit diff --check",
+    "check_does_not_write": true,
+    "apply_flag_not_approval": true
+  },
+  "independent_rehearsal": {
+    "freeze": {
+      "tasks/T38-R1-PIN-apply.py": "0a705c06c58c67ac3cb8bfc2350fe7c2ad091ff672daac2747732eab450b1955",
+      "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "tasks/T38-R1-PIN-proposal.md": "2bea04199db0cd8d571d219e6096479eadb4d1fa8c7305f63e22b6eaf4d5588d"
+    },
+    "fixed_guards": 86,
+    "candidate_semantic_delta": [
+      "docs/INT-003.md",
+      "docs/SPEC-003.md"
+    ],
+    "displayed_command_script_diff_exact": true,
+    "commands": [
+      {
+        "name": "independent-check-zero-write",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--check"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 0,
+        "stdout": "PIN INPUTS OK; no write; explicit operation approval still required\n",
+        "stderr": ""
+      },
+      {
+        "name": "independent-isolated-apply",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 0,
+        "stdout": "WROTE approvals/baseline.json: 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced\n",
+        "stderr": ""
+      },
+      {
+        "name": "real-cli-on-isolated-candidate",
+        "command": [
+          "timeout",
+          "10s",
+          "/home/mye/src/llm/intentower/target/debug/intentower",
+          "baseline",
+          "--baseline",
+          "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated/approvals/baseline.json",
+          "--root",
+          "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 0,
+        "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+        "stderr": ""
+      },
+      {
+        "name": "repeat-apply-refused",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: approvals/baseline.json: expected abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3, got 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced\n"
+      },
+      {
+        "name": "changed-intent",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: docs/INT-003.md: expected a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3, got ecfb10446fbeaec19e88e772bd3818390c2c65798211afebffa21a3a84759f4e\n"
+      },
+      {
+        "name": "changed-runtime-review-evidence",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: evidence/examples/P5-T38-R1-runtime-review.json: expected f428e3ca12a3de6524e0be41cb660cc81e8fe4ee35cf08e3b6c9145c5de000f8, got 67349759a7de5f3c0531b3ae585aab8e608274d200f295299bda0e42c6ead045\n"
+      },
+      {
+        "name": "missing-pinned-model",
+        "command": [
+          "python3",
+          "tasks/T38-R1-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: models/gate/m0.eventb: [Errno 2] No such file or directory: '/tmp/intentower-t38-r1-pin-review-gkqlumcy/isolated/models/gate/m0.eventb'\n"
+      }
+    ],
+    "actual_baseline_unchanged": true
+  },
+  "author_rehearsal_verified": {
+    "path": "/tmp/intentower-t38-r1-pin-rehearsal.json",
+    "sha256": "28282fdb1df86c0a49ceaf2149ac462bd880239fccabdccd94242b5a6f06d966",
+    "published_copy_exact": true,
+    "valid_fixture_contains_exact_candidate_and_all_other86_guarded_inputs": true,
+    "all8_drift_and1_missing_fixture_states_match_declared_setup": true,
+    "repeat_apply_refused": true,
+    "all10_refusals_exit1_before_write": true,
+    "writer_script_bytes_match_in_all10_fixture_directories": true
+  },
+  "suite_evidence_inspected_not_rerun": {
+    "index_path": "evidence/examples/P5-T38-R1-source-tests.json",
+    "index_sha256": "ee7a5d71f5db6f15e74d95267f5f9ca78068d63d48a2e6fa930673318a61b741",
+    "candidate_workspace": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+    "workspace_matches_all61_runtime_freeze": true,
+    "workspace_baseline_exact_candidate": true,
+    "rust_raw_log": {
+      "passed": 202,
+      "filtered": 0,
+      "exit_code": 0
+    },
+    "python_raw_log": {
+      "passed": 88,
+      "exit_code": 0,
+      "final_result": "OK"
+    },
+    "mutants": {
+      "count": 3,
+      "all_compile_commands_exit0": true,
+      "all_original_controls_exit0": true,
+      "all_target_failures_exit101": true,
+      "source_and_test_sha_match_current": true
+    }
+  },
+  "commands_run": [
+    {
+      "command": "Read-only AST extraction, SHA checks, exact shell/Python/diff comparison in /tmp/intentower-t38-r1-pin-independent-check.py",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout45s python3 /tmp/intentower-t38-r1-pin-independent-check.py",
+      "exit_code": 0,
+      "result": "Independent isolated check0 zero-write/apply0 only cloned baseline/actual CLI9-5 exit0; repeatapply, changedINT, changedreviewevidence and missingM0 all exit1 with zero writes."
+    },
+    {
+      "command": "Read-only current candidate source SHA, unfiltered Rust/Python raw log and mutant compile/control/assertion verification (inline Python)",
+      "exit_code": 0,
+      "result": "61 source hashes and candidate bytes match;202 Rust/0 filtered,88 Python OK,3 actual mutant detections; no suite rerun."
+    },
+    {
+      "command": "Read-only author rehearsal10 fixture-state and10 refusal-output verification (inline Python)",
+      "exit_code": 0
+    },
+    {
+      "command": "Final PIN3/runtime61/guard86 SHA comparison (inline Python)",
+      "exit_code": 0,
+      "result": "All match; actual baseline remains abbacd...9/5."
+    }
+  ],
+  "review_artifacts_sha256": {
+    "/tmp/intentower-t38-r1-pin-independent-check.py": "c4e0503e46924ff88ba62038042464fe38532e76f453ce0fc3c9f0dc93549f4f",
+    "/tmp/intentower-t38-r1-pin-review-gkqlumcy/independent-rehearsal.json": "22003ffa629aea947ec1bf3e3618c642014a2f6265ae36c8e29a5e8248b75cf3"
+  },
+  "actual_baseline_written": false,
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_limits": [
+    "The actual protected write is pending explicit human approval of the exact displayed operation; this technical review grants none.",
+    "Candidate suite results are genuine isolated executions, not evidence that actual repository PIN/apply or its post-write full cargo has run.",
+    "Historical approval identity/date are preserved and do not invent a new signature.",
+    "Fixed SHA checks are workflow guards and do not provide malicious concurrent-filesystem isolation.",
+    "No commit, push, source-suite rerun, model proof or T39 was performed by this reviewer."
+  ]
+}

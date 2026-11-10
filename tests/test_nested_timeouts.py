@@ -17,6 +17,8 @@ import tempfile
 import time
 import unittest
 
+from gate_test_project import gate_test_project
+
 from test_refinement_timeouts import BASE, CANDIDATE
 
 
@@ -71,6 +73,7 @@ class NestedTimeoutTests(unittest.TestCase):
             "sha256": {"models/base.eventb": hashlib.sha256(base.read_bytes()).hexdigest()},
             "model_ids": {"MODEL-005": ["models/base.eventb"]},
         }))
+        gate_test_project(self.root)
         for name in ("refine", "repair"):
             (self.root / f"prompts/{name}.md").write_text("Temporary protocol fixture.\n")
         pi = self.root / "bin/pi"
@@ -107,7 +110,9 @@ class NestedTimeoutTests(unittest.TestCase):
 
     def single_po_fixture(self):
         (self.models / "single.eventb").write_text(SINGLE)
-        (self.models / "models.json").write_text(json.dumps({"MODEL-006": ["single.eventb"]}))
+        manifest = json.loads((self.models / "models.json").read_text())
+        manifest["MODEL-006"] = ["single.eventb"]
+        (self.models / "models.json").write_text(json.dumps(manifest))
 
     def wrapper(self, tool, phase, reject=None):
         ready = self.case / "child-ready.json"

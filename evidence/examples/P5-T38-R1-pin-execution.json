@@ -1,0 +1,240 @@
+{
+  "task_id": "T38-R1-PIN",
+  "status": "done",
+  "recorded_at_utc": "2026-11-10 13:22:43 UTC",
+  "authorization": {
+    "source": "user reply to the displayed T38-R1-PIN operation",
+    "text": "批准",
+    "proposal": "tasks/T38-R1-PIN-proposal.md",
+    "proposal_sha256": "2bea04199db0cd8d571d219e6096479eadb4d1fa8c7305f63e22b6eaf4d5588d",
+    "writer_sha256": "0a705c06c58c67ac3cb8bfc2350fe7c2ad091ff672daac2747732eab450b1955"
+  },
+  "cwd": "/home/mye/src/llm/intentower",
+  "exact_approved_shell": "set -e\ncd /home/mye/src/llm/intentower\npython3 tasks/T38-R1-PIN-apply.py --apply\ntimeout 10s ./target/debug/intentower baseline\ntimeout 180s cargo test --locked --offline\ngit diff --check",
+  "shell_exit_code": 0,
+  "commands_run": [
+    {
+      "command": "python3 tasks/T38-R1-PIN-apply.py --apply",
+      "exit_code": 0,
+      "result": "WROTE approvals/baseline.json: 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced"
+    },
+    {
+      "command": "timeout 10s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "timeout 180s cargo test --locked --offline",
+      "exit_code": 0,
+      "passed": 202,
+      "failed": 0,
+      "filtered_out": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no output"
+    }
+  ],
+  "exit_code_evidence": "The exact approved sequential shell used set -e and completed with exit 0; every displayed command succeeded.",
+  "suites": [
+    {
+      "passed": 73,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 19,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 19,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    }
+  ],
+  "combined_test_output_tail": "test solver::cvc5::tests::our_timeout_kills_a_slow_solver ... ok\n\ntest result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s\n\n     Running unittests src/main.rs (target/debug/deps/intentower-a62b74a9687d6203)\n\nrunning 3 tests\ntest tests::help_and_version_are_handled_by_clap ... ok\ntest tests::report_takes_a_report_and_an_out_and_only_writes_markdown ... ok\ntest tests::both_subcommands_require_a_model_dir_and_an_out ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/baseline.rs (target/debug/deps/baseline-773b12d6915f5a60)\n\nrunning 11 tests\ntest deleting_a_protected_file_is_reported ... ok\ntest a_missing_manifest_is_reported_not_a_silent_pass ... ok\ntest removing_a_pinned_model_id_is_reported ... ok\ntest editing_a_protected_file_is_reported ... ok\ntest adding_a_new_model_id_is_allowed ... ok\ntest repointing_a_pinned_model_id_is_reported ... ok\ntest the_check_reads_and_never_refreshes_the_baseline ... ok\ntest a_missing_baseline_is_a_clear_error_and_is_never_created ... ok\ntest the_cli_exits_two_when_a_pinned_id_is_repointed ... ok\ntest the_committed_baseline_matches_the_repository ... ok\ntest the_cli_exits_zero_on_the_committed_baseline ... ok\n\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n     Running tests/boolsort.rs (target/debug/deps/boolsort-3e131530c4386be9)\n\nrunning 1 test\ntest a_boolean_variable_is_a_theory_gap_not_a_tool_failure ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s\n\n     Running tests/cli.rs (target/debug/deps/cli-d3343426c880223a)\n\nrunning 1 test\ntest help_and_version_exit_zero ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/cli_gate.rs (target/debug/deps/cli_gate-67815d5dbfefa026)\n\nrunning 8 tests\ntest an_unknown_model_id_names_the_known_ones ... ok\ntest a_missing_policy_file_is_a_clear_error_not_a_silent_run ... ok\ntest a_report_is_never_an_input_to_the_gate ... ok\ntest the_report_pins_every_input_by_hash_including_the_policy ... ok\ntest gate_exits_zero_only_when_every_obligation_is_discharged ... ok\ntest the_spec_13_positive_case_is_verify_model_004_exiting_zero ... ok\ntest verify_writes_a_valid_report_and_exits_two_for_an_undecided_obligation ... ok\ntest gate_exits_one_for_the_wrong_concrete_event ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s\n\n     Running tests/cli_report.rs (target/debug/deps/cli_report-b3b8d95c376cf5cc)\n\nrunning 7 tests\ntest report_runs_nothing_and_cannot_take_a_model_directory ... ok\ntest the_committed_incomplete_report_renders_the_unsupported_obligation ... ok\ntest a_report_that_does_not_add_up_is_refused_and_no_summary_is_written ... ok\ntest a_report_that_left_inputs_out_is_stale ... ok\ntest a_pass_summary_lists_no_obligation_as_unproved_but_still_authorizes_nothing ... ok\ntest a_report_whose_inputs_changed_is_marked_stale_and_exits_two ... ok\ntest a_fail_summary_names_every_obligation_the_solver_refuted ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s\n\n     Running tests/feedback.rs (target/debug/deps/feedback-7ef337cb9b584662)\n\nrunning 19 tests\ntest every_status_the_verifier_can_emit_has_exactly_one_next_step ... ok\ntest a_status_that_is_not_classified_stops_instead_of_being_folded_in ... ok\ntest the_next_step_is_read_from_the_report_not_from_what_the_agent_claims ... ok\ntest a_report_that_is_not_traceable_to_the_current_inputs_produces_no_packet ... ok\ntest a_pass_report_is_not_a_repair_input ... ok\ntest an_unsupported_obligation_goes_to_an_expert_not_to_a_wider_solver ... ok\ntest a_missing_obligation_stops_the_loop_and_goes_to_a_stronger_reviewer ... ok\ntest a_refuted_obligation_hands_the_counterexample_to_a_human ... ok\ntest a_verdict_that_no_longer_traces_to_its_inputs_is_never_left_as_no_action ... ok\ntest a_pass_after_a_repair_still_waits_for_a_human_to_read_the_diff ... ok\ntest repeated_failure_hands_off_to_codex_review ... ok\ntest a_tool_error_or_a_stale_report_is_repaired_before_any_model_repair ... ok\ntest unknown_and_timeout_are_never_recorded_as_a_pass ... ok\ntest the_committed_failure_fits_the_budget_and_names_the_obligation ... ok\ntest the_packet_sends_the_round_to_its_own_report_not_to_the_one_that_failed ... ok\ntest the_cli_reports_the_packet_size_against_the_budget ... ok\ntest failures_are_grouped_by_type_with_their_ids_and_counts ... ok\ntest at_most_two_failure_types_are_quoted_in_full_and_the_rest_are_named ... ok\ntest over_budget_is_an_error_and_never_a_shortened_packet ... ok\n\ntest result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s\n\n     Running tests/gate_policy.rs (target/debug/deps/gate_policy-c758b2552fb67171)\n\nrunning 8 tests\ntest a_model_that_does_not_build_is_incomplete ... ok\ntest a_project_name_cannot_escape_its_exclusive_directory ... ok\ntest the_gate_passes_when_the_whole_pog_is_discharged ... ok\ntest a_planted_pass_report_changes_nothing ... ok\ntest the_refinement_is_incomplete_while_one_obligation_is_outside_f0 ... ok\ntest a_weakened_model_cannot_hide_behind_committed_output ... ok\ntest the_gate_fails_on_the_wrong_concrete_event ... ok\ntest the_decision_names_the_exact_bytes_it_verified ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s\n\n     Running tests/integration_inv.rs (target/debug/deps/integration_inv-04ebe8f6f4bd46e0)\n\nrunning 6 tests\ntest re_running_the_pog_reproduces_the_committed_obligations ... ok\ntest real_cvc5_discharges_at_least_two_invariant_obligations ... ok\ntest t13a_discharges_add_grd2_and_leaves_only_fis_outside_f0 ... ok\ntest primed_free_identifiers_are_quoted_and_discharged ... ok\ntest the_broken_variant_is_never_all_discharged ... ok\ntest the_same_inputs_give_the_same_statuses ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s\n\n     Running tests/integration_refine.rs (target/debug/deps/integration_refine-da8b0dcb2e2df887)\n\nrunning 6 tests\ntest the_bad_variant_artifacts_match_a_fresh_pog ... ok\ntest refinement_generates_guard_and_simulation_obligations ... ok\ntest the_correct_refinement_discharges_every_refinement_obligation ... ok\ntest the_fis_obligation_stays_unsupported_in_both_variants ... ok\ntest the_two_mutations_are_caught_by_different_obligations ... ok\ntest a_concrete_event_that_steps_twice_breaks_the_gluing_invariant ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s\n\n     Running tests/inventory.rs (target/debug/deps/inventory-d4bb56298e069b96)\n\nrunning 6 tests\ntest a_project_without_bpo_files_is_not_a_pass ... ok\ntest a_corrupt_bpo_is_a_parse_failure_not_a_smaller_complete_project ... ok\ntest an_unloadable_sequent_is_a_parse_failure_not_a_silent_drop ... ok\ntest a_duplicated_obligation_in_a_bpo_is_duplicate_po ... ok\ntest enumeration_is_not_limited_to_inv_grd_sim ... ok\ntest every_project_enumerates_every_obligation_of_both_oracles ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\n     Running tests/po_spike.rs (target/debug/deps/po_spike-b740dc9ef6aba8d1)\n\nrunning 6 tests\ntest counter_obligations_load_with_typed_hypotheses_and_goal ... ok\ntest refinement_project_yields_grd_sim_fis_obligations ... ok\ntest counter_refinement_yields_refinement_obligations_through_the_typed_api ... ok\ntest f0_coverage_census_over_real_obligations ... ok\ntest report_typed_obligations ... ok\ntest typed_api_hypothesis_counts_match_the_xml_inventory ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\n     Running tests/prompts.rs (target/debug/deps/prompts-7b2ac24ad61104b8)\n\nrunning 4 tests\ntest the_prompt_names_one_writable_file_and_the_protected_ones ... ok\ntest the_prompt_carries_the_limits_and_the_verification_commands ... ok\ntest the_prompt_states_the_current_measured_state_instead_of_a_promised_pass ... ok\ntest every_path_either_prompt_names_exists ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/provenance.rs (target/debug/deps/provenance-3ecf040ecf763c59)\n\nrunning 6 tests\ntest replacing_a_bpo_makes_the_report_stale ... ok\ntest editing_a_model_source_makes_the_report_stale ... ok\ntest the_committed_report_fixtures_match_the_files_they_name ... ok\ntest adding_or_deleting_an_input_makes_the_report_stale ... ok\ntest collect_pins_model_sources_and_bpo_files_with_their_roles ... ok\ntest our_sha256_agrees_with_sha256sum_on_real_inputs ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n     Running tests/report_schema.rs (target/debug/deps/report_schema-93a584a5a2a6ffd0)\n\nrunning 5 tests\ntest the_schema_offers_exactly_the_statuses_and_kinds_the_code_produces ... ok\ntest a_result_without_a_status_is_rejected ... ok\ntest a_subset_claiming_to_be_the_whole_pog_is_rejected ... ok\ntest a_pass_that_hides_undischarged_obligations_is_rejected ... ok\ntest the_two_real_reports_validate ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s\n\n     Running tests/report_validation.rs (target/debug/deps/report_validation-0cd1d12e3c9598f9)\n\nrunning 3 tests\ntest invalid_reports_are_refused_by_every_consumer_without_output ... ok\ntest real_pass_fail_and_incomplete_reports_remain_displayable_without_tools ... ok\ntest rust_reader_agrees_with_the_independent_schema_oracle ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s\n\n     Running tests/smt_labels.rs (target/debug/deps/smt_labels-7410f849a9eadc45)\n\nrunning 1 test\ntest labels_cannot_turn_a_broken_initialisation_into_a_proof ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s\n\n     Running tests/smt_names.rs (target/debug/deps/smt_names-f1cbda2ee76ed5c6)\n\nrunning 2 tests\ntest an_existing_source_prefix_cannot_alias_another_source_variable ... ok\ntest reserved_and_builtin_names_keep_real_positive_and_negative_results ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s\n\n     Running tests/solver_diagnostics.rs (target/debug/deps/solver_diagnostics-99c15d5db5ceb539)\n\nrunning 5 tests\ntest two_actual_cvc5_verdicts_remain_an_error_with_complete_streams ... ok\ntest real_cvc5_parse_error_retains_complete_stdout_and_stderr ... ok\ntest negative_protocol_faults_keep_both_streams_without_becoming_proofs ... ok\ntest oversized_real_error_is_complete_in_json_and_refused_as_feedback ... ok\ntest actual_refinement_gate_preserves_all_po_errors_through_json_summary_and_feedback ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s\n\n     Running tests/t38_gate_boundaries.rs (target/debug/deps/t38_gate_boundaries-23f233c87f9497df)\n\nrunning 19 tests\ntest t38_all_statuses_and_po_preconditions_have_explicit_verdicts ... ok\ntest t38_output_must_not_replace_baseline_through_any_alias ... ok\ntest t38_policy_version_configuration_is_strict ... ok\ntest t38_baseline_and_policy_preconditions_stop_before_proof ... ok\ntest t38_r1_failed_preflight_protects_all_known_pins_and_manifests ... ok\ntest t38_preflight_preserves_previous_report_without_reusing_it ... ok\ntest t38_r1_drift_keeps_original_failed_export_diagnostics ... ok\ntest t38_valid_candidate_and_verify_isolation ... ok\ntest t38_report_delivery_errors_exit_two_without_a_pass_summary ... ok\ntest t38_r1_duplicate_diagnostic_write_error_preserves_previous_report ... ok\ntest t38_r1_duplicate_diagnostic_rechecks_late_output_aliases ... ok\ntest t38_inventory_faults_are_incomplete_and_reports_remain_valid ... ok\ntest t38_r1_nonregular_pins_refuse_without_waiting_for_fifo_content ... ok\ntest t38_r1_actual_manifest_source_and_po_reads_refuse_fifos ... ok\ntest t38_versions_match_exactly_and_keep_actual_failure_status ... ok\ntest t38_solver_failures_build_failure_and_missing_source_never_pass ... ok\ntest t38_r1_duplicates_keep_each_observation_and_previous_report ... ok\ntest t38_r1_raw_duplicate_rows_survive_both_freshness_layers ... ok\ntest t38_input_drift_outranks_even_a_real_counterexample ... ok\n\ntest result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.55s\n\n     Running tests/vacuity_warning.rs (target/debug/deps/vacuity_warning-52d498b63a73f818)\n\nrunning 2 tests\ntest a_real_vacuous_po_stays_discharged_but_json_qualifies_the_result ... ok\ntest new_reports_qualify_pass_fail_and_incomplete_without_changing_verdicts ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s\n\n   Doc-tests intentower_cli\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+  "output_capture_note": "Actual terminal continuation begins at the last library test and includes all 23 suite summaries; initial WROTE/BASELINE lines are recorded above.",
+  "baseline": {
+    "path": "approvals/baseline.json",
+    "sha256_before": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "sha256_after": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "changed_pin_paths": [
+      "docs/INT-003.md",
+      "docs/SPEC-003.md"
+    ],
+    "hash_count": 9,
+    "model_id_count": 5
+  },
+  "previous_candidate_checks": {
+    "rust": 202,
+    "python": 88,
+    "compiled_mutants_caught": 3,
+    "rerun_python_or_mutants_after_pin": false,
+    "reason": "Exact candidate baseline already tested; approved operation changes two document pins only."
+  },
+  "proposal_preserved_as_historical_snapshot": true,
+  "commit_executed": false,
+  "T39_started": false,
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Source tests and mutant checks do not prove arbitrary Rust code correct.",
+    "PO ID conflicts and failure-diagnostic delivery are outside the unchanged T36/T37 count models."
+  ],
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "Review completed T38 diff; commit or assign the next task only with explicit authorization."
+}

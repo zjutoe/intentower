@@ -66,6 +66,9 @@ pub struct Decision {
     pub reasons: Vec<String>,
     /// Every obligation, POG order.
     pub outcomes: Vec<Outcome>,
+    /// Every original occurrence before freshness normalization. This is
+    /// diagnostic evidence only, never an input to verdicts or counts.
+    pub raw_outcomes: Vec<Outcome>,
     pub counts: BTreeMap<&'static str, usize>,
     /// The exact bytes this verdict is evidence about (T26).
     pub inputs: Vec<provenance::Input>,
@@ -143,6 +146,7 @@ pub fn judge(build_ok: bool, inventory_complete: bool, outcomes: Vec<Outcome>) -
     Decision {
         verdict,
         reasons,
+        raw_outcomes: outcomes.clone(),
         outcomes,
         counts,
         inputs: Vec::new(),
@@ -251,7 +255,20 @@ pub fn run_with(
 
     // Pin artifacts before parsing/solving them, rather than describing bytes
     // that may have replaced them after the solver finished.
-    inputs.extend(provenance::collect(&[], &dir, None));
+    match artifact_inputs(&dir) {
+        Ok(artifacts) => inputs.extend(artifacts),
+        Err(message) => {
+            let mut decision = judge(build, false, Vec::new());
+            decision.inputs = inputs;
+            decision.reasons.push(message.clone());
+            decision.inventory_issues.push(inventory::Issue {
+                code: inventory::PARSE_FAILURE,
+                message,
+                obligation_id: None,
+            });
+            return decision;
+        }
+    }
     let inv = inventory::collect(&dir);
     let solver = Cvc5 {
         bin: std::env::var("INTENTOWER_CVC5")
@@ -260,6 +277,7 @@ pub fn run_with(
         timeout,
     };
     let mut outcomes = outcomes_of(&inv, &solver);
+    let raw_outcomes = outcomes.clone();
     let changed = changed_inputs(&inputs);
     if !changed.is_empty() {
         for outcome in &mut outcomes {
@@ -272,6 +290,7 @@ pub fn run_with(
         }
     }
     let mut decision = judge(build, inv.is_complete(), outcomes);
+    decision.raw_outcomes = raw_outcomes;
     decision.inputs = inputs;
     decision.inventory_issues = inv.issues.clone();
     decision.reasons.extend(changed);
@@ -301,6 +320,43 @@ fn run_directory(work: &Path, project: &str) -> Result<PathBuf, String> {
     Ok(root)
 }
 
+fn read_regular(path: &Path) -> Result<Vec<u8>, String> {
+    let metadata =
+        std::fs::metadata(path).map_err(|err| format!("cannot inspect input {path:?}: {err}"))?;
+    if !metadata.is_file() {
+        return Err(format!("input is not a regular file: {path:?}"));
+    }
+    std::fs::read(path).map_err(|err| format!("cannot read input {path:?}: {err}"))
+}
+
+/// Record artifact hashes from readable ordinary files before the typed loader
+/// or solver can consume them. A broken artifact is an explicit refusal.
+fn artifact_inputs(dir: &Path) -> Result<Vec<provenance::Input>, String> {
+    let entries = std::fs::read_dir(dir)
+        .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?;
+    let mut files = Vec::new();
+    for entry in entries {
+        let path = entry
+            .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?
+            .path();
+        if path.extension().is_some_and(|ext| ext == "bpo") {
+            files.push(path);
+        }
+    }
+    files.sort();
+    files
+        .into_iter()
+        .map(|path| {
+            let bytes = read_regular(&path)?;
+            Ok(provenance::Input {
+                role: provenance::PO_ARTIFACT,
+                path: path.to_string_lossy().to_string(),
+                sha256: provenance::sha256(&bytes),
+            })
+        })
+        .collect()
+}
+
 /// Hash and snapshot the same bytes. Rossi reads only these copies, so an
 /// edit followed by an undo cannot bind an intermediate model to this hash.
 fn snapshot_inputs(
@@ -311,7 +367,7 @@ fn snapshot_inputs(
     let mut snapshots = Vec::new();
     let mut inputs = Vec::new();
     for (index, source) in sources.iter().enumerate() {
-        let bytes = std::fs::read(source)
+        let bytes = read_regular(source)
             .map_err(|err| format!("model source(s) not found or unreadable: {source:?}: {err}"))?;
         let name = source
             .file_name()
@@ -331,7 +387,7 @@ fn snapshot_inputs(
     }
     if let Some(policy) = policy {
         let bytes =
-            std::fs::read(policy).map_err(|err| format!("cannot read policy {policy:?}: {err}"))?;
+            read_regular(policy).map_err(|err| format!("cannot read policy {policy:?}: {err}"))?;
         inputs.push(provenance::Input {
             role: provenance::POLICY,
             path: policy.to_string_lossy().to_string(),
@@ -344,7 +400,7 @@ fn snapshot_inputs(
 fn changed_inputs(inputs: &[provenance::Input]) -> Vec<String> {
     inputs
         .iter()
-        .filter_map(|input| match std::fs::read(&input.path) {
+        .filter_map(|input| match read_regular(Path::new(&input.path)) {
             Ok(bytes) => {
                 let current = provenance::sha256(&bytes);
                 (current != input.sha256).then(|| {

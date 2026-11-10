@@ -15,6 +15,8 @@ import sys
 import tempfile
 import unittest
 
+from gate_test_project import gate_test_project
+
 from test_refinement_binding import BASE, CANDIDATE
 
 
@@ -42,6 +44,7 @@ class DryRunClassificationTests(unittest.TestCase):
             "sha256": {"models/base.eventb": hashlib.sha256(self.base.read_bytes()).hexdigest()},
             "model_ids": {"MODEL-BASE": ["models/base.eventb"]},
         }))
+        gate_test_project(self.root)
         self.baseline_bytes = self.baseline.read_bytes()
         for name in ("refine", "repair"):
             (self.root / f"prompts/{name}.md").write_text("Write the candidate model.\n")

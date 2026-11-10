@@ -15,6 +15,8 @@ import subprocess
 import tempfile
 import unittest
 
+from gate_test_project import gate_test_project
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run-refinement.sh"
@@ -73,6 +75,7 @@ class CandidateBindingTests(unittest.TestCase):
             "sha256": {"models/base.eventb": hashlib.sha256(self.base.read_bytes()).hexdigest()},
             "model_ids": {"MODEL-BASE": ["models/base.eventb"]},
         }))
+        gate_test_project(self.root)
         for name in ("refine", "repair"):
             (self.root / f"prompts/{name}.md").write_text("Write the candidate model.\n")
         pi = self.root / "bin/pi"

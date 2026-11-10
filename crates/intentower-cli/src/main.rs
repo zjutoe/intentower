@@ -29,9 +29,11 @@ use serde_json::json;
 use intentower_cli::baseline;
 use intentower_cli::feedback;
 use intentower_cli::gate::policy::{self, Verdict};
+use intentower_cli::gate::provenance::{self, Input};
 use intentower_cli::report;
 use intentower_cli::solver::cvc5::DEFAULT_TIMEOUT;
 
+mod gate_context;
 mod output_paths;
 
 fn run(name: &'static str, about: &'static str) -> Command {
@@ -61,7 +63,7 @@ fn run(name: &'static str, about: &'static str) -> Command {
             Arg::new("policy")
                 .long("policy")
                 .value_name("FILE")
-                .help("policy file to pin into the report inputs by hash"),
+                .help("policy file (gate defaults to the project root's pinned project.json)"),
         )
         .arg(
             Arg::new("timeout_secs")
@@ -363,11 +365,16 @@ fn main() -> ExitCode {
     let model_dir = PathBuf::from(sub.get_one::<String>("model_dir").unwrap());
     let model_id = sub.get_one::<String>("model_id").unwrap().clone();
     let out = PathBuf::from(sub.get_one::<String>("out").unwrap());
+    let root = match std::env::current_dir() {
+        Ok(root) => root,
+        Err(err) => return fail(format!("cannot determine project root: {err}")),
+    };
     let policy_path = match sub.get_one::<String>("policy") {
+        None if name == "gate" => Some(root.join("project.json")),
         None => None,
         Some(path) => {
             let path = PathBuf::from(path);
-            if !path.is_file() {
+            if name != "gate" && !path.is_file() {
                 return fail(format!("policy file not found: {path:?}"));
             }
             Some(path)
@@ -397,6 +404,11 @@ fn main() -> ExitCode {
     }
 
     let manifest_path = model_dir.join("models.json");
+    match std::fs::metadata(&manifest_path) {
+        Ok(metadata) if metadata.is_file() => {}
+        Ok(_) => return fail(format!("manifest is not a regular file: {manifest_path:?}")),
+        Err(err) => return fail(format!("{manifest_path:?}: {err}")),
+    }
     let text = match std::fs::read_to_string(&manifest_path) {
         Ok(text) => text,
         Err(err) => return fail(format!("{manifest_path:?}: {err}")),
@@ -404,6 +416,11 @@ fn main() -> ExitCode {
     let manifest: BTreeMap<String, Vec<String>> = match serde_json::from_str(&text) {
         Ok(manifest) => manifest,
         Err(err) => return fail(format!("{manifest_path:?}: {err}")),
+    };
+    let manifest_input = Input {
+        role: "other",
+        path: manifest_path.to_string_lossy().to_string(),
+        sha256: provenance::sha256(text.as_bytes()),
     };
     let Some(sources) = manifest.get(&model_id) else {
         return fail(format!(
@@ -420,6 +437,60 @@ fn main() -> ExitCode {
     let mut input_paths = sources.clone();
     input_paths.push(manifest_path.clone());
     input_paths.extend(policy_path.iter().cloned());
+    if name == "gate" {
+        input_paths.push(root.join("approvals/baseline.json"));
+    }
+    let context = if name == "gate" {
+        if let Err(err) = output_paths::check(
+            &[report_path.as_path(), failure_path.as_path()],
+            &input_paths,
+        ) {
+            return fail(err);
+        }
+        let starting = match gate_context::StartingBaseline::capture(&root) {
+            Ok(starting) => starting,
+            Err(err) => {
+                return fail(format!(
+                    "{err}; diagnostic not written: baseline protection boundary unavailable"
+                ));
+            }
+        };
+        input_paths.extend(starting.protected_paths());
+        if let Err(err) = output_paths::check(
+            &[report_path.as_path(), failure_path.as_path()],
+            &input_paths,
+        ) {
+            return fail(err);
+        }
+        match starting.prepare(policy_path.as_deref().unwrap()) {
+            Ok(context) => Some(context),
+            Err(err) => {
+                let failure = json!({
+                    "artifact_type":"gate_preflight_failure", "format_version":1,
+                    "operation":name, "model_id":model_id, "model_dir":model_dir,
+                    "verification_report":report_path, "verification_started":false,
+                    "baseline_path":root.join("approvals/baseline.json"), "policy_path":policy_path,
+                    "error":{"message":err},
+                });
+                if let Err(conflict) = output_paths::check(
+                    &[report_path.as_path(), failure_path.as_path()],
+                    &input_paths,
+                ) {
+                    return fail(format!("{err}; {conflict}"));
+                }
+                return match report::write_preflight_failure(&report_path, &failure) {
+                    Ok(path) => fail(format!(
+                        "{err}; verification did not start; preflight failure: {path:?}"
+                    )),
+                    Err(write_error) => fail(format!(
+                        "{err}; cannot write preflight failure alongside {report_path:?}: {write_error}"
+                    )),
+                };
+            }
+        }
+    } else {
+        None
+    };
     let check_outputs = || {
         output_paths::check(
             &[report_path.as_path(), failure_path.as_path()],
@@ -454,7 +525,10 @@ fn main() -> ExitCode {
     let cvc5 = std::env::var("INTENTOWER_CVC5").unwrap_or_else(|_| "cvc5".to_string());
     let mut tools = json!({});
     for (tool, bin) in [("rossi", "rossi"), ("cvc5", cvc5.as_str())] {
-        match report::version(bin, timeout) {
+        let expected = context
+            .as_ref()
+            .map(|context| context.expected_versions[tool].as_str());
+        match report::version_matching(bin, timeout, expected) {
             Ok(version) => tools[tool] = json!(version),
             Err(err) => {
                 if let Err(conflict) = check_outputs() {
@@ -470,6 +544,7 @@ fn main() -> ExitCode {
                     "verification_started": false,
                     "tool": tool,
                     "versions_observed": tools,
+                    "expected_tool_versions": context.as_ref().map(|context| &context.expected_versions),
                     "error": err.diagnostic(),
                 });
                 return match report::write_preflight_failure(&report_path, &failure) {
@@ -493,14 +568,44 @@ fn main() -> ExitCode {
         &sources,
         &model_id.to_lowercase(),
         &work,
-        policy_path.as_deref(),
+        if context.is_some() {
+            None
+        } else {
+            policy_path.as_deref()
+        },
         timeout,
     );
+    let decision = match &context {
+        Some(context) => context.finish(decision, manifest_input),
+        None => decision,
+    };
     if let Err(error) = check_outputs() {
         return fail(error);
     }
+    if name == "gate"
+        && decision
+            .inventory_issues
+            .iter()
+            .any(|issue| issue.code == "DUPLICATE_PO")
+    {
+        let mut failure = report::inventory_failure(&model_id, &decision, tools);
+        failure["model_dir"] = json!(model_dir);
+        failure["verification_report"] = json!(report_path);
+        return match report::write_preflight_failure(&report_path, &failure) {
+            Ok(path) => fail(format!(
+                "DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: {path:?}"
+            )),
+            Err(err) => fail(format!(
+                "DUPLICATE_PO: cannot write inventory failure diagnostic: {err}; previous verification report preserved"
+            )),
+        };
+    }
     let report = report::build(&model_id, &decision, tools);
-    report::write(&report_path, &report);
+    if let Err(err) = report::write(&report_path, &report) {
+        return fail(format!(
+            "cannot write verification report {report_path:?}: {err}"
+        ));
+    }
 
     println!(
         "{} {} obligations, inputs {}",

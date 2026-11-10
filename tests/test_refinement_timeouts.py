@@ -17,6 +17,8 @@ import tempfile
 import time
 import unittest
 
+from gate_test_project import gate_test_project
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run-refinement.sh"
@@ -75,6 +77,7 @@ class RefinementTimeoutTests(unittest.TestCase):
             "sha256": {"models/base.eventb": hashlib.sha256(base.read_bytes()).hexdigest()},
             "model_ids": {"MODEL-005": ["models/base.eventb"]},
         }))
+        gate_test_project(self.root)
         for name in ("refine", "repair"):
             (self.root / f"prompts/{name}.md").write_text("Write only the candidate model.\n")
         self.env = os.environ.copy()

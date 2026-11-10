@@ -16,6 +16,8 @@ import tempfile
 import time
 import unittest
 
+from gate_test_project import gate_test_project
+
 
 REPO = Path(__file__).resolve().parents[1]
 CLI = REPO / "target/debug/intentower"
@@ -35,6 +37,7 @@ class GateIsolationTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix="intentower-gate-isolation-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
+        gate_test_project(self.root)
         self.env = os.environ.copy()
         self.env["INTENTOWER_CVC5"] = self.cvc5
         self.env["INTENTOWER_TIMEOUT_SECS"] = "10"
@@ -61,7 +64,7 @@ class GateIsolationTests(unittest.TestCase):
 
     def gate(self, models, report, policy=None, env=None):
         result = subprocess.run(self.command(models, report, policy),
-                                env=env or self.env, capture_output=True,
+                                cwd=self.root, env=env or self.env, capture_output=True,
                                 text=True, timeout=30)
         self.assertTrue(report.is_file(), result.stdout + result.stderr)
         return result, json.loads(report.read_text())
@@ -121,7 +124,7 @@ os.execv({self.cvc5!r}, [{self.cvc5!r}, *sys.argv[1:]])
     def test_policy_edit_during_solving_is_stale(self):
         models = self.models()
         policy = self.root / "policy.json"
-        policy.write_text('{"schema_version":"0.1"}\n')
+        gate_test_project(self.root, policy)
         original = hashlib.sha256(policy.read_bytes()).hexdigest()
         env = self.solver_edit(f"    Path({str(policy)!r}).write_text('{{}}\\n')")
         result, report = self.gate(models, self.root / "out/report.json", policy, env)
@@ -188,7 +191,7 @@ os.execv({self.rossi!r}, [{self.rossi!r}, *sys.argv[1:]])
         env = self.env.copy()
         env["PATH"] = str(self.root / "bin") + os.pathsep + env["PATH"]
         bad_report = self.root / "shared/bad.json"
-        process = subprocess.Popen(self.command(bad, bad_report), env=env,
+        process = subprocess.Popen(self.command(bad, bad_report), cwd=self.root, env=env,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
             deadline = time.monotonic() + 10

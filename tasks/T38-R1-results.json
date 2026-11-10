@@ -1,0 +1,675 @@
+{
+  "task_id": "T38-R1",
+  "status": "done",
+  "pending_gate": null,
+  "parent": {
+    "intent": "docs/INT-003.md",
+    "intent_revision": "R8/Q07",
+    "intent_sha256": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "spec": "docs/SPEC-003.md",
+    "spec_revision": "R8",
+    "spec_sha256": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999"
+  },
+  "authorization": {
+    "source": "current user message",
+    "text": "裁定：退出 2，在独立失败诊断中保留逐次原始清单，保留旧正式报告",
+    "separate_human_Spec_approval_requested": false,
+    "actual_baseline_operation_approved": true,
+    "baseline_operation_approval_text": "批准"
+  },
+  "changed_files": [
+    "approvals/baseline.json",
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/src/gate_context.rs",
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/src/report.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "docs/INT-003.md",
+    "docs/SPEC-003.md",
+    "evidence/examples/P5-T38-R1-duplicate-diagnostic.json",
+    "evidence/examples/P5-T38-R1-pin-execution.json",
+    "evidence/examples/P5-T38-R1-pin-rehearsal.json",
+    "evidence/examples/P5-T38-R1-pin-review-artifacts.tar.gz",
+    "evidence/examples/P5-T38-R1-pin-review.json",
+    "evidence/examples/P5-T38-R1-review-artifacts.tar.gz",
+    "evidence/examples/P5-T38-R1-runtime-review.json",
+    "evidence/examples/P5-T38-R1-semantic-review.json",
+    "evidence/examples/P5-T38-R1-source-tests.json",
+    "evidence/examples/P5-T38-R1-stale-duplicate-diagnostic.json",
+    "evidence/examples/P5-T38-R1-tests.tar.gz",
+    "tasks/T38-R1-PIN-apply.py",
+    "tasks/T38-R1-PIN-baseline.json",
+    "tasks/T38-R1-PIN-proposal.md",
+    "tasks/T38-R1-results.json",
+    "tasks/T38-R1-semantic-diff.md",
+    "tasks/T38-coverage.md",
+    "tasks/T38-results.json",
+    "tasks/TASK-T38-R1.md"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "timeout",
+        "180s",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 13.55757923424244,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/rust",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true,
+      "passed": 202,
+      "filtered": 0
+    },
+    {
+      "command": [
+        "timeout",
+        "240s",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 66.2069233097136,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/python",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true
+    },
+    {
+      "command": [
+        "timeout",
+        "180s",
+        "python3",
+        "tests/t38_check_mutants.py",
+        "--out",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/mutants/checks"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 7.827543493360281,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/mutants",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true
+    },
+    {
+      "command": [
+        "timeout",
+        "10s",
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 2,
+      "stdout": "  - protected file changed: docs/INT-003.md: recorded 36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848 != current a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3\n  - protected file changed: docs/SPEC-003.md: recorded e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa != current 14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999\nBASELINE CHANGED: 2 protected inputs moved. stop the round; only a human may re-baseline.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "10s",
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-004",
+        "--out",
+        "/tmp/intentower-t38-r1-candidate-48vi8uml/actual-root/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: baseline \"/home/mye/src/llm/intentower/approvals/baseline.json\" rejected: protected file changed: docs/INT-003.md: recorded 36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848 != current a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3; protected file changed: docs/SPEC-003.md: recorded e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa != current 14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999; verification did not start; preflight failure: \"/tmp/intentower-t38-r1-candidate-48vi8uml/actual-root/report.json.error.json\"\n"
+    },
+    {
+      "command": "python3 tasks/T38-R1-PIN-apply.py --check",
+      "exit_code": 0,
+      "result": "86 guarded inputs match;no actual baseline write"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "Python final freeze/archive/scope/HEAD/pin assertions",
+      "exit_code": 0,
+      "result": "61 code inputs and3 PIN files frozen;6184 archive members match;actualbase untouched;no staged/commit/T39"
+    },
+    {
+      "command": "python3 tasks/T38-R1-PIN-apply.py --apply",
+      "exit_code": 0,
+      "result": "WROTE approvals/baseline.json: 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "cwd": "/home/mye/src/llm/intentower",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    },
+    {
+      "command": "timeout 10s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned",
+      "cwd": "/home/mye/src/llm/intentower",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    },
+    {
+      "command": "timeout 180s cargo test --locked --offline",
+      "exit_code": 0,
+      "passed": 202,
+      "failed": 0,
+      "filtered_out": 0,
+      "cwd": "/home/mye/src/llm/intentower",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no output",
+      "cwd": "/home/mye/src/llm/intentower",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "user decision faithfully backfilled with original approval identities/dates preserved",
+      "status": "passed"
+    },
+    {
+      "check": "raw per-occurrence data captured before both freshness layers;no dedup or invented IDs",
+      "status": "passed"
+    },
+    {
+      "check": "duplicate always exit2,independent diagnostic,old report unchanged,consumers reject diagnostic as formal report",
+      "status": "passed"
+    },
+    {
+      "check": "three substantive prior findings repaired and independently re-reviewed",
+      "status": "passed"
+    },
+    {
+      "check": "unfiltered Cargo suite on exact candidate state",
+      "status": "passed",
+      "result": "202/202,0 filtered;isolated workspace,real baseline unchanged"
+    },
+    {
+      "check": "Python full suite on same candidate state",
+      "status": "passed",
+      "result": "88/88;isolated workspace"
+    },
+    {
+      "check": "real wrong Rust implementations caught by same tests",
+      "status": "passed",
+      "result": "3 mutants compiled and rejected;3 original controls pass"
+    },
+    {
+      "check": "fixed PIN payload/check/apply/refusal controls in isolated fixture",
+      "status": "passed",
+      "record": "evidence/examples/P5-T38-R1-pin-rehearsal.json"
+    },
+    {
+      "check": "independent review of fixed PIN operation",
+      "status": "passed",
+      "result": "non-author accept;86 guards and exact two-hash payload;independent check/apply/baseline and refusal controls passed",
+      "record": "evidence/examples/P5-T38-R1-pin-review.json"
+    },
+    {
+      "check": "actual protected baseline write and real-root unfiltered Cargo",
+      "status": "passed",
+      "result": "Approved fixed writer applied exact candidate;BASELINE OK:9 hashes/5 model IDs;real-root Rust202/202,0 filtered;diff check0",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "source_test_results": {
+    "context": "Historical isolated candidate validation;actual-root verification after approved pin is recorded separately in actual_root_after_pin.",
+    "rust": {
+      "command": [
+        "timeout",
+        "180s",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 13.55757923424244,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/rust",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true,
+      "passed": 202,
+      "filtered": 0
+    },
+    "python": {
+      "command": [
+        "timeout",
+        "240s",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 66.2069233097136,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/python",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true
+    },
+    "mutant_command": {
+      "command": [
+        "timeout",
+        "180s",
+        "python3",
+        "tests/t38_check_mutants.py",
+        "--out",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/mutants/checks"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace",
+      "exit_code": 0,
+      "seconds": 7.827543493360281,
+      "artifact_root": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/mutants",
+      "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "actual_baseline_not_written": true
+    },
+    "mutants": {
+      "source_hashes": {
+        "crates/intentower-cli/src/baseline.rs": "0b60c5389834d57c9bc06b8b2713f0030c6309793d5585d42b386cf4f7fe5a92",
+        "crates/intentower-cli/src/feedback.rs": "f1192c34214bc3e981aa466a255c53cce6a24cd9c65607b5aad0e595a797bf42",
+        "crates/intentower-cli/src/gate.rs": "93d7136a74951d2041843d507d1f81eaf19b8f9e5b51664d29a933e685429fbd",
+        "crates/intentower-cli/src/gate_context.rs": "db3106463336f52c6c7b32ed1c0724686b79ee7c610d7a880a437ebed8444c35",
+        "crates/intentower-cli/src/lib.rs": "208473b3ed4958ff318ee940e82c9f8aaa2449c9bc0db993843cc5c88923a061",
+        "crates/intentower-cli/src/main.rs": "78eb48459b565329db1d74a39f402b7199725fac1ddb891213e1d819f362de57",
+        "crates/intentower-cli/src/output_paths.rs": "abf505a20503c0d681be8de1247dca6e15c7522e71ae842b348e541aa66cd110",
+        "crates/intentower-cli/src/po.rs": "9875cc642442a6356afd2f140854e9f2851b9833c4cf304039549a5ef994676a",
+        "crates/intentower-cli/src/project.rs": "f5c6bf4f715dbf441fbeb1b47ac7dea8243834ca76eb5a02eb447e0930fea71b",
+        "crates/intentower-cli/src/report.rs": "f6cb68c4bbf52d74e67ccfa438b751eca89a528f91aed68f03c931c8c566ac47",
+        "crates/intentower-cli/src/solver.rs": "a4ad4010998d3dd99421192aa56c019c6711a3003a2c44fb06d41642f9ba3072",
+        "crates/intentower-cli/src/verify.rs": "7fb49eeaeba85c1c7588a40e98861ccc3bbd6fd42e78cfaeabb67e6c16801174",
+        "crates/intentower-cli/src/gate/inventory.rs": "b5b4599971c0b2ecb09837fbb9ac105a89992d4681fc580fa9b1c6579cdd81a2",
+        "crates/intentower-cli/src/gate/policy.rs": "87ce219e6afd31a1e48200302b3a7cda8c3c03da0061f86521d1af5d521f95fd",
+        "crates/intentower-cli/src/gate/provenance.rs": "37aeb97d3356e3e077a20e1c758472a0ed54034a2d6d9bb2ad347d34d8bbf86a",
+        "crates/intentower-cli/src/report/cancellation.rs": "795bf1fd219ffa763e7fb590d8008a61237ee21a61982b9e18f2f8abef959779",
+        "crates/intentower-cli/src/report/validation.rs": "40b2b351b75a4a69ef9fb531e15e0985605c46c38d8d7f74cfadc47e74303ee4",
+        "crates/intentower-cli/src/smt/arithmetic.rs": "d445626630fc1b82535e35db4b5a68da2d6af058017b23412155f518e6a922d4",
+        "crates/intentower-cli/src/smt/atoms.rs": "1f57bfdb09f121d5988a0d0823c308d310556da617e56b289947a7b014d4f541",
+        "crates/intentower-cli/src/smt/encode.rs": "1f4eb162f63d2fdede506729cfd93097f005ec5be958bb935dee3d3a4bee27f2",
+        "crates/intentower-cli/src/smt/logic.rs": "d8c96a57ce28adc02c81a6f0e3388c192fe92bbd23770051f591ba5c2133ea86",
+        "crates/intentower-cli/src/smt/mod.rs": "e470b7e1812600933048909199ed789df069b088b6005b9a1899aaf5aa3ef05e",
+        "crates/intentower-cli/src/solver/cvc5.rs": "af55ace9ba19f081db935e1f0c9a38346ef8d8ae4876680895fc81c24cff9ecf"
+      },
+      "test_source_sha256": "afa33b0597ef9bee7469111fbe4acaf2e70b4f359a1d6304228a10bb44fa6cbd",
+      "results": [
+        {
+          "mutation": "zero-po",
+          "source_path": "gate/policy.rs",
+          "before": "&& !outcomes.is_empty() && all_discharged",
+          "after": "&& all_discharged",
+          "mutated_source_sha256": "c72d6a971ded91db68d55875119cb2799aa7beff4d9986b43d1bceb993a74f5a",
+          "test": "t38_all_statuses_and_po_preconditions_have_explicit_verdicts",
+          "control_exit_code": 0,
+          "mutant_exit_code": 101,
+          "caught": true
+        },
+        {
+          "mutation": "version-lock",
+          "source_path": "report.rs",
+          "before": "expected.is_some_and(|expected| expected != line)",
+          "after": "expected.is_some_and(|_| false)",
+          "mutated_source_sha256": "ae8481c80f0d674d8e02df47ccc2cddcd1f633592310ca064b8f29ebb832a524",
+          "test": "t38_versions_match_exactly_and_keep_actual_failure_status",
+          "control_exit_code": 0,
+          "mutant_exit_code": 101,
+          "caught": true
+        },
+        {
+          "mutation": "baseline-precheck",
+          "source_path": "gate_context.rs",
+          "before": "if !problems.is_empty() {",
+          "after": "if false && !problems.is_empty() {",
+          "mutated_source_sha256": "e8e9d2bed82096a0b67789c483d31fdf5d6e440094c25fb50b4402d5224566ed",
+          "test": "t38_baseline_and_policy_preconditions_stop_before_proof",
+          "control_exit_code": 0,
+          "mutant_exit_code": 101,
+          "caught": true
+        }
+      ],
+      "all_caught": true,
+      "proof_obligations": "not_applicable; source tests only"
+    },
+    "actual_root_after_pin": {
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json",
+      "rust_passed": 202,
+      "filtered": 0,
+      "baseline_check_exit_code": 0,
+      "diff_check_exit_code": 0,
+      "python_and_mutants": "previous exact candidate results retained;not rerun after pin"
+    }
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "semantic",
+      "verdict": "accept",
+      "record": "evidence/examples/P5-T38-R1-semantic-review.json",
+      "sha256": "f1f740aae9c2c7663e0b736ebd20170fbed9b2e498fed461825234bee33d0682",
+      "scope": "SEM02 first substantive correction and final freeze consistency; incorporates previously accepted SEM01/raw/Intent semantics without re-running them. This is a bounded technical review, not a declaration of T38 full-suite completion or baseline approval."
+    },
+    {
+      "reviewer": "runtime",
+      "verdict": "accept",
+      "record": "evidence/examples/P5-T38-R1-runtime-review.json",
+      "sha256": "f428e3ca12a3de6524e0be41cb660cc81e8fe4ee35cf08e3b6c9145c5de000f8",
+      "scope": "Final frozen-runtime review: v1 original-finding/raw/diagnostic checks retained, plus only the bounded FIFO repair1 increment independently re-reviewed and rerun. This accepts the reviewed runtime change, not overall suite completion or executing a protected PIN operation."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "T38-F1",
+      "status": "closed",
+      "issue": "preflight diagnostic overwrite of other pinned inputs/manifests",
+      "evidence": [
+        "P5-T38-R1-runtime-review.json",
+        "P5-T38-R1-semantic-review.json"
+      ]
+    },
+    {
+      "id": "T38-F2",
+      "status": "closed",
+      "issue": "FIFO blocking at baseline/policy/selected manifest/source/PO read points",
+      "evidence": [
+        "P5-T38-R1-runtime-review.json",
+        "P5-T38-R1-semantic-review.json"
+      ],
+      "repair_round_this_continuation": 1
+    },
+    {
+      "id": "T38-F3",
+      "status": "closed",
+      "issue": "original build stderr/reasons lost on STALE rejudgment",
+      "evidence": [
+        "P5-T38-R1-runtime-review.json"
+      ]
+    }
+  ],
+  "remaining_risks": [
+    "ID-conflict/diagnostic delivery is outside original count models;no Rust correctness proof is claimed.",
+    "Ordinary-file/path/hash checks are workflow guards and do not eliminate concurrent malicious filesystem races."
+  ],
+  "intent_or_spec_changed": true,
+  "model_or_policy_changed": false,
+  "repair_rounds_this_continuation": 1,
+  "prior_T38_repairs_preserved": 2,
+  "scope_split": {
+    "raw_data": [
+      "src/gate/policy.rs",
+      "src/report.rs",
+      "src/main.rs"
+    ],
+    "input_boundaries": [
+      "src/gate/policy.rs",
+      "src/gate_context.rs",
+      "src/main.rs"
+    ],
+    "union_production_files": 4,
+    "split_before_fourth_file_edit": true
+  },
+  "frozen_code_hashes": {
+    "crates/intentower-cli/examples/t36_premise_consistency.rs": "81698d854955339679974f2961b583c1d9d10cf253bb1c6f466532d0c9bfab7a",
+    "crates/intentower-cli/examples/t37_refinement_checks.rs": "b73085fdf19c0ae94b249224c6898243e04143e1de3035bcd9e9d429b3ad073c",
+    "crates/intentower-cli/src/baseline.rs": "0b60c5389834d57c9bc06b8b2713f0030c6309793d5585d42b386cf4f7fe5a92",
+    "crates/intentower-cli/src/feedback.rs": "f1192c34214bc3e981aa466a255c53cce6a24cd9c65607b5aad0e595a797bf42",
+    "crates/intentower-cli/src/gate.rs": "93d7136a74951d2041843d507d1f81eaf19b8f9e5b51664d29a933e685429fbd",
+    "crates/intentower-cli/src/gate/inventory.rs": "b5b4599971c0b2ecb09837fbb9ac105a89992d4681fc580fa9b1c6579cdd81a2",
+    "crates/intentower-cli/src/gate/policy.rs": "87ce219e6afd31a1e48200302b3a7cda8c3c03da0061f86521d1af5d521f95fd",
+    "crates/intentower-cli/src/gate/provenance.rs": "37aeb97d3356e3e077a20e1c758472a0ed54034a2d6d9bb2ad347d34d8bbf86a",
+    "crates/intentower-cli/src/gate_context.rs": "db3106463336f52c6c7b32ed1c0724686b79ee7c610d7a880a437ebed8444c35",
+    "crates/intentower-cli/src/lib.rs": "208473b3ed4958ff318ee940e82c9f8aaa2449c9bc0db993843cc5c88923a061",
+    "crates/intentower-cli/src/main.rs": "78eb48459b565329db1d74a39f402b7199725fac1ddb891213e1d819f362de57",
+    "crates/intentower-cli/src/output_paths.rs": "abf505a20503c0d681be8de1247dca6e15c7522e71ae842b348e541aa66cd110",
+    "crates/intentower-cli/src/po.rs": "9875cc642442a6356afd2f140854e9f2851b9833c4cf304039549a5ef994676a",
+    "crates/intentower-cli/src/project.rs": "f5c6bf4f715dbf441fbeb1b47ac7dea8243834ca76eb5a02eb447e0930fea71b",
+    "crates/intentower-cli/src/report.rs": "f6cb68c4bbf52d74e67ccfa438b751eca89a528f91aed68f03c931c8c566ac47",
+    "crates/intentower-cli/src/report/cancellation.rs": "795bf1fd219ffa763e7fb590d8008a61237ee21a61982b9e18f2f8abef959779",
+    "crates/intentower-cli/src/report/validation.rs": "40b2b351b75a4a69ef9fb531e15e0985605c46c38d8d7f74cfadc47e74303ee4",
+    "crates/intentower-cli/src/smt/arithmetic.rs": "d445626630fc1b82535e35db4b5a68da2d6af058017b23412155f518e6a922d4",
+    "crates/intentower-cli/src/smt/atoms.rs": "1f57bfdb09f121d5988a0d0823c308d310556da617e56b289947a7b014d4f541",
+    "crates/intentower-cli/src/smt/encode.rs": "1f4eb162f63d2fdede506729cfd93097f005ec5be958bb935dee3d3a4bee27f2",
+    "crates/intentower-cli/src/smt/logic.rs": "d8c96a57ce28adc02c81a6f0e3388c192fe92bbd23770051f591ba5c2133ea86",
+    "crates/intentower-cli/src/smt/mod.rs": "e470b7e1812600933048909199ed789df069b088b6005b9a1899aaf5aa3ef05e",
+    "crates/intentower-cli/src/solver.rs": "a4ad4010998d3dd99421192aa56c019c6711a3003a2c44fb06d41642f9ba3072",
+    "crates/intentower-cli/src/solver/cvc5.rs": "af55ace9ba19f081db935e1f0c9a38346ef8d8ae4876680895fc81c24cff9ecf",
+    "crates/intentower-cli/src/verify.rs": "7fb49eeaeba85c1c7588a40e98861ccc3bbd6fd42e78cfaeabb67e6c16801174",
+    "crates/intentower-cli/tests/baseline.rs": "94627fd317d73d98d778be152999c8d4c8c54a59179d8b87c8b64b0bdbc6cb9a",
+    "crates/intentower-cli/tests/boolsort.rs": "14e29c50ab4f3dac3e7017792beca7eb68ccc8d5d6d5033350c4662726725611",
+    "crates/intentower-cli/tests/cli.rs": "f581615b26bdc75a3636d98e4bc663348dab71890aa2fe6e113ec8f57f8ecbf5",
+    "crates/intentower-cli/tests/cli_gate.rs": "a69b79fd7e385994403859093b9428c214cb05141939dbc46764f54dcd0b46a7",
+    "crates/intentower-cli/tests/cli_report.rs": "69d2fb88d5b6ce674f4151865e61ff77c2b366fc4d9d0b5272c91909ac2561aa",
+    "crates/intentower-cli/tests/common/mod.rs": "37ec6d632292644e9c1966755729b8812fd71e3906eacaf3636592c0ef4d5c93",
+    "crates/intentower-cli/tests/feedback.rs": "9563250fd66966bb3dc2314f449d2270ee0660f17531fcdf334e8e23328a330e",
+    "crates/intentower-cli/tests/gate_policy.rs": "a3d908938a1ac8261bb81a7e2e4c6433d566b69c7103e566d8df7bc764dadf3e",
+    "crates/intentower-cli/tests/integration_inv.rs": "d2d186a8f8b560e5933c3b6e03d43ac893141ff3af8ab3e1f465360a58b86f19",
+    "crates/intentower-cli/tests/integration_refine.rs": "fe9b4eba305b9e360bebf51f1d7e0b07256f85f15e896c7ea5246a5c7bb317ef",
+    "crates/intentower-cli/tests/inventory.rs": "582540935258b5840501e3e15444f6c8558e5238b28f8087e49b6317ddf3cb61",
+    "crates/intentower-cli/tests/po_spike.rs": "5545abaab794d01f11722206a387a2c63b9bbc0d42ddb4c991e87653d6f577de",
+    "crates/intentower-cli/tests/prompts.rs": "8298a3eb77e408b40adda69a1d65c9d7aec9f0dcf4eb8bfb4039960ab38f1b81",
+    "crates/intentower-cli/tests/provenance.rs": "59e2319d7eaa3d896259ad0a1ae44226963be08c04048947ba4017fad12b1480",
+    "crates/intentower-cli/tests/report_schema.rs": "8f4ef8dc8994a69eb4644af19530bfb6ac81677c4bc4803b59f3b96a0dd75bb2",
+    "crates/intentower-cli/tests/report_validation.rs": "124c168d7e44c1a22378c80505cbbb038b4add0dfc2ce233b94a5f0aea662b65",
+    "crates/intentower-cli/tests/smt_labels.rs": "9d084e8389dbb135d605e06b990093d62aa0e1247dd199f4c6b664257c9d8cd9",
+    "crates/intentower-cli/tests/smt_names.rs": "29fd108870723b8ce4950114ad5ce288874f65c57a300be594d5456c67e9b49b",
+    "crates/intentower-cli/tests/solver_diagnostics.rs": "f4b7e42626536de38b3380817f1f2a84b9923ba8af1e2ae28f1244f5fb0c3733",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "afa33b0597ef9bee7469111fbe4acaf2e70b4f359a1d6304228a10bb44fa6cbd",
+    "crates/intentower-cli/tests/vacuity_warning.rs": "4da593b056ea6106b7f02bfcca2404b652d423120e0c5bd40f64771efa055aab",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "docs/SPEC-003.md": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999",
+    "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "tasks/T38-R1-semantic-diff.md": "4806471134d3213e6c19c8c06aef22be4245c6c0cc9661ba213416e4e780a32b",
+    "tasks/TASK-T38-R1.md": "83844f344e0c53fc95f2a59479c24b364a7528cf3d505a9cd763f89ca4d62b29",
+    "tests/gate_test_project.py": "375bb1b0d67672c14e87a6525ca78af080432b0b2a45ed51d8efa9d2e99b1a01",
+    "tests/t38_check_mutants.py": "916b197fe299b6f44b020219638f0289cbcb25e6fd7fe44a55265fb1259032d4",
+    "tests/test_cli_timeouts.py": "7471c20c27e571e8984413463c6c94829f23b0295d8107bb4fb28971a36ac2ea",
+    "tests/test_gate_isolation.py": "1d7bcac7878c57ebbabbaabaeee7ee2d0f6f06675bd7a1035df613908e45e3cb",
+    "tests/test_missing_tools.py": "f7a939ac5c8af22af3d47af3dbaf5abebd5b3f69f145fd8ac7acdbf4f97e290d",
+    "tests/test_nested_timeouts.py": "624879254e7b1b7989290ec9050225aaaf82438b521d89b1096c9f9d2b9a3f2f",
+    "tests/test_output_aliases.py": "95045791588cefd4b4660c9f1653d293c385c80719d57515ca0522f0db6c183e",
+    "tests/test_refinement_binding.py": "de62f33753002eb8abe5aab7f84b80d66377bfbcfe48a2660da8457fbd677907",
+    "tests/test_refinement_dry_run.py": "0582658a7829cdc634bb556ea70d1725b818ad8403be536d0afa663ced229cef",
+    "tests/test_refinement_timeouts.py": "bcbd1ec95802c25a5e6d2e377729918cc17fcff4dcd867e573f0e15c3e0a8c0d"
+  },
+  "evidence_index": "evidence/examples/P5-T38-R1-source-tests.json",
+  "preservation_before_recording": {
+    "starting_files": 308,
+    "changed_existing_paths": [
+      "crates/intentower-cli/src/gate/policy.rs",
+      "crates/intentower-cli/src/gate_context.rs",
+      "crates/intentower-cli/src/main.rs",
+      "crates/intentower-cli/src/report.rs",
+      "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+      "docs/INT-003.md",
+      "docs/SPEC-003.md"
+    ],
+    "other_starting_files_unchanged": 301,
+    "all_old_evidence_preserved": true,
+    "actual_baseline_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "model_sources_and_manifests_unchanged": true,
+    "project_json_unchanged": true
+  },
+  "pin_proposal": {
+    "status": "executed_and_verified",
+    "proposal": "tasks/T38-R1-PIN-proposal.md",
+    "candidate": "tasks/T38-R1-PIN-baseline.json",
+    "writer": "tasks/T38-R1-PIN-apply.py",
+    "frozen_hashes": {
+      "tasks/T38-R1-PIN-apply.py": "0a705c06c58c67ac3cb8bfc2350fe7c2ad091ff672daac2747732eab450b1955",
+      "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+      "tasks/T38-R1-PIN-proposal.md": "2bea04199db0cd8d571d219e6096479eadb4d1fa8c7305f63e22b6eaf4d5588d"
+    },
+    "old_actual_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "candidate_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "changed_pin_paths": [
+      "docs/INT-003.md",
+      "docs/SPEC-003.md"
+    ],
+    "counts_before_after": [
+      9,
+      5
+    ],
+    "rehearsal_record": "evidence/examples/P5-T38-R1-pin-rehearsal.json",
+    "actual_baseline_written": true,
+    "operation_approval": {
+      "source": "user reply to displayed T38-R1-PIN proposal",
+      "text": "批准",
+      "record": "evidence/examples/P5-T38-R1-pin-execution.json"
+    },
+    "execution_record": "evidence/examples/P5-T38-R1-pin-execution.json",
+    "proposal_file_is_historical_snapshot": true
+  },
+  "commit_executed": false,
+  "T39_started": false,
+  "next_task_suggestion": "Review completed T38 diff;commit or assign next task only with explicit authorization.",
+  "pin_technical_review": {
+    "verdict": "accept",
+    "record": "evidence/examples/P5-T38-R1-pin-review.json",
+    "sha256": "3880811120d0d18f813dee5b54b1f3d059e7c8dcab37fa3ba03e05fdbbb3274b",
+    "archive": "evidence/examples/P5-T38-R1-pin-review-artifacts.tar.gz",
+    "archive_sha256": "230cd735a4feb7bcf154eff868fc0c25701801ef5d71cb000793f49ea3ef29ac",
+    "files": {
+      "P5-T38-R1-pin-review/intentower-t38-r1-pin-independent-check.py": "c4e0503e46924ff88ba62038042464fe38532e76f453ce0fc3c9f0dc93549f4f",
+      "P5-T38-R1-pin-review/independent-rehearsal.json": "22003ffa629aea947ec1bf3e3618c642014a2f6265ae36c8e29a5e8248b75cf3"
+    },
+    "actual_operation_approval": false
+  },
+  "final_integrity": {
+    "passed": true,
+    "source_freeze_files": 61,
+    "pin_freeze_files": 3,
+    "starting_files": 308,
+    "allowed_modified_existing_paths": [
+      "approvals/baseline.json",
+      "crates/intentower-cli/src/gate/policy.rs",
+      "crates/intentower-cli/src/gate_context.rs",
+      "crates/intentower-cli/src/main.rs",
+      "crates/intentower-cli/src/report.rs",
+      "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+      "docs/INT-003.md",
+      "docs/SPEC-003.md",
+      "tasks/T38-coverage.md",
+      "tasks/T38-results.json"
+    ],
+    "other_starting_files_unchanged": 298,
+    "R1_changed_files": 27,
+    "whole_T38_changed_files": 51,
+    "actual_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "actual_baseline_written": true,
+    "actual_baseline_counts": [
+      9,
+      5
+    ],
+    "current_actual_gate": "Real-root baseline check and full Cargo passed;direct root Gate command not rerun after pin.",
+    "git_head": "882e794011d975f417e4794a49cb9976160dddd3",
+    "git_head_unchanged": true,
+    "index_empty": true,
+    "commit_executed": false,
+    "T39_started": false,
+    "both_implementation_reviews_accept": true,
+    "pin_technical_review_accept": true,
+    "approved_operation_input_guards_passed": 86,
+    "post_pin_rust_passed": 202,
+    "post_pin_rust_filtered": 0,
+    "post_pin_baseline_check_exit_code": 0,
+    "post_pin_diff_check_exit_code": 0
+  },
+  "record_hashes": {
+    "approvals/baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "crates/intentower-cli/src/gate/policy.rs": "87ce219e6afd31a1e48200302b3a7cda8c3c03da0061f86521d1af5d521f95fd",
+    "crates/intentower-cli/src/gate_context.rs": "db3106463336f52c6c7b32ed1c0724686b79ee7c610d7a880a437ebed8444c35",
+    "crates/intentower-cli/src/main.rs": "78eb48459b565329db1d74a39f402b7199725fac1ddb891213e1d819f362de57",
+    "crates/intentower-cli/src/report.rs": "f6cb68c4bbf52d74e67ccfa438b751eca89a528f91aed68f03c931c8c566ac47",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "afa33b0597ef9bee7469111fbe4acaf2e70b4f359a1d6304228a10bb44fa6cbd",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "docs/SPEC-003.md": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999",
+    "evidence/examples/P5-T38-R1-duplicate-diagnostic.json": "3547db8e31a6a887c046a153295423dabda8249aef47f7c279b103f564e4af45",
+    "evidence/examples/P5-T38-R1-pin-execution.json": "92986ffea9e1ef49b739187a9859014807e1ee4a54e3641bbdc745de965ad0ff",
+    "evidence/examples/P5-T38-R1-pin-rehearsal.json": "28282fdb1df86c0a49ceaf2149ac462bd880239fccabdccd94242b5a6f06d966",
+    "evidence/examples/P5-T38-R1-pin-review-artifacts.tar.gz": "230cd735a4feb7bcf154eff868fc0c25701801ef5d71cb000793f49ea3ef29ac",
+    "evidence/examples/P5-T38-R1-pin-review.json": "3880811120d0d18f813dee5b54b1f3d059e7c8dcab37fa3ba03e05fdbbb3274b",
+    "evidence/examples/P5-T38-R1-review-artifacts.tar.gz": "feca046682a30f361a09e733a04e7aac4b575a17b3d218d92862d875a877e7b0",
+    "evidence/examples/P5-T38-R1-runtime-review.json": "f428e3ca12a3de6524e0be41cb660cc81e8fe4ee35cf08e3b6c9145c5de000f8",
+    "evidence/examples/P5-T38-R1-semantic-review.json": "f1f740aae9c2c7663e0b736ebd20170fbed9b2e498fed461825234bee33d0682",
+    "evidence/examples/P5-T38-R1-source-tests.json": "ee7a5d71f5db6f15e74d95267f5f9ca78068d63d48a2e6fa930673318a61b741",
+    "evidence/examples/P5-T38-R1-stale-duplicate-diagnostic.json": "81043e7ac6318ff6eafd1031fbc6f91793b0ea4eace6ab0fe7c6887e246b3763",
+    "evidence/examples/P5-T38-R1-tests.tar.gz": "0035689d5b758a4bac3d635607b2bc59158cc9768852766d21aae8d32c36b61b",
+    "tasks/T38-R1-PIN-apply.py": "0a705c06c58c67ac3cb8bfc2350fe7c2ad091ff672daac2747732eab450b1955",
+    "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "tasks/T38-R1-PIN-proposal.md": "2bea04199db0cd8d571d219e6096479eadb4d1fa8c7305f63e22b6eaf4d5588d",
+    "tasks/T38-R1-semantic-diff.md": "4806471134d3213e6c19c8c06aef22be4245c6c0cc9661ba213416e4e780a32b",
+    "tasks/T38-coverage.md": "c99f906a3cc7b78e5d87685388c26b1952fb35d1f9cae50584ffc6d3b3f45212",
+    "tasks/TASK-T38-R1.md": "83844f344e0c53fc95f2a59479c24b364a7528cf3d505a9cd763f89ca4d62b29"
+  },
+  "pin_execution": "evidence/examples/P5-T38-R1-pin-execution.json",
+  "actual_baseline": {
+    "path": "approvals/baseline.json",
+    "sha256_before": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "sha256_after": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "changed_pin_paths": [
+      "docs/INT-003.md",
+      "docs/SPEC-003.md"
+    ],
+    "hash_count": 9,
+    "model_id_count": 5,
+    "modified": true,
+    "written_under_explicit_operation_approval": true,
+    "baseline_check_exit_code": 0
+  },
+  "pre_pin_final_integrity": {
+    "passed": true,
+    "source_freeze_files": 61,
+    "pin_freeze_files": 3,
+    "starting_files": 308,
+    "allowed_modified_existing_paths": [
+      "crates/intentower-cli/src/gate/policy.rs",
+      "crates/intentower-cli/src/gate_context.rs",
+      "crates/intentower-cli/src/main.rs",
+      "crates/intentower-cli/src/report.rs",
+      "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+      "docs/INT-003.md",
+      "docs/SPEC-003.md",
+      "tasks/T38-coverage.md",
+      "tasks/T38-results.json"
+    ],
+    "other_starting_files_unchanged": 299,
+    "R1_changed_files": 25,
+    "whole_T38_changed_files": 49,
+    "actual_baseline_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "actual_baseline_written": false,
+    "actual_baseline_counts": [
+      9,
+      5
+    ],
+    "current_actual_gate": "rejects before POG until displayed repin;candidate context passed full suites",
+    "git_head": "882e794011d975f417e4794a49cb9976160dddd3",
+    "git_head_unchanged": true,
+    "index_empty": true,
+    "commit_executed": false,
+    "T39_started": false,
+    "both_implementation_reviews_accept": true,
+    "pin_technical_review_accept": true
+  }
+}

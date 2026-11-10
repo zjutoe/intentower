@@ -2,6 +2,8 @@
 //! Only the normal real-tool run is proof evidence. Wrappers deliberately
 //! inject real parse failures or negative protocol faults, never proof success.
 
+mod common;
+
 use std::collections::BTreeSet;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
@@ -234,7 +236,11 @@ fn cli(args: &[&str], solver: Option<&Path>) -> Output {
     command
         .args(["--kill-after=2s", "30s", BIN])
         .args(args)
-        .current_dir(repo("."))
+        .current_dir(if args.first() == Some(&"gate") {
+            common::gate_root().clone()
+        } else {
+            repo(".")
+        })
         .env_remove("INTENTOWER_CVC5")
         .env_remove("INTENTOWER_TIMEOUT_SECS");
     if let Some(path) = solver {

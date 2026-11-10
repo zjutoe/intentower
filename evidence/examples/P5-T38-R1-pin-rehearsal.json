@@ -1,0 +1,175 @@
+{
+  "task_id": "T38-R1-PIN preparation",
+  "actual_baseline_written": false,
+  "actual_baseline_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+  "fixture_root": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx",
+  "fixed_inputs": 86,
+  "valid_check_apply_baseline": true,
+  "candidate_counts": [
+    9,
+    5
+  ],
+  "drift_controls": [
+    "approvals/baseline.json",
+    "tasks/T38-R1-PIN-baseline.json",
+    "docs/INT-003.md",
+    "docs/SPEC-003.md",
+    "models/gate/m0.eventb",
+    "models/gate/models.json",
+    "crates/intentower-cli/src/gate/policy.rs",
+    "evidence/examples/P5-T38-R1-source-tests.json"
+  ],
+  "missing_control": "docs/INT-003.md",
+  "repeat_apply_refused": true,
+  "all_refusals_before_write": true,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--check"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid",
+      "exit_code": 0,
+      "stdout": "PIN INPUTS OK; no write; explicit operation approval still required\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid",
+      "exit_code": 0,
+      "stdout": "WROTE approvals/baseline.json: 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "baseline",
+        "--baseline",
+        "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid/approvals/baseline.json",
+        "--root",
+        "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid",
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/valid",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: approvals/baseline.json: expected abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3, got 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: approvals/baseline.json: expected abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3, got b99cfee5c8b761588dffb31b7a219c16ded4701a32602eab30571dddb9b5328c\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-2",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: tasks/T38-R1-PIN-baseline.json: expected 2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced, got 634257c4d567796b3403e35e4a93a01d04b25a9915045c002a114e806c7b4dfc\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-3",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: docs/INT-003.md: expected a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3, got e8f32d744cd34fbea18f0bbfb55f6e1deee0a7b4224912ddcc043821429ae16b\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-4",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: docs/SPEC-003.md: expected 14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999, got 12e749fd892a2b546c6c74d9e6b2b486d99f765f639a9f96069ad6d10ac212ed\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-5",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/m0.eventb: expected 206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d, got 7fab8162e0ae15461c994460b631e7511c0a2dfc7809e08e607397405662dd55\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-6",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/models.json: expected 60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3, got 670a6822815cbcb51c28e2f33ca3820b8a79435e0d3916a6c1001eda9dcaf49b\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-7",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: crates/intentower-cli/src/gate/policy.rs: expected 87ce219e6afd31a1e48200302b3a7cda8c3c03da0061f86521d1af5d521f95fd, got adb525f32ea2e0c5c7b860213b1fc9a009f5e761d49f48224ef19df385e7e2e0\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/drift-8",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: evidence/examples/P5-T38-R1-source-tests.json: expected ee7a5d71f5db6f15e74d95267f5f9ca78068d63d48a2e6fa930673318a61b741, got 2b5e0b9d7fc1da9e57aac2ee6763b072729206844e14e6616ce30b320e234538\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T38-R1-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/missing-source",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: docs/INT-003.md: [Errno 2] No such file or directory: '/tmp/intentower-t38-r1-pin-rehearsal-qj9kkugx/missing-source/docs/INT-003.md'\n"
+    }
+  ]
+}

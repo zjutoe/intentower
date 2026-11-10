@@ -15,6 +15,8 @@ import tempfile
 import time
 import unittest
 
+from gate_test_project import gate_test_project
+
 from test_cli_timeouts import MODEL
 
 
@@ -46,6 +48,7 @@ class MissingToolTests(unittest.TestCase):
         self.models.mkdir()
         (self.models / "m.eventb").write_text(MODEL)
         (self.models / "models.json").write_text(json.dumps({"MODEL-001": ["m.eventb"]}))
+        gate_test_project(self.root)
         self.report = self.root / "out with spaces/report.json"
         self.failure = Path(str(self.report) + ".error.json")
         self.env = os.environ.copy()

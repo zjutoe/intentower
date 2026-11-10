@@ -20,7 +20,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
 
-use crate::gate::policy::Decision;
+use crate::gate::policy::{Decision, Outcome};
 use crate::gate::provenance::{self, Input};
 use crate::verify::Status;
 
@@ -38,6 +38,7 @@ pub struct VersionError {
     stdout: Option<String>,
     stderr: Option<String>,
     message: String,
+    expected: Option<String>,
 }
 
 impl std::fmt::Display for VersionError {
@@ -57,6 +58,7 @@ impl VersionError {
             "stdout": self.stdout,
             "stderr": self.stderr,
             "message": self.message,
+            "expected": self.expected,
         })
     }
 }
@@ -64,6 +66,15 @@ impl VersionError {
 /// Exact version string as the tool prints it. Unknown versions cannot enter
 /// a verification report; callers must stop on an error instead of guessing.
 pub fn version(bin: &str, timeout: Duration) -> Result<String, VersionError> {
+    version_matching(bin, timeout, None)
+}
+
+/// Gate uses the captured command result for both exact matching and diagnostics.
+pub fn version_matching(
+    bin: &str,
+    timeout: Duration,
+    expected: Option<&str>,
+) -> Result<String, VersionError> {
     let command = [bin.to_string(), "--version".to_string()];
     let result = bounded_output(bin, &[OsString::from("--version")], timeout).map_err(|err| {
         VersionError {
@@ -74,6 +85,7 @@ pub fn version(bin: &str, timeout: Duration) -> Result<String, VersionError> {
             stdout: None,
             stderr: None,
             message: format!("cannot run `{bin} --version`: {err}"),
+            expected: expected.map(str::to_string),
         }
     })?;
     let output = result.output;
@@ -94,6 +106,11 @@ pub fn version(bin: &str, timeout: Duration) -> Result<String, VersionError> {
         )
     } else if line.is_empty() {
         format!("`{bin} --version` printed nothing")
+    } else if expected.is_some_and(|expected| expected != line) {
+        format!(
+            "`{bin} --version` mismatch: expected {:?}, actual {line:?}",
+            expected.unwrap()
+        )
     } else {
         return Ok(line);
     };
@@ -101,6 +118,8 @@ pub fn version(bin: &str, timeout: Duration) -> Result<String, VersionError> {
         command,
         status: if result.timed_out {
             "TIMEOUT"
+        } else if output.status.success() && !line.is_empty() {
+            "VERSION_MISMATCH"
         } else {
             "TOOL_ERROR"
         },
@@ -109,6 +128,7 @@ pub fn version(bin: &str, timeout: Duration) -> Result<String, VersionError> {
         stdout: Some(stdout),
         stderr: Some(stderr),
         message,
+        expected: expected.map(str::to_string),
     })
 }
 
@@ -240,9 +260,8 @@ fn code(status: Status) -> &'static str {
     }
 }
 
-pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
-    let obligations: Vec<Value> = decision
-        .outcomes
+fn obligation_rows(outcomes: &[Outcome]) -> Vec<Value> {
+    outcomes
         .iter()
         .map(|outcome| {
             let mut row = json!({
@@ -256,7 +275,11 @@ pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
             }
             row
         })
-        .collect();
+        .collect()
+}
+
+pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
+    let obligations = obligation_rows(&decision.outcomes);
 
     let mut issues: Vec<Value> = decision
         .inventory_issues
@@ -319,14 +342,28 @@ pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
     })
 }
 
-pub fn write(path: &Path, report: &Value) {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)
-            .unwrap_or_else(|err| panic!("cannot create {:?}: {err}", parent));
+/// An invalid ID inventory cannot be represented by report schema 1.0.
+/// Keep every original occurrence and its observed status, without a verdict.
+pub fn inventory_failure(model_id: &str, decision: &Decision, tools: Value) -> Value {
+    let mut failure = build(model_id, decision, tools);
+    let fields = failure.as_object_mut().unwrap();
+    fields.remove("schema_version");
+    fields.remove("gate");
+    failure["artifact_type"] = json!("gate_inventory_failure");
+    failure["format_version"] = json!(1);
+    failure["operation"] = json!("gate");
+    failure["verification_started"] = json!(true);
+    failure["raw_obligations"] = json!(obligation_rows(&decision.raw_outcomes));
+    failure["reasons"] = json!(decision.reasons);
+    failure
+}
+
+pub fn write(path: &Path, report: &Value) -> io::Result<()> {
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)?;
     }
-    let text = serde_json::to_string_pretty(report).expect("report is serializable");
+    let text = serde_json::to_string_pretty(report).map_err(io::Error::other)?;
     std::fs::write(path, format!("{text}\n"))
-        .unwrap_or_else(|err| panic!("cannot write {path:?}: {err}"));
 }
 
 /// T28: read a written report back for display. Every check here is a

@@ -15,6 +15,8 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
+from gate_test_project import gate_test_project
+
 from test_cli_timeouts import MODEL
 
 
@@ -48,7 +50,7 @@ class OutputAliasTests(unittest.TestCase):
         c.policy = root / "policy.json"
         c.source.write_text(MODEL)
         c.manifest.write_text(json.dumps({"MODEL-001": ["m.eventb"]}))
-        c.policy.write_text('{"schema_version":"0.1"}\n')
+        gate_test_project(root, c.policy)
         c.env = os.environ.copy()
         c.env.pop("INTENTOWER_TIMEOUT_SECS", None)
         c.env.update({"PATH": str(c.bin), "INTENTOWER_CVC5": str(c.bin / "cvc5"),

@@ -1,0 +1,576 @@
+{
+  "task_id": "T38-R1",
+  "reviewer": "review_t35_alignment",
+  "author_of_reviewed_changes": false,
+  "verdict": "accept",
+  "scope": "Final frozen-runtime review: v1 original-finding/raw/diagnostic checks retained, plus only the bounded FIFO repair1 increment independently re-reviewed and rerun. This accepts the reviewed runtime change, not overall suite completion or executing a protected PIN operation.",
+  "reviewed_freeze_v2": {
+    "crates/intentower-cli/examples/t36_premise_consistency.rs": "81698d854955339679974f2961b583c1d9d10cf253bb1c6f466532d0c9bfab7a",
+    "crates/intentower-cli/examples/t37_refinement_checks.rs": "b73085fdf19c0ae94b249224c6898243e04143e1de3035bcd9e9d429b3ad073c",
+    "crates/intentower-cli/src/baseline.rs": "0b60c5389834d57c9bc06b8b2713f0030c6309793d5585d42b386cf4f7fe5a92",
+    "crates/intentower-cli/src/feedback.rs": "f1192c34214bc3e981aa466a255c53cce6a24cd9c65607b5aad0e595a797bf42",
+    "crates/intentower-cli/src/gate.rs": "93d7136a74951d2041843d507d1f81eaf19b8f9e5b51664d29a933e685429fbd",
+    "crates/intentower-cli/src/gate/inventory.rs": "b5b4599971c0b2ecb09837fbb9ac105a89992d4681fc580fa9b1c6579cdd81a2",
+    "crates/intentower-cli/src/gate/policy.rs": "87ce219e6afd31a1e48200302b3a7cda8c3c03da0061f86521d1af5d521f95fd",
+    "crates/intentower-cli/src/gate/provenance.rs": "37aeb97d3356e3e077a20e1c758472a0ed54034a2d6d9bb2ad347d34d8bbf86a",
+    "crates/intentower-cli/src/gate_context.rs": "db3106463336f52c6c7b32ed1c0724686b79ee7c610d7a880a437ebed8444c35",
+    "crates/intentower-cli/src/lib.rs": "208473b3ed4958ff318ee940e82c9f8aaa2449c9bc0db993843cc5c88923a061",
+    "crates/intentower-cli/src/main.rs": "78eb48459b565329db1d74a39f402b7199725fac1ddb891213e1d819f362de57",
+    "crates/intentower-cli/src/output_paths.rs": "abf505a20503c0d681be8de1247dca6e15c7522e71ae842b348e541aa66cd110",
+    "crates/intentower-cli/src/po.rs": "9875cc642442a6356afd2f140854e9f2851b9833c4cf304039549a5ef994676a",
+    "crates/intentower-cli/src/project.rs": "f5c6bf4f715dbf441fbeb1b47ac7dea8243834ca76eb5a02eb447e0930fea71b",
+    "crates/intentower-cli/src/report.rs": "f6cb68c4bbf52d74e67ccfa438b751eca89a528f91aed68f03c931c8c566ac47",
+    "crates/intentower-cli/src/report/cancellation.rs": "795bf1fd219ffa763e7fb590d8008a61237ee21a61982b9e18f2f8abef959779",
+    "crates/intentower-cli/src/report/validation.rs": "40b2b351b75a4a69ef9fb531e15e0985605c46c38d8d7f74cfadc47e74303ee4",
+    "crates/intentower-cli/src/smt/arithmetic.rs": "d445626630fc1b82535e35db4b5a68da2d6af058017b23412155f518e6a922d4",
+    "crates/intentower-cli/src/smt/atoms.rs": "1f57bfdb09f121d5988a0d0823c308d310556da617e56b289947a7b014d4f541",
+    "crates/intentower-cli/src/smt/encode.rs": "1f4eb162f63d2fdede506729cfd93097f005ec5be958bb935dee3d3a4bee27f2",
+    "crates/intentower-cli/src/smt/logic.rs": "d8c96a57ce28adc02c81a6f0e3388c192fe92bbd23770051f591ba5c2133ea86",
+    "crates/intentower-cli/src/smt/mod.rs": "e470b7e1812600933048909199ed789df069b088b6005b9a1899aaf5aa3ef05e",
+    "crates/intentower-cli/src/solver.rs": "a4ad4010998d3dd99421192aa56c019c6711a3003a2c44fb06d41642f9ba3072",
+    "crates/intentower-cli/src/solver/cvc5.rs": "af55ace9ba19f081db935e1f0c9a38346ef8d8ae4876680895fc81c24cff9ecf",
+    "crates/intentower-cli/src/verify.rs": "7fb49eeaeba85c1c7588a40e98861ccc3bbd6fd42e78cfaeabb67e6c16801174",
+    "crates/intentower-cli/tests/baseline.rs": "94627fd317d73d98d778be152999c8d4c8c54a59179d8b87c8b64b0bdbc6cb9a",
+    "crates/intentower-cli/tests/boolsort.rs": "14e29c50ab4f3dac3e7017792beca7eb68ccc8d5d6d5033350c4662726725611",
+    "crates/intentower-cli/tests/cli.rs": "f581615b26bdc75a3636d98e4bc663348dab71890aa2fe6e113ec8f57f8ecbf5",
+    "crates/intentower-cli/tests/cli_gate.rs": "a69b79fd7e385994403859093b9428c214cb05141939dbc46764f54dcd0b46a7",
+    "crates/intentower-cli/tests/cli_report.rs": "69d2fb88d5b6ce674f4151865e61ff77c2b366fc4d9d0b5272c91909ac2561aa",
+    "crates/intentower-cli/tests/common/mod.rs": "37ec6d632292644e9c1966755729b8812fd71e3906eacaf3636592c0ef4d5c93",
+    "crates/intentower-cli/tests/feedback.rs": "9563250fd66966bb3dc2314f449d2270ee0660f17531fcdf334e8e23328a330e",
+    "crates/intentower-cli/tests/gate_policy.rs": "a3d908938a1ac8261bb81a7e2e4c6433d566b69c7103e566d8df7bc764dadf3e",
+    "crates/intentower-cli/tests/integration_inv.rs": "d2d186a8f8b560e5933c3b6e03d43ac893141ff3af8ab3e1f465360a58b86f19",
+    "crates/intentower-cli/tests/integration_refine.rs": "fe9b4eba305b9e360bebf51f1d7e0b07256f85f15e896c7ea5246a5c7bb317ef",
+    "crates/intentower-cli/tests/inventory.rs": "582540935258b5840501e3e15444f6c8558e5238b28f8087e49b6317ddf3cb61",
+    "crates/intentower-cli/tests/po_spike.rs": "5545abaab794d01f11722206a387a2c63b9bbc0d42ddb4c991e87653d6f577de",
+    "crates/intentower-cli/tests/prompts.rs": "8298a3eb77e408b40adda69a1d65c9d7aec9f0dcf4eb8bfb4039960ab38f1b81",
+    "crates/intentower-cli/tests/provenance.rs": "59e2319d7eaa3d896259ad0a1ae44226963be08c04048947ba4017fad12b1480",
+    "crates/intentower-cli/tests/report_schema.rs": "8f4ef8dc8994a69eb4644af19530bfb6ac81677c4bc4803b59f3b96a0dd75bb2",
+    "crates/intentower-cli/tests/report_validation.rs": "124c168d7e44c1a22378c80505cbbb038b4add0dfc2ce233b94a5f0aea662b65",
+    "crates/intentower-cli/tests/smt_labels.rs": "9d084e8389dbb135d605e06b990093d62aa0e1247dd199f4c6b664257c9d8cd9",
+    "crates/intentower-cli/tests/smt_names.rs": "29fd108870723b8ce4950114ad5ce288874f65c57a300be594d5456c67e9b49b",
+    "crates/intentower-cli/tests/solver_diagnostics.rs": "f4b7e42626536de38b3380817f1f2a84b9923ba8af1e2ae28f1244f5fb0c3733",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "afa33b0597ef9bee7469111fbe4acaf2e70b4f359a1d6304228a10bb44fa6cbd",
+    "crates/intentower-cli/tests/vacuity_warning.rs": "4da593b056ea6106b7f02bfcca2404b652d423120e0c5bd40f64771efa055aab",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "docs/SPEC-003.md": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999",
+    "tasks/T38-R1-PIN-baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "tasks/T38-R1-semantic-diff.md": "4806471134d3213e6c19c8c06aef22be4245c6c0cc9661ba213416e4e780a32b",
+    "tasks/TASK-T38-R1.md": "83844f344e0c53fc95f2a59479c24b364a7528cf3d505a9cd763f89ca4d62b29",
+    "tests/gate_test_project.py": "375bb1b0d67672c14e87a6525ca78af080432b0b2a45ed51d8efa9d2e99b1a01",
+    "tests/t38_check_mutants.py": "916b197fe299b6f44b020219638f0289cbcb25e6fd7fe44a55265fb1259032d4",
+    "tests/test_cli_timeouts.py": "7471c20c27e571e8984413463c6c94829f23b0295d8107bb4fb28971a36ac2ea",
+    "tests/test_gate_isolation.py": "1d7bcac7878c57ebbabbaabaeee7ee2d0f6f06675bd7a1035df613908e45e3cb",
+    "tests/test_missing_tools.py": "f7a939ac5c8af22af3d47af3dbaf5abebd5b3f69f145fd8ac7acdbf4f97e290d",
+    "tests/test_nested_timeouts.py": "624879254e7b1b7989290ec9050225aaaf82438b521d89b1096c9f9d2b9a3f2f",
+    "tests/test_output_aliases.py": "95045791588cefd4b4660c9f1653d293c385c80719d57515ca0522f0db6c183e",
+    "tests/test_refinement_binding.py": "de62f33753002eb8abe5aab7f84b80d66377bfbcfe48a2660da8457fbd677907",
+    "tests/test_refinement_dry_run.py": "0582658a7829cdc634bb556ea70d1725b818ad8403be536d0afa663ced229cef",
+    "tests/test_refinement_timeouts.py": "bcbd1ec95802c25a5e6d2e377729918cc17fcff4dcd867e573f0e15c3e0a8c0d"
+  },
+  "changed_since_reviewed_v1": [
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-T38-R1.md"
+  ],
+  "original_runtime_findings": {
+    "T38-RUNTIME-F1": {
+      "status": "closed_for_reviewed_v1",
+      "evidence": "Build error alone and build error plus pinned-input drift both retain original unique stderr token in report and CLI."
+    },
+    "T38-RUNTIME-F2": {
+      "status": "closed_for_reviewed_v1",
+      "evidence": "12 valid/invalid-policy × other-pin/other-ID-manifest × direct/symlink/hardlink cases refuse with exit2 and preserve protected bytes; malformed baseline boundary does not attempt a diagnostic write."
+    }
+  },
+  "remaining_fifo_finding": {
+    "id": "T38-R1-RUNTIME-FIFO",
+    "status": "closed",
+    "source_review": "Main checks selected manifest ordinary-file boundary before first read; policy read_regular covers source snapshot, optional policy and changed_inputs; sorted .bpo hash collection explicitly refuses nonregular/unreadable artifacts before typed loader/solver. judge conditions/counts, raw snapshots and current/diagnostic serializations unchanged.",
+    "independent_reproductions": [
+      {
+        "case": "fifo-manifest-first",
+        "command": [
+          "timeout",
+          "3s",
+          "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json",
+          "--timeout-secs",
+          "2"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/manifest-first",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "intentower: manifest is not a regular file: \"models/models.json\"\n",
+        "elapsed_seconds": 0.005571955814957619,
+        "tool_calls": []
+      },
+      {
+        "case": "fifo-source-first",
+        "command": [
+          "timeout",
+          "3s",
+          "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json",
+          "--timeout-secs",
+          "2"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-first",
+        "exit_code": 2,
+        "stdout": "INCOMPLETE 0 obligations, inputs 3\n  - rossi export --build did not succeed: no current POG\n  - the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)\n  - no proof obligation was generated: nothing was checked\n  - model source(s) not found or unreadable: \"models/m.eventb\": input is not a regular file: \"models/m.eventb\"\nreport: \"out/report.json\"\n",
+        "stderr": "",
+        "report": {
+          "build_ok": false,
+          "gate": {
+            "reasons": [
+              "rossi export --build did not succeed: no current POG",
+              "the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)",
+              "no proof obligation was generated: nothing was checked",
+              "model source(s) not found or unreadable: \"models/m.eventb\": input is not a regular file: \"models/m.eventb\""
+            ],
+            "status": "INCOMPLETE"
+          },
+          "inputs": [
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-first/approvals/baseline.json",
+              "role": "other",
+              "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-first/project.json",
+              "role": "policy",
+              "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+            },
+            {
+              "path": "models/models.json",
+              "role": "other",
+              "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+            }
+          ],
+          "issues": [
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-001",
+          "obligations": [],
+          "po_total": 0,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": false,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "elapsed_seconds": 0.08298597671091557,
+        "tool_calls": [
+          "rossi-version",
+          "cvc5-version"
+        ]
+      },
+      {
+        "case": "fifo-po-first",
+        "command": [
+          "timeout",
+          "3s",
+          "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json",
+          "--timeout-secs",
+          "2"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-first",
+        "exit_code": 2,
+        "stdout": "INCOMPLETE 0 obligations, inputs 4\n  - the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)\n  - no proof obligation was generated: nothing was checked\n  - input is not a regular file: \"out/pog/run-15-1794314672918349908/model-001/m.bpo\"\nreport: \"out/report.json\"\n",
+        "stderr": "",
+        "report": {
+          "build_ok": true,
+          "gate": {
+            "reasons": [
+              "the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)",
+              "no proof obligation was generated: nothing was checked",
+              "input is not a regular file: \"out/pog/run-15-1794314672918349908/model-001/m.bpo\""
+            ],
+            "status": "INCOMPLETE"
+          },
+          "inputs": [
+            {
+              "path": "models/m.eventb",
+              "role": "model_source",
+              "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-first/approvals/baseline.json",
+              "role": "other",
+              "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-first/project.json",
+              "role": "policy",
+              "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+            },
+            {
+              "path": "models/models.json",
+              "role": "other",
+              "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+            }
+          ],
+          "issues": [
+            {
+              "code": "PARSE_FAILURE",
+              "message": "input is not a regular file: \"out/pog/run-15-1794314672918349908/model-001/m.bpo\""
+            },
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-001",
+          "obligations": [],
+          "po_total": 0,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": false,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "elapsed_seconds": 0.13576930947601795,
+        "tool_calls": [
+          "rossi-version",
+          "cvc5-version",
+          "rossi-run"
+        ]
+      },
+      {
+        "case": "fifo-source-late",
+        "command": [
+          "timeout",
+          "3s",
+          "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json",
+          "--timeout-secs",
+          "2"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late",
+        "exit_code": 2,
+        "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: STALE: models/m.eventb: cannot re-read input: input is not a regular file: \"models/m.eventb\"\n  - STALE: starting baseline: input is not a regular file: \"/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/models/m.eventb\"\n  - STALE: cannot re-read models/m.eventb: input is not a regular file: \"models/m.eventb\"\nreport: \"out/report.json\"\n",
+        "stderr": "",
+        "report": {
+          "build_ok": true,
+          "gate": {
+            "reasons": [
+              "1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV",
+              "Before input drift: 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV",
+              "Before input drift: STALE: models/m.eventb: cannot re-read input: input is not a regular file: \"models/m.eventb\"",
+              "STALE: starting baseline: input is not a regular file: \"/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/models/m.eventb\"",
+              "STALE: cannot re-read models/m.eventb: input is not a regular file: \"models/m.eventb\""
+            ],
+            "status": "INCOMPLETE"
+          },
+          "inputs": [
+            {
+              "path": "models/m.eventb",
+              "role": "model_source",
+              "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+            },
+            {
+              "path": "out/pog/run-104-1794314673057618692/model-001/m.bpo",
+              "role": "po_artifact",
+              "sha256": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/approvals/baseline.json",
+              "role": "other",
+              "sha256": "42b12451bda322ec6ae3fe9a4ae5e6fd0d8c1f9889025c5f24a0a249745b7f1b"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/project.json",
+              "role": "policy",
+              "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+            },
+            {
+              "path": "models/models.json",
+              "role": "other",
+              "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+            }
+          ],
+          "issues": [
+            {
+              "code": "STALE_INPUT",
+              "message": "STALE before input drift; SMT_DISCHARGED was obtained before input drift; re-run verification: STALE: models/m.eventb: cannot re-read input: input is not a regular file: \"models/m.eventb\"; STALE: starting baseline: input is not a regular file: \"/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/models/m.eventb\"; STALE: cannot re-read models/m.eventb: input is not a regular file: \"models/m.eventb\"",
+              "obligation_id": "m::INITIALISATION/inv1/INV"
+            },
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-001",
+          "obligations": [
+            {
+              "detail": "STALE before input drift; SMT_DISCHARGED was obtained before input drift; re-run verification: STALE: models/m.eventb: cannot re-read input: input is not a regular file: \"models/m.eventb\"; STALE: starting baseline: input is not a regular file: \"/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/source-late/models/m.eventb\"; STALE: cannot re-read models/m.eventb: input is not a regular file: \"models/m.eventb\"",
+              "elapsed_ms": 38,
+              "id": "m::INITIALISATION/inv1/INV",
+              "kind": "INV",
+              "status": "STALE"
+            }
+          ],
+          "po_total": 1,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": true,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "elapsed_seconds": 0.17832289449870586,
+        "tool_calls": [
+          "rossi-version",
+          "cvc5-version",
+          "rossi-run",
+          "cvc5-run"
+        ]
+      },
+      {
+        "case": "fifo-po-late",
+        "command": [
+          "timeout",
+          "3s",
+          "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json",
+          "--timeout-secs",
+          "2"
+        ],
+        "cwd": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-late",
+        "exit_code": 2,
+        "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: STALE: out/pog/run-195-1794314673234396282/model-001/m.bpo: cannot re-read input: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"\n  - STALE: cannot re-read out/pog/run-195-1794314673234396282/model-001/m.bpo: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"\nreport: \"out/report.json\"\n",
+        "stderr": "",
+        "report": {
+          "build_ok": true,
+          "gate": {
+            "reasons": [
+              "1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV",
+              "Before input drift: 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV",
+              "Before input drift: STALE: out/pog/run-195-1794314673234396282/model-001/m.bpo: cannot re-read input: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"",
+              "STALE: cannot re-read out/pog/run-195-1794314673234396282/model-001/m.bpo: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\""
+            ],
+            "status": "INCOMPLETE"
+          },
+          "inputs": [
+            {
+              "path": "models/m.eventb",
+              "role": "model_source",
+              "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+            },
+            {
+              "path": "out/pog/run-195-1794314673234396282/model-001/m.bpo",
+              "role": "po_artifact",
+              "sha256": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-late/approvals/baseline.json",
+              "role": "other",
+              "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+            },
+            {
+              "path": "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/po-late/project.json",
+              "role": "policy",
+              "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+            },
+            {
+              "path": "models/models.json",
+              "role": "other",
+              "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+            }
+          ],
+          "issues": [
+            {
+              "code": "STALE_INPUT",
+              "message": "STALE before input drift; SMT_DISCHARGED was obtained before input drift; re-run verification: STALE: out/pog/run-195-1794314673234396282/model-001/m.bpo: cannot re-read input: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"; STALE: cannot re-read out/pog/run-195-1794314673234396282/model-001/m.bpo: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"",
+              "obligation_id": "m::INITIALISATION/inv1/INV"
+            },
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-001",
+          "obligations": [
+            {
+              "detail": "STALE before input drift; SMT_DISCHARGED was obtained before input drift; re-run verification: STALE: out/pog/run-195-1794314673234396282/model-001/m.bpo: cannot re-read input: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"; STALE: cannot re-read out/pog/run-195-1794314673234396282/model-001/m.bpo: input is not a regular file: \"out/pog/run-195-1794314673234396282/model-001/m.bpo\"",
+              "elapsed_ms": 39,
+              "id": "m::INITIALISATION/inv1/INV",
+              "kind": "INV",
+              "status": "STALE"
+            }
+          ],
+          "po_total": 1,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": true,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "elapsed_seconds": 0.1776347253471613,
+        "tool_calls": [
+          "rossi-version",
+          "cvc5-version",
+          "rossi-run",
+          "cvc5-run"
+        ]
+      }
+    ]
+  },
+  "raw_and_diagnostic_validation_retained_from_v1": {
+    "cases": 8,
+    "matrix": "none/source/PO/context drift × counterexample/tool-error first observation; second observation UNKNOWN",
+    "raw_full_ids_order_and_distinct_statuses_retained": true,
+    "original_tool_stderr_detail_retained": true,
+    "source_po_context_current_rows_all_stale": true,
+    "previous_formal_report_bytes_preserved": true,
+    "independent_diagnostic_fields": "artifact_type=gate_inventory_failure,format_version1,verification_started true; no schema_version/gate",
+    "consumers_report_feedback_escalate_reject_and_preserve_existing_outputs": true,
+    "diagnostic_write_failure_and_late_alias_rejection_preserve_old_report_and_inputs": true,
+    "verify_without_gate_context_still_real_pass_schema1_no_raw_fields": true
+  },
+  "prior_review_record": {
+    "path": "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/intermediate-review-v1.json",
+    "sha256": "87415580a13bfbd0578f64a7934c7688f16ec1264f93ae7e8a4c648f4c299826",
+    "retained_evidence_sha256": {
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/reviewed-freeze-v1.json": "61ab75717e8a499a9c96be45d8131ccb5395fe306adcb54d9419ec8b87a42b80",
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/compile.json": "65aca0d89ddc20c4d308d8be49a9922f8f01ead43c9c1dec22e1f7e1eda25066",
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/probe.py": "f3507c66c311d1d6745af42d36451266030789dc747a20778f3b5f0e057d3357",
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/probe-results.json": "76e5b33da8ff1904405f47ebe097f1a1875ece27d2be9c8ba5d7c3e09c1d003b",
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/diagnostic_probe.py": "9daffef5ed46109d3279c4f4f06a5d96fe3709d12ba67de206a2974cd942c9fd",
+      "/tmp/intentower-t38-r1-runtime-review-sz4g3o66/diagnostic-results.json": "3d3e434ad8843b85a04c5d1f81ba3ad423a0ecaed84369b60e6899e1ebac3130"
+    },
+    "reason_not_rerun": "Only policy/main ordinary-file input handling, regression test and task scope changed; context/report/raw data flow and diagnostic semantics remain frozen at previously reviewed hashes."
+  },
+  "independent_v2_commands_run": [
+    {
+      "name": "library",
+      "command": [
+        "timeout",
+        "60s",
+        "rustc",
+        "--edition=2024",
+        "--crate-name",
+        "intentower_cli",
+        "--crate-type",
+        "rlib",
+        "/home/mye/src/llm/intentower/crates/intentower-cli/src/lib.rs",
+        "-o",
+        "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/libintentower_cli_review.rlib",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "--extern",
+        "clap=/home/mye/src/llm/intentower/target/debug/deps/libclap-843ee7d3a23799ea.rlib",
+        "--extern",
+        "serde_json=/home/mye/src/llm/intentower/target/debug/deps/libserde_json-31cef8b026d6e14a.rlib",
+        "--extern",
+        "rossi=/home/mye/src/llm/intentower/target/debug/deps/librossi-d030584e8d0eae5e.rlib",
+        "--extern",
+        "rossi_prove=/home/mye/src/llm/intentower/target/debug/deps/librossi_prove-6df2bc2ea22d7892.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cli",
+      "command": [
+        "timeout",
+        "60s",
+        "rustc",
+        "--edition=2024",
+        "--crate-name",
+        "intentower",
+        "/home/mye/src/llm/intentower/crates/intentower-cli/src/main.rs",
+        "-o",
+        "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/intentower",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "--extern",
+        "intentower_cli=/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/libintentower_cli_review.rlib",
+        "--extern",
+        "clap=/home/mye/src/llm/intentower/target/debug/deps/libclap-843ee7d3a23799ea.rlib",
+        "--extern",
+        "serde_json=/home/mye/src/llm/intentower/target/debug/deps/libserde_json-31cef8b026d6e14a.rlib",
+        "--extern",
+        "rossi=/home/mye/src/llm/intentower/target/debug/deps/librossi-d030584e8d0eae5e.rlib",
+        "--extern",
+        "rossi_prove=/home/mye/src/llm/intentower/target/debug/deps/librossi_prove-6df2bc2ea22d7892.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "timeout20s python3 /tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/fifo_probe.py",
+      "exit_code": 0,
+      "result": "All5 requested FIFO boundaries exit2 in0.006–0.178s under a3s outer deadline; no timed-out case, no fake PO rows or solver call on initial artifact refusal."
+    },
+    {
+      "command": "Read-only v2 freeze61 SHA checks and v1/v2 increment comparison",
+      "exit_code": 0,
+      "result": "All61 frozen hashes match; precisely4 allowed incremental paths; INT/SPEC/candidate unchanged; actual baseline remains abbacd...9/5."
+    }
+  ],
+  "v2_review_artifacts_sha256": {
+    "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/compile.json": "d4005a8fe2938bab862676d2c59ec673c44449d8a471afb3948098a1531d129f",
+    "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/fifo_probe.py": "da80eb3d492fea02d8eb816f2b71771c843e12946ea23fb235415763e104b281",
+    "/tmp/intentower-t38-r1-fifo-v2-review-6n59axeh/fifo-results.json": "d3f91d7aedae7393ab4113d08d053eb73840aeda7ba26019f1d6d97345db6ea9"
+  },
+  "findings": [],
+  "preservation": {
+    "frozen_files_match": 61,
+    "actual_baseline_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "actual_baseline_written": false,
+    "int_spec_candidate_unchanged_since_v1": true,
+    "models_mappings_and_old_evidence_not_modified_by_reviewer": true
+  },
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_limits": [
+    "No full Rust/Python/mutation suite rerun by this reviewer; required final suite evidence is separate and must pass before overall T38 completion.",
+    "No runtime source-code formal correctness or new Event-B model proof is claimed.",
+    "Ordinary-file metadata/read checks remain workflow guards and do not eliminate concurrent filesystem races.",
+    "Actual baseline remains intentionally stale for the2 authorized INT/SPEC updates; isolated candidate testing is not execution approval.",
+    "Fixed PIN script/proposal will be reviewed separately once frozen; this report does not authorize actual protected writing."
+  ]
+}

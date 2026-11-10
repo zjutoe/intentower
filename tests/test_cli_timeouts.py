@@ -17,6 +17,8 @@ import tempfile
 import time
 import unittest
 
+from gate_test_project import gate_test_project
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "target/debug/intentower"
@@ -56,6 +58,7 @@ class CliTimeoutTests(unittest.TestCase):
         self.models.mkdir()
         (self.models / "m.eventb").write_text(MODEL)
         (self.models / "models.json").write_text(json.dumps({"MODEL-001": ["m.eventb"]}))
+        gate_test_project(self.root)
         self.report = self.root / "out/report.json"
         self.calls = self.root / "calls.jsonl"
         self.pids = self.root / "processes.json"
@@ -112,7 +115,7 @@ os.execv({real!r}, [{real!r}, *sys.argv[1:]])
             command += ["--timeout-secs", str(seconds)]
         started = time.monotonic()
         try:
-            result = subprocess.run(command, env=self.env, capture_output=True,
+            result = subprocess.run(command, cwd=self.root, env=self.env, capture_output=True,
                                     text=True, timeout=harness_timeout)
         except subprocess.TimeoutExpired:
             self.fail(f"CLI exceeded the independent {harness_timeout}s harness deadline")

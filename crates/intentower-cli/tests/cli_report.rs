@@ -3,8 +3,10 @@
 //! find every obligation that is not proved — so each test compares the
 //! summary against the report JSON it was rendered from.
 //!
-//! The binary runs from the repository root, because a report pins its inputs
+//! The binary runs from an explicit project root because a report pins its inputs
 //! by path and hash and freshness is judged against those paths.
+
+mod common;
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -28,7 +30,11 @@ fn out_dir(label: &str) -> PathBuf {
 fn run(args: &[&str]) -> (Option<i32>, String, String) {
     let output = Command::new(BIN)
         .args(args)
-        .current_dir(repo("."))
+        .current_dir(if args.first() == Some(&"gate") {
+            common::gate_root().clone()
+        } else {
+            repo(".")
+        })
         .output()
         .unwrap_or_else(|err| panic!("cannot run {BIN}: {err}"));
     (

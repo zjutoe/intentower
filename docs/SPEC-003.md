@@ -12,6 +12,7 @@
 - **R4 正式规则补录（2026-11-09，人类同意本轮方案）**：将 Q-01/Q-02 加入前置条件与 §5，规定版本配置/精确匹配、前后基线复查及有效上下文内的反例优先。保留原人工签署；本轮不修改源码、实际策略或基线，实施缺口见 §10。差异见 [T35-R4 语义差异表](../tasks/T35-R4-semantic-diff.md)。
 - **R5 操作流程修订（2026-11-09，人类直接指示）**：§8.3 的实际钉入改由 Agent 展示完整命令及具体变更、提示人类批准，获明确批准后执行；不改变 Gate 判定、版本规则、阶段条件或原签署，本次不实际钉入。
 - **R7 内容审阅修订（2026-11-09，人类直接指示）**：本规范由 Agent 在已批准 INT 下展开与技术核验，未决选择由人类裁定并回填 INT，不再单独请求人工 SPEC / 模型内容批准。旧 `approved` 状态及 §13 保留历史签署；Gate 技术契约不变，基线操作仍须单独获批。
+- **R8 重复 PO 交付（本轮用户裁定派生）**：按 INT-003 Q-07 / §7.1，重复 PO 退出 `2`，独立失败诊断保留逐次原始清单，保留旧正式报告；不升级正式 schema。并明确失败写入仍须保护全部已知钉住输入、读取普通文件边界和原构建诊断保留。技术验收记录见 `tasks/T38-R1-results.json`，本条不声称实现或测试已完成。
 
 ---
 
@@ -47,7 +48,7 @@ intentower gate [--model-id <ID>] [--policy <FILE>] [--timeout-secs <N>] --out <
 | `--timeout-secs <N>` | 每次工具调用的期限，正整数秒且单调时钟可表示；参数优先于 `INTENTOWER_TIMEOUT_SECS`，两者未设时为 `30` 秒。非法值在工具调用前拒绝 |
 | stdout | 完成可报告的判定后：一行判定 + 义务条数 + 输入数，随后逐行列理由，最后打印报告路径；预检/路径错误不要求输出这类判定摘要 |
 | 退出码 | `PASS` → `0`；`FAIL` → `1`；`INCOMPLETE` → `2`；命令用法错误 → `2` |
-| 报告 | 必须符合 `schemas/report.schema.json`（`schema_version`、`model_id`、`inputs`、`tools`、`build_ok`、`po_total`、`obligations`、`issues`、`gate`、`scope`） |
+| 报告 | 正式验证报告必须符合 `schemas/report.schema.json`（字段保持不变）；重复 PO 依 §2 交付独立失败诊断，不生成本轮正式报告 |
 | 环境变量 | `INTENTOWER_CVC5` 覆盖 cvc5 路径；未显式传期限时读取 `INTENTOWER_TIMEOUT_SECS` |
 
 R4 要求的调用顺序（实现待接入，不能作为当前代码已满足的声明）：
@@ -57,7 +58,7 @@ R4 要求的调用顺序（实现待接入，不能作为当前代码已满足�
 3. 查询 Rossi/cvc5 版本并按 §1.1 精确匹配；失败退出 `2`，不开始证明。此前可能已执行版本查询，但不构成模型验证。
 4. 原子预留独占目录；源快照与源哈希来自同次读取。对快照执行 `rossi export --build`，记录求解前 PO 哈希，完整枚举并逐条求解。
 5. 在发布判定前，用**起始基线快照**重查已钉项，并确认基线文件、策略、所选 `models.json`、源及 PO 等本轮输入与起始记录仍相符；不能加载新基线或新的 ID 映射来覆盖本轮原基准。发现变化/丢失时保留 PO 清单，将本轮已有义务标为 `STALE`，按 §5 判 `INCOMPLETE`。
-6. 再查输出边界并交付报告；只在本轮判定及交付成功时按 §1 返回。**验证不读取历史报告作为判定依据。** 最终写入错误的已知实现缺口仍见 §10。
+6. 再查输出边界并交付报告；发现重复 PO 时按 §2 的独立诊断分支退出 `2`，保留旧正式报告，不进入本轮正式报告交付。其它情况只在本轮判定及交付成功时按 §1 返回。**验证不读取历史报告作为判定依据。** 最终写入错误的历史实现缺口见 §10，修复验收以 T38 证据为准。
 
 现有布局为 `<out 的父目录>/pog/run-<pid>-<timestamp>/<model_id 小写>/`；相邻 `sources/` 保存本轮源快照。
 运行不会删除先前的 POG 目录，后续/并发运行使用自己的目录；历史证据的保留会增加磁盘占用。
@@ -115,8 +116,12 @@ GNU timeout8.32 仍只是 §10 的已审查支持边界，不新增它的版本�
 预检失败保留已有验证报告；旧报告只属于旧运行，不能据此宣告本轮 PASS。诊断自身写失败时仍保留原错误并报告写入错误。
 
 报告与诊断不得覆盖选定源文件、`models.json`、所用基线、默认或显式策略，也不得互相别名覆盖；工具调用前及实际写入前检查相对路径、软链接、硬链接等别名，冲突退出 `2`。
+保护集合还包括从同份起始基线取得的全部已知钉住输入与已钉 ID 的 manifest；策略或版本预检失败时仍须保留该集合。基线不能成功读取/解析而无法可靠建立该边界时，只输出原错误并退出 `2`，不尝试写诊断。基线、策略与已钉文件先检查普通文件边界，再读取；不能在 FIFO 上等待内容。稳定不可读输入明确拒绝，工作流护栏不宣称消除竞态。
 当前检查是工作流护栏，不能消除恶意并发修改的检查/写入竞态。拒绝写入时不把历史报告当作新报告。
-预检失败不产生新的 schema 1.0 验证报告；验证开始后取得的本轮报告仍遵守原 schema，并将基线和所选 manifest 的各自哈希记录为 `inputs` 中的 `role: other`，策略为 `role: policy`，模型源与 PO 角色不变。无需新增 PO 状态或放宽 schema。
+预检失败不产生新的 schema 1.0 验证报告；验证开始后可交付的正式报告仍遵守原 schema，并将基线和所选 manifest 的各自哈希记录为 `inputs` 中的 `role: other`，策略为 `role: policy`，模型源与 PO 角色不变。无需新增 PO 状态或放宽 schema。
+
+**R8 重复 PO 的独立失败诊断**：只约束 `gate`。发现 `DUPLICATE_PO` 时始终退出 `2`，不写本轮正式报告，旧正式报告保持原字节；即使逐次观测含 `NOT_DISCHARGED` 也不授权正式 FAIL。输出为 `<REPORT.json>.error.json`，`format_version=1`、`artifact_type=gate_inventory_failure`、`verification_started=true`，不得带 `schema_version` 或正式 `gate` 判定。
+诊断保留每次出现的原 ID、顺序与全部原始观测行于 `raw_obligations`；同时保留完成本轮 freshness 处理后的 `obligations`、输入/工具、构建状态、清单问题与原始错误理由。数组允许重复 ID，`po_total` 与逐次数量一致；不去重、不拼接虚假 ID、不丢弃相异状态。输入失效时当前 `obligations` 全为 `STALE`，原始观测单独留存，不能当作有效本轮证明。诊断写入仍执行同一保护边界，写入失败也退出 `2` 并报告真实错误，旧正式报告保持。
 
 ## 3. 正式规范要求（R4，实施差距见 §10）
 
@@ -132,6 +137,8 @@ GNU timeout8.32 仍只是 §10 的已审查支持边界，不新增它的版本�
 | **G-G** | 判定理由点名相关义务 ID 与清单问题，审查者可据此定位 | `judge` 的 `reasons` |
 | **G-H** | 退出码与判定严格对应（§1）；脚本与人类读同一事实 | `main.rs`；最终报告 I/O 错误仍有 §10 所列缺口 |
 | **G-I** | 每次只使用本轮重新生成的 POG 产物；历史或其它运行的产物不得参与本轮义务清单和判定 | `policy::run_directory`、`policy::run_with`；独占目录保留历史证据 |
+
+R8 的重复清单在正式报告判定之前独立拒绝；G-B 的反例优先适用于可按唯一 PO 身份解释的清单。失效重判保留并标明先前工具/构建诊断的来源，不能在添加 STALE 理由时丢弃原 stderr。
 
 报告还附 `ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED` issue，说明 `assumption consistency not established`。
 该限定落实 `SPEC-001` SP-G8，不改变 §5 判定函数，也不表示已执行前提可满足性检查。
@@ -162,6 +169,7 @@ GNU timeout8.32 仍只是 §10 的已审查支持边界，不新增它的版本�
 
 先执行 §1.2 前置检查；失败时不执行 POG/求解，不凭历史报告或不存在的 PO 构造结论。
 验证开始后的 `EvidenceFresh` 含起始基线、策略和全部本轮验证输入的最终复查；重载修改后的基线不能使本轮恢复有效。
+若清单有重复 PO，先按 §2 独立拒绝并退出 `2`，保留原始逐次观测与旧正式报告，不进入以下正式三值报告判定。以下计数/反例集合的身份解释以前述唯一性为前提；其它不完整清单保留既有规则。
 
 ```
 preconditions_ok = BaselineOK ∧ PolicyPinned ∧ ToolVersionsMatch
@@ -201,7 +209,7 @@ R1 按实际测试入口标注层级；存在测试名不等于已完成 T38 的
 |---|---|---|---|
 | **B-01** | **0 条义务**（模型可编译但没有 PO） | `INCOMPLETE` | 部分：`src/gate/policy.rs::nothing_short_of_all_discharged_is_a_pass` 检查 judge 空列表；`tests/inventory.rs::a_project_without_bpo_files_is_not_a_pass` 检查无产物。合法模型零 PO 的 CLI 用例仍待 T38 |
 | **B-02** | **义务缺失**（枚举与产物不一致） | `INCOMPLETE` | 部分：`src/gate/inventory.rs::a_short_enumeration_is_missing_po_never_a_smaller_total` 是枚举计数单测；CLI 注入用例仍待 T38 |
-| **B-03** | **义务重复** | `INCOMPLETE` | 清单层：`tests/inventory.rs::a_duplicated_obligation_in_a_bpo_is_duplicate_po`；不是完整 CLI 场景 |
+| **B-03** | **义务重复** | 独立失败诊断 / exit `2`，保留旧正式报告 | 原清单层负例保留；R8 的逐次清单/旧报告/诊断写入验收见 T38-R1 |
 | **B-04** | 产物不可解析 / 无可读 `.bpo` | `INCOMPLETE` | 清单层：`tests/inventory.rs::a_corrupt_bpo_is_a_parse_failure_not_a_smaller_complete_project`、`tests/inventory.rs::a_project_without_bpo_files_is_not_a_pass` |
 | **B-05** | **过期**：模型字节或 PO 产物改变 | `INCOMPLETE` | CLI 层新增 `tests/test_gate_isolation.py::test_source_edit_preserves_the_verified_hash_and_refuses_pass`、`tests/test_gate_isolation.py::test_po_edit_during_solving_is_stale`；旧报告 freshness 测试另在 `tests/provenance.rs` |
 | **B-06** | **工具错误**（cvc5 报错、输入不合法） | `INCOMPLETE` | verify 层 `src/verify.rs::an_undeclared_variable_is_a_tool_error_not_unsupported`；真实求解器及 CLI 报告消费者回归见 `tests/solver_diagnostics.rs` |
@@ -215,7 +223,7 @@ R1 按实际测试入口标注层级；存在测试名不等于已完成 T38 的
 | **B-14** | 模型源文件缺失 | `INCOMPLETE`，理由点名缺失文件 | 部分：`tests/gate_policy.rs::a_model_that_does_not_build_is_incomplete` 调用适配层缺源负例；完整 CLI 缺源覆盖仍待 T38 核定 |
 | **B-15** | Agent 手工写一份 `gate: PASS` 的报告放进目录 | 判定不受影响（报告不是输入） | 管线层 `tests/gate_policy.rs::a_planted_pass_report_changes_nothing`；CLI `tests/cli_gate.rs::a_report_is_never_an_input_to_the_gate` |
 | **B-16** | 工作目录里有上一轮残留 `.bpo` | 不参与本轮判定（G-I 本轮隔离） | CLI 层 `tests/test_gate_isolation.py::test_concurrent_runs_keep_their_own_pos_and_previous_evidence` 验证隔离并保留旧证据；管线负例 `tests/gate_policy.rs::a_weakened_model_cannot_hide_behind_committed_output` |
-| **B-17** | 全部义务 `SMT_DISCHARGED` 但清单有 `DUPLICATE_PO` | `INCOMPLETE`（不得因「都证明了」而放行） | 部分：B-03 测清单重复，`src/gate/policy.rs::nothing_short_of_all_discharged_is_a_pass` 测全已解但清单不完整；二者结合的完整场景仍待 T38 |
+| **B-17** | 全部义务 `SMT_DISCHARGED` 但清单有 `DUPLICATE_PO` | 与 B-03 同一独立拒绝，exit `2` | 原 PO 判定单测保留；R8 新增相异逐次状态及无旧报告/有旧报告的源码测试 |
 | **B-18** | 精化模型里某义务落在支持子集外（真实失败而非注入） | `INCOMPLETE`，并点名义务 | 实际验证管线 `tests/gate_policy.rs::the_refinement_is_incomplete_while_one_obligation_is_outside_f0` |
 
 ### 6.1 起草时的实测（不是假想，命令可重跑）
@@ -297,6 +305,7 @@ R1 仅核对以上入口和既有证据，不新增测试、不关闭待补用�
 基线有效、策略已钉、工具版本匹配及判定值；不变量为 §5 全部目标。版本字符串/路径匹配在抽象模型中以有明确来源假设的布尔条件表示，不能把布尔条件本身当作 Rust 实现已正确检查的证明。
 Rossi 做 POG，cvc5 判定，全部 PO 与状态如实进入证据；不扩展既定的布尔逻辑 + QF_LIA 范围。
 **这些是模型的定理，不是 Rust 代码的定理。**
+R8 不修改已冻结 MODEL-007/008。原计数模型不表达 PO ID 冲突和独立诊断交付；其既有 PO 结果不证明本次新增拒绝接口。此部分以 T38 源码测试与独立技术复核留证，不宣称已对新接口完成模型到代码的形式映射。
 
 **8.2 源码测试（Rust，T38）** —— 现有与待补的覆盖见 §6 最后一列。参数化测试必须至少覆盖：
 `PASS` 误报的每条可能路径（0 PO、缺失、重复、解析失败、过期、工具错误、unknown、timeout、unsupported），

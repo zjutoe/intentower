@@ -7,6 +7,8 @@
 //!
 //! Repeatable: `cargo test --test cli_gate -- --nocapture`
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -28,6 +30,11 @@ fn out_dir(label: &str) -> PathBuf {
 fn run(args: &[&str]) -> (Option<i32>, String, String) {
     let output = Command::new(BIN)
         .args(args)
+        .current_dir(if args.first() == Some(&"gate") {
+            common::gate_root().clone()
+        } else {
+            repo(".")
+        })
         .output()
         .unwrap_or_else(|err| panic!("cannot run {BIN}: {err}"));
     (
@@ -242,7 +249,7 @@ fn the_report_pins_every_input_by_hash_including_the_policy() {
         "--model-id",
         "MODEL-004",
         "--policy",
-        repo("project.json").to_str().unwrap(),
+        common::gate_root().join("project.json").to_str().unwrap(),
         "--out",
         dir.join("gate.json").to_str().unwrap(),
     ]);
@@ -277,13 +284,16 @@ fn a_missing_policy_file_is_a_clear_error_not_a_silent_run() {
         "--model-id",
         "MODEL-004",
         "--policy",
-        "approvals/baseline.json",
+        "missing-policy.json",
         "--out",
         dir.join("gate.json").to_str().unwrap(),
     ]);
     println!("{stderr}");
     assert_eq!(code, Some(2));
-    assert!(stderr.contains("policy file not found"), "{stderr}");
+    assert!(
+        stderr.contains("cannot read selected policy") && stderr.contains("missing-policy.json"),
+        "{stderr}"
+    );
     assert!(
         !dir.join("gate.json").exists(),
         "no report without a policy that exists"

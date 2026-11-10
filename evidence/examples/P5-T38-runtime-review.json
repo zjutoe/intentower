@@ -1,0 +1,455 @@
+{
+  "task_id": "T38",
+  "reviewer": "review_t35_alignment",
+  "author_of_reviewed_changes": false,
+  "verdict": "needs_review",
+  "may_accept_non_dependent_code_subset": false,
+  "scope": "Frozen main.rs/report.rs/gate_context.rs and direct tests/mutation-driver validity. All independent compilation and six runtime probes write only /tmp. No repository changes, actual baseline writes, full-suite reruns, next-task work or code repairs.",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate_context.rs": "e1cd8cea54710a6c15bbc4b5280a7d6e91d7b2c65dac3e6f8d314fe9e49c0cd2",
+    "crates/intentower-cli/src/main.rs": "96e160d2c2d502ec656878f6928c9788b55dbeef0962723e973d3bdf71be75e2",
+    "crates/intentower-cli/src/report.rs": "52d94bce640f4d64c34e1df958ab88787661e7108a1ecf7b4b0e93415ad52136",
+    "crates/intentower-cli/tests/cli_gate.rs": "a69b79fd7e385994403859093b9428c214cb05141939dbc46764f54dcd0b46a7",
+    "crates/intentower-cli/tests/cli_report.rs": "69d2fb88d5b6ce674f4151865e61ff77c2b366fc4d9d0b5272c91909ac2561aa",
+    "crates/intentower-cli/tests/common/mod.rs": "37ec6d632292644e9c1966755729b8812fd71e3906eacaf3636592c0ef4d5c93",
+    "crates/intentower-cli/tests/report_validation.rs": "124c168d7e44c1a22378c80505cbbb038b4add0dfc2ce233b94a5f0aea662b65",
+    "crates/intentower-cli/tests/solver_diagnostics.rs": "f4b7e42626536de38b3380817f1f2a84b9923ba8af1e2ae28f1244f5fb0c3733",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "29afe18668cde1b3f3850276b72158b22e77cb4a4bdb4ff6e5be8fafc522441c",
+    "crates/intentower-cli/tests/vacuity_warning.rs": "4da593b056ea6106b7f02bfcca2404b652d423120e0c5bd40f64771efa055aab",
+    "tasks/TASK-T38.md": "e9fcbb59e93b0150752024af0ca7982d82da8d90d4ea1680f27be47b58d13d63",
+    "tests/gate_test_project.py": "375bb1b0d67672c14e87a6525ca78af080432b0b2a45ed51d8efa9d2e99b1a01",
+    "tests/t38_check_mutants.py": "916b197fe299b6f44b020219638f0289cbcb25e6fd7fe44a55265fb1259032d4",
+    "tests/test_cli_timeouts.py": "7471c20c27e571e8984413463c6c94829f23b0295d8107bb4fb28971a36ac2ea",
+    "tests/test_gate_isolation.py": "1d7bcac7878c57ebbabbaabaeee7ee2d0f6f06675bd7a1035df613908e45e3cb",
+    "tests/test_missing_tools.py": "f7a939ac5c8af22af3d47af3dbaf5abebd5b3f69f145fd8ac7acdbf4f97e290d",
+    "tests/test_nested_timeouts.py": "624879254e7b1b7989290ec9050225aaaf82438b521d89b1096c9f9d2b9a3f2f",
+    "tests/test_output_aliases.py": "95045791588cefd4b4660c9f1653d293c385c80719d57515ca0522f0db6c183e",
+    "tests/test_refinement_binding.py": "de62f33753002eb8abe5aab7f84b80d66377bfbcfe48a2660da8457fbd677907",
+    "tests/test_refinement_dry_run.py": "0582658a7829cdc634bb556ea70d1725b818ad8403be536d0afa663ced229cef",
+    "tests/test_refinement_timeouts.py": "bcbd1ec95802c25a5e6d2e377729918cc17fcff4dcd867e573f0e15c3e0a8c0d"
+  },
+  "preservation": {
+    "start_files": 294,
+    "unchanged_start_files": 278,
+    "changed_allowed_start_paths": [
+      "crates/intentower-cli/src/main.rs",
+      "crates/intentower-cli/src/report.rs",
+      "crates/intentower-cli/tests/cli_gate.rs",
+      "crates/intentower-cli/tests/cli_report.rs",
+      "crates/intentower-cli/tests/common/mod.rs",
+      "crates/intentower-cli/tests/report_validation.rs",
+      "crates/intentower-cli/tests/solver_diagnostics.rs",
+      "crates/intentower-cli/tests/vacuity_warning.rs",
+      "tests/test_cli_timeouts.py",
+      "tests/test_gate_isolation.py",
+      "tests/test_missing_tools.py",
+      "tests/test_nested_timeouts.py",
+      "tests/test_output_aliases.py",
+      "tests/test_refinement_binding.py",
+      "tests/test_refinement_dry_run.py",
+      "tests/test_refinement_timeouts.py"
+    ],
+    "frozen_files_match": 21,
+    "protected_baseline_int_spec_models_dependencies_unchanged": true
+  },
+  "findings": [
+    {
+      "id": "T38-RUNTIME-F1",
+      "priority": "P2",
+      "location": "crates/intentower-cli/src/gate_context.rs:180",
+      "title": "STALE rejudgment drops original build failure diagnostics",
+      "mechanism": "finish creates a new Decision through judge and copies inputs/inventory_issues but discards decision.reasons. Export failure stderr stored only in the old reasons disappears when a pinned input also drifts.",
+      "reproduction": "Independent-source CLI, valid temporary project. Rossi wrapper delegates --version to real Rossi, emits UNIQUE_REAL_BUILD_FAILURE_DIAGNOSTIC_9C4C and exits9 during export. Control without drift retains token; otherwise identical export also edits approved.txt, after which token is absent from both report and CLI output. Both calls exit2/build_ok=false.",
+      "cases": [
+        "build-error-alone",
+        "build-error-with-drift"
+      ],
+      "risk": "The rejection remains safe, but the real external-tool diagnostic is silently lost, contrary to the evidence/error-preservation contract.",
+      "bounded_followup": "In a separately authorized repair, retain and clearly label pre-drift build/tool diagnostics alongside STALE reasons while preserving INCOMPLETE precedence and the complete PO inventory; add one failing-export-plus-drift regression."
+    },
+    {
+      "id": "T38-RUNTIME-F2",
+      "priority": "P1",
+      "location": "crates/intentower-cli/src/main.rs:445",
+      "title": "Failed Gate preparation can overwrite other baseline inputs through its diagnostic",
+      "mechanism": "context.protected_paths() is added only on prepare success. If baseline parsed/checks passed but selected policy is invalid, Err diagnostic writes run with only selected sources/manifest/policy/baseline in input_paths. Other sha256 pins and manifests consumed for other pinned IDs are omitted.",
+      "reproduction": "Temporary valid baseline pins project.json={} and guard.error.json; gate --out guard returns2 but replaces the pinned guard.error.json with gate_preflight_failure. A second case uses guard.error.json symlink to another pinned model ID's other/models.json and overwrites that manifest. The same --out with valid policy is correctly refused without changing the pin.",
+      "cases": [
+        "failed-preflight-overwrites-pinned-diagnostic-target",
+        "valid-preflight-protects-same-pinned-diagnostic-target",
+        "failed-preflight-overwrites-other-pinned-model-manifest"
+      ],
+      "risk": "A preflight refusal modifies an already-used protected input/model mapping; this is a concrete overwrite with no concurrent filesystem mutation.",
+      "bounded_followup": "In a separately authorized repair, retain all paths known from the starting baseline/model mappings before fallible validation and apply that boundary on error writers too; if a safe boundary cannot be established, refuse the diagnostic write. Add direct pinned-target and pinned-manifest alias controls."
+    }
+  ],
+  "independent_commands_run": [
+    {
+      "command": "Direct rustc current-library and CLI compilation with60s deadlines (exact argv in compile.json)",
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "command": "timeout45s python3 /tmp/intentower-t38-runtime-review-wqlo81wj/probe.py",
+      "exit_code": 0,
+      "result": "Six bounded scenarios executed: one real PASS1PO control; build-error alone/drift comparison; two destructive preflight overwrite reproductions and valid-policy no-overwrite control. Probe process0 means reproduction script completed, not task acceptance."
+    },
+    {
+      "command": "Read-only freeze21/start294 and mutation-source SHA comparisons; Rust log result parsing",
+      "exit_code": 0,
+      "result": "All21 frozen hashes match;16 allowed old paths changed/278 unchanged; prior mutant source/test hashes still match;193 passing tests with1 filtered."
+    }
+  ],
+  "independent_runtime_cases": [
+    {
+      "case": "normal-real-control",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/normal-control",
+      "exit_code": 0,
+      "stdout": "PASS 1 obligations, inputs 5\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "report": {
+        "build_ok": true,
+        "gate": {
+          "reasons": [],
+          "status": "PASS"
+        },
+        "inputs": [
+          {
+            "path": "models/m.eventb",
+            "role": "model_source",
+            "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+          },
+          {
+            "path": "out/pog/run-6-1794283640803825049/model-001/m.bpo",
+            "role": "po_artifact",
+            "sha256": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/normal-control/approvals/baseline.json",
+            "role": "other",
+            "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/normal-control/project.json",
+            "role": "policy",
+            "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+          },
+          {
+            "path": "models/models.json",
+            "role": "other",
+            "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+          }
+        ],
+        "issues": [
+          {
+            "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+            "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+          }
+        ],
+        "model_id": "MODEL-001",
+        "obligations": [
+          {
+            "elapsed_ms": 9,
+            "id": "m::INITIALISATION/inv1/INV",
+            "kind": "INV",
+            "status": "SMT_DISCHARGED"
+          }
+        ],
+        "po_total": 1,
+        "schema_version": "1.0",
+        "scope": {
+          "eventb_model_smt_checked": true,
+          "implementation_formally_verified": false
+        },
+        "tools": {
+          "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+          "rossi": "rossi 0.2.3"
+        }
+      }
+    },
+    {
+      "case": "build-error-alone",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-False",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 0 obligations, inputs 4\n  - rossi export --build did not succeed: no current POG\n  - the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)\n  - no proof obligation was generated: nothing was checked\n  - rossi exited exit status: 9; stdout: ; stderr: UNIQUE_REAL_BUILD_FAILURE_DIAGNOSTIC_9C4C\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "report": {
+        "build_ok": false,
+        "gate": {
+          "reasons": [
+            "rossi export --build did not succeed: no current POG",
+            "the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)",
+            "no proof obligation was generated: nothing was checked",
+            "rossi exited exit status: 9; stdout: ; stderr: UNIQUE_REAL_BUILD_FAILURE_DIAGNOSTIC_9C4C"
+          ],
+          "status": "INCOMPLETE"
+        },
+        "inputs": [
+          {
+            "path": "models/m.eventb",
+            "role": "model_source",
+            "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-False/approvals/baseline.json",
+            "role": "other",
+            "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-False/project.json",
+            "role": "policy",
+            "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+          },
+          {
+            "path": "models/models.json",
+            "role": "other",
+            "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+          }
+        ],
+        "issues": [
+          {
+            "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+            "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+          }
+        ],
+        "model_id": "MODEL-001",
+        "obligations": [],
+        "po_total": 0,
+        "schema_version": "1.0",
+        "scope": {
+          "eventb_model_smt_checked": false,
+          "implementation_formally_verified": false
+        },
+        "tools": {
+          "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+          "rossi": "rossi 0.2.3"
+        }
+      },
+      "diagnostic_retained": true,
+      "diagnostic_retained_in_report": true,
+      "diagnostic_token": "UNIQUE_REAL_BUILD_FAILURE_DIAGNOSTIC_9C4C"
+    },
+    {
+      "case": "build-error-with-drift",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-True",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 0 obligations, inputs 4\n  - rossi export --build did not succeed: no current POG\n  - no proof obligation was generated: nothing was checked\n  - STALE: starting baseline: protected file changed: approved.txt: recorded fbc0d0a45c9310f81e60794ee2bb41dc7060a49a39f4043b7890ea1dece76368 != current ade8022698d8ef46e52799631d8502f98969371f61474c7054f02a578c329456\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "report": {
+        "build_ok": false,
+        "gate": {
+          "reasons": [
+            "rossi export --build did not succeed: no current POG",
+            "no proof obligation was generated: nothing was checked",
+            "STALE: starting baseline: protected file changed: approved.txt: recorded fbc0d0a45c9310f81e60794ee2bb41dc7060a49a39f4043b7890ea1dece76368 != current ade8022698d8ef46e52799631d8502f98969371f61474c7054f02a578c329456"
+          ],
+          "status": "INCOMPLETE"
+        },
+        "inputs": [
+          {
+            "path": "models/m.eventb",
+            "role": "model_source",
+            "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-True/approvals/baseline.json",
+            "role": "other",
+            "sha256": "cd13fe263c55c41f2d4d531be127d30c042fcd60b5714aa31b13c0fa0be548be"
+          },
+          {
+            "path": "/tmp/intentower-t38-runtime-review-wqlo81wj/build-fail-True/project.json",
+            "role": "policy",
+            "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+          },
+          {
+            "path": "models/models.json",
+            "role": "other",
+            "sha256": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b"
+          }
+        ],
+        "issues": [
+          {
+            "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+            "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+          }
+        ],
+        "model_id": "MODEL-001",
+        "obligations": [],
+        "po_total": 0,
+        "schema_version": "1.0",
+        "scope": {
+          "eventb_model_smt_checked": false,
+          "implementation_formally_verified": false
+        },
+        "tools": {
+          "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+          "rossi": "rossi 0.2.3"
+        }
+      },
+      "diagnostic_retained": false,
+      "diagnostic_retained_in_report": false,
+      "diagnostic_token": "UNIQUE_REAL_BUILD_FAILURE_DIAGNOSTIC_9C4C"
+    },
+    {
+      "case": "failed-preflight-overwrites-pinned-diagnostic-target",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "guard",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/failed-prepare-pinned-output",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: policy expected_tool_versions must be an object: \"/tmp/intentower-t38-runtime-review-wqlo81wj/failed-prepare-pinned-output/project.json\"; verification did not start; preflight failure: \"guard.error.json\"\n",
+      "pinned_path": "guard.error.json",
+      "pinned_before_sha256": "ad32a71b90c3a083db5d7f9f12ae54f855707fe20c8dee8d93b235349518100c",
+      "pinned_after_sha256": "1bf23bdbc255cbe858f1758602f72101f992b773c93c1ea323549fb5b5d74775",
+      "pinned_overwritten": true
+    },
+    {
+      "case": "valid-preflight-protects-same-pinned-diagnostic-target",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "guard",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/valid-prepare-pinned-output",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"guard.error.json\" overlaps \"/tmp/intentower-t38-runtime-review-wqlo81wj/valid-prepare-pinned-output/guard.error.json\"\n",
+      "pinned_overwritten": false
+    },
+    {
+      "case": "failed-preflight-overwrites-other-pinned-model-manifest",
+      "command": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-t38-runtime-review-wqlo81wj/intentower",
+        "gate",
+        "models",
+        "--out",
+        "guard",
+        "--timeout-secs",
+        "2"
+      ],
+      "cwd": "/tmp/intentower-t38-runtime-review-wqlo81wj/failed-prepare-other-manifest",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: policy expected_tool_versions must be an object: \"/tmp/intentower-t38-runtime-review-wqlo81wj/failed-prepare-other-manifest/project.json\"; verification did not start; preflight failure: \"guard.error.json\"\n",
+      "pinned_path": "other/models.json",
+      "pinned_before_sha256": "8cbf796207266a20646a05503bdc0f1b8a9eab0e2bacca647f0f539040c3f6f8",
+      "pinned_after_sha256": "4a95796d85b95de42f7e364c716da658a58c8e85e19475b4bab128bd6bc92f67",
+      "pinned_overwritten": true
+    }
+  ],
+  "prior_evidence_inspected_not_rerun": {
+    "rust": {
+      "path": "/tmp/intentower-t38-rust-predecision-v2.json",
+      "actual_command": [
+        "timeout",
+        "180s",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--",
+        "--skip",
+        "t38_inventory_faults_are_incomplete_and_reports_remain_valid"
+      ],
+      "exit_code": 0,
+      "passed": 193,
+      "filtered": 1,
+      "limit": "The filtered function includes zero/missing/duplicate/corrupt/absent branches and is not counted as passed. Unfiltered full Rust acceptance remains incomplete."
+    },
+    "python": {
+      "path": "/tmp/intentower-t38-python-fixture-check.json",
+      "rerun_exit_code": 0,
+      "rerun_tests": 2,
+      "limit": "Initial88-run had2 fixture failures. After fixture correction only those2 were rerun; the other86 were not rerun. Do not claim a current full88 pass."
+    },
+    "mutation": {
+      "path": "/tmp/intentower-t38-mutation-run-dwtl0m70/checks/results.json",
+      "all_compile_commands_exit_zero": true,
+      "unmodified_controls_passed": 3,
+      "mutants_failed_target_assertions": 3,
+      "actual_assertions": [
+        "zero-PO mutant: expected Incomplete, observed Pass at boundary test402",
+        "version-lock mutant: expected exit2, observed PASS/exit0 at boundary test140",
+        "baseline-precheck mutant: preflight generated verification report unexpectedly at boundary test146"
+      ],
+      "validates": "Real isolated source mutations are caught by the same tests; compilation failures are not counted as detection."
+    }
+  },
+  "known_unresolved_duplicate_contract": {
+    "status": "pending_human_decision",
+    "description": "Schema1.0 forbids duplicate IDs, but the required evidence must retain original IDs and per-occurrence statuses. Already reproduced by author; no deduplication/schema change/acceptance waiver applied. Corresponding Rust inventory test currently filtered.",
+    "overall_completion": "needs_review until decision, corresponding implementation/tests and unfiltered full cargo plus required Python regression pass."
+  },
+  "other_review_reported_not_reproduced_here": "Parent reports another independent reviewer reproduced FIFO blocking in pinned-input pre-read and independently confirmed F2. This reviewer did not reproduce FIFO or count it as its own finding.",
+  "review_artifacts_sha256": {
+    "/tmp/intentower-t38-runtime-review-wqlo81wj/compile.json": "c13e2961f198f6130cf2432336e7e4e66c38a11f81202a7fc7184f343bb28c3f",
+    "/tmp/intentower-t38-runtime-review-wqlo81wj/probe.py": "214280cf8b2b4e8023b164b67633cca96ec72256308789bd3ca0f7462cbaa817",
+    "/tmp/intentower-t38-runtime-review-wqlo81wj/probe-results.json": "dd2f2e8191ff38c7a1c0a86ea2ed85e79eb2ddd67c24f4f042d4dc1dd01e2a27"
+  },
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "repair_limit": "Parent reports both substantive repair rounds already used. No frozen source was edited; further implementation requires a follow-up task/review rather than another self-directed repair.",
+  "limits": [
+    "This review does not approve any INT/SPEC change, baseline update or report-contract decision.",
+    "Source tests/mutation detection do not establish Event-B model proof or source-code formal correctness.",
+    "Two independent runtime findings prevent acceptance even of the current non-dependent production subset."
+  ]
+}

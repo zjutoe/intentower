@@ -1,0 +1,254 @@
+{
+  "task_id": "T38",
+  "status": "needs_review",
+  "review_role": "independent non-author semantics and requirements review",
+  "head": "882e794011d975f417e4794a49cb9976160dddd3",
+  "reviewed_scope": "Frozen 21 paths; three production files, T38 boundary tests, legacy fixture adaptations and source-mutation driver. Pending duplicate-report decision excluded from acceptance.",
+  "freeze": {
+    "path": "/tmp/intentower-t38-review-freeze.json",
+    "sha256": "9afd1c1f54115841c5e526ceb27e306773921629d7b48dc08d3bc41bc05e5032",
+    "files_checked": 21,
+    "all_matched": true
+  },
+  "findings": [
+    {
+      "id": "T38-SEM-01",
+      "priority": "P1",
+      "title": "Gate preflight failure diagnostic can overwrite another pinned input through an alias",
+      "location": "crates/intentower-cli/src/main.rs:445",
+      "related_lines": [
+        447,
+        450,
+        458,
+        464
+      ],
+      "cause": "The complete baseline protected-path list is added only after GateContext::prepare returns Ok. A parsed, valid baseline followed by invalid policy configuration returns Err, and the diagnostic write checks only selected source/manifest/baseline/policy paths.",
+      "reproduction": {
+        "fixture": "/tmp/intentower-t38-semantic-diag-pin-fb68wzog",
+        "command": [
+          "timeout",
+          "5s",
+          "/home/mye/src/llm/intentower/target/debug/intentower",
+          "gate",
+          "models",
+          "--out",
+          "out/report.json"
+        ],
+        "baseline_before_exit": 0,
+        "gate_exit": 2,
+        "baseline_after_exit": 2,
+        "pinned_input_changed": true,
+        "POG_created": false,
+        "artifact": "/tmp/intentower-t38-pinned-diagnostic-reproduction.json",
+        "artifact_sha256": "69ac94f5e5f71d16e5dd605d6180d232d41347f3dc27b52d1c46bf97e1171935"
+      },
+      "impact": "A failed preflight mutates approved input bytes despite refusing verification. The reproduced error.json hardlink overwrote approved.txt with the diagnostic.",
+      "bounded_recommendation": "Retain the protected paths from the captured, parsed starting baseline even when later policy/version-context validation fails. Check normal and diagnostic output aliases against that set before every write; do not reload a different baseline or weaken alias checks.",
+      "repair_status": "not_implemented; author has exhausted two substantive repairs"
+    },
+    {
+      "id": "T38-SEM-02",
+      "priority": "P2",
+      "title": "Readable-pin precheck blocks indefinitely on a FIFO before the original baseline type check",
+      "location": "crates/intentower-cli/src/gate_context.rs:27",
+      "related_lines": [
+        19,
+        25,
+        35,
+        153
+      ],
+      "cause": "baseline_problems calls fs::read on every pinned path before baseline::check can reject non-regular files.",
+      "reproduction": {
+        "fixture": "/tmp/intentower-t38-semantic-fifo-w12wh_8d",
+        "commands": [
+          {
+            "case": "existing_baseline",
+            "command": [
+              "timeout",
+              "--kill-after=1s",
+              "2s",
+              "/home/mye/src/llm/intentower/target/debug/intentower",
+              "baseline"
+            ],
+            "cwd": "/tmp/intentower-t38-semantic-fifo-w12wh_8d",
+            "exit_code": 2,
+            "elapsed_seconds": 0.005662770941853523,
+            "stdout": "  - protected file is gone: approved.txt\nBASELINE CHANGED: 1 protected inputs moved. stop the round; only a human may re-baseline.\n",
+            "stderr": ""
+          },
+          {
+            "case": "new_gate",
+            "command": [
+              "timeout",
+              "--kill-after=1s",
+              "2s",
+              "/home/mye/src/llm/intentower/target/debug/intentower",
+              "gate",
+              "models",
+              "--timeout-secs",
+              "1",
+              "--out",
+              "out/report.json"
+            ],
+            "cwd": "/tmp/intentower-t38-semantic-fifo-w12wh_8d",
+            "exit_code": 124,
+            "elapsed_seconds": 2.0040259398519993,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "baseline_exit": 2,
+        "gate_outer_timeout_exit": 124,
+        "Gate_timeout_secs": 1,
+        "POG_created": false,
+        "artifact": "/tmp/intentower-t38-fifo-reproduction.json",
+        "artifact_sha256": "a09f6651ebb5014a22c6f0b306e67d9a3befc1def541995d040a9f338cfd7955"
+      },
+      "impact": "Replacing a pinned regular file with a stable FIFO is rejected immediately by the existing baseline command but leaves Gate stuck in filesystem input validation. Its configured tool timeout cannot reach or bound that read.",
+      "bounded_recommendation": "Preserve the existing regular-file/type validation before reading pinned contents, then convert ordinary stable read errors to a refusal. Keep the same rule at preflight and finish; do not add a fallback that treats unreadable inputs as unchanged.",
+      "repair_status": "not_implemented; author has exhausted two substantive repairs"
+    }
+  ],
+  "positive_semantics_reviewed": [
+    "Starting baseline and policy are parsed from the captured byte vectors; Gate skips policy::run_with policy reread and records those original inputs.",
+    "Model ID selection and manifest hash share the same text bytes. Unpinned candidate IDs are allowed while old baseline mappings remain checked.",
+    "Equal bytes at a distinct unpinned policy file do not grant approval. Exact stdout-first-line matching preserves actual process exits and does not fabricate PO evidence.",
+    "Valid context retains NOT_DISCHARGED precedence. Late input drift reclassifies outcomes to STALE, rejudges INCOMPLETE and retains prior detail rather than claiming the old counterexample is current.",
+    "verify has no Gate baseline/version-lock requirement. Report I/O failures return exit2 before printing a successful verdict.",
+    "Tests/model evidence remain separate; the isolated source mutations are actual Rust source mutations, not a substitute model negative control."
+  ],
+  "coverage_and_acceptance_limits": [
+    "B03/B17 duplicate-original-ID reporting is still an unresolved human INT decision; no schema/INT/SPEC change is authorized by this review.",
+    "The passing filtered Rust run skips the complete inventory parameterized function, including zero/missing/duplicate/corrupt/absent. It cannot count the four nonduplicate CLI branches as passed in that run.",
+    "Current coverage document correctly marks corrupt/absent CLI branches unexecuted after the earlier duplicate failure; existing inventory-layer coverage is distinct.",
+    "Python evidence comprises the previous run with 86 passing cases and two corrected fixture cases rerun separately; no new full Python run was performed by this reviewer.",
+    "The two new findings prevent accepting the implemented Gate context/error-output subrange. The complete T38 task remains incomplete and cannot pass its unfiltered-suite acceptance.",
+    "Another peer finding about build-diagnostic retention is being recorded by the parent agent; it is not claimed as independently reproduced in this report."
+  ],
+  "commands_run": [
+    {
+      "command": "python3 - (executed inline FIFO fixture probe through heredoc)",
+      "exit_code": 0,
+      "result": "Confirmed baseline exit2 versus Gate outer-timeout exit124, no POG or repository writes",
+      "product_commands": [
+        {
+          "case": "existing_baseline",
+          "command": [
+            "timeout",
+            "--kill-after=1s",
+            "2s",
+            "/home/mye/src/llm/intentower/target/debug/intentower",
+            "baseline"
+          ],
+          "cwd": "/tmp/intentower-t38-semantic-fifo-w12wh_8d",
+          "exit_code": 2,
+          "elapsed_seconds": 0.005662770941853523,
+          "stdout": "  - protected file is gone: approved.txt\nBASELINE CHANGED: 1 protected inputs moved. stop the round; only a human may re-baseline.\n",
+          "stderr": ""
+        },
+        {
+          "case": "new_gate",
+          "command": [
+            "timeout",
+            "--kill-after=1s",
+            "2s",
+            "/home/mye/src/llm/intentower/target/debug/intentower",
+            "gate",
+            "models",
+            "--timeout-secs",
+            "1",
+            "--out",
+            "out/report.json"
+          ],
+          "cwd": "/tmp/intentower-t38-semantic-fifo-w12wh_8d",
+          "exit_code": 124,
+          "elapsed_seconds": 2.0040259398519993,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "command": "python3 - (executed inline pinned-diagnostic alias probe through heredoc)",
+      "exit_code": 0,
+      "result": "Confirmed baseline0 -> Gate2 with pinned-byte overwrite -> baseline2",
+      "product_command": [
+        "timeout",
+        "5s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 5s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --name-only -- protected Intent/Spec/approval/policy/schema/model/dependency/PO/SMT/solver paths",
+      "exit_code": 0,
+      "stdout": "",
+      "result": "No changes to listed protected tracked paths"
+    },
+    {
+      "command": "python3 - (final hash/evidence/report recording program)",
+      "exit_code": 0,
+      "result": "All 21 frozen hashes match; findings and source/fixture evidence saved"
+    }
+  ],
+  "review_artifacts": [
+    {
+      "path": "/tmp/intentower-t38-fifo-reproduction.json",
+      "sha256": "a09f6651ebb5014a22c6f0b306e67d9a3befc1def541995d040a9f338cfd7955"
+    },
+    {
+      "path": "/tmp/intentower-t38-pinned-diagnostic-reproduction.json",
+      "sha256": "69ac94f5e5f71d16e5dd605d6180d232d41347f3dc27b52d1c46bf97e1171935"
+    },
+    {
+      "path": "/tmp/intentower-t38-fifo-probe.py",
+      "sha256": "bd93d3209eceed57d179bd6402a7b24df3489a7a913df9d3610021057077dbcb"
+    },
+    {
+      "path": "/tmp/intentower-t38-pinned-diagnostic-probe.py",
+      "sha256": "7ef238d80156d499217296fcac4e54761a5bb720bce809b6176318c99c68ae9d"
+    }
+  ],
+  "probe_code_provenance": "Product probes were executed inline in the tool transcript. Equivalent drivers were persisted afterwards for reproduction, without re-executing them. Drivers default to a new /tmp fixture result and do not overwrite the historical result files.",
+  "author_evidence_inspected": [
+    {
+      "path": "/tmp/intentower-t38-rust-predecision-v2.json",
+      "result": "exit0 filtered Rust command; not a full acceptance run"
+    },
+    {
+      "path": "/tmp/intentower-t38-mutation-run.json",
+      "result": "author isolated source-mutant controls/negative tests exit0 for driver"
+    },
+    {
+      "path": "/tmp/intentower-t38-python-fixture-check.json",
+      "result": "author two corrected Python fixture cases exit0"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null,
+    "reason": "Source-code review/tests; existing model proof is not reverified or counted as source proof"
+  },
+  "repository_edits_by_reviewer": [],
+  "intent_or_spec_changed": false,
+  "actual_baseline_written": false,
+  "full_suite_rerun": false,
+  "T39_started": false,
+  "next_action": "Keep T38 needs_review, preserve the failing evidence and two-repair limit; await the duplicate-report INT decision and a separately scoped repair/review task. No automatic third repair, commit, baseline write or T39 transition."
+}

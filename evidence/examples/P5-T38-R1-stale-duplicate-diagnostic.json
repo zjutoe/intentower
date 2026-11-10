@@ -1,0 +1,106 @@
+{
+  "artifact_type": "gate_inventory_failure",
+  "build_ok": true,
+  "format_version": 1,
+  "inputs": [
+    {
+      "path": "models/m.eventb",
+      "role": "model_source",
+      "sha256": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/fixtures/P5-T38-9716-138-raw-source-tool-error/out/pog/run-12809-1794314532821977735/model-001/m.bpo",
+      "role": "po_artifact",
+      "sha256": "28f199610ce38079d76f06f402c34356a682e2b539c67f6bc1690ad2e6f7d3b3"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/fixtures/P5-T38-9716-138-raw-source-tool-error/approvals/baseline.json",
+      "role": "other",
+      "sha256": "8175a6e6e01e989a49a15150fcfa7cfa2e97f9c2fa14fe8386d52470ecbbd1f2"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/fixtures/P5-T38-9716-138-raw-source-tool-error/project.json",
+      "role": "policy",
+      "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+    },
+    {
+      "path": "models/models.json",
+      "role": "other",
+      "sha256": "86fdfe855d40c889265f3ceac7d43ace62df88612475c449693896e9edf427ae"
+    }
+  ],
+  "issues": [
+    {
+      "code": "DUPLICATE_PO",
+      "message": "m.bpo declares INITIALISATION/inv1/INV more than once",
+      "obligation_id": "m::INITIALISATION/inv1/INV"
+    },
+    {
+      "code": "STALE_INPUT",
+      "message": "STALE before input drift; TOOL_ERROR was obtained before input drift; re-run verification: STALE: models/m.eventb: recorded bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491 != current f9a00201e997025d6e2f010c929f28f7cb70046894badada2f794a25d0f04c4a; STALE: input changed since starting snapshot: models/m.eventb",
+      "obligation_id": "m::INITIALISATION/inv1/INV"
+    },
+    {
+      "code": "STALE_INPUT",
+      "message": "STALE before input drift; UNKNOWN was obtained before input drift; re-run verification: STALE: models/m.eventb: recorded bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491 != current f9a00201e997025d6e2f010c929f28f7cb70046894badada2f794a25d0f04c4a; STALE: input changed since starting snapshot: models/m.eventb",
+      "obligation_id": "m::INITIALISATION/inv1/INV"
+    },
+    {
+      "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+      "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+    }
+  ],
+  "model_dir": "models",
+  "model_id": "MODEL-001",
+  "obligations": [
+    {
+      "detail": "STALE before input drift; TOOL_ERROR was obtained before input drift; re-run verification: STALE: models/m.eventb: recorded bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491 != current f9a00201e997025d6e2f010c929f28f7cb70046894badada2f794a25d0f04c4a; STALE: input changed since starting snapshot: models/m.eventb",
+      "elapsed_ms": 52,
+      "id": "m::INITIALISATION/inv1/INV",
+      "kind": "INV",
+      "status": "STALE"
+    },
+    {
+      "detail": "STALE before input drift; UNKNOWN was obtained before input drift; re-run verification: STALE: models/m.eventb: recorded bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491 != current f9a00201e997025d6e2f010c929f28f7cb70046894badada2f794a25d0f04c4a; STALE: input changed since starting snapshot: models/m.eventb",
+      "elapsed_ms": 49,
+      "id": "m::INITIALISATION/inv1/INV",
+      "kind": "INV",
+      "status": "STALE"
+    }
+  ],
+  "operation": "gate",
+  "po_total": 2,
+  "raw_obligations": [
+    {
+      "detail": "solver exited 9; stdout:\n\nstderr:\nT38_R1_ORIGINAL_SOLVER_DETAIL\n",
+      "elapsed_ms": 52,
+      "id": "m::INITIALISATION/inv1/INV",
+      "kind": "INV",
+      "status": "TOOL_ERROR"
+    },
+    {
+      "elapsed_ms": 49,
+      "id": "m::INITIALISATION/inv1/INV",
+      "kind": "INV",
+      "status": "UNKNOWN"
+    }
+  ],
+  "reasons": [
+    "the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)",
+    "2 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV, m::INITIALISATION/inv1/INV",
+    "Before input drift: the PO inventory is not complete (zero, duplicate or missing obligations, or an unreadable .bpo)",
+    "Before input drift: 2 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV, m::INITIALISATION/inv1/INV",
+    "Before input drift: STALE: models/m.eventb: recorded bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491 != current f9a00201e997025d6e2f010c929f28f7cb70046894badada2f794a25d0f04c4a",
+    "STALE: input changed since starting snapshot: models/m.eventb"
+  ],
+  "scope": {
+    "eventb_model_smt_checked": true,
+    "implementation_formally_verified": false
+  },
+  "tools": {
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "rossi": "rossi 0.2.3"
+  },
+  "verification_report": "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/fixtures/P5-T38-9716-138-raw-source-tool-error/out/report.json",
+  "verification_started": true
+}

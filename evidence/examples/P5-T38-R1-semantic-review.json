@@ -1,0 +1,237 @@
+{
+  "task_id": "T38-R1",
+  "review_role": "independent non-author semantic and boundary technical review",
+  "status": "done",
+  "verdict": "accept",
+  "acceptance_scope": "SEM02 first substantive correction and final freeze consistency; incorporates previously accepted SEM01/raw/Intent semantics without re-running them. This is a bounded technical review, not a declaration of T38 full-suite completion or baseline approval.",
+  "reviewed_freeze": {
+    "path": "/tmp/intentower-t38-r1-code-freeze-v2.json",
+    "sha256": "23117c6cc04d15c5ab32d3089baf86ef2494a04a456bc450ee328a9151cad533",
+    "paths_matched": 61
+  },
+  "change_since_intermediate": [
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-T38-R1.md"
+  ],
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "SEM01",
+      "status": "closed",
+      "basis": "Earlier independent invalid-policy diagnostic alias probe passed; four-file correction does not change that accepted context/output protection path."
+    },
+    {
+      "id": "SEM02",
+      "status": "closed",
+      "basis": "Exact selected-manifest and late-pinned-source FIFO reproductions now exit2 promptly. Direct new five-case regression passes and its artifacts confirm no solver run or fabricated PO after initial invalid artifact."
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "Selected pinned manifest FIFO",
+      "status": "passed",
+      "exit_code": 2,
+      "elapsed_seconds": 0.005534442141652107,
+      "result": "Ordinary-file error before tools or POG, no current report."
+    },
+    {
+      "check": "Late selected pinned source FIFO",
+      "status": "passed",
+      "baseline_before_exit_code": 0,
+      "gate_exit_code": 2,
+      "elapsed_seconds": 0.10134680941700935,
+      "result": "INCOMPLETE, one actual observation normalized STALE, ordinary-file error preserved."
+    },
+    {
+      "check": "Five-case actual-read FIFO regression",
+      "status": "passed",
+      "test_exit_code": 0,
+      "result": "Initial manifest/source/PO and late source/PO all Gate2. Initial source has no build/solver run; initial PO has PARSE_FAILURE, zero PO rows and no solver run."
+    },
+    {
+      "check": "Successful PO collection compatibility",
+      "status": "passed",
+      "gate_exit_code": 0,
+      "result": "Two-source real Rossi/cvc5 fixture PASS2; source inputs preserve requested z,a order; po_artifact inputs remain sorted a.bpo,z.bpo with matching SHA and obligation order."
+    },
+    {
+      "check": "Limited source delta",
+      "status": "passed",
+      "result": "New artifact collection validates readable ordinary .bpo files before inventory/solver and reports PARSE_FAILURE on failure. Source/explicit verify policy snapshots and late rechecks use read_regular. Judge conditions/counts/raw propagation and formal schema are unchanged by correction."
+    },
+    {
+      "check": "Final freeze and protected preservation",
+      "status": "passed",
+      "result": "61 frozen paths match; 24 starting approvals/project/models paths unchanged; INT/SPEC, report/context implementation and candidate baseline match accepted v1 bytes."
+    },
+    {
+      "check": "Whitespace diff check",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "check": "Previously accepted raw duplicate/Intent/signature coverage",
+      "status": "accepted_previous_evidence_not_rerun",
+      "result": "See intermediate and document review; no semantic change in this correction."
+    },
+    {
+      "check": "Full Rust/Python suite and model proofs",
+      "status": "not_run_by_this_reviewer",
+      "result": "Parent runs required full checks separately; no repeat of accepted scope or new model proof."
+    }
+  ],
+  "commands_run": [
+    {
+      "command": "python3 bounded v1/v2 diff and SHA comparison",
+      "exit_code": 0,
+      "frozen_paths": 61
+    },
+    {
+      "command": [
+        "timeout",
+        "--kill-after=1s",
+        "2s",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace/target/debug/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json",
+        "--timeout-secs",
+        "1"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-selected-manifest-fifo-rwgi5kra",
+      "exit_code": 2,
+      "elapsed_seconds": 0.005534442141652107
+    },
+    {
+      "command": [
+        "timeout",
+        "2s",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace/target/debug/intentower",
+        "baseline"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-late-pinned-source-fifo-1d_6zcof",
+      "exit_code": 0,
+      "result": "Read-only temporary fixture control before solver source replacement."
+    },
+    {
+      "command": [
+        "timeout",
+        "--kill-after=1s",
+        "3s",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace/target/debug/intentower",
+        "gate",
+        "models",
+        "--out",
+        "out/report.json",
+        "--timeout-secs",
+        "1"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-late-pinned-source-fifo-1d_6zcof",
+      "environment": {
+        "INTENTOWER_CVC5": "/tmp/intentower-t38-r1-late-pinned-source-fifo-1d_6zcof/bin/cvc5"
+      },
+      "exit_code": 2,
+      "elapsed_seconds": 0.10134680941700935
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace/target/debug/deps/t38_gate_boundaries-23f233c87f9497df",
+        "--exact",
+        "t38_r1_actual_manifest_source_and_po_reads_refuse_fifos",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "result": "1 targeted test passed, 18 intentionally filtered out; five subcases."
+    },
+    {
+      "command": [
+        "timeout",
+        "5s",
+        "/tmp/intentower-t38-r1-candidate-v2-sv6h_yz_/workspace/target/debug/intentower",
+        "gate",
+        "models",
+        "--timeout-secs",
+        "1",
+        "--out",
+        "out/report.json"
+      ],
+      "cwd": "/tmp/intentower-t38-r1-independent-po-order-59l8xszn",
+      "exit_code": 0,
+      "result": "PASS 2 obligations."
+    },
+    {
+      "command": "python3 five-case artifact audit and final freeze/protected/candidate SHA checks",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "binaries": {
+    "intentower_sha256": "d8dbe7a53b6863fbac5b35cc5dbf8ff410f8794585bac042d615e932937f5666",
+    "test_binary_sha256": "3dd7d481170831695c73385d040ac6be17217b011808dc17111f7997b39f4d96"
+  },
+  "actual_baseline": {
+    "sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "hashes": 9,
+    "model_ids": 5,
+    "modified": false
+  },
+  "candidate_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+  "evidence": [
+    {
+      "path": "/tmp/intentower-t38-r1-independent-manifest-fifo-v2.json",
+      "sha256": "5af0027629beba83aa73e7e1472675f5f14769d5c94cc8c17c858b7fdc60f580"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-late-source-fifo-v2.json",
+      "sha256": "05f7e24f5813bfb885a5cba78b8cd0f901aeda6208857534d8ae1bf9a6ff2226"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-fifo-regression-v2.json",
+      "sha256": "a749acca87f42c189ff4575d1c334b988dcd4993d2b871e84ff57bcd18b515da"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-po-order-v2.json",
+      "sha256": "0480e24157fc43227c4a2cd9edf033d62f08e1cfb7af237113788671101ce70a"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-preservation-v2.json",
+      "sha256": "3a90a116d28067a0bfd615568b812447ee922b47cb056cac46c6aa0140662450"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-semantic-review-intermediate.json",
+      "sha256": "46e056b66174208cd06138fabfcc9302bf4ecb50bc8ce2e32bd144d420dc8f26"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-raw-tests.json",
+      "sha256": "420db99f4566aedf74f7bbfcb91078106eac011f0eeba3988415174cb961c77f"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-independent-raw-audit.json",
+      "sha256": "1ff99f364ef10f7f18654987e86a27f1960a1ec3f960ec11e7334fdd701c9fe9"
+    },
+    {
+      "path": "/tmp/intentower-t38-r1-document-review.json",
+      "sha256": "ea2f03dfd14c5bbc26fef271140dae4a4c7b02fe12b8e08e76c00cdf1c945588"
+    }
+  ],
+  "reviewer_changed_files": "Only /tmp probe/report files; no repository edits or protected operations.",
+  "proof_obligations": {
+    "status": "not_applicable_to_source_review",
+    "new_model_proof_run": false
+  },
+  "remaining_limits": [
+    "Ordinary-file metadata checks are workflow guards; they do not claim malicious concurrent-process or post-metadata race isolation.",
+    "The legacy standalone baseline/report consumers were not broadened by this Gate correction; no general special-file safety claim for every CLI command.",
+    "Task-wide completion still depends on parent-required full verification and other independent reviewer scope.",
+    "Actual baseline is unchanged. New document pins remain pending explicit approval of the concrete protected operation.",
+    "No T39, commit, whole-suite rerun or new model/source formal-proof claim."
+  ]
+}
