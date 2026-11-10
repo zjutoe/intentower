@@ -3,7 +3,7 @@
 - **Baseline**: frozen（已按 T36-PIN 的明确操作授权钉入批准基线）
 - **Technical review**: 结论与证据见 `tasks/T36-results.json`；不请求人工模型内容批准。
 - **Task**: T36；父 INT：INT-003 I-01…I-08、S-01/S-02/S-03；父 SPEC：SPEC-003 §3/§5/§8.1。
-- **Source**: `m0.eventb`；`models.json` 仅登记 `MODEL-007: ["m0.eventb"]`。没有创建 M1 / MODEL-008。
+- **Source**: `m0.eventb`；`MODEL-007: ["m0.eventb"]` 映射保持。T37 新增的 M1 / MODEL-008 见 [MODEL-008.md](MODEL-008.md)，不改变本 M0 源码。
 - **Scope**: 当前判定的抽象计数和条件，不依赖 Rust Gate 的判定代码。模型 PO 与源码测试分列。
 
 ## 1. 状态与抽象关系
@@ -71,7 +71,7 @@ INITIALISATION 设置 n=d=0，所有标志为 0，判定为 INCOMPLETE。
 | G-A/G-B/G-C；§5 完整三值判定 | `pass_sufficient / fail_sufficient / other_incomplete` | 相应输入条件强制对应结果 |
 
 其余不变量固定计数域、0/1 编码、判定域及反例与全解的互斥。
-模型不含具体义务 ID、八状态逐项分类、版本字符串或路径；T37 的状态计数精化尚未执行。
+本 M0 不含具体义务 ID、八状态逐项分类、版本字符串或路径；T37 的八状态计数精化单独记录在 [MODEL-008.md](MODEL-008.md)。
 G-D/G-F/G-G/G-H/G-I/G-J 的实际检查、理由、产物隔离和 I/O 行为不因这些抽象标志而被证明。
 
 ## 5. 实际验证与非空性

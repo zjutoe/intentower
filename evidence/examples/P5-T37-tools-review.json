@@ -1,0 +1,430 @@
+{
+  "task_id": "T37",
+  "reviewer": "review_t35_alignment",
+  "author_of_reviewed_changes": false,
+  "verdict": "accept",
+  "findings": [],
+  "scope": "Independent review of T37 typed premise/witness checker, evidence integrity/complete inventory and pending PIN preparation; core model/Spec semantics reviewed by another non-author. All compilation, fresh SAT queries, failure probes and PIN rehearsal writes confined to /tmp.",
+  "frozen_core_sha256": {
+    "tasks/TASK-T37.md": "8f6533845d281aa79e17daf28ce11ba43a467e4e6797e4311f205887b0cceaa0",
+    "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+    "models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3",
+    "models/gate/README.md": "d089b80f80d699916891792034dd9ce79f9738eba7fa682c8ce869dea67a1bef",
+    "models/gate/MODEL-008.md": "22a9352e5cf91cfd705c3df680bffdd75e2c3a6d7cba336740587b20e98b0b75",
+    "crates/intentower-cli/examples/t37_refinement_checks.rs": "b73085fdf19c0ae94b249224c6898243e04143e1de3035bcd9e9d429b3ad073c",
+    "evidence/examples/P5-T37-MODEL-008-report.json": "e9b69a6210fade3a4a9758eb60375fb9dfb10fbd0d960b7fd34a7b6d66054804",
+    "evidence/examples/P5-T37-unsupported-mutant-report.json": "de2cb6393f549bbaa767451812272ff6bf2faeaa340bc3029ef637c5c8022a95",
+    "evidence/examples/P5-T37-refinement-checks.json": "cb13abd0606c111c84d657fd183101062d543dea0e8e32838f6e7df54ce600cf",
+    "evidence/examples/P5-T37-artifacts-v1.tar.gz": "416deae95448b2a60732008d3a9db208dab431efc5c4e7628fcc0fcf9d9e7ff1",
+    "evidence/examples/P5-T37-evidence.json": "ff94aac8f45f4e64b53c52b0b4038a2e695a77ea2c9cc4137fdd91231e79da50"
+  },
+  "frozen_pin_sha256": {
+    "tasks/T37-PIN-baseline.json": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "tasks/T37-PIN-apply.py": "72218d179f50c1e55b66ddb33b2f7a042c55e41a38c6db1fdd782a3bb8f90bd3",
+    "tasks/T37-PIN-proposal.md": "37eb0cc0afe283eee974ccde0ae37c7b2b7ce1450a3baa9408bf6e11186cfd57"
+  },
+  "preservation": {
+    "start_paths": 139,
+    "unchanged_start_paths": 137,
+    "only_authorized_existing_changes": [
+      "models/gate/README.md",
+      "models/gate/models.json"
+    ],
+    "actual_baseline_unchanged": true,
+    "actual_baseline_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+    "m0_and_t36_helper_unchanged": true
+  },
+  "typed_checks": {
+    "all_report_and_helper_ids_match": 270,
+    "complete_hypotheses_and_types_match": 270,
+    "witness_query_equalities_match": 27,
+    "branch_case_expectations_match": true,
+    "contradiction_explicit_false": true
+  },
+  "fresh_helper_queries": {
+    "premises_sat": 270,
+    "witnesses_sat": 27,
+    "control": "Unsat",
+    "all_298_scripts_and_report_match_archived_bytes": true
+  },
+  "failure_controls": [
+    {
+      "name": "existing-output-refused",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/existing-output"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: File exists (os error 17)\n"
+    },
+    {
+      "name": "m0-only-not-refinement-refused",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/only-m0",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/only-m0-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: missing M0 or real M1 refinement obligations\n"
+    },
+    {
+      "name": "duplicate-id-refused",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/duplicate-project",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/duplicate-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: empty or duplicate real PO inventory\n"
+    },
+    {
+      "name": "unsupported-full-hypothesis-refused",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/unsupported-hyp-project",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/unsupported-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: node outside F0: quantifier Exists\n"
+    },
+    {
+      "name": "solver-unknown",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/solver-unknown-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: SAT/UNSAT control failed; inspect evidence\n"
+    },
+    {
+      "name": "solver-unsupported",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/solver-unsupported-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: SAT/UNSAT control failed; inspect evidence\n"
+    },
+    {
+      "name": "solver-error",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/solver-error-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: SAT/UNSAT control failed; inspect evidence\n"
+    },
+    {
+      "name": "solver-always-sat",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/solver-always-sat-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: SAT/UNSAT control failed; inspect evidence\n"
+    },
+    {
+      "name": "solver-always-unsat",
+      "command": [
+        "timeout",
+        "25s",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/P5-T37-9qd0t099/positive/pog/run-4-1794234338454133167/model-008",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/solver-always-unsat-out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "T37 refinement check failed: SAT/UNSAT control failed; inspect evidence\n"
+    }
+  ],
+  "archive": {
+    "regular_files": 343,
+    "all_index_hashes_match": 343,
+    "original_raw_files_match": 338,
+    "source_reproduction_files_match_current": 5,
+    "published_json_exact_archive_copies": 3,
+    "no_links_or_unsafe_paths": true,
+    "source_and_parent_hashes_match": true,
+    "original_reports_keep_generic_consistency_issue": true,
+    "original_po_states_not_rewritten": true,
+    "mutant_only_removes_case_unsupported_zero_guard": true
+  },
+  "proof_obligations": {
+    "status": "applicable",
+    "total": 270,
+    "discharged": 270,
+    "not_discharged": 0,
+    "unknown": 0,
+    "unsupported": 0,
+    "by_machine_kind": {
+      "m0/INV": 96,
+      "m1/INV": 158,
+      "m1/GRD": 16
+    },
+    "SIM": 0,
+    "source": "Original unmodified model report and hash-bound archived POG; reviewer freshly ran SAT queries, not a new model-proof command."
+  },
+  "negative_model_evidence": {
+    "total": 270,
+    "discharged": 267,
+    "not_discharged": 3,
+    "failed_ids": [
+      "m1::assess_pass/case_all_discharged/GRD",
+      "m1::assess_pass/other_incomplete/INV",
+      "m1::assess_pass/pass_all/INV"
+    ]
+  },
+  "pin_preparation": {
+    "fixed_guards": 27,
+    "candidate_only_adds_m1_and_model008": true,
+    "displayed_script_and_diff_exact": true,
+    "cases": [
+      {
+        "name": "isolated-check-no-write",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--check"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 0,
+        "stdout": "PIN PROPOSAL INPUTS OK; no write; explicit operation approval still required\n",
+        "stderr": ""
+      },
+      {
+        "name": "isolated-apply-only-baseline",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 0,
+        "stdout": "WROTE approvals/baseline.json: abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3\n",
+        "stderr": ""
+      },
+      {
+        "name": "isolated-real-baseline-cli",
+        "command": [
+          "timeout",
+          "10s",
+          "/home/mye/src/llm/intentower/target/debug/intentower",
+          "baseline"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 0,
+        "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+        "stderr": ""
+      },
+      {
+        "name": "repeat-apply-refused",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: approvals/baseline.json: expected f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98, got abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3\n"
+      },
+      {
+        "name": "missing-m1",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: models/gate/m1.eventb: [Errno 2] No such file or directory: '/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal/models/gate/m1.eventb'\n"
+      },
+      {
+        "name": "changed-m0",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: models/gate/m0.eventb: expected 206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d, got d9ccf5e6b27cf0b5abda80470c8f335d872655ed18d895c65165440851c21e0e\n"
+      },
+      {
+        "name": "changed-candidate",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: tasks/T37-PIN-baseline.json: expected abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3, got 39228a61e85f38ab4bde5ae2a2d5a951e7ebd35e3bb668df500219ff0b78101d\n"
+      },
+      {
+        "name": "changed-evidence-index",
+        "command": [
+          "python3",
+          "tasks/T37-PIN-apply.py",
+          "--apply"
+        ],
+        "cwd": "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-isolated-rehearsal",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REFUSED before write: evidence/examples/P5-T37-evidence.json: expected ff94aac8f45f4e64b53c52b0b4038a2e695a77ea2c9cc4137fdd91231e79da50, got 316d51c5555bba5a3274a7aad9108f1302554091ca42931cb5e26ff3e86c2a76\n"
+      }
+    ],
+    "actual_baseline_unchanged": true,
+    "freeze": {
+      "tasks/T37-PIN-baseline.json": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+      "tasks/T37-PIN-apply.py": "72218d179f50c1e55b66ddb33b2f7a042c55e41a38c6db1fdd782a3bb8f90bd3",
+      "tasks/T37-PIN-proposal.md": "37eb0cc0afe283eee974ccde0ae37c7b2b7ce1450a3baa9408bf6e11186cfd57"
+    }
+  },
+  "commands_run": [
+    {
+      "command": "python3 inline initial/final core11+pin3/start139 SHA checks",
+      "exit_code": 0,
+      "result": "All frozen hashes match;137 starting paths unchanged; only authorized README/manifest changes."
+    },
+    {
+      "command": "python3 inline safe archive extraction, raw/source comparison, archive343 SHA table verification, published report byte comparisons",
+      "exit_code": 0
+    },
+    {
+      "name": "current-library",
+      "command": [
+        "timeout",
+        "60s",
+        "rustc",
+        "--edition=2024",
+        "--crate-name",
+        "intentower_cli",
+        "--crate-type",
+        "rlib",
+        "/home/mye/src/llm/intentower/crates/intentower-cli/src/lib.rs",
+        "-o",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/libintentower_cli_review.rlib",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "--extern",
+        "clap=/home/mye/src/llm/intentower/target/debug/deps/libclap-843ee7d3a23799ea.rlib",
+        "--extern",
+        "serde_json=/home/mye/src/llm/intentower/target/debug/deps/libserde_json-31cef8b026d6e14a.rlib",
+        "--extern",
+        "rossi=/home/mye/src/llm/intentower/target/debug/deps/librossi-d030584e8d0eae5e.rlib",
+        "--extern",
+        "rossi_prove=/home/mye/src/llm/intentower/target/debug/deps/librossi_prove-6df2bc2ea22d7892.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "t37-helper",
+      "command": [
+        "timeout",
+        "60s",
+        "rustc",
+        "--edition=2024",
+        "--crate-name",
+        "t37_review",
+        "/home/mye/src/llm/intentower/crates/intentower-cli/examples/t37_refinement_checks.rs",
+        "-o",
+        "/tmp/intentower-t37-tools-review-ybc9xl_s/t37_review",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "--extern",
+        "intentower_cli=/tmp/intentower-t37-tools-review-ybc9xl_s/libintentower_cli_review.rlib",
+        "--extern",
+        "clap=/home/mye/src/llm/intentower/target/debug/deps/libclap-843ee7d3a23799ea.rlib",
+        "--extern",
+        "serde_json=/home/mye/src/llm/intentower/target/debug/deps/libserde_json-31cef8b026d6e14a.rlib",
+        "--extern",
+        "rossi=/home/mye/src/llm/intentower/target/debug/deps/librossi-d030584e8d0eae5e.rlib",
+        "--extern",
+        "rossi_prove=/home/mye/src/llm/intentower/target/debug/deps/librossi_prove-6df2bc2ea22d7892.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "timeout 90s python3 /tmp/intentower-t37-tools-review-ybc9xl_s/run_helper_review.py",
+      "exit_code": 0,
+      "result": "Fresh query run0:270SAT+27SAT/controlUNSAT;9 rejection controls each exit2, no success announcement."
+    },
+    {
+      "command": "Temporary typed inspector rustc compilation, execution and full-H/type/assertion/equality comparison (inline Python)",
+      "exit_code": 0,
+      "result": "All270 IDs exactly match original report/checks; complete encoded hypotheses and types preserved;27 witness binding lists and branch choices checked."
+    },
+    {
+      "command": "python3 inline proof report inventory/input hash checks and mutant one-line delta check",
+      "exit_code": 0,
+      "result": "270 unique IDs; positive270 discharged; mutant267+3 ND; generic issue retained and inputs hash-match."
+    },
+    {
+      "command": "timeout 45s python3 /tmp/intentower-t37-tools-review-ybc9xl_s/check_pin_proposal.py",
+      "exit_code": 0,
+      "result": "27 fixed guards and exact displayed script/diff pass; isolated check0 zero-write/apply0 only cloned baseline/actual CLI9-5 exit0;5 rejection controls each exit1 with zero writes."
+    },
+    {
+      "command": "git diff --check && git diff HEAD --exit-code -- approvals docs AGENTS.md Intentower_Phase1_Research_Development_Plan.md project.json Cargo.lock Cargo.toml crates/intentower-cli/src crates/intentower-cli/tests scripts tests models/gate/m0.eventb crates/intentower-cli/examples/t36_premise_consistency.rs",
+      "exit_code": 0
+    }
+  ],
+  "reviewer_probe_preparation_notes": [
+    "Initial archive-check probe assumed the older T36 archive prefix and rejected the actual safe T37 prefix; inspection established one P5-T37-9qd0t099 prefix, then safe extraction and all343 SHA checks passed. No production finding or production change."
+  ],
+  "review_artifacts_sha256": {
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/archive-review.json": "f930133b65d735693971927a863c9e725b6b4dd1a0f4a16d17c12dc206e53112",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/compile.json": "22374b6f7eef4aa56e345a328bc9bc9f4313cceee65787868c8f45178557c399",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/run_helper_review.py": "30a72cc090065528d81da41db1df21ddaf81f617b2358300aea23f18555447d3",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/helper-review-results.json": "6c276d94abd96d018b63f07ea757e8a5952243760bf082140ea237591b61b0ab",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/inspect_complete_typed.rs": "0a869169599c877954977220be28e5eb71010ce880d6d101da7eae56a494d8b1",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/complete-typed-inspection.json": "30b70c7c2476ee84b0256133b41ac123bc904ca4cef5772dbe2999a9b5da86da",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/typed-comparison-results.json": "da26568db924b542b1f36dde25d2a17745d23add7bbd425938f99a2fb199f41f",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/check_pin_proposal.py": "e2ea75ef3aa6b499b630ba0ed468db40c43b0edd67df211c2c8158970bf35f2d",
+    "/tmp/intentower-t37-tools-review-ybc9xl_s/pin-review-results.json": "e9c34aa43fad73b988a0efa3aeb1d8c76d14abe144e6de14d21d6e4ab1db463f"
+  },
+  "limits": [
+    "Fresh SAT and witness queries are separate checks, not proof discharges or a new Gate PASS.",
+    "No SIM/SEQ/FIS proof claim is inferred from the actual generated INV/GRD inventory.",
+    "Task helper validates supplied real sequents; it is not a general independent inventory Gate, arbitrary encoder soundness proof or Rust correctness proof.",
+    "No full source suite, actual baseline writer or T38 task was run. Repository files remained read-only.",
+    "PIN preparation acceptance does not authorize execution; exact protected write still requires explicit human operation approval."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "task_id": "T37-PIN preparation only",
+  "actual_baseline_written": false,
+  "actual_baseline_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+  "fixture_root": "/tmp/intentower-t37-pin-rehearsal-o7szjybe",
+  "fixed_inputs": 27,
+  "valid_check_apply_baseline": true,
+  "future_baseline_counts": {
+    "sha256": 9,
+    "model_ids": 5
+  },
+  "drift_controls": [
+    "models/gate/m1.eventb",
+    "models/gate/m0.eventb",
+    "models/gate/models.json",
+    "approvals/baseline.json",
+    "tasks/T37-PIN-baseline.json",
+    "evidence/examples/P5-T37-evidence.json",
+    "project.json"
+  ],
+  "missing_control": "models/gate/m1.eventb",
+  "all_failures_before_write": true,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--check"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/valid",
+      "exit_code": 0,
+      "stdout": "PIN PROPOSAL INPUTS OK; no write; explicit operation approval still required\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/valid",
+      "exit_code": 0,
+      "stdout": "WROTE approvals/baseline.json: abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "baseline",
+        "--baseline",
+        "/tmp/intentower-t37-pin-rehearsal-o7szjybe/valid/approvals/baseline.json",
+        "--root",
+        "/tmp/intentower-t37-pin-rehearsal-o7szjybe/valid"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/valid",
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/m1.eventb: expected 1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8, got 56d076afc8291ee7016a0b08d91a1a6034a4b97a858dac4cd7e69d6449006ddc\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-2",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/m0.eventb: expected 206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d, got 7fab8162e0ae15461c994460b631e7511c0a2dfc7809e08e607397405662dd55\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-3",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/models.json: expected 60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3, got 670a6822815cbcb51c28e2f33ca3820b8a79435e0d3916a6c1001eda9dcaf49b\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-4",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: approvals/baseline.json: expected f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98, got 16927c2d1bef20818de576caa0e53b84f9897cd2a2646c4d4f4d449af7d8a527\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-5",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: tasks/T37-PIN-baseline.json: expected abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3, got b99cfee5c8b761588dffb31b7a219c16ded4701a32602eab30571dddb9b5328c\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-6",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: evidence/examples/P5-T37-evidence.json: expected ff94aac8f45f4e64b53c52b0b4038a2e695a77ea2c9cc4137fdd91231e79da50, got fa0aeea922f96d24278e19347842d0970915d366235588e989cd68c88b80813e\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/drift-7",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: project.json: expected 8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1, got 46881ceb2cf73039582ab5f0ca4f661cfa6b9520898d7acb22a3d601a6c73f21\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tasks/T37-PIN-apply.py",
+        "--apply"
+      ],
+      "cwd": "/tmp/intentower-t37-pin-rehearsal-o7szjybe/missing-m1",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REFUSED before write: models/gate/m1.eventb: [Errno 2] No such file or directory: '/tmp/intentower-t37-pin-rehearsal-o7szjybe/missing-m1/models/gate/m1.eventb'\n"
+    }
+  ]
+}

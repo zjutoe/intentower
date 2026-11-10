@@ -1,0 +1,108 @@
+{
+  "task_id": "T37",
+  "reviewer_role": "independent non-author model semantics review",
+  "verdict": "accept",
+  "findings": [],
+  "scope": [
+    "m0/m1 data-refinement semantics",
+    "all abstract-state gluing and parameter uniqueness",
+    "three-way decision completeness/priority",
+    "invalidate observation boundary",
+    "actual BPO poststate gluing/GRD goals",
+    "frozen hashes and existing evidence inspection"
+  ],
+  "freeze_hashes_matched": 11,
+  "existing_start_paths": 139,
+  "changed_existing_paths": [
+    "models/gate/README.md",
+    "models/gate/models.json"
+  ],
+  "unchanged_other_start_paths": 137,
+  "proof_obligations": {
+    "evidence": "existing actual solver report inspected, not rerun",
+    "total": 270,
+    "discharged": 270,
+    "not_discharged": 0,
+    "unknown": 0,
+    "unsupported": 0,
+    "by_machine_kind": {
+      "m0/INV": 96,
+      "m1/INV": 158,
+      "m1/GRD": 16
+    },
+    "SIM": 0,
+    "SEQ": 0,
+    "FIS": 0
+  },
+  "gluing_poststate_goal_checks": {
+    "assess_gluing_goals_checked": 33,
+    "actual_all_gluing_INV": 46,
+    "abstract_and_concrete_source_roles_present": true,
+    "invalidate_changed_gluing_goals_checked": 2
+  },
+  "finite_semantic_check": {
+    "count_range_per_state": [
+      0,
+      2
+    ],
+    "flags": [
+      0,
+      1
+    ],
+    "cases": 419904,
+    "result_counts": {
+      "INCOMPLETE": 402406,
+      "FAIL": 17496,
+      "PASS": 2
+    },
+    "aggregate_counterexample_unique": true,
+    "M0_and_M1_verdicts_agree": true,
+    "finite_not_unbounded_proof": true
+  },
+  "mutant": {
+    "only_removed_guard": "assess_pass next_unsupported = 0",
+    "failing_PO_ids": [
+      "m1::assess_pass/case_all_discharged/GRD",
+      "m1::assess_pass/other_incomplete/INV",
+      "m1::assess_pass/pass_all/INV"
+    ],
+    "NOT_DISCHARGED": 3,
+    "expected_diff_exit_code": 1
+  },
+  "actual_commands": [
+    {
+      "command": "timeout 5s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "output": "BASELINE OK: 8 hashes, 4 model ids pinned"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "diff -u models/gate/m1.eventb artifacts/P5-T37-9qd0t099/unsupported-source/m1.eventb",
+      "exit_code": 1,
+      "result": "expected one-line mutation difference"
+    },
+    {
+      "command": "python3 -",
+      "execution": "inline review program supplied through heredoc in the tool transcript",
+      "exit_code": 0,
+      "checks": "11 frozen hashes, 137 unchanged existing paths, actual BPO goal/source-role assertions, 419904 concrete/abstract decision comparisons, unique aggregate counterexample, report/negative-control consistency"
+    }
+  ],
+  "limits": [
+    "No claim about ungenerated SIM/SEQ/FIS obligations or complete Event-B semantics",
+    "Set/cardinality bridge, status classification and external flags remain interface assumptions",
+    "Published report STALE normalization and Rust implementation are outside this model",
+    "Existing full solver evidence was inspected; no new 270-PO solver rerun or full source test suite",
+    "No repository edits or baseline writes; T38 not started"
+  ],
+  "mathematical_review": {
+    "functional_gluing": "All ten abstract state components are determined by concrete state: total=sum(eight counts), discharged=SMT count, counterexample=(ND>0), six flag identities and verdict=decision.",
+    "classification": "With nonnegative counts, total-discharged=sum(seven other counts). Invalid context selects only INCOMPLETE; valid context with ND>0 selects only FAIL; otherwise seven zero counts plus positive total/build/inventory selects PASS, and its complement selects INCOMPLETE.",
+    "aggregate_existence_uniqueness": "The retained aggregate parameters are fixed by equalities and the zero/positive ND split; they are not free choices or omitted existential feasibility claims.",
+    "deterministic_action_correspondence": "Actual gluing INV goals contain abstract and concrete post-assignment substitutions. Invalidate changes only freshness and verdict on both levels; the remaining projected components stay unchanged.",
+    "evidence_limit": "Finite enumeration is a sanity check. The unbounded classification argument is mathematical review; machine evidence remains the actually generated 270 PO discharges, without a separate SIM/SEQ/FIS claim."
+  }
+}

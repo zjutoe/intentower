@@ -1,3 +1,4 @@
 {
-  "MODEL-007": ["m0.eventb"]
+  "MODEL-007": ["m0.eventb"],
+  "MODEL-008": ["m0.eventb", "m1.eventb"]
 }

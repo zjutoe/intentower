@@ -1,0 +1,202 @@
+{
+  "task_id": "T37-PIN",
+  "status": "done",
+  "approved_command_sequence": "set -e\ncd /home/mye/src/llm/intentower\npython3 tasks/T37-PIN-apply.py --apply\ntimeout 10s ./target/debug/intentower baseline\ngit diff --check",
+  "command_result": {
+    "chunk_id": "8fae56",
+    "wall_time_seconds": 1.914e-05,
+    "exit_code": 0,
+    "original_token_count": 35,
+    "output": "WROTE approvals/baseline.json: abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3\nBASELINE OK: 9 hashes, 5 model ids pinned\n"
+  },
+  "command_steps": [
+    {
+      "command": "python3 tasks/T37-PIN-apply.py --apply",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "step_exit_evidence": "The approved sequence used set -e and exited 0.",
+  "parent": "infrastructure-only: concrete T37 baseline freeze under INT-003/SPEC-003; no intent or model semantic change",
+  "authorization": {
+    "source": "current user message",
+    "text": "批准",
+    "scope": "exact T37-PIN proposal and command sequence; no new content approval"
+  },
+  "approval_date_context": "2026-11-10 UTC (environment date; no inferred identity or signature)",
+  "approved_proposal_sha256": "37eb0cc0afe283eee974ccde0ae37c7b2b7ce1450a3baa9408bf6e11186cfd57",
+  "preflight": {
+    "task_id": "T37-PIN",
+    "authorization": {
+      "source": "current user message",
+      "text": "批准",
+      "scope": "exact T37-PIN proposal and command sequence; no new content approval"
+    },
+    "before_sha256": {
+      "AGENTS.md": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9",
+      "approvals/baseline.json": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+      "crates/intentower-cli/examples/t37_refinement_checks.rs": "b73085fdf19c0ae94b249224c6898243e04143e1de3035bcd9e9d429b3ad073c",
+      "docs/INT-001.md": "a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511",
+      "docs/INT-003.md": "36e7d89563b05ae2c3285ec94d50299f4101a6bf9ba27555c7178f29bc5d8848",
+      "docs/SPEC-001.md": "df75138af1a98fb81541f5ba05b71b6d645649f232b78a7ef13547acb5a7154e",
+      "docs/SPEC-003.md": "e2704ab5fe56b7b2b29b9750d30fdaa7fe74a9d0163f49c9080882244c9fbffa",
+      "evidence/examples/P5-T37-MODEL-008-report.json": "e9b69a6210fade3a4a9758eb60375fb9dfb10fbd0d960b7fd34a7b6d66054804",
+      "evidence/examples/P5-T37-artifacts-v1.tar.gz": "416deae95448b2a60732008d3a9db208dab431efc5c4e7628fcc0fcf9d9e7ff1",
+      "evidence/examples/P5-T37-evidence.json": "ff94aac8f45f4e64b53c52b0b4038a2e695a77ea2c9cc4137fdd91231e79da50",
+      "evidence/examples/P5-T37-model-review.json": "e0894e63f8c3ff38f4f78f84b750c9d985550a16160f7528497142adc281c33c",
+      "evidence/examples/P5-T37-pin-rehearsal.json": "cbd1c41bf13f59627e0c62e315bcce9e91c0d5cecaeefcd6fd18ee66a849569e",
+      "evidence/examples/P5-T37-refinement-checks.json": "cb13abd0606c111c84d657fd183101062d543dea0e8e32838f6e7df54ce600cf",
+      "evidence/examples/P5-T37-review-artifacts-v1.tar.gz": "c4cdce01102719eeded356e4010cbcd1ec7b852a165cee6384db657c1a90fb33",
+      "evidence/examples/P5-T37-tools-review.json": "5136839a9a1daefda3ab71028e18a0731b26d7275ba588367b830d19ac28ca69",
+      "evidence/examples/P5-T37-unsupported-mutant-report.json": "de2cb6393f549bbaa767451812272ff6bf2faeaa340bc3029ef637c5c8022a95",
+      "models/counter/counter.eventb": "a07b0aada41af79d1a0b588c2d37207e0cee47dd46a743bed1cf10b149cf2859",
+      "models/counter/counter_machine.eventb": "2ba914a48c03ed5da934d25262a1d09ccb1a7f23f30344eaf22ce17669245488",
+      "models/counter/m0.eventb": "48560e02cadd9f454e3a4f0bb0c88bed195a93fb340ad6258b0f43f6132c618f",
+      "models/counter/m1.eventb": "c244d65ce846201b29ad747c10f91eae393cbbf308f9a683061b9a2659e8e301",
+      "models/counter/models.json": "4073b0df6e95a07a648fba2915684d141d2ae15623aa8b45790f805be4028e32",
+      "models/gate/MODEL-008.md": "22a9352e5cf91cfd705c3df680bffdd75e2c3a6d7cba336740587b20e98b0b75",
+      "models/gate/README.md": "d089b80f80d699916891792034dd9ce79f9738eba7fa682c8ce869dea67a1bef",
+      "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+      "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+      "models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3",
+      "models/thermostat/models.json": "e957103e30bd7c31a5d6e4300e672a925c5530f9fc9d4b84e04128264d6f5113",
+      "models/thermostat/th0.eventb": "a3afd84f2611522d0fec97ac8408cac2fa70070f9c5c3d4414d1a9881be136ea",
+      "project.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+      "tasks/T37-PIN-apply.py": "72218d179f50c1e55b66ddb33b2f7a042c55e41a38c6db1fdd782a3bb8f90bd3",
+      "tasks/T37-PIN-baseline.json": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+      "tasks/T37-PIN-proposal.md": "37eb0cc0afe283eee974ccde0ae37c7b2b7ce1450a3baa9408bf6e11186cfd57",
+      "tasks/T37-results.json": "a65d54657c50586d96dbfc8ea5afb8585139557c59dcef01a18b34756e47855b",
+      "tasks/TASK-T37.md": "8f6533845d281aa79e17daf28ce11ba43a467e4e6797e4311f205887b0cceaa0"
+    },
+    "git_head_before": "6dd9ea1141b8db6367f87610f4069690d5fae705",
+    "approved_proposal_sha256": "37eb0cc0afe283eee974ccde0ae37c7b2b7ce1450a3baa9408bf6e11186cfd57",
+    "baseline_old_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+    "baseline_new_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "protected_payload_changed": false,
+    "preflight_passed": true,
+    "guard_count": 27
+  },
+  "changed_files": [
+    "approvals/baseline.json",
+    "models/gate/MODEL-008.md",
+    "tasks/T37-results.json",
+    "evidence/examples/P5-T37-pin-execution.json"
+  ],
+  "commands_run": [
+    {
+      "command": "python3 tasks/T37-PIN-apply.py --apply",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s ./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "after recording metadata and task results"
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "exact displayed proposal/script/candidate and27 fixed guards unchanged before execution",
+      "status": "passed"
+    },
+    {
+      "check": "approved writer succeeded and actual baseline equals fixed candidate bytes",
+      "status": "passed"
+    },
+    {
+      "check": "existing8 pins/4 mappings and historical approval metadata preserved",
+      "status": "passed"
+    },
+    {
+      "check": "baseline CLI9 hashes/5 model IDs and approved sequence diff check",
+      "status": "passed"
+    },
+    {
+      "check": "M0/M1 formal sources and technical evidence unchanged",
+      "status": "passed"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "baseline": {
+    "old_sha256": "f042b4622a989e2cc3ce5fd1e7ae8e51fa5ad2f3507a2e38f9b443c06b218b98",
+    "new_sha256": "abbacd73bc76982c20278dec93f048c5ecf0a21b78bbdb7e970481e34d47e1b3",
+    "counts_before": {
+      "sha256": 8,
+      "model_ids": 4
+    },
+    "counts_after": {
+      "sha256": 9,
+      "model_ids": 5
+    },
+    "new_model_mapping": {
+      "MODEL-008": [
+        "models/gate/m0.eventb",
+        "models/gate/m1.eventb"
+      ]
+    },
+    "new_pin": {
+      "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8"
+    },
+    "all_previous_pins_and_mappings_preserved": true,
+    "historical_approval_metadata_preserved": true
+  },
+  "metadata_update": {
+    "path": "models/gate/MODEL-008.md",
+    "old_sha256": "22a9352e5cf91cfd705c3df680bffdd75e2c3a6d7cba336740587b20e98b0b75",
+    "new_sha256": "efdaa6d90dbc358349141d8e7b4531e744c393aba8b460cca7f1598bce79c558",
+    "diff": "--- before/models/gate/MODEL-008.md\n+++ after/models/gate/MODEL-008.md\n@@ -1,6 +1,6 @@\n # MODEL-008 — Gate M1 八状态计数精化\n \n-- **Baseline**: unfrozen（尚未钉入批准基线）\n+- **Baseline**: frozen（已按 T37-PIN 的明确操作授权钉入批准基线；[执行记录](../../evidence/examples/P5-T37-pin-execution.json)）\n - **Technical review**: 结论见 `tasks/T37-results.json`，不请求人工模型内容批准。\n - **Task / Parent**: T37；INT-003 I-01…I-08、S-01/S-02/S-03；SPEC-003 §3/§4/§5/§8.1；MODEL-007。\n - **Source**: `m1.eventb` 的 `REFINES m0`，项目包含原样的 `m0.eventb`。MODEL-007 映射保持，追加 MODEL-008 对应 `[\"m0.eventb\", \"m1.eventb\"]`。\n@@ -116,5 +116,5 @@\n - [原始源码、POG、SMT 与输出归档](../../evidence/examples/P5-T37-artifacts-v1.tar.gz)\n \n 证据采用 P5-T37 前缀，Rossi/CLI 原始项目文件名在归档内部保持原样；完整报告不改写路径和 issue。历史 JSON 不授权新的 PASS。\n-当前工作区 M1 尚未钉入基线；M0 哈希和 MODEL-007 映射保持。技术验收与独立复核通过后，才提议具体的 M1 冻结操作。\n-冻结只应增加 m1.eventb 哈希与 MODEL-008 的 M0+M1 源集合，不刷新 M0、不钉整个 models.json、不修改策略。人类只批准具体写入操作，不另设模型内容审批。\n+M1 已在技术验收、独立复核通过并获得用户明确操作批准后钉入基线；M0 哈希和 MODEL-007 映射保持。\n+此次冻结仅增加 m1.eventb 哈希与 MODEL-008 的 M0+M1 源集合，未刷新 M0、未钉整个 models.json、未修改策略。人类批准的是具体写入操作，模型内容由 Agent 技术复核。\n",
+    "scope": "record completed pin only; no technical semantics changed"
+  },
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "T38 (separate assignment; not started)",
+  "commit_executed": false,
+  "T38_started": false,
+  "remaining_risks": [
+    "Pinning records the already reviewed model; it adds no new proof of Rust implementation or external input classification."
+  ],
+  "model_proof_run_this_operation": false,
+  "frozen_proposal_preserved": true,
+  "technical_review_repeated": false,
+  "technical_review_note": "The reviewed script and fixed payload were unchanged; only execution facts and baseline status metadata are recorded after the approved write.",
+  "final_integrity": {
+    "passed": true,
+    "actual_baseline_equals_approved_candidate": true,
+    "actual_counts": [
+      9,
+      5
+    ],
+    "model_sources_unchanged": true,
+    "ten_other_reviewed_core_files_unchanged": true,
+    "three_approved_proposal_files_unchanged": true,
+    "all_preexisting_pin_values_and_mappings_preserved": true,
+    "model_document_change": "baseline metadata only; full reversible diff recorded",
+    "unrelated_preflight_inputs_unchanged": true,
+    "git_head_unchanged": true,
+    "git_diff_check": 0,
+    "commit_executed": false,
+    "T38_started": false
+  }
+}
