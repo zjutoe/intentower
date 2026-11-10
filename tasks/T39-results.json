@@ -1,0 +1,216 @@
+{
+  "task_id": "T39",
+  "status": "done",
+  "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+  "parent": {
+    "intent": "docs/INT-003.md",
+    "spec": "docs/SPEC-003.md",
+    "task": "tasks/TASK-T39.md"
+  },
+  "authorization": "User assigned 启动T39; independent non-author review required by AGENTS.md and the T39 plan.",
+  "changed_files": [
+    "evidence/examples/P5-T39-evidence-review.json",
+    "evidence/examples/P5-T39-gate-review.md",
+    "evidence/examples/P5-T39-inputs.json",
+    "evidence/examples/P5-T39-mapping-review.json",
+    "evidence/examples/P5-T39-review-artifacts.tar.gz",
+    "evidence/examples/gate-review.md",
+    "tasks/T39-results.json",
+    "tasks/TASK-T39.md"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "phase": "start",
+      "exit_code": 0,
+      "result": "clean"
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "--help"
+      ],
+      "exit_code": 0,
+      "result": "confirmed current CLI subcommands"
+    },
+    {
+      "command": [
+        "python3",
+        "-"
+      ],
+      "purpose": "Frozen-input and PO preflight",
+      "exit_code": 0,
+      "result": "32 inputs equal git-show subject bytes; model report inputs match current model/policy/PO bytes;96/270 historical status totals confirmed"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/intentower-t39-close.py"
+      ],
+      "exit_code": 0,
+      "result": "Frozen input/report hashes, independent records, archive member hashes, all I/S/G tags, local links, scope and new-text whitespace checked"
+    },
+    {
+      "command": [
+        "timeout",
+        "10s",
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "Plan-required gate-review.md entry and ADR-prefixed canonical semantic review delivered",
+      "status": "passed"
+    },
+    {
+      "check": "Every I/S and key G condition is mapped or explicitly marked outside formal coverage",
+      "status": "passed"
+    },
+    {
+      "check": "Historical model PO, premise SAT, source tests and semantic judgment remain separate",
+      "status": "passed"
+    },
+    {
+      "check": "Native non-author independent reviews and final bounded document checks accepted with explicit limits",
+      "status": "passed"
+    },
+    {
+      "check": "R8 uniqueness/cardinality and published STALE transformation remain disclosed as unproved interfaces",
+      "status": "passed"
+    },
+    {
+      "check": "32 frozen inputs, reviewed documents, archive hashes and local links verified",
+      "status": "passed"
+    },
+    {
+      "check": "Approved inputs and historical evidence unchanged;baseline9/5;zero production edits",
+      "status": "passed"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "historical_model_evidence": {
+    "MODEL-007": {
+      "total": 96,
+      "discharged": 96
+    },
+    "MODEL-008": {
+      "total": 270,
+      "discharged": 270,
+      "includes_M0": 96,
+      "M1_INV": 158,
+      "M1_GRD": 16,
+      "SIM_SEQ_FIS_generated": 0
+    },
+    "new_model_proof_runs": 0,
+    "counts_not_additive": true
+  },
+  "historical_source_evidence": {
+    "actual_root_rust": 202,
+    "candidate_python": 88,
+    "candidate_compiled_mutants_caught": 3,
+    "original_controls_passed": 3,
+    "actual_baseline_equals_candidate": true,
+    "new_source_test_runs": 0
+  },
+  "independent_reviews": [
+    {
+      "role": "mapping",
+      "record": "evidence/examples/P5-T39-mapping-review.json",
+      "verdict": "accept_with_explicit_boundaries",
+      "original_sha256": "04d0c793feb6fb8d8777f55ea57ac7b8b3611b5c22089b53345ee2c2e7666653",
+      "final_sha256": "cec71177b9867894f397817cb49e41a6854273f922a72c698340ab7c72022b9a"
+    },
+    {
+      "role": "evidence",
+      "record": "evidence/examples/P5-T39-evidence-review.json",
+      "verdict": "accept_with_explicit_limits",
+      "original_sha256": "105b60205341ea7700ab8b8abd54cd79ebf69dc2e9bacb190431d6312b0547ca",
+      "final_sha256": "e9206c0bed5289c05c9e233255a2624ec50f654e95010b9a3699e69b667c2955"
+    }
+  ],
+  "native_review_dispatch": {
+    "tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "model_override": null,
+    "service_model_id": null,
+    "identity_limit": "Native agent paths are known;exact serving model and strength are not independently attested."
+  },
+  "review_scope": "INT/SPEC/models/invariants/PO results/test summaries/risks. Neither reviewer read implementation/test source or executed archived code.",
+  "remaining_risks": [
+    "P2 T39-SEM-01: unique-identity/cardinality/classification bridge and R8 diagnostic delivery are outside existing model proofs",
+    "P2 T39-SEM-02: all-STALE report serialization is tested/reviewed, not proved by invalidate events",
+    "Trusted Rossi POG/typed SMT translation/cvc5;no kernel certificate or arbitrary-source proof",
+    "Finite tests and selected premise SAT/witness checks do not prove exhaustive source behavior or global reachability",
+    "File/path/hash guards do not isolate malicious concurrent changes;platform and cancellation scope remains bounded",
+    "Historical progress/pending wording remains in immutable records;this review provides the current chronology",
+    "Exact serving model ID is unknown;no model strength certification is claimed"
+  ],
+  "intent_or_spec_changed": false,
+  "production_files_changed": [],
+  "baseline_written": false,
+  "new_commit": false,
+  "T40_started": false,
+  "next_task_suggestion": "T40, only when separately assigned",
+  "archive": {
+    "path": "evidence/examples/P5-T39-review-artifacts.tar.gz",
+    "sha256": "5ff3089659d6c68e506650f9f05fab1f322e827c7405228e2526b6b31462b928",
+    "members": {
+      "mapping/check_evidence.py": "2a74bd4da015477f0006ba17b370c769f85414afbd02ece84b7c77912c0db0e4",
+      "mapping/checked-inputs.json": "8b8fb3d5909804ea42e8842026f1f1dbaa03c4a6fa44a32d11eab21dfcd2907d",
+      "mapping/draft-review.json": "39aba5e7183588a0681e3474c4d55b153b6eda3435394d2dd020b919b9baa616",
+      "mapping/evidence-checks.json": "2314bfad897c0b300bcbf34d2bb886d83ad3c7b1f027bd8f06949664b22bba51",
+      "mapping/final-review.json": "cec71177b9867894f397817cb49e41a6854273f922a72c698340ab7c72022b9a",
+      "mapping/final_check.py": "6d1ab015c98db9161b8833a0d34506d314d3915a9b35a46aa653bb8d193aa009",
+      "mapping/semantic-mapping.md": "e8521506a83e57143e04ee205f8015b40b82bb939a674692de3bec7a44b499be",
+      "mapping/semantic-review.json": "04d0c793feb6fb8d8777f55ea57ac7b8b3611b5c22089b53345ee2c2e7666653",
+      "evidence/archive-members-read.json": "3d928f91639f5a22af713fb9d5bfd9378f80666acb515ec4d79a2066a83da275",
+      "evidence/archives.json": "9f06b832c6e452219afb7b5abef6025d02fba2c22d3c089d9b9361332e66f1aa",
+      "evidence/audit.py": "6793834b1ef35c5cb2aae496a54bffe05d758c3d5d936f9fcb426e90104848fd",
+      "evidence/draft-review.json": "6e5d6170f63427420fcace4b856a9534aa6673a176db5d061576eb3e6856dc93",
+      "evidence/final-review.json": "e9206c0bed5289c05c9e233255a2624ec50f654e95010b9a3699e69b667c2955",
+      "evidence/inputs.json": "6907c92479f7a874043b8d9322828e4a99a9ead610e772415b28b758374b815f",
+      "evidence/model-checks.json": "b2c7f17fd69b04b07c040b58b11fd138c2fd10e008f038d91fd78317c00f8447",
+      "evidence/outlines.json": "bdc827e3a566dcd2b4761385b04fdd512b04a6e6cc35fc43a65888f8c0cd4892",
+      "evidence/source-test-checks.json": "f53e2e245b2ec70d1f21aa46851b4e984f88ab3ba4952480cabac3985788a812",
+      "evidence/task-claims.json": "97a6168f04fa2ff7c7797e69d61b62221d16a38d4554463c1117e74b90fcbc2d",
+      "evidence/verdict.json": "105b60205341ea7700ab8b8abd54cd79ebf69dc2e9bacb190431d6312b0547ca",
+      "control/final-freeze.json": "7819b0f9c118a75e045c274bf2c7bd12cedf4681845d66f61d1538ce22aea714",
+      "control/close.py": "8a9dda5b2e1661b0b33b41da5abf6fa1b2ab0f783ffcac85b03edd4d78f18e73"
+    }
+  },
+  "record_hashes": {
+    "evidence/examples/P5-T39-evidence-review.json": "03ac9d576764b7fe59961eec8526e55416156b9142549f2bb14c93d0105030df",
+    "evidence/examples/P5-T39-gate-review.md": "b8f69b774944949e375b634235a3292bab7c9cc9016f10b9f2628a13a63aba0a",
+    "evidence/examples/P5-T39-inputs.json": "48a17cb4ade1152cfd3a84bd0215de7f3254daabca1c0f4f90e54f1f618b3378",
+    "evidence/examples/P5-T39-mapping-review.json": "dac66b9f642dcc2504ecc0ff4504b6a631a457b180e3abfd3662b8037f80e209",
+    "evidence/examples/P5-T39-review-artifacts.tar.gz": "5ff3089659d6c68e506650f9f05fab1f322e827c7405228e2526b6b31462b928",
+    "evidence/examples/gate-review.md": "3d82d79e4349099ad2007f0f21dd285e000a83faae82546aa15b0ab821140a9d",
+    "tasks/TASK-T39.md": "d961da178de520005130a568baceef98ea898a160664d9a6fd6ce7fdecbc3000"
+  }
+}

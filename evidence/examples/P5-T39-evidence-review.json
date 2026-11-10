@@ -1,0 +1,256 @@
+{
+  "task_id": "T39",
+  "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+  "assembly": "Original and final non-author records copied without content changes; their exact original bytes are preserved in the review archive.",
+  "original_review_sha256": "105b60205341ea7700ab8b8abd54cd79ebf69dc2e9bacb190431d6312b0547ca",
+  "original_review": {
+    "task_id": "T39",
+    "reviewer": {
+      "agent_path": "/root/t39_evidence_audit",
+      "role": "native Codex non-author evidence reviewer",
+      "author_of_reviewed_changes": false,
+      "actual_service_model_id": "unknown",
+      "reason": "Native controls do not expose independently attested service model ID; no model strength certification.",
+      "context_boundary": "Bounded delegated review using INT/SPEC, Event-B, historical results, test summaries and risks. No implementation/test source read; not a claim of separate filesystem security isolation."
+    },
+    "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+    "verdict": "accept_with_explicit_limits",
+    "unresolved_substantive_findings": [],
+    "checks": {
+      "model_reports_and_raw_bpo": "passed",
+      "full_hypotheses_and_goals_match_published_premise_records": "passed 96+270; shared 96 not independent additions",
+      "report_id_uniqueness_and_actual_kinds": "passed",
+      "model_negative_controls_exact_single_guard_deletion": "passed",
+      "T37_archive_index_and_permitted_data_members": "passed; source and auxiliary formats deliberately unopened",
+      "T38_candidate_log_totals_and_compiled_mutant_commands": "passed",
+      "T38_freeze_hash_record_consistency": "passed across source-tests/task-results/runtime-review and archived manifest metadata",
+      "T38_actual_root_pin_delta_and_rust_totals": "passed; two document pins only; 202 Rust / 0 filtered",
+      "R8_raw_current_diagnostic_boundary": "passed",
+      "source_code_correctness": "not_examined",
+      "solver_or_complete_test_rerun": "not_run"
+    },
+    "supported_claims": {
+      "T36": {
+        "total": 96,
+        "discharged": 96,
+        "kinds": {
+          "m0/INV": 96
+        },
+        "negative": {
+          "SMT_DISCHARGED": 94,
+          "NOT_DISCHARGED": 2
+        },
+        "premise_queries_recorded_sat": 96,
+        "witness_queries_recorded_sat": 12,
+        "contradiction_recorded": "Unsat"
+      },
+      "T37": {
+        "total_including_m0": 270,
+        "discharged": 270,
+        "kinds": {
+          "m0/INV": 96,
+          "m1/INV": 158,
+          "m1/GRD": 16
+        },
+        "SIM": 0,
+        "SEQ": 0,
+        "FIS": 0,
+        "negative": {
+          "SMT_DISCHARGED": 267,
+          "NOT_DISCHARGED": 3
+        },
+        "premise_queries_recorded_sat": 270,
+        "witness_queries_recorded_sat": 27,
+        "contradiction_recorded": "Unsat"
+      },
+      "inheritance": {
+        "T36_ids_subset_of_T37": true,
+        "intersection": 96,
+        "new_m1_ids": 174,
+        "shared_m0_predicates_and_goals_identical": true,
+        "distinct_positive_po_ids": 270,
+        "not_additive": true
+      },
+      "T38_candidate": {
+        "rust": 202,
+        "rust_filtered": 0,
+        "python": 88,
+        "compiled_mutants_caught": 3,
+        "actual_baseline_written_during_candidate_runs": false
+      },
+      "T38_actual_root_after_pin": {
+        "rust": 202,
+        "rust_filtered": 0,
+        "baseline_hashes": 9,
+        "model_ids": 5,
+        "python_and_mutants_rerun_after_pin": false,
+        "direct_root_model_gate_after_pin": "not_run"
+      }
+    },
+    "limits_and_required_wording": [
+      "Historical T36/T37 PASS reports are verify outputs on matching model/policy/PO hashes. Their inputs do not include current baseline or manifest; they cannot authorize a current full R4/R8 Gate PASS.",
+      "INT/SPEC T36/T37 provenance hashes identify the pre-R8 documents, distinct from current R8 documents. T38 source-tests index pending-baseline wording is historical; actual execution record and current baseline resolve it.",
+      "R8 duplicate rejection is exit 2 with an independent gate_inventory_failure diagnostic preserving raw IDs/order/details/statuses and old formal report. Raw NOT_DISCHARGED does not authorize a formal FAIL in this branch.",
+      "M0/M1 count models assume classification, IDs/cardinality bridge, external flags, exact byte freshness and inventory calculations. They do not prove runtime classification, duplicate identity conflicts, report delivery, Rust/Python or human Intent capture.",
+      "Model invalidate preserves raw counts while setting freshness and decision; current report normalization of all observations to STALE is outside that model.",
+      "Premise SAT/witness and contradiction results are existing recorded solver evidence; this reviewer checked original PO premises/goals and script/hash provenance, not a fresh solver replay or a proof of encoder equivalence.",
+      "Implementation/test source was excluded. Recorded source hashes were compared across authorized evidence and archive index metadata, not independently recomputed by opening .rs/.py contents.",
+      "Archive readers operated in memory; no archive code or tests executed, and no files extracted to the repository.",
+      "Only native non-author reviewer identity is known; service model ID and capability tier are unknown."
+    ],
+    "audit_artifacts": {
+      "audit.py": "6793834b1ef35c5cb2aae496a54bffe05d758c3d5d936f9fcb426e90104848fd",
+      "inputs.json": "6907c92479f7a874043b8d9322828e4a99a9ead610e772415b28b758374b815f",
+      "archive-members-read.json": "3d928f91639f5a22af713fb9d5bfd9378f80666acb515ec4d79a2066a83da275",
+      "archives.json": "9f06b832c6e452219afb7b5abef6025d02fba2c22d3c089d9b9361332e66f1aa",
+      "model-checks.json": "b2c7f17fd69b04b07c040b58b11fd138c2fd10e008f038d91fd78317c00f8447",
+      "source-test-checks.json": "f53e2e245b2ec70d1f21aa46851b4e984f88ab3ba4952480cabac3985788a812",
+      "task-claims.json": "97a6168f04fa2ff7c7797e69d61b62221d16a38d4554463c1117e74b90fcbc2d",
+      "outlines.json": "bdc827e3a566dcd2b4761385b04fdd512b04a6e6cc35fc43a65888f8c0cd4892"
+    },
+    "files_read": 34,
+    "archive_members_read": 479,
+    "audit_script_execution_history": [
+      {
+        "exit_code": 0,
+        "stage": "initial metadata collection"
+      },
+      {
+        "exit_code": 0,
+        "stage": "model raw-BPO and premise verification"
+      },
+      {
+        "exit_code": 1,
+        "stage": "new archive safety check rejected T38 tar hardlinks; adapted to retain safe in-archive hardlink metadata without extraction"
+      },
+      {
+        "exit_code": 1,
+        "stage": "new log parser required literal assertion in every panic; baseline custom assertion message inspected and matched explicitly"
+      },
+      {
+        "exit_code": 1,
+        "stage": "archive content allowlist correctly blocked attempted archived Markdown content read before opening; changed to compare existing JSON manifest metadata only"
+      },
+      {
+        "exit_code": 0,
+        "stage": "completed model and T38 evidence audit"
+      }
+    ],
+    "commands_run": [
+      {
+        "command": "git status --short",
+        "exit_code": 0,
+        "result": "Only untracked tasks/TASK-T39.md at start; no changes overwritten."
+      },
+      {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "result": "81cd6fd09e8af982575c10955e95cd097a956f17"
+      },
+      {
+        "command": "python3 /tmp/intentower-t39-evidence-audit/audit.py",
+        "exit_code": 0,
+        "result": "Complete bounded evidence audit, final run; no model proof/test commands executed."
+      }
+    ],
+    "repository_edits": [],
+    "intent_or_spec_changed": false,
+    "proof_obligations_generated_or_rerun": false
+  },
+  "final_review_sha256": "e9206c0bed5289c05c9e233255a2624ec50f654e95010b9a3699e69b667c2955",
+  "final_review": {
+    "task_id": "T39",
+    "reviewer": {
+      "agent_path": "/root/t39_evidence_audit",
+      "role": "native Codex non-author evidence reviewer",
+      "actual_service_model_id": "unknown",
+      "source_code_author": false
+    },
+    "phase": "bounded final report review after independent evidence audit",
+    "verdict": "accept_with_explicit_limits",
+    "findings": [],
+    "unresolved_substantive_findings": [],
+    "frozen_documents": {
+      "evidence/examples/P5-T39-gate-review.md": {
+        "sha256": "b8f69b774944949e375b634235a3292bab7c9cc9016f10b9f2628a13a63aba0a",
+        "bytes": 12268
+      },
+      "evidence/examples/gate-review.md": {
+        "sha256": "3d82d79e4349099ad2007f0f21dd285e000a83faae82546aa15b0ab821140a9d",
+        "bytes": 821
+      }
+    },
+    "freeze_manifest": {
+      "path": "/tmp/intentower-t39-final-freeze.json",
+      "sha256": "7819b0f9c118a75e045c274bf2c7bd12cedf4681845d66f61d1538ce22aea714"
+    },
+    "inherited_verdict": {
+      "path": "/tmp/intentower-t39-evidence-audit/verdict.json",
+      "sha256": "105b60205341ea7700ab8b8abd54cd79ebf69dc2e9bacb190431d6312b0547ca",
+      "verdict": "accept_with_explicit_limits",
+      "unmodified": true
+    },
+    "scope": [
+      "Read only the final freeze metadata, inherited original verdict and two final Markdown reports.",
+      "Review additions concerning the final acceptance wording, four disclosed coverage/presentation findings, reviewer identity/check scope and R8 count-domain exclusion.",
+      "Compare numbers and evidence boundaries against the original completed audit without re-running existing PO, SMT, archive or test checks.",
+      "Do not modify the original verdict/draft records or any repository file."
+    ],
+    "checks": [
+      {
+        "claim": "Two final document SHA256 values match the displayed freeze",
+        "status": "passed"
+      },
+      {
+        "claim": "Final 270 POs include the shared 96; 366 means historical PO instances only",
+        "status": "passed"
+      },
+      {
+        "claim": "Candidate Python88/three compiled mutants and actual-root Rust202 remain separate",
+        "status": "passed"
+      },
+      {
+        "claim": "R8 duplicate branch must reject before original valid-context counterexample/count judgement; setting inventory=0 alone does not ensure exit2",
+        "status": "passed",
+        "basis": "Original audit verified the unique-ID count model and counterexample priority; no new proof claimed."
+      },
+      {
+        "claim": "Four disclosed findings are preserved coverage/presentation limitations, not declared repaired formal gaps",
+        "status": "passed"
+      },
+      {
+        "claim": "Historical verify PASS and SAT/witness evidence do not become a fresh full Gate PASS or source proof",
+        "status": "passed"
+      },
+      {
+        "claim": "Own reviewer identity and stated actual evidence checks match original record; service model remains unknown",
+        "status": "passed"
+      },
+      {
+        "claim": "This report makes no claim of cryptographic or filesystem-security separation between agents",
+        "status": "passed",
+        "basis": "Input isolation is a bounded review workflow; original verdict explicitly retains this limit."
+      },
+      {
+        "claim": "Final combined reviewer records and archive may be assembled after this final review",
+        "status": "not_a_missing_evidence_finding",
+        "basis": "Parent explicitly schedules composition from immutable original/final records; current review accepts document content, not a pre-existing final bundle."
+      }
+    ],
+    "provenance_limits": [
+      "Actual serving model ID and capability tier were not exposed and remain unknown.",
+      "Native spawn arguments and the other reviewer's detailed work are root-channel provenance; this bounded reread verifies this reviewer's own checks against the original verdict, not an independent audit of native collaboration telemetry or the other reviewer.",
+      "All original verdict limits remain in force, including no implementation/test source reading, no independent recomputation of source-byte hashes and no new solver/test execution."
+    ],
+    "final_conclusion": "The frozen reports accurately present the claims supported by this evidence audit and retain its material limits. No new overstatement or blocking inconsistency found.",
+    "commands_run": [
+      {
+        "command": "python3 bounded final report hash/read checks and JSON recording",
+        "exit_code": 0
+      }
+    ],
+    "repository_edits": [],
+    "new_model_proofs_or_test_runs": false,
+    "next_action": "Root may assemble immutable original and final reviewer records and the review archive, then verify final delivery links/hashes."
+  }
+}

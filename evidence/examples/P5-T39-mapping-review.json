@@ -1,0 +1,297 @@
+{
+  "task_id": "T39",
+  "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+  "assembly": "Original and final non-author records copied without content changes; their exact original bytes are preserved in the review archive.",
+  "original_review_sha256": "04d0c793feb6fb8d8777f55ea57ac7b8b3611b5c22089b53345ee2c2e7666653",
+  "original_review": {
+    "task_id": "T39",
+    "status": "done",
+    "review_role": "independent non-author semantic mapping review",
+    "reviewer": {
+      "agent_path": "/root/t39_semantic_mapping",
+      "kind": "native Codex agent",
+      "author_of_reviewed_changes": false,
+      "context": "Dedicated bounded review task; implementation and test source not supplied/read; no participation in T35–T38 authoring",
+      "model_service_id": "unknown",
+      "model_service_id_reason": "Native controls do not expose a separately attested serving model identifier; no model version or strength guessed"
+    },
+    "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+    "verdict": "accept_with_explicit_boundaries",
+    "material_open_correctness_findings": [],
+    "reviewed_requirement_sets": [
+      "INT-003 I-01…I-08",
+      "INT-003 S-01…S-05",
+      "INT-003 Q-01…Q-07",
+      "SPEC-003 G-A…G-J",
+      "SPEC-003 §5/§6 B-01…B-18/§6.3/§8.2/§10"
+    ],
+    "findings": [
+      {
+        "id": "T39-SEM-01",
+        "priority": "P2",
+        "kind": "formal_mapping_boundary",
+        "status": "accepted_scope_must_disclose",
+        "sources": [
+          "models/gate/m0.eventb:required_count/inventory_complete",
+          "models/gate/m1.eventb:glue_required/fail_sufficient",
+          "docs/SPEC-003.md:§5/§8.1"
+        ],
+        "finding": "Unique PO identity/cardinality bridge and R8 duplicate refusal precede formal count decision; existing PO evidence does not prove ID-conflict diagnostic delivery.",
+        "recommendation": "State unique-identity input assumption and R8 model exclusion explicitly; no new Intent decision or protected model edit required."
+      },
+      {
+        "id": "T39-SEM-02",
+        "priority": "P2",
+        "kind": "formal_mapping_boundary",
+        "status": "accepted_scope_must_disclose",
+        "sources": [
+          "models/gate/m0.eventb:invalidate",
+          "models/gate/m1.eventb:invalidate",
+          "evidence/examples/P5-T37-evidence.json:limits",
+          "evidence/examples/P5-T38-R1-stale-duplicate-diagnostic.json"
+        ],
+        "finding": "Invalidate keeps raw counts and only changes freshness/verdict; published all-STALE normalization is outside old model refinement.",
+        "recommendation": "Separate raw observation counts from delivered current statuses and cite T38 tests/reviews for normalization."
+      },
+      {
+        "id": "T39-SEM-03",
+        "priority": "P3",
+        "kind": "historical_snapshot",
+        "status": "pending_final_report_disclosure",
+        "sources": [
+          "docs/INT-003.md:Q-01/Q-02/Q-05",
+          "docs/SPEC-003.md:§6/§8/§10",
+          "evidence/examples/P5-T38-R1-runtime-review.json:remaining_limits"
+        ],
+        "finding": "Protected documents and prior reviews preserve outdated implementation/pinning progress snapshots.",
+        "recommendation": "Explain chronology in final review using latest T36–T38 evidence; preserve original bytes."
+      },
+      {
+        "id": "T39-SEM-04",
+        "priority": "P3",
+        "kind": "test_evidence_limit",
+        "status": "pending_final_report_disclosure",
+        "sources": [
+          "docs/SPEC-003.md:§8.2",
+          "tasks/T38-coverage.md",
+          "evidence/examples/P5-T38-R1-source-tests.json"
+        ],
+        "finding": "202 Rust/88 Python/3 mutant checks cover recorded scenarios, not every possible source input or wrong implementation; this review does not inspect test assertions or revalidate raw typed BPO fidelity.",
+        "recommendation": "Use bounded coverage language and attribute prior typed/source technical reviews accurately."
+      }
+    ],
+    "acceptance": [
+      {
+        "check": "29 frozen content/control inputs equal subject bytes and parent manifest SHA256",
+        "status": "passed"
+      },
+      {
+        "check": "all positive/negative PO totals,unique IDs,status/kind and helper ID coverage",
+        "status": "passed"
+      },
+      {
+        "check": "model invariants and three-way priority mathematically reviewed",
+        "status": "passed",
+        "scope": "Manual semantic review, no new machine proof"
+      },
+      {
+        "check": "all I/S/Q requirements mapped or explicitly outside model scope",
+        "status": "passed",
+        "record": "semantic-mapping.md"
+      },
+      {
+        "check": "source/PO/test evidence categories remain distinct",
+        "status": "passed"
+      },
+      {
+        "check": "R8 occurrence diagnostics/raw/current status samples checked",
+        "status": "passed",
+        "scope": "Exit2 and prior-report preservation supported by recorded CLI tests/reviews, not JSON alone"
+      },
+      {
+        "check": "final frozen gate-review report presents requested limitations",
+        "status": "not_run",
+        "reason": "Awaiting final report from main task"
+      }
+    ],
+    "commands_run": [
+      {
+        "command": "pwd",
+        "exit_code": 0,
+        "result": "/home/mye/src/llm/intentower"
+      },
+      {
+        "command": "git status --short",
+        "exit_code": 0,
+        "result": "At review start only tasks/TASK-T39.md untracked; no tracked changes"
+      },
+      {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "result": "81cd6fd09e8af982575c10955e95cd097a956f17"
+      },
+      {
+        "command": "cat approvals/baseline.json project.json models/models.json",
+        "exit_code": 1,
+        "result": "Baseline and project read; models/models.json does not exist; corrected to explicitly allowed models/gate/models.json with exit0"
+      },
+      {
+        "command": "cat models/gate/models.json",
+        "exit_code": 0,
+        "result": "MODEL-007 and MODEL-008 mappings read"
+      },
+      {
+        "command": "python3 /tmp/intentower-t39-semantic-review/check_evidence.py",
+        "exit_code": 0,
+        "result": "all_assertions_passed;29 frozen inputs;96/96 M0,270/270 final M1 project;premises96/270,witnesses12/27;202 actual-root Rust passes from stored summaries",
+        "script_sha256": "2a74bd4da015477f0006ba17b370c769f85414afbd02ece84b7c77912c0db0e4"
+      },
+      {
+        "command": "git show 81cd6fd09e8af982575c10955e95cd097a956f17:<each of 29 allowlisted paths>",
+        "exit_code": 0,
+        "execution": "Executed by check_evidence.py;exact paths stored in CONTENT and checked-inputs.json"
+      },
+      {
+        "command": "cat/sed/rg allowed AGENTS/task/plan/INT/SPEC/models/evidence and inline Python JSON field summaries",
+        "exit_code": 0,
+        "execution": "Read-only inspection in native tool transcript;no implementation/test source opened;actual substantive assertions reproducible by stored check_evidence.py"
+      }
+    ],
+    "proof_obligations": {
+      "status": "historical_evidence_reviewed_not_regenerated",
+      "total": 270,
+      "discharged": 270,
+      "not_discharged": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "m0_subset": 96,
+      "do_not_add_m0_and_m1": true,
+      "new_PO_runs": 0
+    },
+    "new_source_test_runs": 0,
+    "repository_modified": false,
+    "changed_files": [],
+    "remaining_risks": [
+      "Unique-identity/cardinality/status classification and actual flag checks remain unproved model-to-runtime interfaces",
+      "R8 diagnostic delivery and all-STALE serialization are tested/reviewed but not covered by old model PO results",
+      "Trusted Rossi/typed SMT translation/cvc5;no kernel certificate or arbitrary-source correctness proof",
+      "Finite tests and basic premise SAT evidence do not establish all inputs or global reachability",
+      "Filesystem/hash/path guards do not eliminate concurrent malicious races;platform support remains bounded"
+    ],
+    "artifacts_sha256": {
+      "check_evidence.py": "2a74bd4da015477f0006ba17b370c769f85414afbd02ece84b7c77912c0db0e4",
+      "checked-inputs.json": "8b8fb3d5909804ea42e8842026f1f1dbaa03c4a6fa44a32d11eab21dfcd2907d",
+      "evidence-checks.json": "2314bfad897c0b300bcbf34d2bb886d83ad3c7b1f027bd8f06949664b22bba51",
+      "semantic-mapping.md": "e8521506a83e57143e04ee205f8015b40b82bb939a674692de3bec7a44b499be"
+    },
+    "intent_or_spec_changed": false,
+    "next_task_suggestion": null
+  },
+  "final_review_sha256": "cec71177b9867894f397817cb49e41a6854273f922a72c698340ab7c72022b9a",
+  "final_review": {
+    "task_id": "T39",
+    "phase": "bounded_final_frozen_report_review",
+    "status": "done",
+    "reviewer": "/root/t39_semantic_mapping",
+    "reviewer_kind": "native Codex agent; independent non-author",
+    "model_service_id": "unknown",
+    "model_service_id_reason": "Native agent controls do not expose an independently attested serving model ID.",
+    "subject_commit": "81cd6fd09e8af982575c10955e95cd097a956f17",
+    "review_scope": "Only final frozen report/entry, four original findings, new conclusion/identity/scope wording. No repeated model/source/evidence checks.",
+    "final_documents_sha256": {
+      "evidence/examples/P5-T39-gate-review.md": "b8f69b774944949e375b634235a3292bab7c9cc9016f10b9f2628a13a63aba0a",
+      "evidence/examples/gate-review.md": "3d82d79e4349099ad2007f0f21dd285e000a83faae82546aa15b0ab821140a9d"
+    },
+    "freeze_manifest_path": "/tmp/intentower-t39-final-freeze.json",
+    "freeze_manifest_sha256": "7819b0f9c118a75e045c274bf2c7bd12cedf4681845d66f61d1538ce22aea714",
+    "original_review_path": "/tmp/intentower-t39-semantic-review/semantic-review.json",
+    "original_review_sha256": "04d0c793feb6fb8d8777f55ea57ac7b8b3611b5c22089b53345ee2c2e7666653",
+    "original_review_unchanged": true,
+    "findings_handling": [
+      {
+        "id": "T39-SEM-01",
+        "priority": "P2",
+        "status": "accurately_disclosed_formal_gap_retained",
+        "locations": [
+          "§2 S-01",
+          "§4",
+          "§5 finding table",
+          "§6 final scope",
+          "entry summary"
+        ],
+        "review": "Unique identity/cardinality and R8 delivery remain outside existing model PO evidence. New ND>0/inventory=0 explanation accurately states why R8 rejection precedes formal classification.",
+        "not_formally_closed": true
+      },
+      {
+        "id": "T39-SEM-02",
+        "priority": "P2",
+        "status": "accurately_disclosed_formal_gap_retained",
+        "locations": [
+          "§2 S-02",
+          "§4",
+          "§5 finding table",
+          "entry summary"
+        ],
+        "review": "Raw counts are separated from current all-STALE report statuses; runtime delivery evidence is attributed to T38 rather than old model proofs.",
+        "not_formally_closed": true
+      },
+      {
+        "id": "T39-SEM-03",
+        "priority": "P3",
+        "status": "presentation_requirement_satisfied",
+        "locations": [
+          "§5 historical snapshot paragraph"
+        ],
+        "review": "Outdated INT/SPEC progress and prior pin-pending claims are explicitly historical. Later T36–T38 evidence supports current behavior without rewriting protected history.",
+        "historical_inputs_preserved_by_review": true
+      },
+      {
+        "id": "T39-SEM-04",
+        "priority": "P3",
+        "status": "presentation_requirement_satisfied",
+        "locations": [
+          "§1 three evidence classes",
+          "§2 scope paragraph",
+          "§3",
+          "§5 finding table",
+          "§6 reviewer attribution"
+        ],
+        "review": "Finite tests, basic premise SAT checks, existing typed/tool reviews and this summary-only semantic review retain separate support boundaries. No source exhaustiveness or arbitrary-source proof claim added."
+      }
+    ],
+    "new_findings": [],
+    "open_blocking_findings": [],
+    "verdict": "accept_with_explicit_boundaries",
+    "conclusion": "Four original findings are accurately disclosed. Both P2 items remain explicit unproved interfaces rather than repaired proofs; P3 presentation requirements are satisfied. No new overclaim detected within this bounded review.",
+    "numbers_scope": "96/96 M0 and 270/270 final M1 project including M0; Rust202/202,Python88/88,3 compiled mutants remain historical evidence. No new verification performed.",
+    "unverified_aggregation": "The other reviewer raw-BPO/archive checks and future combined JSON/archive packaging are attributed to their channel/main task, not newly independently audited here. Archive need not exist at this review point.",
+    "commands_run": [
+      {
+        "command": "cat /tmp/intentower-t39-final-freeze.json",
+        "exit_code": 0,
+        "result": "Final freeze identity read"
+      },
+      {
+        "command": "cat evidence/examples/P5-T39-gate-review.md evidence/examples/gate-review.md",
+        "exit_code": 0,
+        "result": "Both final documents read in full"
+      },
+      {
+        "command": "cat /tmp/intentower-t39-semantic-review/semantic-review.json",
+        "exit_code": 0,
+        "result": "Original independent review and four findings read without mutation"
+      },
+      {
+        "command": "python3 /tmp/intentower-t39-semantic-review/final_check.py",
+        "exit_code": 0,
+        "result": "Final document hashes match exact frozen values; four finding IDs, unchanged recorded headline numbers, unknown model ID and explicit R8-domain text confirmed; final record written"
+      }
+    ],
+    "final_check_script_sha256": "6d1ab015c98db9161b8833a0d34506d314d3915a9b35a46aa653bb8d193aa009",
+    "repository_modified": false,
+    "old_records_modified": false,
+    "new_model_proof_runs": 0,
+    "new_source_test_runs": 0,
+    "intent_or_spec_changed": false
+  }
+}
