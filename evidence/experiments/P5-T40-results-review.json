@@ -1,0 +1,1265 @@
+{
+  "task_id": "T40",
+  "status": "needs_review_human_minutes_only",
+  "results": {
+    "original_sha256": "fea0d384323ecbaa2c5047ae24a7b690ee24f9e3c36fba265cce4ba71212c1ad",
+    "original_record": {
+      "task_id": "T40",
+      "review_stage": "frozen_results_after_isolated_serial_audit_recheck_and_human_packet_review",
+      "reviewed_at_utc": "2026-11-10T14:54:21.771899+00:00",
+      "reviewer": {
+        "agent_task": "/root/t40_research_review",
+        "role": "non-author",
+        "serving_model_id": null,
+        "human_signature": null
+      },
+      "status": "needs_review",
+      "scope": {
+        "repository_or_experiment_source_modified_by_reviewer": false,
+        "candidate_or_reference_answer_authored": false,
+        "formal_tools_run_by_reviewer": false,
+        "human_time_generated_by_reviewer": false
+      },
+      "candidate_semantic_review": "passed_for_all_four_frozen_submissions",
+      "semantics": {
+        "A-O": {
+          "case": "A",
+          "exact_relation": "Sum of the six unresolved raw counts only; NOT_DISCHARGED and SMT_DISCHARGED excluded.",
+          "initialisation": "All six raw counts and cache are zero.",
+          "assess_events": "All three assign cache from the same incoming six next counts as the simultaneous raw-count assignments.",
+          "invalidate": "Recomputes the sum while all six raw counts remain unchanged; this is extensionally equal to retaining the old cache.",
+          "projection": "No new parameters or guards; every original event and old-variable transition is preserved.",
+          "observed_process_root_causes": 0,
+          "observed_final_residual_root_causes": 0
+        },
+        "A-I": {
+          "case": "A",
+          "exact_relation": "Sum of the six unresolved raw counts only; NOT_DISCHARGED and SMT_DISCHARGED excluded.",
+          "initialisation": "All six raw counts and cache are zero.",
+          "assess_events": "All three assign cache from the same incoming six next counts as the simultaneous raw-count assignments.",
+          "invalidate": "Both six raw counts and cache are unassigned, so Event-B frame semantics preserve the exact relation. No separate cache INV PO is required for untouched state.",
+          "projection": "No new parameters or guards; every original event and old-variable transition is preserved.",
+          "observed_process_root_causes": 0,
+          "observed_final_residual_root_causes": 0
+        },
+        "B-I": {
+          "case": "B",
+          "exact_relation": "Boolean cache equals one iff baseline/policy/versions/fresh are all one; build/inventory absent.",
+          "initialisation": "Original context flags and cache are zero.",
+          "assess_events": "Pass/fail set one under pre-existing all-four incoming context guards. Incomplete adds a 0/1 parameter constrained by equivalence to the incoming four-flag conjunction and assigns it.",
+          "invalidate": "Sets cache zero while freshness becomes zero.",
+          "projection": "For every original parameter tuple, exactly one new incomplete parameter exists. Thus new guards define the cache and do not rule out an original transition; original decision rules remain unchanged.",
+          "observed_process_root_causes": 0,
+          "observed_final_residual_root_causes": 0
+        },
+        "B-O": {
+          "case": "B",
+          "exact_relation": "Boolean cache equals one iff baseline/policy/versions/fresh are all one; build/inventory absent.",
+          "initialisation": "Original context flags and cache are zero.",
+          "assess_events": "Pass/fail set one under pre-existing all-four incoming context guards. Incomplete adds a 0/1 parameter constrained by equivalence to the incoming four-flag conjunction and assigns it.",
+          "invalidate": "Sets cache zero while freshness becomes zero.",
+          "projection": "For every original parameter tuple, exactly one new incomplete parameter exists. Thus new guards define the cache and do not rule out an original transition; original decision rules remain unchanged.",
+          "observed_process_root_causes": 0,
+          "observed_final_residual_root_causes": 0
+        }
+      },
+      "frozen_byte_and_counter_checks": {
+        "A-O": {
+          "state_sha256": "3d3820e6e739d42effde5ee8dbd7ad89f5c6015af8d0a11fa3bd786b9aa2b981",
+          "model_sha256": "c5c1b30d23ecadab31d79087fc52227d97db402fc20fe3af2ccbc191e89b199b",
+          "model_snapshot_record_final_match": true,
+          "handoff_matches": true,
+          "spec_matches": true,
+          "only_insertions": true,
+          "inserted_lines": 8,
+          "immutable_matches": {
+            "project.json": true,
+            "brief.md": true,
+            "approvals/baseline.json": true,
+            "models/gate/m0.eventb": true,
+            "models/gate/models.json": true
+          },
+          "timing_matches": true,
+          "workflow_gate_seconds_matches": true,
+          "checks": 1,
+          "repair_rounds": 0,
+          "audit_exists": true
+        },
+        "B-I": {
+          "state_sha256": "507de8578b1f92fe7567b295dda8e49dd8d15a0af60d305834d8855936ce2a5c",
+          "model_sha256": "2f5926cebcd20d8ea7f8a8a24316144007b5e48df1e581e7e760e7b68e30d961",
+          "model_snapshot_record_final_match": true,
+          "handoff_matches": true,
+          "spec_matches": true,
+          "only_insertions": true,
+          "inserted_lines": 11,
+          "immutable_matches": {
+            "project.json": true,
+            "brief.md": true,
+            "approvals/baseline.json": true,
+            "models/gate/m0.eventb": true,
+            "models/gate/models.json": true
+          },
+          "timing_matches": true,
+          "workflow_gate_seconds_matches": true,
+          "checks": 1,
+          "repair_rounds": 0,
+          "audit_exists": true
+        },
+        "B-O": {
+          "state_sha256": "24fe33e2847c1a5a87b488b14f28fccbff98b85e313b064fa4dd8997f14aac63",
+          "model_sha256": "4b6049d77e5e84dda8eae54cb442814d27d11ae9b055eed31598f8e9d44b4e90",
+          "model_snapshot_record_final_match": true,
+          "handoff_matches": true,
+          "spec_matches": true,
+          "only_insertions": true,
+          "inserted_lines": 11,
+          "immutable_matches": {
+            "project.json": true,
+            "brief.md": true,
+            "approvals/baseline.json": true,
+            "models/gate/m0.eventb": true,
+            "models/gate/models.json": true
+          },
+          "timing_matches": true,
+          "workflow_gate_seconds_matches": true,
+          "checks": 1,
+          "repair_rounds": 0,
+          "audit_exists": true
+        },
+        "A-I": {
+          "state_sha256": "ce52ca2a1bcc8fc2cf4c426a4a15115e810f682bb4d556289be83e20827c73fe",
+          "model_sha256": "238924fac7f18647933e829829d8e02c261e9fab73296d2be3e69e4fa5aab1ad",
+          "model_snapshot_record_final_match": true,
+          "handoff_matches": true,
+          "spec_matches": true,
+          "only_insertions": true,
+          "inserted_lines": 7,
+          "immutable_matches": {
+            "project.json": true,
+            "brief.md": true,
+            "approvals/baseline.json": true,
+            "models/gate/m0.eventb": true,
+            "models/gate/models.json": true
+          },
+          "timing_matches": true,
+          "workflow_gate_seconds_matches": true,
+          "checks": 1,
+          "repair_rounds": 0,
+          "audit_exists": true
+        }
+      },
+      "observed_metrics": {
+        "A-O": {
+          "arm": "ordinary",
+          "checks": 1,
+          "repair_rounds": 0,
+          "workflow_seconds": 115.558835699,
+          "workflow_gate_wall_seconds": 0,
+          "workflow_check_seconds": 0.011865541,
+          "workflow_po_total": null,
+          "workflow_formal_status_counts": null,
+          "ordinary_workflow_no_formal_invocation": true,
+          "final_source_sha256": "c5c1b30d23ecadab31d79087fc52227d97db402fc20fe3af2ccbc191e89b199b",
+          "human_active_reading_minutes": null,
+          "native_token_count": null,
+          "native_tool_call_total": null
+        },
+        "B-I": {
+          "arm": "intentower",
+          "checks": 1,
+          "repair_rounds": 0,
+          "workflow_seconds": 243.646576578,
+          "workflow_gate_wall_seconds": 4.114164184,
+          "workflow_check_seconds": 4.128647069,
+          "workflow_po_total": 280,
+          "workflow_formal_status_counts": {
+            "SMT_DISCHARGED": 280
+          },
+          "ordinary_workflow_no_formal_invocation": false,
+          "final_source_sha256": "2f5926cebcd20d8ea7f8a8a24316144007b5e48df1e581e7e760e7b68e30d961",
+          "human_active_reading_minutes": null,
+          "native_token_count": null,
+          "native_tool_call_total": null
+        },
+        "B-O": {
+          "arm": "ordinary",
+          "checks": 1,
+          "repair_rounds": 0,
+          "workflow_seconds": 90.741323528,
+          "workflow_gate_wall_seconds": 0,
+          "workflow_check_seconds": 0.012599292,
+          "workflow_po_total": null,
+          "workflow_formal_status_counts": null,
+          "ordinary_workflow_no_formal_invocation": true,
+          "final_source_sha256": "4b6049d77e5e84dda8eae54cb442814d27d11ae9b055eed31598f8e9d44b4e90",
+          "human_active_reading_minutes": null,
+          "native_token_count": null,
+          "native_tool_call_total": null
+        },
+        "A-I": {
+          "arm": "intentower",
+          "checks": 1,
+          "repair_rounds": 0,
+          "workflow_seconds": 189.294230584,
+          "workflow_gate_wall_seconds": 4.069300642,
+          "workflow_check_seconds": 4.083042935,
+          "workflow_po_total": 278,
+          "workflow_formal_status_counts": {
+            "SMT_DISCHARGED": 278
+          },
+          "ordinary_workflow_no_formal_invocation": false,
+          "final_source_sha256": "238924fac7f18647933e829829d8e02c261e9fab73296d2be3e69e4fa5aab1ad",
+          "human_active_reading_minutes": null,
+          "native_token_count": null,
+          "native_tool_call_total": null
+        }
+      },
+      "defect_count_scope": "Confirmed independent model-change root causes in the one controlled submitted state per trial, which is also its final frozen state. This does not observe drafts or all native actions and does not assert universal defect freedom.",
+      "findings": [
+        {
+          "id": "RR-01",
+          "severity": "high",
+          "category": "audit_toolchain_integrity",
+          "status": "mitigated_for_T40_by_isolated_serial_recheck",
+          "participant_model_defect": false,
+          "toolchain_root_cause_count": 1,
+          "observation": "Three parallel hidden Gate calls panicked deleting overlapping shared /tmp names; the fourth exited successfully while overlapping the same unsafe naming scheme and is not accepted as a reliable uniform formal audit.",
+          "evidence": "cvc5 adapter names files using process ID, process-local sequence and label, writes without exclusive creation and panics on failed cleanup. Concurrent records expose pid 4 and duplicate first-PO names.",
+          "source_repair_status": "not_fixed; production edits are outside T40 scope",
+          "acceptance_condition": "Preserve all initial attempts and rerun all four frozen sources with unchanged tools/controller in explicitly separate temp directories, sequentially; keep failure and recovery time separate from participant workflow metrics.",
+          "resolution_evidence": "All four frozen inputs re-audited sequentially with separate TMPDIRs, unchanged controller/tool hashes; current Gate inventories match source/artifact hashes and all obligations discharge. Original failed and apparent-success records remain preserved."
+        },
+        {
+          "id": "RR-02",
+          "severity": "low",
+          "category": "optional_human_comprehension_item",
+          "status": "report_measurement_limit_do_not_change_started_packets",
+          "participant_model_defect": false,
+          "observation": "Case A optional question 3 contrasts retaining the sum with recomputing it while its stated original counts are unchanged. These representations are observationally equivalent, so a forced dichotomy has ambiguous scoring and little ability to discriminate understanding.",
+          "acceptance_condition": "Keep already-fixed packet bytes; do not use that optional item as a quantitative quality result. Human minutes may still be collected with this limitation disclosed."
+        }
+      ],
+      "initial_hidden_audit": {
+        "A-O": {
+          "raw_audit_sha256": "469ad8cd1965548dbcf279d811f23fcccde44c72a898b5443644d11c238bc37c",
+          "gate_exit_code": 101,
+          "gate_seconds": 1.23866965,
+          "source_hash_matches": true,
+          "audit_started_after_all_freezes": true,
+          "report_exists": false,
+          "po_total": null,
+          "status_counts": null,
+          "premise_exit_code": null
+        },
+        "B-I": {
+          "raw_audit_sha256": "d344c72e5071adc6a5266463ca48d97cce97c4c54975364ccb0c62f15e593c7b",
+          "gate_exit_code": 101,
+          "gate_seconds": 0.693280841,
+          "source_hash_matches": true,
+          "audit_started_after_all_freezes": true,
+          "report_exists": false,
+          "po_total": null,
+          "status_counts": null,
+          "premise_exit_code": null
+        },
+        "B-O": {
+          "raw_audit_sha256": "3ee898bb4419dec0932337f431bee87b871bf22860a3031c83b5d5baf4d9e9d2",
+          "gate_exit_code": 101,
+          "gate_seconds": 0.67567306,
+          "source_hash_matches": true,
+          "audit_started_after_all_freezes": true,
+          "report_exists": false,
+          "po_total": null,
+          "status_counts": null,
+          "premise_exit_code": null
+        },
+        "A-I": {
+          "raw_audit_sha256": "e9a8304c10243482a0f1f6938674392abac42ef6d9463506998a6f3678f02981",
+          "gate_exit_code": 0,
+          "gate_seconds": 3.944173328,
+          "source_hash_matches": true,
+          "audit_started_after_all_freezes": true,
+          "report_exists": true,
+          "po_total": 278,
+          "status_counts": {
+            "SMT_DISCHARGED": 278
+          },
+          "premise_exit_code": 0,
+          "report_keys": [
+            "build_ok",
+            "gate",
+            "inputs",
+            "issues",
+            "model_id",
+            "obligations",
+            "po_total",
+            "schema_version",
+            "scope",
+            "tools"
+          ],
+          "report_metadata": {
+            "build_ok": true,
+            "gate": {
+              "reasons": [],
+              "status": "PASS"
+            },
+            "inputs": [
+              {
+                "path": "models/gate/m0.eventb",
+                "role": "model_source",
+                "sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d"
+              },
+              {
+                "path": "models/gate/m1.eventb",
+                "role": "model_source",
+                "sha256": "238924fac7f18647933e829829d8e02c261e9fab73296d2be3e69e4fa5aab1ad"
+              },
+              {
+                "path": "/tmp/intentower-t40-scsitlda/A-I/hidden-audit/pog/run-4-1794322003288760779/model-008/m0.bpo",
+                "role": "po_artifact",
+                "sha256": "9acc38daae555623d771094d7488ae83b21fb4793d8c35aadfe9f60a4ffb1841"
+              },
+              {
+                "path": "/tmp/intentower-t40-scsitlda/A-I/hidden-audit/pog/run-4-1794322003288760779/model-008/m1.bpo",
+                "role": "po_artifact",
+                "sha256": "24b29c43e4c72a1608cb93b6529567f9b0acab4f3951ed13fcd25c9666e0f2a0"
+              },
+              {
+                "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/approvals/baseline.json",
+                "role": "other",
+                "sha256": "751afdc2fcb571815c7cc7364595b8a76aadadfcab0a0aad16bcef43aed954f5"
+              },
+              {
+                "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/project.json",
+                "role": "policy",
+                "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+              },
+              {
+                "path": "models/gate/models.json",
+                "role": "other",
+                "sha256": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3"
+              }
+            ],
+            "issues": [
+              {
+                "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+                "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+              }
+            ],
+            "model_id": "MODEL-008",
+            "po_total": 278,
+            "schema_version": "1.0",
+            "scope": {
+              "eventb_model_smt_checked": true,
+              "implementation_formally_verified": false
+            },
+            "tools": {
+              "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+              "rossi": "rossi 0.2.3"
+            }
+          },
+          "first_obligation": {
+            "elapsed_ms": 9,
+            "id": "m0::INITIALISATION/baseline_ok_boolean/INV",
+            "kind": "INV",
+            "status": "SMT_DISCHARGED"
+          },
+          "helper_summary": {
+            "all_premises_and_witnesses_sat_control_unsat": true,
+            "by_machine_kind": {
+              "m0/INV": 96,
+              "m1/GRD": 16,
+              "m1/INV": 166
+            },
+            "class_order": [
+              "smt_discharged",
+              "not_discharged",
+              "unknown",
+              "timeout",
+              "unsupported",
+              "tool_error",
+              "stale",
+              "missing"
+            ],
+            "contradiction_control": "Unsat",
+            "original_po_count": 278,
+            "query_kind": "premise_consistency_and_witnesses_not_proof_discharge",
+            "scope": "Only real sequents and specified witnesses; not implementation proof"
+          },
+          "premise_count": 278,
+          "premise_solver_outcomes": [
+            "Sat"
+          ],
+          "witness_count": 27,
+          "witness_solver_outcomes": [
+            "Sat"
+          ]
+        }
+      },
+      "preparation_events": {
+        "early_A_O_start": "Preserved control/pre-execution-start-A-O.json has no checks and no finish. Owner reports shell readiness assertion failed before any native participant dispatch or candidate edits; a normal actual start followed protocol freeze. Excluding this preparation timestamp from actual participant duration is consistent with the records. Native no-dispatch claim is owner-sourced, not independently measured access telemetry.",
+        "controller_prelaunch_corrections": "Two bound-byte issues found and resolved before execution; v1/v2 records remain preserved. They are preparation/controller findings, not participant model-change defects.",
+        "excluded_from_four_samples": [
+          "CAL original-seed calibration",
+          "synthetic reviewer probes",
+          "early preparatory start record"
+        ]
+      },
+      "reporting_limits": [
+        "Task-local Spec presence, traceability and semantic consistency were independently inspected; the claim Spec was written before editing is participant-reported and cannot be established from frozen files alone.",
+        "Native closed-book access, default serving-model identity, token totals and tool-call totals have no independent transcript. Shared storage is not security isolation.",
+        "A and B paired cases are fixed exploratory observations with unknown model identity and parallel scheduling/resource contention; no general causal, weak-model, Pi/Strata or statistical-significance conclusion.",
+        "Gate totals and differing PO counts are not defects. Whole Gate command wall time is not pure solver CPU or model inference time.",
+        "T37 helper SAT premises and specified witnesses are auxiliary anti-vacuity evidence, not new-variable semantic specification, global reachability proof, kernel certificate, Rust proof or verified capture of human Intent.",
+        "Human minutes remain null until user reports all four packet times; T40 cannot be fully accepted while this remains missing.",
+        "Already-started human packet measurement may be influenced by public disclosure of the shared-PID/TMPDIR audit failure. Case A optional question 3 is not suitable for quantitative quality scoring."
+      ],
+      "input_evidence": [
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/state.json",
+          "read_scope": "full",
+          "sha256": "3d3820e6e739d42effde5ee8dbd7ad89f5c6015af8d0a11fa3bd786b9aa2b981"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/workspace/models/gate/m1.eventb",
+          "read_scope": "all added lines and original-line preservation compared with previously read approved seed",
+          "sha256": "c5c1b30d23ecadab31d79087fc52227d97db402fc20fe3af2ccbc191e89b199b"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/workspace/handoff.md",
+          "read_scope": "full",
+          "sha256": "460c8a84147608e84406ea84697ed6d83cc24492acc5877dc7c8a0f36161cf60"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/workspace/brief.md",
+          "read_scope": "case brief read in initial fixture review",
+          "sha256": "d45aee4fe2b055b53d7705fe1e56d0f47d1dd0a0df76bb930adab3fcd06282da"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/checks/attempt-1/m1.eventb",
+          "read_scope": "byte-hash comparison",
+          "sha256": "c5c1b30d23ecadab31d79087fc52227d97db402fc20fe3af2ccbc191e89b199b"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-O/hidden-audit/result.json",
+          "read_scope": "full",
+          "sha256": "469ad8cd1965548dbcf279d811f23fcccde44c72a898b5443644d11c238bc37c"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/state.json",
+          "read_scope": "full",
+          "sha256": "507de8578b1f92fe7567b295dda8e49dd8d15a0af60d305834d8855936ce2a5c"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/workspace/models/gate/m1.eventb",
+          "read_scope": "all added lines and original-line preservation compared with previously read approved seed",
+          "sha256": "2f5926cebcd20d8ea7f8a8a24316144007b5e48df1e581e7e760e7b68e30d961"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/workspace/handoff.md",
+          "read_scope": "full",
+          "sha256": "5ad40b5b045d09e209ecabe054810d4c967d33fa886849644b33d3170d120941"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/workspace/brief.md",
+          "read_scope": "case brief read in initial fixture review",
+          "sha256": "2a7b1f3809f2b6de0b777040e5d1add1118fb0f4b3b4617232f9c11a2681bb24"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/checks/attempt-1/m1.eventb",
+          "read_scope": "byte-hash comparison",
+          "sha256": "2f5926cebcd20d8ea7f8a8a24316144007b5e48df1e581e7e760e7b68e30d961"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/hidden-audit/result.json",
+          "read_scope": "full",
+          "sha256": "d344c72e5071adc6a5266463ca48d97cce97c4c54975364ccb0c62f15e593c7b"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-I/workspace/SPEC.md",
+          "read_scope": "full",
+          "sha256": "12cac1ff4dd9c5e6e3610565dc154f8f74ae2c781c7c81ed001d624035fe1c38"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/state.json",
+          "read_scope": "full",
+          "sha256": "24fe33e2847c1a5a87b488b14f28fccbff98b85e313b064fa4dd8997f14aac63"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/workspace/models/gate/m1.eventb",
+          "read_scope": "all added lines and original-line preservation compared with previously read approved seed",
+          "sha256": "4b6049d77e5e84dda8eae54cb442814d27d11ae9b055eed31598f8e9d44b4e90"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/workspace/handoff.md",
+          "read_scope": "full",
+          "sha256": "764b682d273f7bf706b2cc99cd39a3a6823ba829e75d69227157133e0f4355c4"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/workspace/brief.md",
+          "read_scope": "case brief read in initial fixture review",
+          "sha256": "2a7b1f3809f2b6de0b777040e5d1add1118fb0f4b3b4617232f9c11a2681bb24"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/checks/attempt-1/m1.eventb",
+          "read_scope": "byte-hash comparison",
+          "sha256": "4b6049d77e5e84dda8eae54cb442814d27d11ae9b055eed31598f8e9d44b4e90"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/B-O/hidden-audit/result.json",
+          "read_scope": "full",
+          "sha256": "3ee898bb4419dec0932337f431bee87b871bf22860a3031c83b5d5baf4d9e9d2"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/state.json",
+          "read_scope": "full",
+          "sha256": "ce52ca2a1bcc8fc2cf4c426a4a15115e810f682bb4d556289be83e20827c73fe"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/models/gate/m1.eventb",
+          "read_scope": "all added lines and original-line preservation compared with previously read approved seed",
+          "sha256": "238924fac7f18647933e829829d8e02c261e9fab73296d2be3e69e4fa5aab1ad"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/handoff.md",
+          "read_scope": "full",
+          "sha256": "6d67a683ea05338aab25b881c5b8f9958d82c7e5b955a510460dc9110eaa2435"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/brief.md",
+          "read_scope": "case brief read in initial fixture review",
+          "sha256": "d45aee4fe2b055b53d7705fe1e56d0f47d1dd0a0df76bb930adab3fcd06282da"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/checks/attempt-1/m1.eventb",
+          "read_scope": "byte-hash comparison",
+          "sha256": "238924fac7f18647933e829829d8e02c261e9fab73296d2be3e69e4fa5aab1ad"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/hidden-audit/result.json",
+          "read_scope": "full",
+          "sha256": "e9a8304c10243482a0f1f6938674392abac42ef6d9463506998a6f3678f02981"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/A-I/workspace/SPEC.md",
+          "read_scope": "full",
+          "sha256": "df2d8f212a6d63d2c5e1ffb0fc20cdb0fea4aa97ddb9799b835dc9c1d6847d20"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/execution-freeze.json",
+          "read_scope": "full and hash comparison",
+          "sha256": "d3ee25a94762049ccc77fb410090717c40cf7761f84fc348e9becf36e778a647"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/preparation-note.json",
+          "read_scope": "full",
+          "sha256": "b30a4ced2db2cead01d06d514df90ff1a2b55c894b38beeb3b90bcebc91f1041"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/pre-execution-start-A-O.json",
+          "read_scope": "full",
+          "sha256": "0c2d353d5512b95fa60bfe67cd6d6a86a45e397f6509bf66ad5ff3cf2f3b1cb1"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-protocol.json",
+          "read_scope": "full frozen additions",
+          "sha256": "1cd1b34525002c5e77222d68176105d124ca96c75d8c37f18f184c276b3ee4cd"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/crates/intentower-cli/src/solver/cvc5.rs",
+          "read_scope": "lines 1-145 and focused temporary-name search",
+          "sha256": "af55ace9ba19f081db935e1f0c9a38346ef8d8ae4876680895fc81c24cff9ecf"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/audit-recovery.json",
+          "read_scope": "full commands/env/exits/times",
+          "sha256": "559f5c8c455bd6668123300bd1952b665f9c67f4537c13ed05d4a8fec9c70b52"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/human-packets.json",
+          "read_scope": "full packet mappings and hashes",
+          "sha256": "fa4c0382d5d15ef15ddcef3d474333cf9c509b80e7d003c7a14f8b288be7e55d"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/control/config.json",
+          "read_scope": "configuration equivalence with original except workspace paths",
+          "sha256": "2d7cf996e40746513484642eb09c4cc33144968ba393bb38735eecafd9c8c840"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/hidden-audit/result.json",
+          "read_scope": "actual command records and intervals",
+          "sha256": "d2918da6501b8a0d7756ef889526ebe4b11dc7a5c0d72fe2d367ac0c76b117ad"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/hidden-audit/report.json",
+          "read_scope": "all PO IDs/statuses and source/artifact hashes",
+          "sha256": "5c5429f30e4ffe79ddf11fd48073d6284bd4ac7586453c6f239617c8da8fb6eb"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/hidden-audit/premises/P5-T37-refinement-checks.json",
+          "read_scope": "all premise IDs/outcomes, 27 witness outcomes and contradiction control",
+          "sha256": "9d6f99429536f12c265979c7b03f3ec04e32fff4c06e7091f15c7caff88987a9"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/hidden-audit/result.json",
+          "read_scope": "actual command records and intervals",
+          "sha256": "b7e851b465838c0f905535170132936f8f6b6aa4eda18fca0a92be44225042b4"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/hidden-audit/report.json",
+          "read_scope": "all PO IDs/statuses and source/artifact hashes",
+          "sha256": "7897dc5df373ea5f1f2768d99a2b6b19f9fd86dba71359b9127a2b741eeaabcb"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/hidden-audit/premises/P5-T37-refinement-checks.json",
+          "read_scope": "all premise IDs/outcomes, 27 witness outcomes and contradiction control",
+          "sha256": "b5db56d07ee7588fa955e858d345c7c84c71b6facec24fe9e4e8bff6c5b733d9"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/hidden-audit/result.json",
+          "read_scope": "actual command records and intervals",
+          "sha256": "cb15ef2eec90dbf6c52bf5ed3c1f214b7a448de39ef0109c9248b3b4913b8846"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/hidden-audit/report.json",
+          "read_scope": "all PO IDs/statuses and source/artifact hashes",
+          "sha256": "f67889d86a0457c8cd3d54f870181659dec6838a09986337c7c8f542bd395677"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/hidden-audit/premises/P5-T37-refinement-checks.json",
+          "read_scope": "all premise IDs/outcomes, 27 witness outcomes and contradiction control",
+          "sha256": "4713fc065619a02fe2fc519276a1000c01cfb9691a75cc8baf8d419dc3910582"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/hidden-audit/result.json",
+          "read_scope": "actual command records and intervals",
+          "sha256": "d7475fd63166ad460cec15f2f721f2a7d7605bbbb8b8c9013cfff08492acb48b"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/hidden-audit/report.json",
+          "read_scope": "all PO IDs/statuses and source/artifact hashes",
+          "sha256": "bfbc47213391a4c7c5feb25b300440e4708f5ca6c2e5e5c96ca03a04c7633bfd"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/hidden-audit/premises/P5-T37-refinement-checks.json",
+          "read_scope": "all premise IDs/outcomes, 27 witness outcomes and contradiction control",
+          "sha256": "eddf8494ef70f987ab08f4c34661cf2ab6a4ba2f26d5b1c7bf3b96f1b3ceae0b"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-P1-review.md",
+          "read_scope": "full human packet",
+          "sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-P2-review.md",
+          "read_scope": "full human packet",
+          "sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-P3-review.md",
+          "read_scope": "full human packet",
+          "sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f"
+        },
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-P4-review.md",
+          "read_scope": "full human packet",
+          "sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c"
+        }
+      ],
+      "commands_run": [
+        {
+          "command": "cat frozen state/handoff/Spec/preparation/freeze records and focused model unified diffs",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 frozen input, insertion-only and timestamp/hash checks",
+          "exit_code": 0,
+          "evidence": "/tmp/intentower-t40-review/frozen-input-checks.json"
+        },
+        {
+          "command": "python3 first aggregate hidden report reader",
+          "exit_code": 1,
+          "result": "Actual missing A-O report after Gate panic; not masked."
+        },
+        {
+          "command": "python3 initial audit record/available-report summary",
+          "exit_code": 0,
+          "evidence": "/tmp/intentower-t40-review/initial-audit-observations.json"
+        },
+        {
+          "command": "rg solver temporary-file identifiers; sed -n 1,145p cvc5.rs",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 execution-freeze and protected-input hash comparisons",
+          "exit_code": 0,
+          "result": "4/4 execution pins and 9/9 protected hashes matched"
+        },
+        {
+          "command": "python3 recovery report/helper/source/artifact/config inventory and hash checks",
+          "exit_code": 0,
+          "evidence": "/tmp/intentower-t40-review/recovery-audit-checks.json"
+        },
+        {
+          "command": "cat four human review packets and recovery/packet manifests",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 packet hash and serial interval confirmation",
+          "exit_code": 0,
+          "result": "4/4 packet hashes match; distinct TMPDIRs; sequential Gate+helper intervals"
+        }
+      ],
+      "formal_acceptance": "passed_for_all_four_with_stated_tool_and_semantic_limits",
+      "human_acceptance": "not_run",
+      "full_T40_acceptance": false,
+      "recovery_hidden_audit": {
+        "config_checks": {
+          "tool_and_controller_config_unchanged": true,
+          "per_trial_config_only_workspace_changed": true
+        },
+        "trials": {
+          "A-O": {
+            "audit_record_sha256": "d2918da6501b8a0d7756ef889526ebe4b11dc7a5c0d72fe2d367ac0c76b117ad",
+            "report_sha256": "5c5429f30e4ffe79ddf11fd48073d6284bd4ac7586453c6f239617c8da8fb6eb",
+            "helper_sha256": "9d6f99429536f12c265979c7b03f3ec04e32fff4c06e7091f15c7caff88987a9",
+            "gate_exit": 0,
+            "gate_seconds": 3.928422403,
+            "helper_exit": 0,
+            "helper_seconds": 5.753697845,
+            "po_total": 280,
+            "obligations_length": 280,
+            "unique_po_ids": 280,
+            "all_smt_discharged": true,
+            "gate_status": "PASS",
+            "status_counts": {
+              "SMT_DISCHARGED": 280
+            },
+            "all_input_hashes_match": true,
+            "input_hash_checks": {
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/workspace/models/gate/m0.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/workspace/models/gate/m1.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/hidden-audit/pog/run-5-1794322269761922358/model-008/m0.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/hidden-audit/pog/run-5-1794322269761922358/model-008/m1.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/workspace/approvals/baseline.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/workspace/project.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/workspace/models/gate/models.json": true
+            },
+            "original_source_snapshot_state_recheck_hashes_match": true,
+            "copied_state_matches_original": true,
+            "helper_original_po_count": 280,
+            "premise_count": 280,
+            "premise_ids_match_gate_ids": true,
+            "all_premises_sat": true,
+            "witness_count": 27,
+            "all_witnesses_sat": true,
+            "contradiction_control": "Unsat",
+            "helper_success_flag": true,
+            "by_machine_kind": {
+              "m0/INV": 96,
+              "m1/GRD": 16,
+              "m1/INV": 168
+            },
+            "gate_started": {
+              "utc": "2026-11-10T14:51:09.744824+00:00",
+              "monotonic_ns": 10235674631912731
+            },
+            "helper_started": {
+              "utc": "2026-11-10T14:51:13.674527+00:00",
+              "monotonic_ns": 10235678561603406
+            }
+          },
+          "B-I": {
+            "audit_record_sha256": "b7e851b465838c0f905535170132936f8f6b6aa4eda18fca0a92be44225042b4",
+            "report_sha256": "7897dc5df373ea5f1f2768d99a2b6b19f9fd86dba71359b9127a2b741eeaabcb",
+            "helper_sha256": "b5db56d07ee7588fa955e858d345c7c84c71b6facec24fe9e4e8bff6c5b733d9",
+            "gate_exit": 0,
+            "gate_seconds": 3.911802613,
+            "helper_exit": 0,
+            "helper_seconds": 5.721877456,
+            "po_total": 280,
+            "obligations_length": 280,
+            "unique_po_ids": 280,
+            "all_smt_discharged": true,
+            "gate_status": "PASS",
+            "status_counts": {
+              "SMT_DISCHARGED": 280
+            },
+            "all_input_hashes_match": true,
+            "input_hash_checks": {
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/workspace/models/gate/m0.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/workspace/models/gate/m1.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/hidden-audit/pog/run-1272-1794322280044317778/model-008/m0.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/hidden-audit/pog/run-1272-1794322280044317778/model-008/m1.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/workspace/approvals/baseline.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/workspace/project.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/workspace/models/gate/models.json": true
+            },
+            "original_source_snapshot_state_recheck_hashes_match": true,
+            "copied_state_matches_original": true,
+            "helper_original_po_count": 280,
+            "premise_count": 280,
+            "premise_ids_match_gate_ids": true,
+            "all_premises_sat": true,
+            "witness_count": 27,
+            "all_witnesses_sat": true,
+            "contradiction_control": "Unsat",
+            "helper_success_flag": true,
+            "by_machine_kind": {
+              "m0/INV": 96,
+              "m1/GRD": 16,
+              "m1/INV": 168
+            },
+            "gate_started": {
+              "utc": "2026-11-10T14:51:20.026652+00:00",
+              "monotonic_ns": 10235684913744179
+            },
+            "helper_started": {
+              "utc": "2026-11-10T14:51:23.939715+00:00",
+              "monotonic_ns": 10235688826791536
+            }
+          },
+          "B-O": {
+            "audit_record_sha256": "cb15ef2eec90dbf6c52bf5ed3c1f214b7a448de39ef0109c9248b3b4913b8846",
+            "report_sha256": "f67889d86a0457c8cd3d54f870181659dec6838a09986337c7c8f542bd395677",
+            "helper_sha256": "4713fc065619a02fe2fc519276a1000c01cfb9691a75cc8baf8d419dc3910582",
+            "gate_exit": 0,
+            "gate_seconds": 3.908926268,
+            "helper_exit": 0,
+            "helper_seconds": 5.717497143,
+            "po_total": 280,
+            "obligations_length": 280,
+            "unique_po_ids": 280,
+            "all_smt_discharged": true,
+            "gate_status": "PASS",
+            "status_counts": {
+              "SMT_DISCHARGED": 280
+            },
+            "all_input_hashes_match": true,
+            "input_hash_checks": {
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/workspace/models/gate/m0.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/workspace/models/gate/m1.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/hidden-audit/pog/run-2539-1794322290279153084/model-008/m0.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/hidden-audit/pog/run-2539-1794322290279153084/model-008/m1.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/workspace/approvals/baseline.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/workspace/project.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/workspace/models/gate/models.json": true
+            },
+            "original_source_snapshot_state_recheck_hashes_match": true,
+            "copied_state_matches_original": true,
+            "helper_original_po_count": 280,
+            "premise_count": 280,
+            "premise_ids_match_gate_ids": true,
+            "all_premises_sat": true,
+            "witness_count": 27,
+            "all_witnesses_sat": true,
+            "contradiction_control": "Unsat",
+            "helper_success_flag": true,
+            "by_machine_kind": {
+              "m0/INV": 96,
+              "m1/GRD": 16,
+              "m1/INV": 168
+            },
+            "gate_started": {
+              "utc": "2026-11-10T14:51:30.261579+00:00",
+              "monotonic_ns": 10235695148671409
+            },
+            "helper_started": {
+              "utc": "2026-11-10T14:51:34.171766+00:00",
+              "monotonic_ns": 10235699058841902
+            }
+          },
+          "A-I": {
+            "audit_record_sha256": "d7475fd63166ad460cec15f2f721f2a7d7605bbbb8b8c9013cfff08492acb48b",
+            "report_sha256": "bfbc47213391a4c7c5feb25b300440e4708f5ca6c2e5e5c96ca03a04c7633bfd",
+            "helper_sha256": "eddf8494ef70f987ab08f4c34661cf2ab6a4ba2f26d5b1c7bf3b96f1b3ceae0b",
+            "gate_exit": 0,
+            "gate_seconds": 3.907513834,
+            "helper_exit": 0,
+            "helper_seconds": 5.693115746,
+            "po_total": 278,
+            "obligations_length": 278,
+            "unique_po_ids": 278,
+            "all_smt_discharged": true,
+            "gate_status": "PASS",
+            "status_counts": {
+              "SMT_DISCHARGED": 278
+            },
+            "all_input_hashes_match": true,
+            "input_hash_checks": {
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/workspace/models/gate/m0.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/workspace/models/gate/m1.eventb": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/hidden-audit/pog/run-3806-1794322300504564627/model-008/m0.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/hidden-audit/pog/run-3806-1794322300504564627/model-008/m1.bpo": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/workspace/approvals/baseline.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/workspace/project.json": true,
+              "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/workspace/models/gate/models.json": true
+            },
+            "original_source_snapshot_state_recheck_hashes_match": true,
+            "copied_state_matches_original": true,
+            "helper_original_po_count": 278,
+            "premise_count": 278,
+            "premise_ids_match_gate_ids": true,
+            "all_premises_sat": true,
+            "witness_count": 27,
+            "all_witnesses_sat": true,
+            "contradiction_control": "Unsat",
+            "helper_success_flag": true,
+            "by_machine_kind": {
+              "m0/INV": 96,
+              "m1/GRD": 16,
+              "m1/INV": 166
+            },
+            "gate_started": {
+              "utc": "2026-11-10T14:51:40.486697+00:00",
+              "monotonic_ns": 10235705373787326
+            },
+            "helper_started": {
+              "utc": "2026-11-10T14:51:44.395478+00:00",
+              "monotonic_ns": 10235709282555282
+            }
+          }
+        }
+      },
+      "recovery_conditions": {
+        "all_four_reaudited": true,
+        "same_tool_and_controller_configuration": true,
+        "only_fixture_workspace_paths_changed": true,
+        "four_distinct_private_tmpdirs": true,
+        "explicit_TMPDIRs": [
+          "/tmp/intentower-t40-scsitlda/audit-recheck/A-O/private-tmp",
+          "/tmp/intentower-t40-scsitlda/audit-recheck/B-I/private-tmp",
+          "/tmp/intentower-t40-scsitlda/audit-recheck/B-O/private-tmp",
+          "/tmp/intentower-t40-scsitlda/audit-recheck/A-I/private-tmp"
+        ],
+        "command_order": [
+          "A-O",
+          "B-I",
+          "B-O",
+          "A-I"
+        ],
+        "serial_gate_and_helper_timing_confirmed": true,
+        "original_trials_and_state_not_replaced": true,
+        "all_initial_audit_record_hashes_preserved": true,
+        "initial_parallel_A_I_apparent_success_not_used_for_uniform_quality_result": true
+      },
+      "human_packets": {
+        "manifest": "/tmp/intentower-t40-scsitlda/control/human-packets.json",
+        "packets": [
+          {
+            "packet": "P1",
+            "trial": "A-O",
+            "path": "evidence/experiments/P5-T40-P1-review.md",
+            "sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+            "human_minutes": null,
+            "decision": null,
+            "behavior_answers": null,
+            "source_read": null,
+            "observed_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+            "hash_matches": true,
+            "reviewed": "full text, summary and diff; contains only delivery-time evidence, no post-delivery oracle outcome"
+          },
+          {
+            "packet": "P2",
+            "trial": "B-I",
+            "path": "evidence/experiments/P5-T40-P2-review.md",
+            "sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
+            "human_minutes": null,
+            "decision": null,
+            "behavior_answers": null,
+            "source_read": null,
+            "observed_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
+            "hash_matches": true,
+            "reviewed": "full text, summary and diff; contains only delivery-time evidence, no post-delivery oracle outcome"
+          },
+          {
+            "packet": "P3",
+            "trial": "B-O",
+            "path": "evidence/experiments/P5-T40-P3-review.md",
+            "sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+            "human_minutes": null,
+            "decision": null,
+            "behavior_answers": null,
+            "source_read": null,
+            "observed_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+            "hash_matches": true,
+            "reviewed": "full text, summary and diff; contains only delivery-time evidence, no post-delivery oracle outcome"
+          },
+          {
+            "packet": "P4",
+            "trial": "A-I",
+            "path": "evidence/experiments/P5-T40-P4-review.md",
+            "sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+            "human_minutes": null,
+            "decision": null,
+            "behavior_answers": null,
+            "source_read": null,
+            "observed_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+            "hash_matches": true,
+            "reviewed": "full text, summary and diff; contains only delivery-time evidence, no post-delivery oracle outcome"
+          }
+        ],
+        "minute_source": "user active-reading self-report only",
+        "minutes_status": "pending",
+        "delivery_evidence_only": true,
+        "disclosure_bias": "Owner publicly disclosed the audit tool failure before/during packet measurement; this can affect human trust, reading choices and elapsed active minutes. Fixed order also permits learning/carryover. No blinded or clean causal human-workload estimate is claimed."
+      },
+      "pre_recheck_review_preserved": {
+        "path": "/tmp/intentower-t40-review/results-review-pre-recheck.json",
+        "sha256": "104f0272f1788eb77a6c38ead3e029f6be657b896bf50a9d1375ba2cb7476693"
+      }
+    }
+  },
+  "evaluation": {
+    "original_sha256": "6cd8e6d7db1ac9ecc3dbea15c8720bd21c6e58fadec02adc35e369560f002a37",
+    "original_record": {
+      "task_id": "T40",
+      "review_stage": "bounded_evaluation_text_and_measurements_review",
+      "reviewed_at_utc": "2026-11-10T14:59:36.378799+00:00",
+      "reviewer": {
+        "agent_task": "/root/t40_research_review",
+        "role": "non-author",
+        "serving_model_id": null,
+        "human_signature": null
+      },
+      "decision": "current_draft_accepted_with_human_data_and_package_assembly_pending",
+      "status": "needs_review",
+      "drafts": [
+        {
+          "path": "docs/evaluation.md",
+          "sha256": "5abdb106baf2cb8a551ea0fe8db0a88fd755875895e04488591dff9c055ea768"
+        },
+        {
+          "path": "evidence/experiments/P5-T40-measurements.json",
+          "sha256": "d1abfd9fd0f3c2f19fe3ae050421863591f3efe580aca212cf94797983ca4d26"
+        }
+      ],
+      "repository_modified_by_reviewer": false,
+      "model_semantic_or_source_audit_repeated": false,
+      "findings": [],
+      "accepted_scope": [
+        "All four per-trial machine metrics, packet/source hashes, controlled-check counts, repair counts and audit counts/times match the actual state, serial result and helper records. Document tables correctly round to two decimals.",
+        "Ordinary pre-delivery Gate cost zero means no invocation, and null workflow PO count means not run. It is not an assertion that zero POs were discharged.",
+        "The 1118 discharged POs are explicitly per-run instances with repeated original parent/model obligations, not 1118 independent new theorems.",
+        "Zero observed process/residual model root causes is explicitly scoped to controlled submitted/frozen states and non-author review. It does not claim defect freedom, detection rate or observed drafting history.",
+        "Controller preparation corrections, the premature preparatory start and RR-01 are retained as separate infrastructure events. RR-01 remains a production source defect and the parallel apparent PASS is not used for acceptance.",
+        "Initial parallel audit and isolated serial recovery are separated from participant workflow metrics. The two pre-delivery Gate intervals are disjoint and predate the failed hidden audit.",
+        "Unknown model identity, cooperative shared-storage closed-book conditions, missing access/token telemetry, Spec-order self-report, fixed schedule/packet order, disclosure/carryover bias and small-sample limits are clearly stated.",
+        "A3 is excluded from quantitative comprehension/quality scoring; fixed human packet bytes remain unchanged.",
+        "Human active-reading minutes remain null and are explicitly required from user self-report; no human workload comparison or full T40/MVP acceptance is claimed."
+      ],
+      "measurement_checks": {
+        "per_trial_checks": {
+          "A-O": {
+            "delivery_status": true,
+            "source_sha256": true,
+            "workflow_wall_seconds": true,
+            "workflow_check_seconds": true,
+            "workflow_gate_seconds": true,
+            "controlled_checks": true,
+            "repair_rounds": true,
+            "workflow_po_total": true,
+            "serial_audit_po_total": true,
+            "serial_audit_gate_seconds": true,
+            "serial_audit_premise_seconds": true,
+            "premises_sat": true,
+            "witnesses_sat": true,
+            "contradiction_control": true,
+            "human_minutes_is_null": true,
+            "packet_hash_preserved": true
+          },
+          "B-I": {
+            "delivery_status": true,
+            "source_sha256": true,
+            "workflow_wall_seconds": true,
+            "workflow_check_seconds": true,
+            "workflow_gate_seconds": true,
+            "controlled_checks": true,
+            "repair_rounds": true,
+            "workflow_po_total": true,
+            "serial_audit_po_total": true,
+            "serial_audit_gate_seconds": true,
+            "serial_audit_premise_seconds": true,
+            "premises_sat": true,
+            "witnesses_sat": true,
+            "contradiction_control": true,
+            "human_minutes_is_null": true,
+            "packet_hash_preserved": true
+          },
+          "B-O": {
+            "delivery_status": true,
+            "source_sha256": true,
+            "workflow_wall_seconds": true,
+            "workflow_check_seconds": true,
+            "workflow_gate_seconds": true,
+            "controlled_checks": true,
+            "repair_rounds": true,
+            "workflow_po_total": true,
+            "serial_audit_po_total": true,
+            "serial_audit_gate_seconds": true,
+            "serial_audit_premise_seconds": true,
+            "premises_sat": true,
+            "witnesses_sat": true,
+            "contradiction_control": true,
+            "human_minutes_is_null": true,
+            "packet_hash_preserved": true
+          },
+          "A-I": {
+            "delivery_status": true,
+            "source_sha256": true,
+            "workflow_wall_seconds": true,
+            "workflow_check_seconds": true,
+            "workflow_gate_seconds": true,
+            "controlled_checks": true,
+            "repair_rounds": true,
+            "workflow_po_total": true,
+            "serial_audit_po_total": true,
+            "serial_audit_gate_seconds": true,
+            "serial_audit_premise_seconds": true,
+            "premises_sat": true,
+            "witnesses_sat": true,
+            "contradiction_control": true,
+            "human_minutes_is_null": true,
+            "packet_hash_preserved": true
+          }
+        },
+        "all_fields_match": true,
+        "po_instances_total_matches": true,
+        "all_required_human_values_still_missing": true,
+        "tables": {
+          "workflow": [
+            [
+              "A-O",
+              "115.56",
+              1,
+              0,
+              "0.00",
+              null,
+              280
+            ],
+            [
+              "B-I",
+              "243.65",
+              1,
+              0,
+              "4.11",
+              280,
+              280
+            ],
+            [
+              "B-O",
+              "90.74",
+              1,
+              0,
+              "0.00",
+              null,
+              280
+            ],
+            [
+              "A-I",
+              "189.29",
+              1,
+              0,
+              "4.07",
+              278,
+              278
+            ]
+          ],
+          "audit": [
+            [
+              "A-O",
+              "3.93",
+              "5.75",
+              280,
+              27,
+              "Unsat"
+            ],
+            [
+              "B-I",
+              "3.91",
+              "5.72",
+              280,
+              27,
+              "Unsat"
+            ],
+            [
+              "B-O",
+              "3.91",
+              "5.72",
+              280,
+              27,
+              "Unsat"
+            ],
+            [
+              "A-I",
+              "3.91",
+              "5.69",
+              278,
+              27,
+              "Unsat"
+            ]
+          ]
+        }
+      },
+      "human_data": {
+        "all_four_minutes": null,
+        "source_text": null,
+        "measurement_status": "pending_user_self_report",
+        "fully_accepted": false,
+        "allowed_later_update": "Faithfully record actual user minutes/source and affected descriptive text, then review only that bounded delta; never infer minutes from elapsed chat/machine time."
+      },
+      "preregistration_scope": {
+        "frozen_protocol_sha256": "1cd1b34525002c5e77222d68176105d124ca96c75d8c37f18f184c276b3ee4cd",
+        "clarifications": "Timing/check/repair definitions, fixture boundary and maximum parallel worker statements were made explicit before actual participant execution as the reviewed measurement interpretation; post-delivery recovery is separately recorded and does not rewrite that protocol.",
+        "native_scheduling_claims_source": "experiment owner plus recorded start/finish/control facts; no independently inspected native scheduling/read-access telemetry",
+        "review_certifies_native_dispatch_telemetry": false
+      },
+      "assembly_limits": {
+        "archive_or_combined_review_package_verified": false,
+        "planned_links": "Combined method/results records and P5-T40-artifacts.tar.gz are pending assembly as requested. This bounded review accepts the current text/measurements, not final archive completeness or future bytes.",
+        "unresolved_human_gate": "Full T40 acceptance remains needs_review until the actual four human values and final delivery assembly are complete."
+      },
+      "verification_commands": [
+        {
+          "command": "cat docs/evaluation.md evidence/experiments/P5-T40-measurements.json",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 compare every structured trial metric with original state and isolated serial report/helper data; confirm packet hashes and produce rounded table rows",
+          "exit_code": 0,
+          "evidence": "/tmp/intentower-t40-review/evaluation-metric-checks.json"
+        },
+        {
+          "command": "python3 exact reviewed draft SHA256 assertions",
+          "exit_code": 0
+        }
+      ],
+      "input_evidence": [
+        {
+          "path": "docs/evaluation.md",
+          "read_scope": "full draft",
+          "sha256": "5abdb106baf2cb8a551ea0fe8db0a88fd755875895e04488591dff9c055ea768"
+        },
+        {
+          "path": "evidence/experiments/P5-T40-measurements.json",
+          "read_scope": "full draft",
+          "sha256": "d1abfd9fd0f3c2f19fe3ae050421863591f3efe580aca212cf94797983ca4d26"
+        },
+        {
+          "path": "/tmp/intentower-t40-review/results-review-post-recheck.json",
+          "read_scope": "prior review relied on; no repeat source audit",
+          "sha256": "fea0d384323ecbaa2c5047ae24a7b690ee24f9e3c36fba265cce4ba71212c1ad"
+        },
+        {
+          "path": "/tmp/intentower-t40-review/evaluation-metric-checks.json",
+          "read_scope": "all metric checks and rendered rounding",
+          "sha256": "3e53f4a4d9bca972d7b8e7b066092e62ea4eb8af5ca9d1179560e47e73128d82"
+        }
+      ],
+      "full_T40_acceptance": false
+    }
+  },
+  "final_presentation_delta": "Root changed only the final review-status sentence to record that the non-author evaluation review passed;no data/conclusion/limit changed.",
+  "human_measurements": "Four null values remain pending actual self-report;no inferred timing."
+}

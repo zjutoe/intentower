@@ -1,0 +1,358 @@
+{
+  "protocol": {
+    "original_sha256": "fb83aee59300b70780100c4be3d68acf6905bbd51d0bfe20ac4c218683388cb3",
+    "original_record": {
+      "task_id": "T40",
+      "review_stage": "preregistered_protocol_before_participant_execution",
+      "reviewed_at_utc": "2026-11-10 14:34:02 UTC",
+      "reviewer": {
+        "agent_task": "/root/t40_research_review",
+        "role": "non-author protocol and frozen-result reviewer",
+        "serving_model_id": null,
+        "human_signature": null
+      },
+      "subject_commit": "01753931292463bf9e5b4b7bc87162709d2fa937",
+      "decision": "protocol_design_acceptable_pending_controller_boundary_review",
+      "launch_approved_by_this_review": false,
+      "scope": {
+        "repository_modified": false,
+        "participant_candidates_read_or_authored": false,
+        "historical_completed_candidates_or_reference_answers_read": false,
+        "external_sources_read": false,
+        "formal_tools_run": false,
+        "reviewed_parent": "approved INT-003 I-02/I-03/I-04/I-07/I-08; SPEC-003 sections 5 and 8; Phase 1 P5/T40 and RQ-03/RQ-05"
+      },
+      "accepted_design_properties": [
+        "Two case-paired microchanges, each observed once per arm, satisfy the planned two changes per workflow if all four actually complete.",
+        "Ordinary baseline is explicitly Event-B editing plus mandatory static checking and self-review; treatment additionally derives task-local Spec/traceability and receives current Gate feedback. It is not an estimate for every ordinary agent workflow.",
+        "The prescribed new variables are derived representations of existing counts/context and need no new human Intent decision while existing verdicts, guards, events and raw state semantics remain unchanged.",
+        "The native Codex channel, fresh contexts and absent serving-model identity are disclosed. No Pi/Strata, weak-model, significance or general causal claims are authorized.",
+        "Common hidden audit occurs only after all four submissions freeze. It must not become ordinary-arm pre-delivery feedback.",
+        "Human active-reading minutes originate only from the user's explicit per-packet self-report; currently all four are null.",
+        "Closed-book is an instruction/read-allowlist condition on shared storage, not OS isolation or independently verified native tool-access telemetry."
+      ],
+      "findings": [
+        {
+          "id": "PR-01",
+          "severity": "medium",
+          "category": "measurement_boundary",
+          "status": "requires_controller_review_before_launch",
+          "observation": "The protocol declares maximum checks and repairs but the executable counting unit and final-byte binding have not yet been inspected.",
+          "acceptance_condition": "Before first dispatch, freeze and review the controller: one explicitly defined submitted check includes the prescribed arm-specific tool pipeline; failed static checks/tool errors are retained; at most three submitted checks and two post-failure repairs; final bytes bind to the last checked snapshot or are marked unverified. Record any deviation instead of silently replacing a sample."
+        },
+        {
+          "id": "PR-02",
+          "severity": "medium",
+          "category": "preregistration_and_attrition",
+          "status": "requires_controller_review_before_launch",
+          "observation": "The reviewed protocol is preregistered_pending_independent_protocol_review and names four fixed trials/order. Durable startup evidence and incomplete-trial handling remain execution details.",
+          "acceptance_condition": "Before first participant start record protocol/controller/brief hashes and fixed trial order. Preserve all four assigned trials, all submitted snapshots and raw outputs, including failures/timeouts/unfinished trials. Any amendment preserves its previous bytes and explanation; no successful replacement trial may erase an assigned sample."
+        },
+        {
+          "id": "PR-03",
+          "severity": "medium",
+          "category": "defect_metric",
+          "status": "requires_result_reporting_condition",
+          "observation": "Defect unit is correctly independent confirmed root cause, but checked-attempt defects and final residual defects must remain distinguishable to avoid counting an I-arm detected-and-repaired issue as a remaining defect.",
+          "acceptance_condition": "Record each confirmed root cause with trial, snapshot, discovery stage, evidence and repair status. Separate workflow-discovered defects from hidden-audit final residual defects, deduplicate repeated manifestations within the declared scope, and keep PO/check failure counts separate. Unreviewed or unresolved counts remain null/unconfirmed rather than zero."
+        },
+        {
+          "id": "PR-04",
+          "severity": "low",
+          "category": "oracle_scope",
+          "status": "requires_result_reporting_condition",
+          "observation": "The T37 helper checks each real typed sequent's premise satisfiability plus fixed old-state/class witnesses; it is applicable as an auxiliary anti-vacuity check. Its bindings do not independently specify either new variable, and its witnesses are not proof discharges.",
+          "acceptance_condition": "Use current Gate and the helper with their actual inventories/outcomes, then independently audit task semantics in the frozen diffs. Do not call a helper success a proof of the new-variable meaning, all reachable behavior, source correctness or captured human Intent."
+        },
+        {
+          "id": "PR-05",
+          "severity": "low",
+          "category": "timing_and_human_metric",
+          "status": "requires_result_reporting_condition",
+          "observation": "Dispatch-to-finish monotonic wall time is explicitly broader than inference time, and hidden formal audit is separate from workflow PO time. The human measure is authorized but not yet supplied.",
+          "acceptance_condition": "Controller records the actual monotonic start/end and each actual command duration; identify scheduling/queue/tool wait inclusion. Formal workflow time and hidden-audit time stay separate. Keep human P1-P4 minutes null/not_run until user reports each; overall acceptance remains needs_review if any required human value or trial is incomplete."
+        }
+      ],
+      "intent_preservation_review": {
+        "status": "task_design_consistent_with_approved_intent",
+        "case_A": "The six explicitly named unresolved classes exactly follow I-03; excluding NOT_DISCHARGED preserves I-04 priority. A cached sum must not rewrite the original eight class counts or alter decisions.",
+        "case_B": "The four context flags follow SPEC-003 section 5 context_valid. Excluding build/inventory preserves the distinction between valid context and PASS prerequisites. Invalidation makes freshness false and therefore context invalid.",
+        "protected_inputs": "All nine preregistered protected-input hashes matched at review."
+      },
+      "input_evidence": [
+        {
+          "path": "AGENTS.md",
+          "read_scope": "full",
+          "sha256": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9"
+        },
+        {
+          "path": "tasks/TASK-T40.md",
+          "read_scope": "full",
+          "sha256": "a5a92822a79c674f6b6747e21955a32990ad7c47b534c4952b90cdfb8be46b0e"
+        },
+        {
+          "path": "evidence/experiments/P5-T40-protocol.json",
+          "read_scope": "full",
+          "sha256": "8581c6b591d1c81be75ddf8822475bca0a7f13f32e85938e5038297c406e2e6c"
+        },
+        {
+          "path": "Intentower_Phase1_Research_Development_Plan.md",
+          "read_scope": "RQ-03/RQ-05 and P5/T40 lines, plus relevant heading search",
+          "sha256": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e"
+        },
+        {
+          "path": "docs/INT-003.md",
+          "read_scope": "full except irrelevant Q-06 detail; approval and I-02/I-03/I-04/I-07/I-08 inspected",
+          "sha256": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3"
+        },
+        {
+          "path": "docs/SPEC-003.md",
+          "read_scope": "sections 5 and 8 plus heading search",
+          "sha256": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999"
+        },
+        {
+          "path": "models/gate/m0.eventb",
+          "read_scope": "full",
+          "sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d"
+        },
+        {
+          "path": "models/gate/m1.eventb",
+          "read_scope": "full",
+          "sha256": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8"
+        },
+        {
+          "path": "crates/intentower-cli/examples/t37_refinement_checks.rs",
+          "read_scope": "full; applicability inspection only, not executed",
+          "sha256": "b73085fdf19c0ae94b249224c6898243e04143e1de3035bcd9e9d429b3ad073c"
+        }
+      ],
+      "hash_only_inputs": [
+        {
+          "path": "models/gate/models.json",
+          "sha256": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3",
+          "matches_preregistered": true
+        },
+        {
+          "path": "project.json",
+          "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+          "matches_preregistered": true
+        },
+        {
+          "path": "approvals/baseline.json",
+          "sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+          "matches_preregistered": true
+        }
+      ],
+      "commands_run": [
+        {
+          "command": "pwd",
+          "exit_code": 0
+        },
+        {
+          "command": "git status --short",
+          "exit_code": 0,
+          "result": "Only new TASK-T40 and P5-T40-protocol were untracked at initial inspection."
+        },
+        {
+          "command": "git rev-parse HEAD",
+          "exit_code": 0,
+          "result": "01753931292463bf9e5b4b7bc87162709d2fa937"
+        },
+        {
+          "command": "cat/rg/sed on explicitly listed input scopes",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 pathlib/hashlib hash comparison of protocol-listed protected inputs",
+          "exit_code": 0,
+          "result": "9 of 9 hashes matched"
+        }
+      ],
+      "not_run": [
+        "participant execution",
+        "Rossi/cvc5 or Gate",
+        "hidden audit",
+        "human packet review"
+      ],
+      "next_review": "Review frozen controller/brief boundary before participants start, then reuse this non-author to review all four frozen submissions and root-cause metrics."
+    }
+  },
+  "controller": {
+    "original_sha256": "662f15c389a9dbf1350a1f218e45f03804c15401812ea6055142ac532fc7c96c",
+    "original_record": {
+      "task_id": "T40",
+      "review_stage": "controller_and_initial_fixture_prelaunch_review_with_bounded_correction",
+      "reviewed_at_utc": "2026-11-10T14:39:45.697710+00:00",
+      "reviewer": {
+        "agent_task": "/root/t40_research_review",
+        "role": "non-author",
+        "serving_model_id": null,
+        "human_signature": null
+      },
+      "subject_commit": "01753931292463bf9e5b4b7bc87162709d2fa937",
+      "decision": "launch_gate_passed",
+      "accepted_controller_sha256": "55602f20448a5978d58055c499b8857e977d4c1fa592da167d1754bd2aa22028",
+      "previous_protocol_review": {
+        "path": "/tmp/intentower-t40-review/protocol-review.json",
+        "sha256": "fb83aee59300b70780100c4be3d68acf6905bbd51d0bfe20ac4c218683388cb3",
+        "preserved": true
+      },
+      "scope": {
+        "repository_modified_by_reviewer": false,
+        "participant_candidates_or_solutions_authored": false,
+        "historical_completed_candidates_read": false,
+        "actual_trial_controller_actions_run_by_reviewer": false,
+        "synthetic_probes_only": true,
+        "real_rossi_gate_or_solver_run_by_reviewer": false
+      },
+      "initial_fixture_observations": {
+        "observed_before_any_participant_state": true,
+        "all_four_state_files_absent_at_initial_inspection": true,
+        "all_four_m1_start_sha256": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+        "all_four_m0_sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+        "all_config_immutable_hashes_matched": true,
+        "all_config_tool_hashes_matched": true,
+        "case_A_briefs_identical_sha256": "d45aee4fe2b055b53d7705fe1e56d0f47d1dd0a0df76bb930adab3fcd06282da",
+        "case_B_briefs_identical_sha256": "2a7b1f3809f2b6de0b777040e5d1add1118fb0f4b3b4617232f9c11a2681bb24",
+        "fixture_baseline_sha256": "751afdc2fcb571815c7cc7364595b8a76aadadfcab0a0aad16bcef43aed954f5",
+        "fixture_baseline_content": "Only m0 and project.json hashes plus MODEL-007 mapping. No human identity/signature/status; isolated fixture is not a production approval record.",
+        "calibration": "CAL has the original seed and is explicitly outside the four samples. Its formal outcomes were not independently rerun in this review.",
+        "path_resolution": {
+          "rossi": "/home/mye/.local/bin/rossi",
+          "cvc5": "/home/mye/.local/bin/cvc5",
+          "timeout": "/usr/bin/timeout"
+        }
+      },
+      "findings": [
+        {
+          "id": "CR-01",
+          "severity": "medium",
+          "status": "resolved_in_correction_1",
+          "observation": "V1 hashed the live source only after static validation; a during-static change could be accepted while its precheck snapshot hash disagreed. Synthetic probe also allowed finish.",
+          "required_fix": "Read source once before tools, hash and snapshot exactly those bytes, compare source to that same hash after tools.",
+          "verification": "Bounded diff implements precisely this; V2 rejects the during-static change and preserves the initial snapshot/raw static record without accepting the check.",
+          "v1_evidence": "/tmp/intentower-t40-review/controller-probes-v1/summary.json",
+          "v2_evidence": "/tmp/intentower-t40-review/controller-probes-v2/summary.json"
+        },
+        {
+          "id": "CR-02",
+          "severity": "medium",
+          "status": "resolved_in_correction_1",
+          "observation": "V1 stored starting_m1_sha256 in config but did not enforce it at start. Changed seed was accepted in a synthetic probe.",
+          "required_fix": "Assert actual source equals registered seed before creating trial state.",
+          "verification": "Bounded diff adds the assertion; V2 rejects changed seed and leaves no state.",
+          "v1_evidence": "/tmp/intentower-t40-review/controller-probes-v1/summary.json",
+          "v2_evidence": "/tmp/intentower-t40-review/controller-probes-v2/summary.json"
+        }
+      ],
+      "verification": {
+        "v1_probe_summary": {
+          "source_controller_sha256": "194cd0c815cc73d70a07218ade1e6435444a5b9f88ee17bb0f37ff17838b6ed6",
+          "synthetic_probe_only": true,
+          "changed_before_start_accepted": true,
+          "candidate_mutated_during_static_check_accepted": true,
+          "precheck_snapshot_hash_disagrees_with_record_hash": true,
+          "finish_after_mutation_accepted": true,
+          "unchanged_repair_rejected": true,
+          "fourth_check_rejected": true,
+          "failed_finish_saved": true,
+          "failed_finish_status": "failed",
+          "failed_checks_retained": 3,
+          "failed_finish_repairs": 2,
+          "workflow_seconds": 0.445028404,
+          "audit_before_all_freeze_rejected": true
+        },
+        "v2_probe_summary": {
+          "source_controller_sha256": "55602f20448a5978d58055c499b8857e977d4c1fa592da167d1754bd2aa22028",
+          "synthetic_probe_only": true,
+          "changed_before_start_rejected_without_state_creation": true,
+          "candidate_mutated_during_static_rejected": true,
+          "rejected_check_not_accepted_as_verified": true,
+          "original_precheck_snapshot_preserved": true,
+          "raw_static_command_record_preserved_on_rejection": true,
+          "unchanged_start_check_finish_succeeded": true,
+          "unchanged_snapshot_record_and_final_hash_match": true
+        },
+        "check_unit": "One controller check invocation: static validation, then Gate only for intentower when static succeeds. Failed completed checks are retained and consume budget.",
+        "repair_unit": "A changed candidate submitted for another check after the previous check failed; len(checks)-1. This does not count unobserved editing operations.",
+        "maximum_check_and_repair_budget": "V1 probes reject unchanged resubmission and fourth check, preserve all three failed checks, and finish as failed with two repairs. Bounded V2 diff does not change this code.",
+        "time_unit": "Actual UTC plus monotonic_ns stamps. Workflow dispatch-to-finish wall duration includes scheduling/queue/tool waits, as declared. Command and check wall durations are separately recorded.",
+        "po_time_label": "workflow_po_seconds is sum of whole Gate command wall durations, including prechecks/build/solver/report overhead. It is a workflow formal-check cost proxy, not pure solver CPU/inference time.",
+        "freeze": "Normal V2 positive probe accepts start/check/finish with identical snapshot, check-record and final hashes. Finish records failed completed checks too; no post-check model edits can be accepted.",
+        "hidden_audit": "Code requires all four non-CAL states finished before any hidden audit; V1 negative probe confirms early audit rejected. Gate output appears in ordinary arm only in this later audit path.",
+        "ordinary_feedback": "Ordinary check path runs static validation only; no pre-delivery formal Gate feedback is issued by this controller."
+      },
+      "remaining_reporting_conditions": [
+        "Keep trial identities/order and all snapshots/raw logs, including unfinished or aborted trials; never replace a failed sample with a new successful trial.",
+        "A controller exception or protocol violation can leave an unfinished state and raw attempt directory. Report incomplete/needs_review and preserve it; do not treat it as a successful measured check.",
+        "Preserve original and corrected preregistration/controller/config bytes and actual dispatch records.",
+        "Closed-book and no peer/history access remain cooperative prompt constraints on shared storage; this review certifies no independent native access telemetry or security isolation.",
+        "All four frozen outputs still require unified Gate/audit plus this non-author semantic/root-cause review. Separate process-discovered from final residual defects; no inference from failed PO counts alone.",
+        "Human active-reading minutes remain null until per-packet user self-report. Missing values or incomplete required trials prevent full T40 acceptance.",
+        "Serving-model identity remains unknown; no Pi/Strata, weak-model ability, statistical significance or general causal claims."
+      ],
+      "input_evidence": [
+        {
+          "path": "/home/mye/src/llm/intentower/evidence/experiments/P5-T40-controller.py",
+          "read_scope": "V1 full plus V1-V2 bounded diff",
+          "sha256": "55602f20448a5978d58055c499b8857e977d4c1fa592da167d1754bd2aa22028"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/controller-v1.py",
+          "read_scope": "V1-V2 diff and byte-preserving probe copy",
+          "sha256": "194cd0c815cc73d70a07218ade1e6435444a5b9f88ee17bb0f37ff17838b6ed6"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/config.json",
+          "read_scope": "full configuration/immutable/tool hash validation; correction updates controller hash only",
+          "sha256": "5cdd1b48f5874441a4f82951f5488ae96a35a8cdd5551e9845e30ad268a12385"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/config-v1.json",
+          "read_scope": "V1 configuration preserved by author",
+          "sha256": "772e83577849f0da1935c9df43713eff7ef55d25d83f02f81555cd4cc2bb8003"
+        },
+        {
+          "path": "/tmp/intentower-t40-scsitlda/control/protocol.json",
+          "read_scope": "full, identical to earlier reviewed protocol",
+          "sha256": "8581c6b591d1c81be75ddf8822475bca0a7f13f32e85938e5038297c406e2e6c"
+        }
+      ],
+      "commands_run": [
+        {
+          "command": "cat controller/config/protocol, read case briefs and fixture baseline/manifest",
+          "result": "exit 0 except first mistaken root/protocol.json path: exit 1; resolved actual control/protocol.json, exit 0"
+        },
+        {
+          "command": "target/debug/intentower gate --help",
+          "exit_code": 0
+        },
+        {
+          "command": "python3 initial fixture/immutable/tool hash inspection",
+          "exit_code": 0,
+          "result": "all originals matched and all four states absent"
+        },
+        {
+          "command": "python3 /tmp/intentower-t40-review/controller-probes.py",
+          "exit_code": 0,
+          "raw_subcommands": "/tmp/intentower-t40-review/controller-probes-v1/commands.json"
+        },
+        {
+          "command": "diff -u control/controller-v1.py evidence/experiments/P5-T40-controller.py",
+          "exit_code": 1,
+          "result": "expected two bounded source-binding corrections only"
+        },
+        {
+          "command": "python3 /tmp/intentower-t40-review/controller-probes-v2.py",
+          "exit_code": 0,
+          "raw_subcommands": "/tmp/intentower-t40-review/controller-probes-v2/commands.json"
+        }
+      ],
+      "launch_gate_unresolved_substantive_findings": [],
+      "t40_completion_accepted": false,
+      "next_review": "Reuse this reviewer for frozen four-trial semantic/root-cause and provenance review; no new reviewer needed merely to record the verdict."
+    }
+  },
+  "task_id": "T40",
+  "assembly_scope": "Original non-author records combined;exact raw bytes preserved in artifact archive."
+}

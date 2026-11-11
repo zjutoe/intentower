@@ -1,0 +1,115 @@
+{
+  "task_id": "T40",
+  "status": "frozen_for_execution_after_independent_review",
+  "subject_commit": "01753931292463bf9e5b4b7bc87162709d2fa937",
+  "root": "/tmp/intentower-t40-scsitlda",
+  "cases": {
+    "A": {
+      "variable": "undecided_count",
+      "meaning": "sum of unknown/timeout/unsupported/tool_error/stale/missing raw counts;excludes NOT_DISCHARGED"
+    },
+    "B": {
+      "variable": "context_valid_bit",
+      "meaning": "0/1;1 iff baseline/policy/versions/fresh flags are all1;excludes build/inventory"
+    }
+  },
+  "trials": [
+    {
+      "id": "A-O",
+      "case": "A",
+      "arm": "ordinary"
+    },
+    {
+      "id": "B-I",
+      "case": "B",
+      "arm": "intentower"
+    },
+    {
+      "id": "B-O",
+      "case": "B",
+      "arm": "ordinary"
+    },
+    {
+      "id": "A-I",
+      "case": "A",
+      "arm": "intentower"
+    }
+  ],
+  "dispatch_order": [
+    "A-O",
+    "B-I",
+    "B-O",
+    "A-I"
+  ],
+  "human_review_order": [
+    {
+      "packet": "P1",
+      "trial": "A-O"
+    },
+    {
+      "packet": "P2",
+      "trial": "B-I"
+    },
+    {
+      "packet": "P3",
+      "trial": "B-O"
+    },
+    {
+      "packet": "P4",
+      "trial": "A-I"
+    }
+  ],
+  "maximum_checks_per_trial": 3,
+  "maximum_repairs_per_trial": 2,
+  "closed_book": "fresh context and explicit read allowlist;not OS/security isolation;no independent native tool-access transcript claimed",
+  "ordinary_baseline": "Event-B editing with mandatory static validation and self-review;no pre-delivery Gate feedback",
+  "intentower_treatment": "same start and intent plus task-local derived Spec/traceability and mandatory Gate",
+  "channel": {
+    "kind": "native Codex agents",
+    "fork_turns": "none",
+    "model_override": null,
+    "serving_model_id": null,
+    "no_claim": "Pi/Strata or weak-model performance"
+  },
+  "human_time": {
+    "source": "user self-report active reading minutes",
+    "authorization_text": "我逐份计时审阅，并回填分钟数",
+    "values": {
+      "P1": null,
+      "P2": null,
+      "P3": null,
+      "P4": null
+    }
+  },
+  "quality_oracle": "after all four frozen: current Gate,typed full-premise SAT helper,non-author requirements/root-cause audit;not fed back to ordinary participants",
+  "defect_unit": "independent observed root cause in frozen checked states;PO counts/check failures are separate",
+  "timing": "dispatch-to-finish monotonic wall duration includes scheduling;per-command tool time separate;hidden audit excluded from workflow PO cost",
+  "sample_size": {
+    "ordinary": 2,
+    "intentower": 2
+  },
+  "statistics": "descriptive exploratory case series;no significance or general causal/agent-ability claims",
+  "protected_hashes": {
+    "AGENTS.md": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9",
+    "Intentower_Phase1_Research_Development_Plan.md": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "docs/SPEC-003.md": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999",
+    "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+    "models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3",
+    "project.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+    "approvals/baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced"
+  },
+  "max_concurrent_workers": 3,
+  "schedule": "Listed dispatch order as native slots free;parallel resource contention and fixed human review order limit time comparisons;no randomised causal estimate.",
+  "repair_count_definition": "A changed candidate submitted to another controlled check after the preceding failed check;initial draft thought edits not observable.",
+  "workflow_po_time_definition": "Full Gate command wall time including preflight/build/solver,not pure solver time;zero denotes no pre-delivery formal invocation in O arm.",
+  "defect_reporting": "Separate distinct pre-delivery observed root causes from final residual root causes;not the number of failed POs.",
+  "fixture_boundary": "Each test baseline freezes copied m0 and policy only;synthetic fixture,not a human approval or a write to project approvals.",
+  "controller_sha256": "55602f20448a5978d58055c499b8857e977d4c1fa592da167d1754bd2aa22028",
+  "pre_execution_review": {
+    "protocol": "/tmp/intentower-t40-review/protocol-review.json",
+    "controller": "/tmp/intentower-t40-review/controller-review.json",
+    "controller_review_sha256": "662f15c389a9dbf1350a1f218e45f03804c15401812ea6055142ac532fc7c96c"
+  }
+}
