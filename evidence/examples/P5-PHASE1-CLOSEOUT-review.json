@@ -1,0 +1,110 @@
+{
+  "task_id": "PHASE1-CLOSEOUT",
+  "scope": "Independent bounded documentation/evidence review against original ten DoD and five RQ; no experiment/code/solver/LLM execution",
+  "verdict": "accept",
+  "frozen_sha256": {
+    "docs/phase1-closeout.md": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+    "tasks/TASK-PHASE1-CLOSEOUT.md": "ea14231fac364a3c1dc1993ef659a20a537fd4efb320efd9cd61c7f886cdb96f"
+  },
+  "source_sha256": {
+    "Intentower_Phase1_Research_Development_Plan.md": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e",
+    "docs/INT-001.md": "a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511",
+    "docs/INT-002.md": "a3c6658fd25a0efb916294ef3ee93aa15c58464a32c3d9b8d5b832f49c56d518",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "approvals/MODEL-005.md": "ec613381b15317a7fca42b0d9ba29798639bd317d94897b37a72ed0fef5b63ef",
+    "docs/evaluation.md": "ea77094b799cd254ddc4190442dd1494366885038dc6a2ae92f43cc55fe22bc6",
+    "evidence/experiments/README.md": "4fd94d4876a92acb8c75ee2a754d4ba3201b847166a99c975e2dd67c1830b8f3",
+    "evidence/examples/P5-T39-gate-review.md": "b8f69b774944949e375b634235a3292bab7c9cc9016f10b9f2628a13a63aba0a",
+    "tasks/T36-results.json": "c9dce2c33e885e211ec353fa12a347938a098d0dcd7f9577e31cdadf2d18d1e6",
+    "tasks/T37-results.json": "47b4d579802d90183f900738dd300bce82f44504251b91c36641815e838a2928",
+    "tasks/T38-results.json": "9089ff538deda49da538db3a06072c9c1b51bfd7dbf17ae256b4b59a2b114d51",
+    "tasks/T38-R1-results.json": "43a97fc4ce2c91d78dde4995697bfc71f853a1db455a1a36a88b1ce46915f371",
+    "tasks/T39-results.json": "8c0f805c4ee9025c7b3e8239ea21b13135155c3bf0569cbd6bb376c8f36a4658",
+    "tasks/T40-results.json": "d8e5dffa2f0210f6deba79df3143c357d2f0869ac2b7b0befc4cc68bedc9981b",
+    "tasks/T41-results.json": "a7b9d190a85a1ff8206507bedac97b8a8f07beb0af33b801781d3fdc8ec24ff9",
+    "tasks/REVIEW-P1-SOLVER-TEMP-results.json": "86badaa2c6e482206964c14d65392598a128162349c686ae2b6a4ca486eba869",
+    "tasks/REVIEW-P2-SEQUENCE-results.json": "0e9f5c2ee4cf9cc1c2b3d49ffb23f11d1c503a443fce07ee57a08d7ee71535cc",
+    "evidence/examples/P5-T41-commands.json": "d1f4f48e64a66b13606e68e502e7ba7661987e8f032060b68fbe2646a9dcf4b0",
+    "evidence/experiments/P5-T40-measurements.json": "e4e2cfe9a3a5e7f4c8c889a2e3fc4d69a2402fda8402b78cbd52e58714ced826",
+    "evidence/experiments/repair/seedfix-1-run.json": "fd331c7a97143c3da9af93797fdc07fe6952cd5c4f6db055a60260f8c3c20fc5",
+    "evidence/experiments/P5-T40-human-input-P1.json": "8ffc4a77fa41030473ebb5e82f16360be47843fecd3df6f61fa4a49c806a3226",
+    "evidence/experiments/P5-T40-human-input-P1-r2.json": "ce524d76ae36f14eadb4f9ef6f60029b8cb3c545e0983160a14608905069cae3",
+    "evidence/experiments/P5-T40-human-input-P2.json": "557ee3d4433e83b74449eb324587cca265aaf4e11c45dc10e51001bd3d8672f0",
+    "evidence/experiments/P5-T40-human-input-P3.json": "7b769edd5abc43307b0b8719455c5925d4797b3ece745c682aba3437b3ee1764",
+    "evidence/experiments/P5-T40-human-input-P4.json": "523a4bc663c6f5791803ed7d5a5b128fc40339876fa79fb244071437ab7095cd"
+  },
+  "checks": {
+    "all_ten_original_dod_mapped": true,
+    "all_five_rq_mapped": true,
+    "historical_tasks_done": true,
+    "model_counts": true,
+    "t40_four_runs_not_independent_theorems": true,
+    "t40_gate_wall_times": true,
+    "human_minutes_and_missing_fields": true,
+    "initial_and_corrected_answers_separate": true,
+    "seeded_repair_counts": true,
+    "t41_evidence_historical": true,
+    "source_test_counts_historical": true,
+    "draft_intent_not_model_approval": true,
+    "references_exist_or_pending_handoff": true,
+    "production_and_protected_diff_empty": true,
+    "diff_check": true
+  },
+  "commands_run": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "ef21a52",
+        "--",
+        "crates",
+        "scripts",
+        "tests",
+        "models",
+        "approvals",
+        "project.json",
+        "schemas",
+        "Cargo.toml",
+        "Cargo.lock",
+        "AGENTS.md",
+        "Intentower_Phase1_Research_Development_Plan.md",
+        "docs/INT-*.md",
+        "docs/SPEC-*.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "Python read-only comparison of cited JSON results, human data, reference paths, original criterion counts and SHA256 snapshots",
+      "exit_code": 0
+    }
+  ],
+  "pending_record_link": [],
+  "semantic_review": [
+    "No blanket MVP success claim; DoD08/RQ01 lack direct unconfounded understanding evidence.",
+    "RQ03/RQ05 partial judgments reflect original requested metrics, not new mandatory product features.",
+    "DoD01 retains INT002 draft status; MODEL005 approval is not retroactive Intent approval.",
+    "DoD03 qualifies exceptional duplicate typed-load limitations instead of overstating full context recovery.",
+    "Model proof totals and repeated T40 audit instances are separated from source tests and independent theorems.",
+    "No additional human Spec/model content approval, automatic implementation, baseline action or retroactive experiment success is introduced.",
+    "Future tests and Phase2 targets remain recommendations requiring subsequent assignment."
+  ],
+  "findings": [],
+  "limits": [
+    "Review reuses historical evidence; did not rerun baseline executable, production tools, model checks, full suites, agents or human experiments.",
+    "Pending results/index record is allowed by assigned handoff scope and does not require another substantive review."
+  ],
+  "freeze_unchanged": true
+}

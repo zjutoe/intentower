@@ -1,0 +1,96 @@
+{
+  "task_id": "PHASE1-CLOSEOUT",
+  "code_commit": "ef21a52ec243d3fa17e6589a39f855de24c24af8",
+  "checks": {
+    "links_missing": [],
+    "T36_T41_status": "all done",
+    "M0": 96,
+    "M0_M1": 270,
+    "M1_GRD": 16,
+    "P4_seeded_repair": {
+      "verifications": 2,
+      "repairs": 1,
+      "exit": 0
+    },
+    "T41_commands": 23,
+    "INT002": "DRAFT; MODEL005 approval explicitly excludes it"
+  },
+  "commands_run": [
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "README.md",
+        "AGENTS.md",
+        "Intentower_Phase1_Research_Development_Plan.md",
+        "approvals",
+        "models",
+        "project.json",
+        "schemas",
+        "Cargo.toml",
+        "Cargo.lock",
+        "docs/INT-*.md",
+        "docs/SPEC-*.md",
+        "crates",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "Intentower_Phase1_Research_Development_Plan.md": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e",
+    "README.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "approvals/MODEL-005.md": "ec613381b15317a7fca42b0d9ba29798639bd317d94897b37a72ed0fef5b63ef",
+    "docs/INT-001.md": "a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511",
+    "docs/INT-002.md": "a3c6658fd25a0efb916294ef3ee93aa15c58464a32c3d9b8d5b832f49c56d518",
+    "docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "docs/evaluation.md": "ea77094b799cd254ddc4190442dd1494366885038dc6a2ae92f43cc55fe22bc6",
+    "evidence/examples/P5-T39-gate-review.md": "b8f69b774944949e375b634235a3292bab7c9cc9016f10b9f2628a13a63aba0a",
+    "evidence/examples/P5-T41-commands.json": "d1f4f48e64a66b13606e68e502e7ba7661987e8f032060b68fbe2646a9dcf4b0",
+    "evidence/examples/P5-T41-reproduction-manifest.json": "d34bc3448045f6ead7a02133869376605b5d688a159254c691215b3614c992e8",
+    "evidence/examples/gate-review.md": "3d82d79e4349099ad2007f0f21dd285e000a83faae82546aa15b0ab821140a9d",
+    "evidence/experiments/P5-T40-human-review.json": "e286939ae80a52a55847a299559c3cc201551db70fbb01c68185340d966908ee",
+    "evidence/experiments/README.md": "4fd94d4876a92acb8c75ee2a754d4ba3201b847166a99c975e2dd67c1830b8f3",
+    "evidence/experiments/repair/seedfix-1-run.json": "fd331c7a97143c3da9af93797fdc07fe6952cd5c4f6db055a60260f8c3c20fc5",
+    "tasks/REVIEW-P1-SOLVER-TEMP-results.json": "86badaa2c6e482206964c14d65392598a128162349c686ae2b6a4ca486eba869",
+    "tasks/REVIEW-P2-SEQUENCE-results.json": "0e9f5c2ee4cf9cc1c2b3d49ffb23f11d1c503a443fce07ee57a08d7ee71535cc",
+    "tasks/T36-results.json": "c9dce2c33e885e211ec353fa12a347938a098d0dcd7f9577e31cdadf2d18d1e6",
+    "tasks/T37-results.json": "47b4d579802d90183f900738dd300bce82f44504251b91c36641815e838a2928",
+    "tasks/T38-R1-results.json": "43a97fc4ce2c91d78dde4995697bfc71f853a1db455a1a36a88b1ce46915f371",
+    "tasks/T38-results.json": "9089ff538deda49da538db3a06072c9c1b51bfd7dbf17ae256b4b59a2b114d51",
+    "tasks/T40-results.json": "d8e5dffa2f0210f6deba79df3143c357d2f0869ac2b7b0befc4cc68bedc9981b",
+    "tasks/T41-results.json": "a7b9d190a85a1ff8206507bedac97b8a8f07beb0af33b801781d3fdc8ec24ff9"
+  },
+  "not_run": [
+    "new model proof",
+    "full source test suites",
+    "Pi/Strata experiment",
+    "human study",
+    "new performance measurements"
+  ]
+}

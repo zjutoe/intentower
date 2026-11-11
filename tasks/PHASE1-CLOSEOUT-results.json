@@ -1,0 +1,110 @@
+{
+  "task_id": "PHASE1-CLOSEOUT",
+  "status": "done",
+  "changed_files": [
+    "docs/phase1-closeout.md",
+    "tasks/TASK-PHASE1-CLOSEOUT.md",
+    "tasks/PHASE1-CLOSEOUT-results.json",
+    "evidence/examples/P5-PHASE1-CLOSEOUT-checks.json",
+    "evidence/examples/P5-PHASE1-CLOSEOUT-review.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "README.md",
+        "AGENTS.md",
+        "Intentower_Phase1_Research_Development_Plan.md",
+        "approvals",
+        "models",
+        "project.json",
+        "schemas",
+        "Cargo.toml",
+        "Cargo.lock",
+        "docs/INT-*.md",
+        "docs/SPEC-*.md",
+        "crates",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "final local-link/file-existence and exact Git changed-file scope assertions",
+      "exit_code": 0,
+      "missing_links": [],
+      "changed_file_count": 5
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "10 DoD and 5 RQ mapped to evidence with bounded conclusions",
+      "status": "passed"
+    },
+    {
+      "check": "Record values, links and unchanged production/protected files",
+      "status": "passed"
+    },
+    {
+      "check": "Non-author research-validity review",
+      "status": "passed",
+      "evidence": "evidence/examples/P5-PHASE1-CLOSEOUT-review.json"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "DoD08/RQ01 comprehension evidence not established",
+    "RQ03/RQ05 lack consolidated performance/full-process cost measurement",
+    "INT002 remains draft; anomalous PO contexts and historical replay have disclosed limits",
+    "No model-to-Rust correctness proof or general synthesis/causal benefit claim"
+  ],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "phase1_mvp_success_established": false,
+  "evidence_index": "evidence/examples/P5-PHASE1-CLOSEOUT-checks.json",
+  "next_task_suggestion": "Separately scope C-01 comprehension evidence; follow-up experiments/Phase 2 require their own task and any new Intent decisions.",
+  "independent_review": {
+    "verdict": "accept",
+    "record": "evidence/examples/P5-PHASE1-CLOSEOUT-review.json"
+  },
+  "repair_rounds": 0,
+  "frozen_sha256": {
+    "docs/phase1-closeout.md": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+    "tasks/TASK-PHASE1-CLOSEOUT.md": "ea14231fac364a3c1dc1993ef659a20a537fd4efb320efd9cd61c7f886cdb96f",
+    "evidence/examples/P5-PHASE1-CLOSEOUT-checks.json": "a22d0063ac1ec06c5cee3da4a75d2e3c4dc42f37e5519f332458a8bd5b47e9b0",
+    "evidence/examples/P5-PHASE1-CLOSEOUT-review.json": "73298e145c4828d2ecb5b000f76036867853f833b8bac730760a9372a2e5d3f8"
+  },
+  "snapshot_note": "Report completion before commit; not a declaration of Phase 1 MVP success."
+}
