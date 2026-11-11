@@ -1,0 +1,36 @@
+{
+  "task_id": "T40",
+  "packet": "P1",
+  "trial": "A-O",
+  "collected_at_utc": "2026-11-11T06:25:28.377056+00:00",
+  "revision_of": "evidence/experiments/P5-T40-human-input-P1.json",
+  "initial_record_sha256": "8ffc4a77fa41030473ebb5e82f16360be47843fecd3df6f61fa4a49c806a3226",
+  "response_kind": "post_feedback_correction",
+  "source": {
+    "path": "evidence/experiments/P5-T40-P1-review.md",
+    "presentation_commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "original_presentation_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+    "annotated_response_sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+    "only_answers_and_time_changed": true,
+    "raw_answer_section": "\n必须回填：`P1=2.6 分钟`。可选补充：接受 / 拒绝 / 信息不足；是否读模型。\n以下意图理解题可选作答：\n\n1. 缓存应不应该包含 NOT_DISCHARGED？\n不包含\n2. UNKNOWN=2、TIMEOUT=1、NOT_DISCHARGED=4，其余未决计数为0时，缓存是多少？\n3\n3. invalidate 后原始六类计数未变，缓存应保留原和还是按交付报告重算？\n保留原和\n\n"
+  },
+  "human_minutes": 2.6,
+  "counts_as_new_timing_observation": false,
+  "previous_raw_answers": [
+    "不包含",
+    "7",
+    "保留原和"
+  ],
+  "raw_answers": [
+    "不包含",
+    "3",
+    "保留原和"
+  ],
+  "changed_answer": {
+    "question": 2,
+    "from": "7",
+    "to": "3"
+  },
+  "quantitative_comprehension_score": null,
+  "note": "Initial response7 remains immutable in its own record;this correction is not treated as an independently correct first response."
+}

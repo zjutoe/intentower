@@ -1,0 +1,557 @@
+{
+  "task_id": "T40",
+  "review_stage": "independent_bounded_final_human_data_and_descriptive_conclusions_review",
+  "status": "done",
+  "verdict": "accepted",
+  "decision": "The complete human-data delta and current bounded descriptive conclusions are accepted. No substantive findings require correction.",
+  "reviewer": {
+    "agent_task": "/root/t40_final_human_review",
+    "role": "non-author of the reviewed human-data transcription and conclusions",
+    "serving_model_id": null,
+    "serving_model_id_status": "unknown; not independently exposed",
+    "human_signature": null
+  },
+  "reviewed_at_utc": "2026-11-11T06:44:37.966Z",
+  "parent": {
+    "intent": "INT-003",
+    "intent_clauses": [
+      "I-02",
+      "I-03",
+      "I-04",
+      "I-07",
+      "I-08"
+    ],
+    "spec": "SPEC-003 §5/§8",
+    "source": "tasks/TASK-T40.md; parent artifacts themselves were not re-audited in this bounded review"
+  },
+  "repository": "/home/mye/src/llm/intentower",
+  "base_machine_phase_commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+  "reviewed_inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9",
+      "read_scope": "full working agreements"
+    },
+    {
+      "path": "tasks/TASK-T40.md",
+      "sha256": "a5a92822a79c674f6b6747e21955a32990ad7c47b534c4952b90cdfb8be46b0e",
+      "read_scope": "full assigned task; parent authority, scope and acceptance"
+    },
+    {
+      "path": "docs/evaluation.md",
+      "sha256": "781ce3e868fd4ff8e931bc9079cac6c2e6baf42a69632894d48dca07c0ac3838",
+      "read_scope": "full current text, especially human-data section and final descriptive interpretation"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-measurements.json",
+      "sha256": "ca6992bac5cf24f965a6bd77d2106027a280cffc5f3f34073f6f3ed740becb00",
+      "read_scope": "current full structured metrics; machine projection compared with original commit"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-protocol.json",
+      "sha256": "1cd1b34525002c5e77222d68176105d124ca96c75d8c37f18f184c276b3ee4cd",
+      "read_scope": "frozen protocol context and research limits; not changed or re-reviewed as a new method"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-results-review.json",
+      "sha256": "6ee6bc28b820a1cc0eeaeb44b1bf61a7f70ab8b6fc62c74c05736822b067eccd",
+      "read_scope": "recorded prior findings/accepted scope and inherited limits; original source/solver/controller audit not repeated"
+    },
+    {
+      "path": "tasks/T40-results.json",
+      "sha256": "08eafacebe179a096b0ef1dad9f2a992df4a0ea9be9191350d2132147bf95654",
+      "read_scope": "selected status, pending_gate, parent, acceptance, human_packets, human_measurements, machine_results, record_hashes, current_update, production/baseline/commit/T41 state; archive index not audited"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-human-input-P1.json",
+      "sha256": "8ffc4a77fa41030473ebb5e82f16360be47843fecd3df6f61fa4a49c806a3226",
+      "read_scope": "full human source/revision record"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-human-input-P2.json",
+      "sha256": "557ee3d4433e83b74449eb324587cca265aaf4e11c45dc10e51001bd3d8672f0",
+      "read_scope": "full human source/revision record"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-human-input-P3.json",
+      "sha256": "7b769edd5abc43307b0b8719455c5925d4797b3ece745c682aba3437b3ee1764",
+      "read_scope": "full human source/revision record"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-human-input-P4.json",
+      "sha256": "523a4bc663c6f5791803ed7d5a5b128fc40339876fa79fb244071437ab7095cd",
+      "read_scope": "full human source/revision record"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-human-input-P1-r2.json",
+      "sha256": "ce524d76ae36f14eadb4f9ef6f60029b8cb3c545e0983160a14608905069cae3",
+      "read_scope": "full human source/revision record"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-P1-review.md",
+      "sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+      "read_scope": "current response section and full original/current packet byte comparison; no new model semantic audit"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-P2-review.md",
+      "sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+      "read_scope": "current response section and full original/current packet byte comparison; no new model semantic audit"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-P3-review.md",
+      "sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+      "read_scope": "current response section and full original/current packet byte comparison; no new model semantic audit"
+    },
+    {
+      "path": "evidence/experiments/P5-T40-P4-review.md",
+      "sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+      "read_scope": "current response section and full original/current packet byte comparison; no new model semantic audit"
+    }
+  ],
+  "repository_modified_by_reviewer": false,
+  "changed_files": [],
+  "output_artifact": "/tmp/intentower-t40-final-human-review/review.json",
+  "model_tests_or_solver_rerun": false,
+  "original_archive_opened": false,
+  "findings": [],
+  "accepted_scope": [
+    "One user's four self-reported active-reading observations are faithfully transcribed: P1/A-O=2.6, P2/B-I=1, P3/B-O=0.5, P4/A-I=0.6 minutes. This is not four independent human participants or independently instrumented timing.",
+    "Each time is present verbatim in its raw answer section, mapped to the correct frozen packet/trial, and bound by actual source-record and annotated-packet SHA256 values. All relevant task record_hashes checked match.",
+    "The original displayed instructions, intent/evidence text, optional question wording and full model diff appendices match commit 37391f6. Only time and response additions occupy the response sections.",
+    "P1's first answer 7 remains in its initial input JSON with its actual SHA256; the separate r2 record binds that initial JSON hash, labels the change to 3 post_feedback_correction, and explicitly excludes an additional timing observation or independently correct first answer.",
+    "P2/P3 raw answers 0/1/0 and P4 raw answers 不含/3/保留 remain qualitative observations. No quantitative comprehension score or correctness rate has been introduced. The existing A3 wording ambiguity remains disclosed.",
+    "Unfilled optional acceptance decisions and model-reading declarations remain null/unknown in the source and task summaries; no reader action or acceptance judgment has been inferred.",
+    "The descriptive 2×2 mapping is exact: A ordinary 2.6 versus Intentower 0.6; B ordinary 0.5 versus Intentower 1. Directions differ. Both text and structured interpretation refrain from choosing a superior workflow.",
+    "Fixed packet order, repeated cases, feedback before later report collection, unknown actual reading sequence and familiarity are disclosed. These four reports do not establish causal effects, general human workload savings, statistical significance, or independent blind comprehension.",
+    "After excluding overall status and human-prefixed fields, the complete machine JSON projection exactly equals the original 37391f6 measurements. This establishes preservation of the old recorded machine results; it is not a rerun or a new independent validation of those results.",
+    "RR-01 is explicitly still an unfixed production defect. Acceptance of this descriptive experiment does not repair that defect, establish concurrent toolchain safety, prove Rust/source correctness or establish MVP success."
+  ],
+  "inherited_review_scope": {
+    "source": "evidence/experiments/P5-T40-results-review.json",
+    "sha256": "6ee6bc28b820a1cc0eeaeb44b1bf61a7f70ab8b6fc62c74c05736822b067eccd",
+    "earlier_reviewer": "/root/t40_research_review as recorded in the historical review",
+    "scope_relied_on": "Previously recorded method/controller checks, frozen model semantics, post-delivery isolated serial recovery and machine measurement review only within their original documented evidence/limitations.",
+    "not_reperformed": [
+      "controller calibration",
+      "model semantic/root-cause audit",
+      "Rossi/SMT/cvc5 runs",
+      "premise/witness tests",
+      "archive member completeness audit",
+      "native dispatch/read-access telemetry audit"
+    ],
+    "historical_pending_human_values": "Historical null values and needs_review states are preserved as past snapshots, not misrepresented as the current four source records."
+  },
+  "source_hash_semantics": {
+    "human_response_sha256_in_trial_and_packet_summaries": "Hash of the current annotated Pn-review.md, not the JSON input record. Its equality was checked against actual packet bytes.",
+    "human_input_record_sha256": "Actual JSON file hashes appear in human_sources and task record_hashes and were checked separately.",
+    "independently_instrumented_active_time": false
+  },
+  "human_sources": [
+    {
+      "packet": "P1",
+      "path": "evidence/experiments/P5-T40-human-input-P1.json",
+      "sha256": "8ffc4a77fa41030473ebb5e82f16360be47843fecd3df6f61fa4a49c806a3226",
+      "raw_time_text": "P1=2.6 分钟",
+      "raw_answers": [
+        "不包含",
+        "7",
+        "保留原和"
+      ],
+      "self_report_only": true
+    },
+    {
+      "packet": "P2",
+      "path": "evidence/experiments/P5-T40-human-input-P2.json",
+      "sha256": "557ee3d4433e83b74449eb324587cca265aaf4e11c45dc10e51001bd3d8672f0",
+      "raw_time_text": "P2=1分钟",
+      "raw_answers": [
+        "0",
+        "1",
+        "0"
+      ],
+      "self_report_only": true
+    },
+    {
+      "packet": "P3",
+      "path": "evidence/experiments/P5-T40-human-input-P3.json",
+      "sha256": "7b769edd5abc43307b0b8719455c5925d4797b3ece745c682aba3437b3ee1764",
+      "raw_time_text": "P3=0.5分钟",
+      "raw_answers": [
+        "0",
+        "1",
+        "0"
+      ],
+      "self_report_only": true
+    },
+    {
+      "packet": "P4",
+      "path": "evidence/experiments/P5-T40-human-input-P4.json",
+      "sha256": "523a4bc663c6f5791803ed7d5a5b128fc40339876fa79fb244071437ab7095cd",
+      "raw_time_text": "P4=0.6分钟",
+      "raw_answers": [
+        "不含",
+        "3",
+        "保留"
+      ],
+      "self_report_only": true
+    }
+  ],
+  "packet_byte_checks": [
+    {
+      "packet": "P1",
+      "trial": "A-O",
+      "case": "A",
+      "arm": "ordinary",
+      "minutes": 2.6,
+      "original_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+      "current_sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+      "original_answer_section_sha256": "227f059917d5bd6d63bed8d41258d805016665cce8e4ce0b7ef047143f41fcec",
+      "current_answer_section_sha256": "2e6048ca16a1254dc635a56da45e3589c0e1ee71748889840763c708ec81b714",
+      "question_wording_sha256": "2baacb66ad8275901e1e1c39997b192d8488f371da10f6af4cf509a3df5977d0"
+    },
+    {
+      "packet": "P2",
+      "trial": "B-I",
+      "case": "B",
+      "arm": "intentower",
+      "minutes": 1,
+      "original_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
+      "current_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+      "original_answer_section_sha256": "0ab98aa8a342b27e6bad08f5b4841db98ecab9b8c26e1727fd9007a55b0a5659",
+      "current_answer_section_sha256": "d3ba6ff15e47cc7ab706be83b7fae975f8e7014cf0139fa52805503f877b3312",
+      "question_wording_sha256": "047502407566d1067bd8b7a4efcfd82c815290ea554f23241177ebb2fa69b6c9"
+    },
+    {
+      "packet": "P3",
+      "trial": "B-O",
+      "case": "B",
+      "arm": "ordinary",
+      "minutes": 0.5,
+      "original_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+      "current_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+      "original_answer_section_sha256": "3d9b3bdd8125c3e0209fcfb53c0e282b64f14a3fb1f80bd0d5b10069eff074e7",
+      "current_answer_section_sha256": "33eeb45db0aeb5d76677c2d404788292cd7daf02c1dde209b05e83d85ba61ed5",
+      "question_wording_sha256": "047502407566d1067bd8b7a4efcfd82c815290ea554f23241177ebb2fa69b6c9"
+    },
+    {
+      "packet": "P4",
+      "trial": "A-I",
+      "case": "A",
+      "arm": "intentower",
+      "minutes": 0.6,
+      "original_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+      "current_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+      "original_answer_section_sha256": "cfa3285acb934ef0332afeff66096f3387f7ca3d23b646f2e8b8d75269fdae69",
+      "current_answer_section_sha256": "839bedaff953b8a1446e49a58c44ffb4d0fc1f1f1f5fa76750d5d45754fbe895",
+      "question_wording_sha256": "2baacb66ad8275901e1e1c39997b192d8488f371da10f6af4cf509a3df5977d0"
+    }
+  ],
+  "verification_checks": {
+    "P1": {
+      "mapping": true,
+      "minutes_consistent": true,
+      "source_time_text_present": true,
+      "raw_answers_preserved": true,
+      "optional_decision_unknown": true,
+      "optional_model_read_unknown": true,
+      "no_quantitative_score": true,
+      "original_packet_hash_matches": true,
+      "annotated_packet_hash_matches": true,
+      "unchanged_presentation_before_answer_section": true,
+      "unchanged_appendix_including_model_diff": true,
+      "unchanged_question_wording": true,
+      "current_answers_section_equals_record": true,
+      "task_answer_summary_matches": true,
+      "json_record_hash_matches": true
+    },
+    "P2": {
+      "mapping": true,
+      "minutes_consistent": true,
+      "source_time_text_present": true,
+      "raw_answers_preserved": true,
+      "optional_decision_unknown": true,
+      "optional_model_read_unknown": true,
+      "no_quantitative_score": true,
+      "original_packet_hash_matches": true,
+      "annotated_packet_hash_matches": true,
+      "unchanged_presentation_before_answer_section": true,
+      "unchanged_appendix_including_model_diff": true,
+      "unchanged_question_wording": true,
+      "current_answers_section_equals_record": true,
+      "task_answer_summary_matches": true,
+      "json_record_hash_matches": true
+    },
+    "P3": {
+      "mapping": true,
+      "minutes_consistent": true,
+      "source_time_text_present": true,
+      "raw_answers_preserved": true,
+      "optional_decision_unknown": true,
+      "optional_model_read_unknown": true,
+      "no_quantitative_score": true,
+      "original_packet_hash_matches": true,
+      "annotated_packet_hash_matches": true,
+      "unchanged_presentation_before_answer_section": true,
+      "unchanged_appendix_including_model_diff": true,
+      "unchanged_question_wording": true,
+      "current_answers_section_equals_record": true,
+      "task_answer_summary_matches": true,
+      "json_record_hash_matches": true
+    },
+    "P4": {
+      "mapping": true,
+      "minutes_consistent": true,
+      "source_time_text_present": true,
+      "raw_answers_preserved": true,
+      "optional_decision_unknown": true,
+      "optional_model_read_unknown": true,
+      "no_quantitative_score": true,
+      "original_packet_hash_matches": true,
+      "annotated_packet_hash_matches": true,
+      "unchanged_presentation_before_answer_section": true,
+      "unchanged_appendix_including_model_diff": true,
+      "unchanged_question_wording": true,
+      "current_answers_section_equals_record": true,
+      "task_answer_summary_matches": true,
+      "json_record_hash_matches": true
+    },
+    "P1_revision": {
+      "initial_record_hash_matches": true,
+      "post_feedback_label": true,
+      "initial_7_preserved": true,
+      "revised_3_separate": true,
+      "not_new_timing": true,
+      "no_quantitative_score": true
+    },
+    "machine": {
+      "exact_nonhuman_json_equal": true,
+      "task_machine_results_match_metrics": true,
+      "proof_obligations_unchanged": true,
+      "rr01_unfixed": true
+    },
+    "all_reviewed_record_hashes_match": true,
+    "pair_observations_exact": true
+  },
+  "machine_comparison": {
+    "commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "original_measurements_sha256": "d1abfd9fd0f3c2f19fe3ae050421863591f3efe580aca212cf94797983ca4d26",
+    "current_measurements_sha256": "ca6992bac5cf24f965a6bd77d2106027a280cffc5f3f34073f6f3ed740becb00",
+    "excluded_top_keys": [
+      "human_feedback_limit",
+      "human_interpretation",
+      "human_measurement",
+      "human_packet_limit",
+      "human_pair_observations",
+      "human_response_revisions",
+      "status"
+    ],
+    "machine_top_keys_compared": [
+      "task_id",
+      "subject_commit",
+      "protocol",
+      "trials",
+      "proof_obligations",
+      "infrastructure_findings",
+      "initial_parallel_audit_used_for_acceptance",
+      "independent_results_review",
+      "not_measured"
+    ],
+    "trial_machine_keys_compared": [
+      "packet",
+      "trial",
+      "case",
+      "arm",
+      "delivery_status",
+      "source_sha256",
+      "workflow_wall_seconds",
+      "workflow_check_seconds",
+      "workflow_gate_seconds",
+      "controlled_checks",
+      "repair_rounds",
+      "workflow_po_total",
+      "observed_pre_delivery_model_root_causes",
+      "residual_model_root_causes",
+      "defect_count_scope",
+      "serial_audit_po_total",
+      "serial_audit_gate_seconds",
+      "serial_audit_premise_seconds",
+      "premises_sat",
+      "witnesses_sat",
+      "contradiction_control"
+    ],
+    "exact_equal": true
+  },
+  "reviewed_record_hash_checks": {
+    "tasks/TASK-T40.md": true,
+    "docs/evaluation.md": true,
+    "evidence/experiments/P5-T40-measurements.json": true,
+    "evidence/experiments/P5-T40-protocol.json": true,
+    "evidence/experiments/P5-T40-results-review.json": true,
+    "evidence/experiments/P5-T40-human-input-P1.json": true,
+    "evidence/experiments/P5-T40-human-input-P2.json": true,
+    "evidence/experiments/P5-T40-human-input-P3.json": true,
+    "evidence/experiments/P5-T40-human-input-P4.json": true,
+    "evidence/experiments/P5-T40-human-input-P1-r2.json": true,
+    "evidence/experiments/P5-T40-P1-review.md": true,
+    "evidence/experiments/P5-T40-P2-review.md": true,
+    "evidence/experiments/P5-T40-P3-review.md": true,
+    "evidence/experiments/P5-T40-P4-review.md": true
+  },
+  "commands_run": [
+    {
+      "command": "pwd\nrg --files -g AGENTS.md -g TASK-T40.md -g 'P5-T40-*.json' -g '*human-input*' -g 'P[1-4]*review.md' -g 'T40-results.json' -g evaluation.md",
+      "exit_code": 0,
+      "result": "Located assigned task and relevant evidence."
+    },
+    {
+      "command": "cat AGENTS.md\ncat tasks/TASK-T40.md",
+      "exit_code": 0,
+      "result": "Read repository rules and original T40 requirements."
+    },
+    {
+      "command": "git status --short\nrg --files evidence | rg 'T40|P1-review|P2-review|P3-review|P4-review'",
+      "exit_code": 0,
+      "result": "Observed existing human-data-only worktree changes; repository not modified by reviewer."
+    },
+    {
+      "command": "cat docs/evaluation.md\ncat evidence/experiments/P5-T40-measurements.json",
+      "exit_code": 0,
+      "result": "Read current descriptive text and measurements."
+    },
+    {
+      "command": "cat evidence/experiments/P5-T40-human-input-P1.json\ncat evidence/experiments/P5-T40-human-input-P1-r2.json\ncat evidence/experiments/P5-T40-human-input-P2.json\ncat evidence/experiments/P5-T40-human-input-P3.json\ncat evidence/experiments/P5-T40-human-input-P4.json",
+      "exit_code": 0,
+      "result": "Read all five source records; this command was executed twice because a combined tool output was truncated."
+    },
+    {
+      "command": "cat evidence/experiments/P5-T40-protocol.json\ncat evidence/experiments/P5-T40-results-review.json",
+      "exit_code": 0,
+      "result": "Combined output was truncated; bounded projection below supplied the inspected historical review scope."
+    },
+    {
+      "command": "cat evidence/experiments/P5-T40-P1-review.md\ncat evidence/experiments/P5-T40-P2-review.md\ncat evidence/experiments/P5-T40-P3-review.md\ncat evidence/experiments/P5-T40-P4-review.md",
+      "exit_code": 0,
+      "result": "Inspected current packet responses; the later byte comparison covers each full appendix."
+    },
+    {
+      "command": "python3 (inline JSON projection over protocol, prior review, task selected keys, measurement non-trial keys)",
+      "exit_code": 0,
+      "result": "Read key structure and selected status/acceptance/human_packets/machine_results/record_hashes; no archive index or solver execution.",
+      "command_record_kind": "descriptive invocation record; exact final verification script is recorded separately"
+    },
+    {
+      "command": "python3 (inline bounded projection over protocol and prior results/evaluation accepted_scope, findings, limitations)",
+      "exit_code": 0,
+      "result": "Inherited earlier machine/method review only within its recorded scope; no repeated audit.",
+      "command_record_kind": "descriptive invocation record; exact final verification script is recorded separately"
+    },
+    {
+      "command": "python3 (inline git-show packet prefix/question/answer/appendix comparison against 37391f62e25c2a8424759c158ac2861297b5b5dd; git diff --name-only)",
+      "exit_code": 0,
+      "result": "All packet presentation and model diffs preserved; only response time and answers added.",
+      "command_record_kind": "descriptive invocation record; exact final verification script is recorded separately"
+    },
+    {
+      "command": "python3 (inline machine JSON projection comparison and selected task record hashes)",
+      "exit_code": 0,
+      "result": "Nonhuman machine JSON fields equal original commit; all selected record hashes match.",
+      "command_record_kind": "descriptive invocation record; exact final verification script is recorded separately"
+    },
+    {
+      "command": "python3 - <<'PY'\nimport hashlib,json,re,subprocess\nfrom pathlib import Path\ncommit='37391f62e25c2a8424759c158ac2861297b5b5dd'\nroot=Path('.')\npaths=['AGENTS.md','tasks/TASK-T40.md','docs/evaluation.md','evidence/experiments/P5-T40-measurements.json','evidence/experiments/P5-T40-protocol.json','evidence/experiments/P5-T40-results-review.json','tasks/T40-results.json']+[f'evidence/experiments/P5-T40-human-input-P{i}.json' for i in range(1,5)]+['evidence/experiments/P5-T40-human-input-P1-r2.json']+[f'evidence/experiments/P5-T40-P{i}-review.md' for i in range(1,5)]\nsha=lambda b:hashlib.sha256(b).hexdigest()\nblobs={p:Path(p).read_bytes() for p in paths}\nd={p:json.loads(b) for p,b in blobs.items() if p.endswith('.json')}\nmetrics=d['evidence/experiments/P5-T40-measurements.json'];task=d['tasks/T40-results.json']\nchecks={};packets=[];sources=[]\nexpected=[('P1','A-O','A','ordinary',2.6,['不包含','7','保留原和']),('P2','B-I','B','intentower',1,['0','1','0']),('P3','B-O','B','ordinary',0.5,['0','1','0']),('P4','A-I','A','intentower',0.6,['不含','3','保留'])]\nfor packet,trial,case,arm,minutes,answers in expected:\n p=f'evidence/experiments/P5-T40-{packet}-review.md';ip=f'evidence/experiments/P5-T40-human-input-{packet}.json';inp=d[ip]\n old=subprocess.check_output(['git','show',f'{commit}:{p}']);new=blobs[p]\n a,b=old.decode().split('## 您的记录\\n',1);old_section,c=b.split('## 可选附录：实际模型改动\\n',1)\n x,y=new.decode().split('## 您的记录\\n',1);new_section,z=y.split('## 可选附录：实际模型改动\\n',1)\n oldquestions=[l for l in old_section.splitlines() if re.match(r'^[123]\\. ',l)]\n newquestions=[l for l in new_section.splitlines() if re.match(r'^[123]\\. ',l)]\n t=next(q for q in metrics['trials'] if q['packet']==packet);hp=next(q for q in task['human_packets'] if q['packet']==packet)\n current_answers=answers if packet!='P1' else ['不包含','3','保留原和']\n checks[packet]={\n  'mapping':(inp['packet'],inp['trial'],t['case'],t['arm'])==(packet,trial,case,arm),\n  'minutes_consistent':inp['human_minutes']==minutes==t['human_minutes']==hp['human_minutes']==metrics['human_measurement']['measurements'][packet]==task['human_measurements']['measurements'][packet],\n  'source_time_text_present':bool(re.search(re.escape(packet)+r'='+re.escape(str(minutes))+r'\\s*分钟',inp['source']['raw_answer_section'])),\n  'raw_answers_preserved':inp['raw_answers']==answers,\n  'optional_decision_unknown':inp['decision'] is None and hp['decision'] is None,\n  'optional_model_read_unknown':inp['source_read'] is None and hp['source_read'] is None,\n  'no_quantitative_score':inp['quantitative_comprehension_score'] is None,\n  'original_packet_hash_matches':sha(old)==inp['source']['original_presentation_sha256']==t['human_packet_sha256']==hp['sha256'],\n  'annotated_packet_hash_matches':sha(new)==t['human_response_sha256']==hp['response_sha256'],\n  'unchanged_presentation_before_answer_section':a==x,\n  'unchanged_appendix_including_model_diff':c==z,\n  'unchanged_question_wording':oldquestions==newquestions,\n  'current_answers_section_equals_record':new_section==(inp['source']['raw_answer_section'] if packet!='P1' else d['evidence/experiments/P5-T40-human-input-P1-r2.json']['source']['raw_answer_section']),\n  'task_answer_summary_matches':hp['behavior_answers']==current_answers,\n  'json_record_hash_matches':sha(blobs[ip])==task['record_hashes'][ip]\n }\n packets.append({'packet':packet,'trial':trial,'case':case,'arm':arm,'minutes':minutes,'original_sha256':sha(old),'current_sha256':sha(new),'original_answer_section_sha256':sha(old_section.encode()),'current_answer_section_sha256':sha(new_section.encode()),'question_wording_sha256':sha('\\n'.join(oldquestions).encode())})\n sources.append({'packet':packet,'path':ip,'sha256':sha(blobs[ip]),'raw_time_text':re.search(r'必须回填：`([^`]+)`',inp['source']['raw_answer_section']).group(1),'raw_answers':inp['raw_answers'],'self_report_only':True})\nr2=d['evidence/experiments/P5-T40-human-input-P1-r2.json'];p1=d['evidence/experiments/P5-T40-human-input-P1.json']\nchecks['P1_revision']={'initial_record_hash_matches':r2['initial_record_sha256']==sha(blobs['evidence/experiments/P5-T40-human-input-P1.json']),'post_feedback_label':r2['response_kind']=='post_feedback_correction','initial_7_preserved':p1['raw_answers'][1]=='7' and r2['previous_raw_answers']==p1['raw_answers'],'revised_3_separate':r2['raw_answers'][1]=='3','not_new_timing':r2['counts_as_new_timing_observation'] is False,'no_quantitative_score':r2['quantitative_comprehension_score'] is None}\noldmetricsbytes=subprocess.check_output(['git','show',f'{commit}:evidence/experiments/P5-T40-measurements.json']);oldmetrics=json.loads(oldmetricsbytes)\ndef machine_projection(d):\n o={k:v for k,v in d.items() if k!='status' and not k.startswith('human_')}\n o['trials']=[{k:v for k,v in t.items() if not k.startswith('human_')} for t in d['trials']]\n return o\noldmachine=machine_projection(oldmetrics);newmachine=machine_projection(metrics)\nchecks['machine']={'exact_nonhuman_json_equal':oldmachine==newmachine,'task_machine_results_match_metrics':task['machine_results']==metrics['trials'],'proof_obligations_unchanged':oldmetrics['proof_obligations']==metrics['proof_obligations'],'rr01_unfixed':next(q for q in metrics['infrastructure_findings'] if q['id']=='RR-01')['status']=='mitigated_for_T40_only_production_source_unfixed'}\nrelevant_record_checks={p:sha(blobs[p])==task['record_hashes'][p] for p in paths if p in task['record_hashes']}\nchecks['all_reviewed_record_hashes_match']=all(relevant_record_checks.values())\nchecks['pair_observations_exact']=metrics['human_pair_observations']==[{'case':'A','ordinary_packet':'P1','ordinary_minutes':2.6,'intentower_packet':'P4','intentower_minutes':0.6},{'case':'B','ordinary_packet':'P3','ordinary_minutes':0.5,'intentower_packet':'P2','intentower_minutes':1}]\ndef alltrue(v):\n return all(alltrue(x) for x in v.values()) if isinstance(v,dict) else v is True\nassert alltrue(checks),json.dumps(checks,ensure_ascii=False)\nprint(json.dumps({'checks':checks,'human_sources':sources,'packet_byte_checks':packets,'input_sha256':{p:sha(b) for p,b in blobs.items()},'reviewed_record_hash_checks':relevant_record_checks,'machine_comparison':{'commit':commit,'original_measurements_sha256':sha(oldmetricsbytes),'current_measurements_sha256':sha(blobs['evidence/experiments/P5-T40-measurements.json']),'excluded_top_keys':sorted(k for k in set(oldmetrics)|set(metrics) if k=='status' or k.startswith('human_')),'machine_top_keys_compared':list(newmachine),'trial_machine_keys_compared':list(newmachine['trials'][0]),'exact_equal':oldmachine==newmachine},'tracked_changed_paths':subprocess.check_output(['git','diff','--name-only',commit]).decode().splitlines(),'git_status_porcelain':subprocess.check_output(['git','status','--short']).decode().splitlines()},ensure_ascii=False,indent=2))\nPY",
+      "exit_code": 0,
+      "result": "All asserted bounded source/mapping/time/hash/packet/optional-answer/revision/machine-equality checks passed."
+    },
+    {
+      "command": "python3 - <<'PY'\nimport hashlib,json,subprocess\nfrom pathlib import Path\ncommit='37391f62e25c2a8424759c158ac2861297b5b5dd'\nchecks={}\nfor packet in ['P1','P2','P3','P4']:\n p=f'evidence/experiments/P5-T40-{packet}-review.md'\n original=subprocess.check_output(['git','show',f'{commit}:{p}']).decode()\n prefix,remainder=original.split('## 您的记录\\n',1)\n _,appendix=remainder.split('## 可选附录：实际模型改动\\n',1)\n record=json.loads(Path(f'evidence/experiments/P5-T40-human-input-{packet}.json').read_text())\n captured=prefix+'## 您的记录\\n'+record['source']['raw_answer_section']+'## 可选附录：实际模型改动\\n'+appendix\n actual=hashlib.sha256(captured.encode()).hexdigest()\n checks[packet]={'reconstructed_original_annotation_sha256':actual,'recorded_annotation_sha256':record['source']['annotated_response_sha256'],'match':actual==record['source']['annotated_response_sha256']}\nassert all(v['match'] for v in checks.values())\nprint(json.dumps(checks,ensure_ascii=False,indent=2))\nPY",
+      "exit_code": 0,
+      "result": "Reconstructed each captured original response annotation from the unchanged original packet plus the literal source raw answer section. All source annotated_response_sha256 values match, including the initial P1 answer7 snapshot."
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "All four actual self-reported times and mappings have source text and verified SHA256",
+      "status": "passed"
+    },
+    {
+      "check": "Original question/presentation/model diff bytes preserved",
+      "status": "passed"
+    },
+    {
+      "check": "P1 initial 7 preserved and post-feedback 3 separately represented",
+      "status": "passed"
+    },
+    {
+      "check": "Optional decisions/model reading unknown; qualitative answers not scored",
+      "status": "passed"
+    },
+    {
+      "check": "Exact 2×2 table and appropriately limited conclusions",
+      "status": "passed"
+    },
+    {
+      "check": "Machine fields preserved relative to 37391f6",
+      "status": "passed"
+    },
+    {
+      "check": "RR-01 and model/source/MVP limits retained",
+      "status": "passed"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null,
+    "note": "This review adds no formal proof run. The inherited 1118/1118 audit-instance record is unchanged and was not independently re-proved here."
+  },
+  "remaining_risks": [
+    "Self-reported active-reading times have no independent timing telemetry.",
+    "N=2 cases per workflow and one user's four readings; fixed order, same-case familiarity and feedback confounding prevent causal or general conclusions.",
+    "Unknown service model identity and unobserved native accesses/drafting remain outside this review.",
+    "RR-01 production temporary-file collision remains unfixed; prior recovery supports only its recorded isolated serial T40 environment.",
+    "Earlier machine/method evidence and archive assembly are inherited within their original scope, not independently repeated by this reviewer."
+  ],
+  "intent_or_spec_changed": false,
+  "full_task_status_at_review": "needs_review; solely this bounded final human-data review was pending in the selected task state",
+  "completion_effect": "The owner may record this final bounded review as passed and close T40 as a completed descriptive experiment. This verdict does not require new human reapproval or a further independent review solely to record the verdict/status; any later material data/conclusion change is outside these reviewed bytes.",
+  "next_task_suggestion": "Record this verdict and close only T40; any RR-01 production fix requires its own separately assigned task. Do not auto-start T41.",
+  "worktree_snapshot": [
+    " M docs/evaluation.md",
+    " M evidence/experiments/P5-T40-P1-review.md",
+    " M evidence/experiments/P5-T40-P2-review.md",
+    " M evidence/experiments/P5-T40-P3-review.md",
+    " M evidence/experiments/P5-T40-P4-review.md",
+    " M evidence/experiments/P5-T40-measurements.json",
+    " M tasks/T40-results.json",
+    "?? evidence/experiments/P5-T40-human-input-P1-r2.json",
+    "?? evidence/experiments/P5-T40-human-input-P1.json",
+    "?? evidence/experiments/P5-T40-human-input-P2.json",
+    "?? evidence/experiments/P5-T40-human-input-P3.json",
+    "?? evidence/experiments/P5-T40-human-input-P4.json"
+  ],
+  "source_annotation_reconstruction": {
+    "P1": {
+      "reconstructed_original_annotation_sha256": "d307025126b5d759cd96b57d9e295ad6b13f9944929da25f8a4db8f8eb49539c",
+      "recorded_annotation_sha256": "d307025126b5d759cd96b57d9e295ad6b13f9944929da25f8a4db8f8eb49539c",
+      "match": true
+    },
+    "P2": {
+      "reconstructed_original_annotation_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+      "recorded_annotation_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+      "match": true
+    },
+    "P3": {
+      "reconstructed_original_annotation_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+      "recorded_annotation_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+      "match": true
+    },
+    "P4": {
+      "reconstructed_original_annotation_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+      "recorded_annotation_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+      "match": true
+    }
+  }
+}

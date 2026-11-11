@@ -1,0 +1,36 @@
+{
+  "task_id": "T40",
+  "packet": "P3",
+  "trial": "B-O",
+  "collected_at_utc": "2026-11-11T06:33:04.413822+00:00",
+  "source": {
+    "path": "evidence/experiments/P5-T40-P3-review.md",
+    "presentation_commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "original_presentation_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+    "annotated_response_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+    "only_answers_and_time_changed": true,
+    "raw_answer_section": "\n必须回填：`P3=0.5分钟`。可选补充：接受 / 拒绝 / 信息不足；是否读模型。\n以下意图理解题可选作答：\n\n1. fresh=0，其余三个上下文标志为1时，context_valid_bit是多少？\n0\n2. 四个上下文标志都为1，但build=0、inventory=0时，这个缓存应是多少？\n1\n3. invalidate 后缓存应是多少？\n0\n\n"
+  },
+  "human_minutes": 0.5,
+  "measurement_kind": "human self-reported active reading minutes",
+  "raw_answers": [
+    "0",
+    "1",
+    "0"
+  ],
+  "decision": null,
+  "source_read": null,
+  "qualitative_feedback": {
+    "Q1": "0: fresh=0 makes the four-context-flag conjunction false.",
+    "Q2": "1: build/inventory do not participate in context_valid_bit;this is not Gate PASS.",
+    "Q3": "0: invalidate clears freshness and the context bit."
+  },
+  "quantitative_comprehension_score": null,
+  "raw_answers_preserved": true,
+  "feedback_context": {
+    "same_case_as": "P2",
+    "P2_feedback_preceded_P3_report_collection": true,
+    "actual_reading_sequence_independently_known": false,
+    "limit": "Repeated B-case questions and prior P2 feedback may affect reading/familiarity;these observations do not identify a causal workflow effect."
+  }
+}

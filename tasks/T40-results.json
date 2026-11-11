@@ -1,7 +1,7 @@
 {
   "task_id": "T40",
-  "status": "needs_review",
-  "pending_gate": "P1/P2/P3/P4 actual active human reading minutes;all remain null. No T41 or production fix has started.",
+  "status": "done",
+  "pending_gate": null,
   "parent": {
     "intent": "INT-003",
     "spec": "SPEC-003",
@@ -15,14 +15,14 @@
     "evidence/experiments/P5-T40-P2-review.md",
     "evidence/experiments/P5-T40-P3-review.md",
     "evidence/experiments/P5-T40-P4-review.md",
-    "evidence/experiments/P5-T40-artifacts.tar.gz",
-    "evidence/experiments/P5-T40-controller.py",
+    "evidence/experiments/P5-T40-human-input-P1-r2.json",
+    "evidence/experiments/P5-T40-human-input-P1.json",
+    "evidence/experiments/P5-T40-human-input-P2.json",
+    "evidence/experiments/P5-T40-human-input-P3.json",
+    "evidence/experiments/P5-T40-human-input-P4.json",
+    "evidence/experiments/P5-T40-human-review.json",
     "evidence/experiments/P5-T40-measurements.json",
-    "evidence/experiments/P5-T40-method-review.json",
-    "evidence/experiments/P5-T40-protocol.json",
-    "evidence/experiments/P5-T40-results-review.json",
-    "tasks/T40-results.json",
-    "tasks/TASK-T40.md"
+    "tasks/T40-results.json"
   ],
   "commands_run": [
     {
@@ -97,6 +97,47 @@
       ],
       "exit_code": 0,
       "result": "Frozen inputs/human packets,raw archive hashes,new text whitespace,local links and scope verified"
+    },
+    {
+      "command": [
+        "python3",
+        "-"
+      ],
+      "purpose": "P1 human data entry and integrity check",
+      "exit_code": 0,
+      "result": "Answer-only source change confirmed;2.6 copied;raw7 preserved with expected3 feedback;P2–P4 null;machine data unchanged;no new model/source tests run"
+    },
+    {
+      "command": [
+        "python3",
+        "-"
+      ],
+      "purpose": "P2 data transcription and P1 post-feedback revision check",
+      "exit_code": 0,
+      "result": "P2 time1/raw0,1,0 recorded;P1 initial7 preserved and revision3 linked;P1 time2.6 unchanged;P3/P4 null;no model/test reruns"
+    },
+    {
+      "command": [
+        "python3",
+        "-"
+      ],
+      "purpose": "P3 human data entry and consistency checks",
+      "exit_code": 0,
+      "result": "0.5 minute/raw0,1,0 preserved;answer-only changes verified;P1/P2 preserved;P4 null;machine data unchanged;no model/test reruns"
+    },
+    {
+      "command": [
+        "python3",
+        "-"
+      ],
+      "purpose": "P4 human data entry and complete descriptive pair-table check",
+      "exit_code": 0,
+      "result": "Time0.6/raw不含,3,保留 retained;all4 self-reports received;raw records/P1 correction preserved;machine data unchanged;no proof/test reruns"
+    },
+    {
+      "command": "Non-author final human-data review",
+      "result": "accepted;no substantive findings;see exact reviewer commands and source hashes",
+      "record": "evidence/experiments/P5-T40-human-review.json"
     }
   ],
   "acceptance": [
@@ -117,9 +158,24 @@
       "status": "passed"
     },
     {
-      "check": "Human active reading minutes for four packets",
-      "status": "not_run",
-      "result": "User agreed to time;actual readings not yet supplied;null preserved"
+      "check": "Human active reading minutes: P1",
+      "status": "passed",
+      "result": "Self-report 2.6 minutes;source evidence/experiments/P5-T40-human-input-P1.json"
+    },
+    {
+      "check": "Human active reading minutes: P2",
+      "status": "passed",
+      "result": "Self-report1 minute;source evidence/experiments/P5-T40-human-input-P2.json"
+    },
+    {
+      "check": "Human active reading minutes: P3",
+      "status": "passed",
+      "result": "Self-report0.5 minutes;source evidence/experiments/P5-T40-human-input-P3.json"
+    },
+    {
+      "check": "Human active reading minutes: P4",
+      "status": "passed",
+      "result": "Self-report0.6 minutes;source evidence/experiments/P5-T40-human-input-P4.json"
     },
     {
       "check": "Approved inputs and historical evidence preserved;no production edits",
@@ -128,6 +184,12 @@
     {
       "check": "Archive member hashes,local links,scope andnew text whitespace",
       "status": "passed"
+    },
+    {
+      "check": "Final bounded review of complete human-data sources and descriptive comparison",
+      "status": "passed",
+      "result": "Non-author accepted;all4 source reports and P1 initial/corrected history matched;no substantive findings",
+      "record": "evidence/experiments/P5-T40-human-review.json"
     }
   ],
   "proof_obligations": {
@@ -162,9 +224,14 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 2.6,
       "human_packet": "evidence/experiments/P5-T40-P1-review.md",
-      "human_packet_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca"
+      "human_packet_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P1.json",
+      "human_response_sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+      "human_response_revision_records": [
+        "evidence/experiments/P5-T40-human-input-P1-r2.json"
+      ]
     },
     {
       "packet": "P2",
@@ -188,9 +255,11 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 1,
       "human_packet": "evidence/experiments/P5-T40-P2-review.md",
-      "human_packet_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d"
+      "human_packet_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P2.json",
+      "human_response_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa"
     },
     {
       "packet": "P3",
@@ -214,9 +283,11 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 0.5,
       "human_packet": "evidence/experiments/P5-T40-P3-review.md",
-      "human_packet_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f"
+      "human_packet_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P3.json",
+      "human_response_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471"
     },
     {
       "packet": "P4",
@@ -240,9 +311,11 @@
       "premises_sat": 278,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 0.6,
       "human_packet": "evidence/experiments/P5-T40-P4-review.md",
-      "human_packet_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c"
+      "human_packet_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P4.json",
+      "human_response_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427"
     }
   ],
   "metrics": "evidence/experiments/P5-T40-measurements.json",
@@ -252,47 +325,95 @@
       "trial": "A-O",
       "path": "evidence/experiments/P5-T40-P1-review.md",
       "sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
-      "human_minutes": null,
+      "human_minutes": 2.6,
       "decision": null,
-      "behavior_answers": null,
-      "source_read": null
+      "behavior_answers": [
+        "不包含",
+        "3",
+        "保留原和"
+      ],
+      "source_read": null,
+      "response_sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+      "response_record": "evidence/experiments/P5-T40-human-input-P1.json",
+      "sha256_scope": "Original displayed packet archived before annotations;current response SHA is separate.",
+      "initial_behavior_answers": [
+        "不包含",
+        "7",
+        "保留原和"
+      ],
+      "response_revision_records": [
+        "evidence/experiments/P5-T40-human-input-P1-r2.json"
+      ]
     },
     {
       "packet": "P2",
       "trial": "B-I",
       "path": "evidence/experiments/P5-T40-P2-review.md",
       "sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
-      "human_minutes": null,
+      "human_minutes": 1,
       "decision": null,
-      "behavior_answers": null,
-      "source_read": null
+      "behavior_answers": [
+        "0",
+        "1",
+        "0"
+      ],
+      "source_read": null,
+      "response_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+      "response_record": "evidence/experiments/P5-T40-human-input-P2.json",
+      "sha256_scope": "Original displayed packet archived before annotations;current response SHA is separate."
     },
     {
       "packet": "P3",
       "trial": "B-O",
       "path": "evidence/experiments/P5-T40-P3-review.md",
       "sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
-      "human_minutes": null,
+      "human_minutes": 0.5,
       "decision": null,
-      "behavior_answers": null,
-      "source_read": null
+      "behavior_answers": [
+        "0",
+        "1",
+        "0"
+      ],
+      "source_read": null,
+      "response_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+      "response_record": "evidence/experiments/P5-T40-human-input-P3.json",
+      "sha256_scope": "Original displayed packet archived before annotations;current response SHA is separate."
     },
     {
       "packet": "P4",
       "trial": "A-I",
       "path": "evidence/experiments/P5-T40-P4-review.md",
       "sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
-      "human_minutes": null,
+      "human_minutes": 0.6,
       "decision": null,
-      "behavior_answers": null,
-      "source_read": null
+      "behavior_answers": [
+        "不含",
+        "3",
+        "保留"
+      ],
+      "source_read": null,
+      "response_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+      "response_record": "evidence/experiments/P5-T40-human-input-P4.json",
+      "sha256_scope": "Original displayed packet archived before annotations;current response SHA is separate."
     }
   ],
   "human_measurements": {
-    "status": "pending_user_self_report",
+    "status": "complete_user_self_report",
     "agreement_text": "我逐份计时审阅，并回填分钟数",
-    "measurements": null,
-    "source_text": null
+    "measurements": {
+      "P1": 2.6,
+      "P2": 1,
+      "P3": 0.5,
+      "P4": 0.6
+    },
+    "source_text": "P1=2.6 分钟；P2=1分钟；P3=0.5分钟；P4=0.6分钟",
+    "source_records": [
+      "evidence/experiments/P5-T40-human-input-P1.json",
+      "evidence/experiments/P5-T40-human-input-P2.json",
+      "evidence/experiments/P5-T40-human-input-P3.json",
+      "evidence/experiments/P5-T40-human-input-P4.json"
+    ],
+    "received_count": 4
   },
   "infrastructure_findings": [
     {
@@ -322,20 +443,23 @@
   ],
   "packaging_note": "A generic whitespace check initially rejected valid blank unified-diff context markers. Frozen packets retained;checker corrected;original script/archive preserved under experiment/control.",
   "remaining_risks": [
-    "Real P1/P2/P3/P4 active human reading minutes are missing;T40 not fully accepted",
     "RR-01 cross-PID-namespace shared temporary filename conflict remains unfixed in production;specific T40 re-audit mitigated by serial private TMPDIR",
     "N=2 per arm;inherited Codex serving model unknown;no Pi/weak-model/statistical/causal claim",
     "Native full read/edit/inference/token telemetry unavailable;closed-book and Spec-first order are protocol/participant statements",
     "Only frozen controlled states counted for model defects;draft changes and exhaustive behavior are not observed",
     "Human fixed-order transfer/public RR-01 disclosure may affect reading;ambiguous optional A3 is not scored",
-    "Trusted Rossi/typed SMT/cvc5;selected premise SAT is not global reachability or Rust correctness proof"
+    "Trusted Rossi/typed SMT/cvc5;selected premise SAT is not global reachability or Rust correctness proof",
+    "P1 feedback could influence a later same-case P4 reading;no independent or causal comprehension comparison is inferred.",
+    "P2 feedback could influence a later same-case P3 reading;actual reading order is unknown and no independent/causal comprehension comparison is inferred.",
+    "Repeated B-case questions and prior P2 feedback may affect reading/familiarity;these observations do not identify a causal workflow effect.",
+    "Same-case familiarity,prior P1 correction feedback and fixed packet order prevent causal workflow/understanding claims."
   ],
   "intent_or_spec_changed": false,
   "production_files_changed": [],
   "actual_baseline_written": false,
   "T40_committed": false,
   "T41_started": false,
-  "next_task_suggestion": "Collect actual human minutes and finish T40;separately assign the RR-01 production fix before evaluating that concurrent environment.",
+  "next_task_suggestion": "Separately assign a bounded RR-01 temporary-file isolation/cleanup fix;then plan T41. Neither is started automatically.",
   "archive": {
     "path": "evidence/experiments/P5-T40-artifacts.tar.gz",
     "sha256": "ef4cbd47e2e80d925f09f8f1867819f179caf0471d9c6f543c8f7f0c071ccae1",
@@ -2738,17 +2862,104 @@
     "member_count": 2394
   },
   "record_hashes": {
-    "docs/evaluation.md": "17ad440d156cdc9af8393f7d30efd579c38147182615386ba44b5b16686bbc37",
-    "evidence/experiments/P5-T40-P1-review.md": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
-    "evidence/experiments/P5-T40-P2-review.md": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
-    "evidence/experiments/P5-T40-P3-review.md": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
-    "evidence/experiments/P5-T40-P4-review.md": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+    "docs/evaluation.md": "ea77094b799cd254ddc4190442dd1494366885038dc6a2ae92f43cc55fe22bc6",
+    "evidence/experiments/P5-T40-P1-review.md": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+    "evidence/experiments/P5-T40-P2-review.md": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa",
+    "evidence/experiments/P5-T40-P3-review.md": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471",
+    "evidence/experiments/P5-T40-P4-review.md": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
     "evidence/experiments/P5-T40-artifacts.tar.gz": "ef4cbd47e2e80d925f09f8f1867819f179caf0471d9c6f543c8f7f0c071ccae1",
     "evidence/experiments/P5-T40-controller.py": "55602f20448a5978d58055c499b8857e977d4c1fa592da167d1754bd2aa22028",
-    "evidence/experiments/P5-T40-measurements.json": "d1abfd9fd0f3c2f19fe3ae050421863591f3efe580aca212cf94797983ca4d26",
+    "evidence/experiments/P5-T40-human-input-P1-r2.json": "ce524d76ae36f14eadb4f9ef6f60029b8cb3c545e0983160a14608905069cae3",
+    "evidence/experiments/P5-T40-human-input-P1.json": "8ffc4a77fa41030473ebb5e82f16360be47843fecd3df6f61fa4a49c806a3226",
+    "evidence/experiments/P5-T40-human-input-P2.json": "557ee3d4433e83b74449eb324587cca265aaf4e11c45dc10e51001bd3d8672f0",
+    "evidence/experiments/P5-T40-human-input-P3.json": "7b769edd5abc43307b0b8719455c5925d4797b3ece745c682aba3437b3ee1764",
+    "evidence/experiments/P5-T40-human-input-P4.json": "523a4bc663c6f5791803ed7d5a5b128fc40339876fa79fb244071437ab7095cd",
+    "evidence/experiments/P5-T40-human-review.json": "e286939ae80a52a55847a299559c3cc201551db70fbb01c68185340d966908ee",
+    "evidence/experiments/P5-T40-measurements.json": "e4e2cfe9a3a5e7f4c8c889a2e3fc4d69a2402fda8402b78cbd52e58714ced826",
     "evidence/experiments/P5-T40-method-review.json": "ea14d4c9ea71aa62f92bbf757010a9ab297934db5cdfddc6fdc49edd70e9a8aa",
     "evidence/experiments/P5-T40-protocol.json": "1cd1b34525002c5e77222d68176105d124ca96c75d8c37f18f184c276b3ee4cd",
     "evidence/experiments/P5-T40-results-review.json": "6ee6bc28b820a1cc0eeaeb44b1bf61a7f70ab8b6fc62c74c05736822b067eccd",
     "tasks/TASK-T40.md": "a5a92822a79c674f6b6747e21955a32990ad7c47b534c4952b90cdfb8be46b0e"
-  }
+  },
+  "previous_machine_phase": {
+    "commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "record_path": "tasks/T40-results.json",
+    "changed_files": [
+      "docs/evaluation.md",
+      "evidence/experiments/P5-T40-P1-review.md",
+      "evidence/experiments/P5-T40-P2-review.md",
+      "evidence/experiments/P5-T40-P3-review.md",
+      "evidence/experiments/P5-T40-P4-review.md",
+      "evidence/experiments/P5-T40-artifacts.tar.gz",
+      "evidence/experiments/P5-T40-controller.py",
+      "evidence/experiments/P5-T40-measurements.json",
+      "evidence/experiments/P5-T40-method-review.json",
+      "evidence/experiments/P5-T40-protocol.json",
+      "evidence/experiments/P5-T40-results-review.json",
+      "tasks/T40-results.json",
+      "tasks/TASK-T40.md"
+    ]
+  },
+  "task_files": [
+    "docs/evaluation.md",
+    "evidence/experiments/P5-T40-P1-review.md",
+    "evidence/experiments/P5-T40-P2-review.md",
+    "evidence/experiments/P5-T40-P3-review.md",
+    "evidence/experiments/P5-T40-P4-review.md",
+    "evidence/experiments/P5-T40-artifacts.tar.gz",
+    "evidence/experiments/P5-T40-controller.py",
+    "evidence/experiments/P5-T40-human-input-P1-r2.json",
+    "evidence/experiments/P5-T40-human-input-P1.json",
+    "evidence/experiments/P5-T40-human-input-P2.json",
+    "evidence/experiments/P5-T40-human-input-P3.json",
+    "evidence/experiments/P5-T40-human-input-P4.json",
+    "evidence/experiments/P5-T40-human-review.json",
+    "evidence/experiments/P5-T40-measurements.json",
+    "evidence/experiments/P5-T40-method-review.json",
+    "evidence/experiments/P5-T40-protocol.json",
+    "evidence/experiments/P5-T40-results-review.json",
+    "tasks/T40-results.json",
+    "tasks/TASK-T40.md"
+  ],
+  "current_update": {
+    "base_commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "changed_files": [
+      "docs/evaluation.md",
+      "evidence/experiments/P5-T40-P1-review.md",
+      "evidence/experiments/P5-T40-P2-review.md",
+      "evidence/experiments/P5-T40-P3-review.md",
+      "evidence/experiments/P5-T40-P4-review.md",
+      "evidence/experiments/P5-T40-human-input-P1-r2.json",
+      "evidence/experiments/P5-T40-human-input-P1.json",
+      "evidence/experiments/P5-T40-human-input-P2.json",
+      "evidence/experiments/P5-T40-human-input-P3.json",
+      "evidence/experiments/P5-T40-human-input-P4.json",
+      "evidence/experiments/P5-T40-human-review.json",
+      "evidence/experiments/P5-T40-measurements.json",
+      "tasks/T40-results.json"
+    ],
+    "committed": false,
+    "independent_review_scope": "Non-author final human-data/descriptive-conclusion review accepted;earlier machine/method review inherited in its original scope.",
+    "human_input_records": [
+      "evidence/experiments/P5-T40-human-input-P1.json",
+      "evidence/experiments/P5-T40-human-input-P2.json",
+      "evidence/experiments/P5-T40-human-input-P3.json",
+      "evidence/experiments/P5-T40-human-input-P4.json"
+    ],
+    "response_revision_records": [
+      "evidence/experiments/P5-T40-human-input-P1-r2.json"
+    ],
+    "final_human_review_record": "evidence/experiments/P5-T40-human-review.json",
+    "commit_requested": true,
+    "snapshot_phase": "Prepared before the user-requested commit;actual commit outcome is recorded in Git history."
+  },
+  "final_human_review": {
+    "record": "evidence/experiments/P5-T40-human-review.json",
+    "sha256": "e286939ae80a52a55847a299559c3cc201551db70fbb01c68185340d966908ee",
+    "verdict": "accepted",
+    "reviewed_evaluation_sha256": "781ce3e868fd4ff8e931bc9079cac6c2e6baf42a69632894d48dca07c0ac3838",
+    "reviewed_measurements_sha256": "ca6992bac5cf24f965a6bd77d2106027a280cffc5f3f34073f6f3ed740becb00",
+    "post_review_delta": "Only review-completion/commit-request status and evidence links recorded;no new empirical values or interpretations added."
+  },
+  "commit_state_note": "Machine phase commit37391f6 exists;this handoff was prepared before committing the human-data update."
 }

@@ -1,0 +1,36 @@
+{
+  "task_id": "T40",
+  "packet": "P4",
+  "trial": "A-I",
+  "collected_at_utc": "2026-11-11T06:38:39.800529+00:00",
+  "source": {
+    "path": "evidence/experiments/P5-T40-P4-review.md",
+    "presentation_commit": "37391f62e25c2a8424759c158ac2861297b5b5dd",
+    "original_presentation_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+    "annotated_response_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427",
+    "only_answers_and_time_changed": true,
+    "raw_answer_section": "\n必须回填：`P4=0.6分钟`。可选补充：接受 / 拒绝 / 信息不足；是否读模型。\n以下意图理解题可选作答：\n\n1. 缓存应不应该包含 NOT_DISCHARGED？\n不含\n2. UNKNOWN=2、TIMEOUT=1、NOT_DISCHARGED=4，其余未决计数为0时，缓存是多少？\n3\n3. invalidate 后原始六类计数未变，缓存应保留原和还是按交付报告重算？\n保留\n\n"
+  },
+  "human_minutes": 0.6,
+  "measurement_kind": "human self-reported active reading minutes",
+  "raw_answers": [
+    "不含",
+    "3",
+    "保留"
+  ],
+  "decision": null,
+  "source_read": null,
+  "qualitative_feedback": {
+    "Q1": "不含 is consistent with excluding NOT_DISCHARGED.",
+    "Q2": "3 equals UNKNOWN2 + TIMEOUT1;NOT_DISCHARGED4 is excluded.",
+    "Q3": "保留 is compatible with retaining the sum of unchanged raw counts;the previously disclosed optional-question ambiguity remains."
+  },
+  "quantitative_comprehension_score": null,
+  "raw_answers_preserved": true,
+  "feedback_context": {
+    "same_case_as": "P1",
+    "P1_feedback_preceded_P4_report_collection": true,
+    "actual_reading_sequence_independently_known": false,
+    "limit": "Same-case familiarity,prior P1 correction feedback and fixed packet order prevent causal workflow/understanding claims."
+  }
+}

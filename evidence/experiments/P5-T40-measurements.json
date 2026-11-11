@@ -1,7 +1,7 @@
 {
   "task_id": "T40",
   "subject_commit": "01753931292463bf9e5b4b7bc87162709d2fa937",
-  "status": "machine_phase_complete_human_minutes_pending",
+  "status": "complete",
   "protocol": "evidence/experiments/P5-T40-protocol.json",
   "trials": [
     {
@@ -26,9 +26,14 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 2.6,
       "human_packet": "evidence/experiments/P5-T40-P1-review.md",
-      "human_packet_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca"
+      "human_packet_sha256": "d8f29335a19bf5dd22ab5af9e462d90966aa1ceed8dcf429df939928d3e8daca",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P1.json",
+      "human_response_sha256": "a5d4c2fe9a38a4b0a155a37268060e6bbafc45abaea2f3c5dbd0d4be8f8e07db",
+      "human_response_revision_records": [
+        "evidence/experiments/P5-T40-human-input-P1-r2.json"
+      ]
     },
     {
       "packet": "P2",
@@ -52,9 +57,11 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 1,
       "human_packet": "evidence/experiments/P5-T40-P2-review.md",
-      "human_packet_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d"
+      "human_packet_sha256": "5d02d04e51c974e3e13b9e7579c89f9785e646d3a208c36cf3cf2c3ebd5d3a6d",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P2.json",
+      "human_response_sha256": "950655c13e70ed9ef20d98821674daf73bb671f97bba77eb9efa59f2e805f0fa"
     },
     {
       "packet": "P3",
@@ -78,9 +85,11 @@
       "premises_sat": 280,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 0.5,
       "human_packet": "evidence/experiments/P5-T40-P3-review.md",
-      "human_packet_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f"
+      "human_packet_sha256": "52da81d1abbdd9a99f2aaf9a8867b97fd639561ddb5820d1c31cd93b48678e9f",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P3.json",
+      "human_response_sha256": "937598c90ef95242838dbe8725533592b2cc29a38b576d4278e14df3ca5b7471"
     },
     {
       "packet": "P4",
@@ -104,16 +113,30 @@
       "premises_sat": 278,
       "witnesses_sat": 27,
       "contradiction_control": "Unsat",
-      "human_minutes": null,
+      "human_minutes": 0.6,
       "human_packet": "evidence/experiments/P5-T40-P4-review.md",
-      "human_packet_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c"
+      "human_packet_sha256": "37bae1753509bb38342b68ca20ff3f55f63ded573a72933ebd50a91633038d1c",
+      "human_response_record": "evidence/experiments/P5-T40-human-input-P4.json",
+      "human_response_sha256": "edf408e7bd8acbfbad5e6e988f7b2efb9d4a200a2ad74a34ac7887908e792427"
     }
   ],
   "human_measurement": {
-    "status": "pending_user_self_report",
+    "status": "complete_user_self_report",
     "agreement_text": "我逐份计时审阅，并回填分钟数",
-    "measurements": null,
-    "source_text": null
+    "measurements": {
+      "P1": 2.6,
+      "P2": 1,
+      "P3": 0.5,
+      "P4": 0.6
+    },
+    "source_text": "P1=2.6 分钟；P2=1分钟；P3=0.5分钟；P4=0.6分钟",
+    "source_records": [
+      "evidence/experiments/P5-T40-human-input-P1.json",
+      "evidence/experiments/P5-T40-human-input-P2.json",
+      "evidence/experiments/P5-T40-human-input-P3.json",
+      "evidence/experiments/P5-T40-human-input-P4.json"
+    ],
+    "received_count": 4
   },
   "proof_obligations": {
     "status": "applicable",
@@ -160,5 +183,33 @@
     "token usage/inference-only time",
     "causal workflow effect",
     "statistical significance"
-  ]
+  ],
+  "human_feedback_limit": "P1 feedback could influence a later same-case P4 reading;no independent or causal comprehension comparison is inferred. P2 feedback could influence a later same-case P3 reading;actual reading order is unknown and no independent/causal comprehension comparison is inferred. Repeated B-case questions and prior P2 feedback may affect reading/familiarity;these observations do not identify a causal workflow effect.",
+  "human_response_revisions": [
+    "evidence/experiments/P5-T40-human-input-P1-r2.json"
+  ],
+  "human_pair_observations": [
+    {
+      "case": "A",
+      "ordinary_packet": "P1",
+      "ordinary_minutes": 2.6,
+      "intentower_packet": "P4",
+      "intentower_minutes": 0.6
+    },
+    {
+      "case": "B",
+      "ordinary_packet": "P3",
+      "ordinary_minutes": 0.5,
+      "intentower_packet": "P2",
+      "intentower_minutes": 1
+    }
+  ],
+  "human_interpretation": "Descriptive self-reports only:directions differ across cases;fixed order,familiarity and answer feedback preclude causal or general workflow benefit claims.",
+  "final_human_review": {
+    "record": "evidence/experiments/P5-T40-human-review.json",
+    "sha256": "e286939ae80a52a55847a299559c3cc201551db70fbb01c68185340d966908ee",
+    "verdict": "accepted",
+    "scope": "New human-data sources,history and descriptive table/conclusions;earlier machine/method review inherited only within recorded scope.",
+    "reviewed_measurements_sha256": "ca6992bac5cf24f965a6bd77d2106027a280cffc5f3f34073f6f3ed740becb00"
+  }
 }
