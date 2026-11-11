@@ -1,0 +1,210 @@
+{
+  "task_id": "T41",
+  "scope": "Non-author README capability/research claims and reproduction evidence review; no production edits",
+  "root": "/tmp/intentower-t41-independent-i7459ipb",
+  "frozen_sha256": {
+    "README.md": "2358f8e67c6e43747a222bdc8fd5f42e02383ac6ce6053e7cef1c4f3ed7c573b",
+    "tasks/TASK-T41.md": "59e9dc831c28f6bbc61b067e9ba69304ee9188b0aa9749b22520d589d0c61bce",
+    "evidence/examples/P5-T41-commands.json": "d1f4f48e64a66b13606e68e502e7ba7661987e8f032060b68fbe2646a9dcf4b0",
+    "evidence/examples/P5-T41-reproduction-manifest.json": "d34bc3448045f6ead7a02133869376605b5d688a159254c691215b3614c992e8",
+    "evidence/examples/P5-T41-reproduction.tar.gz": "12d3dbc5b5fef27737445ab1ad96b97f196b30c7efa05f14501a4e38de05c1f8"
+  },
+  "commands": [
+    {
+      "name": "baseline",
+      "argv": [
+        "timeout",
+        "10s",
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "name": "fresh-pass",
+      "argv": [
+        "timeout",
+        "30s",
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-004",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "/tmp/intentower-t41-independent-i7459ipb/pass/report.json"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "PASS 6 obligations, inputs 7\nreport: \"/tmp/intentower-t41-independent-i7459ipb/pass/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "fresh-fail",
+      "argv": [
+        "timeout",
+        "30s",
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-002",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "/tmp/intentower-t41-independent-i7459ipb/fail/report.json"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "FAIL 20 obligations, inputs 7\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m1_badadd::add/inv3/INV\n  - 1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS\nreport: \"/tmp/intentower-t41-independent-i7459ipb/fail/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "protected-production-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "25838eb",
+        "--",
+        "crates",
+        "scripts",
+        "tests",
+        "approvals",
+        "models",
+        "project.json",
+        "schemas",
+        "Cargo.toml",
+        "Cargo.lock",
+        "AGENTS.md",
+        "Intentower_Phase1_Research_Development_Plan.md",
+        "docs/INT-*.md",
+        "docs/SPEC-*.md"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "dry-run-pi-precondition",
+      "argv": [
+        "/bin/bash",
+        "/home/mye/src/llm/intentower/scripts/run-refinement.sh",
+        "/home/mye/src/llm/intentower/models/counter",
+        "MODEL-004",
+        "/home/mye/src/llm/intentower/models/counter/counter_machine.eventb"
+      ],
+      "cwd": "/tmp/intentower-t41-independent-i7459ipb/no-pi",
+      "exit_code": 2,
+      "expected_exit": 2,
+      "stdout": "run dir: artifacts/refine/run-20261111T094410Z-232\n",
+      "stderr": "STOP: missing tool: pi\n"
+    }
+  ],
+  "checks": {
+    "archive_sha256": true,
+    "manifest_member_set": true,
+    "all_member_hashes": true,
+    "archive_safe_members": true,
+    "command_streams_match_archive": true,
+    "command_exit_expectations": true,
+    "reports_match_summaries_and_inputs": true,
+    "dry_run_summary": true,
+    "feedback_bytes": true,
+    "escalation_token": true,
+    "local_links_exist": true,
+    "baseline": true,
+    "fresh-pass": true,
+    "fresh-fail": true,
+    "protected_production_unchanged": true,
+    "dry_run_pi_requirement_reproduced": true
+  },
+  "member_count": 148,
+  "reports": [
+    {
+      "name": "pass",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    },
+    {
+      "name": "fail",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    },
+    {
+      "name": "incomplete",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    },
+    {
+      "name": "m0",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    },
+    {
+      "name": "m1",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    },
+    {
+      "name": "verify",
+      "checks": {
+        "report_hash": true,
+        "counts": true,
+        "gate": true,
+        "input_hashes": true
+      },
+      "input_mismatches": []
+    }
+  ],
+  "local_link_count": 23,
+  "freeze_unchanged": true,
+  "verdict": "needs_changes",
+  "findings": [
+    {
+      "severity": "P2",
+      "file": "README.md",
+      "issue": "The no-LLM DRY_RUN example still requires a pi executable on PATH because the script unconditionally checks it; README prerequisites do not make that requirement explicit.",
+      "request": "State next to the DRY_RUN command that pi must currently be installed/on PATH even though DRY_RUN does not invoke Pi or a model provider. No script change is required.",
+      "evidence": "Isolated PATH with all other required tools and no pi produces exit2, missing tool: pi, before any model/LLM work."
+    }
+  ],
+  "limits": [
+    "No full implementation suite rerun, no LLM provider invoked, no approvals modified.",
+    "Historical claims checked against local committed records; source correctness or broad research success not inferred."
+  ]
+}

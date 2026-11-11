@@ -1,0 +1,33 @@
+{
+  "task_id": "T41",
+  "scope": "Re-review sole README DRY_RUN prerequisite clarification; prior passed evidence not rerun",
+  "verdict": "accept",
+  "prior_review": "/tmp/intentower-t41-independent-i7459ipb/review.json",
+  "prior_review_sha256": "ef765ac8db5b4ffa515d002345d75ec9b7d1d93f3a19c3c223aba508a592a42d",
+  "reviewed_text": "For a no-LLM orchestration smoke run against an existing model, the current script requires a `pi` executable on PATH even with `DRY_RUN=1`. In this mode it checks for that executable but does not call Pi or its provider:",
+  "frozen_sha256": {
+    "README.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "tasks/TASK-T41.md": "59e9dc831c28f6bbc61b067e9ba69304ee9188b0aa9749b22520d589d0c61bce",
+    "evidence/examples/P5-T41-commands.json": "d1f4f48e64a66b13606e68e502e7ba7661987e8f032060b68fbe2646a9dcf4b0",
+    "evidence/examples/P5-T41-reproduction-manifest.json": "d34bc3448045f6ead7a02133869376605b5d688a159254c691215b3614c992e8",
+    "evidence/examples/P5-T41-reproduction.tar.gz": "12d3dbc5b5fef27737445ab1ad96b97f196b30c7efa05f14501a4e38de05c1f8"
+  },
+  "checks": {
+    "non_readme_frozen_inputs_unchanged": true,
+    "clarification_matches_existing_script": true,
+    "original_no_pi_probe_reused": true,
+    "prior_finding_resolved": true
+  },
+  "commands_run": [
+    {
+      "command": "Read README clarification and compare task/commands/manifest/archive SHA256 with prior review",
+      "exit_code": 0
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No repeated archive/CLI/full-suite checks; original review evidence remains applicable.",
+    "Documentation acceptance does not claim source-code formal proof or overall research success."
+  ],
+  "freeze_unchanged": true
+}

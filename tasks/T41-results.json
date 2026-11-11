@@ -1,0 +1,599 @@
+{
+  "task_id": "T41",
+  "status": "done",
+  "parent": [
+    "INT-001 §3/§4/§5 G-01…G-03 C-01…C-06",
+    "INT-003 I-01…I-08",
+    "SPEC-001 / SPEC-003"
+  ],
+  "code_commit": "25838eb42132d787b465d6be250056eb1f4c0c05",
+  "changed_files": [
+    "README.md",
+    "tasks/TASK-T41.md",
+    "tasks/T41-results.json",
+    "evidence/examples/P5-T41-commands.json",
+    "evidence/examples/P5-T41-reproduction-manifest.json",
+    "evidence/examples/P5-T41-reproduction.tar.gz",
+    "evidence/examples/P5-T41-review.json",
+    "evidence/examples/P5-T41-initial-review.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.06672549620270729,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n"
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.0025332029908895493,
+      "stdout": "intentower 0.1.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.003969842568039894,
+      "stdout": "timeout (GNU coreutils) 8.32\nCopyright (C) 2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Padraig Brady.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "5s",
+        "cvc5",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.007939871400594711,
+      "stdout": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]\ncompiled as a unrestricted build with GCC version 11.4.0 on Oct  8 2026 01:24:07\n\nCopyright (c) 2009-2026 by the authors and their institutional\naffiliations listed at https://cvc5.github.io/people.html\n\ncvc5 is open-source and is covered by the BSD license (modified).\n\nTHIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.\nUSE AT YOUR OWN RISK.\n\nThis version of cvc5 is linked against the following non-(L)GPL'ed\nthird party libraries.\n\n  CaDiCaL - Simplified Satisfiability Solver\n  See https://github.com/arminbiere/cadical for copyright information.\n\n  Editline Library\n  See https://thrysoee.dk/editline\n  for copyright information.\n\n  SymFPU - The Symbolic Floating Point Unit\n  See https://github.com/martin-cs/symfpu/tree/main for copyright information.\n\nThis version of cvc5 is linked against the following third party\nlibraries covered by the LGPLv3 license.\nSee licenses/lgpl-3.0.txt for more information.\n\n  GMP - Gnu Multi Precision Arithmetic Library\n  See http://gmplib.org for copyright information.\n\n  LibPoly polynomial library\n  See https://github.com/SRI-CSL/libpoly for copyright and\n  licensing information.\n\ncvc5 is statically linked against these libraries. To recompile\nthis version of cvc5 with different versions of these libraries\nfollow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md\n\nSee the file COPYING (distributed with the source code, and with\nall binaries) for the full cvc5 copyright, licensing, and (lack of)\nwarranty information.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "5s",
+        "rossi",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.0065913572907447815,
+      "stdout": "rossi 0.2.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.013796692714095116,
+      "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.021294642239809036,
+      "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-c",
+        "import importlib.metadata; print(importlib.metadata.version('jsonschema'))"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.09287751652300358,
+      "stdout": "4.25.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.0019941534847021103,
+      "stdout": "Python 3.13.9\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.014258995652198792,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-004",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/pass/report.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.12647241167724133,
+      "stdout": "PASS 6 obligations, inputs 7\nreport: \"artifacts/refine/T41-demo/pass/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "verify",
+        "models/counter",
+        "--model-id",
+        "MODEL-004",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/verify"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.09968212991952896,
+      "stdout": "PASS 6 obligations, inputs 4\nreport: \"artifacts/refine/T41-demo/verify/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-001",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/incomplete/report.json"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true,
+      "seconds": 0.27315559051930904,
+      "stdout": "INCOMPLETE 20 obligations, inputs 7\n  - 1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS\nreport: \"artifacts/refine/T41-demo/incomplete/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "gate",
+        "models/counter",
+        "--model-id",
+        "MODEL-002",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/fail/report.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "seconds": 0.2775316461920738,
+      "stdout": "FAIL 20 obligations, inputs 7\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m1_badadd::add/inv3/INV\n  - 1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS\nreport: \"artifacts/refine/T41-demo/fail/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "gate",
+        "models/gate",
+        "--model-id",
+        "MODEL-007",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/m0/report.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 1.2308769784867764,
+      "stdout": "PASS 96 obligations, inputs 5\nreport: \"artifacts/refine/T41-demo/m0/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "gate",
+        "models/gate",
+        "--model-id",
+        "MODEL-008",
+        "--timeout-secs",
+        "5",
+        "--out",
+        "artifacts/refine/T41-demo/m1/report.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 3.8925820123404264,
+      "stdout": "PASS 270 obligations, inputs 7\nreport: \"artifacts/refine/T41-demo/m1/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.0028446223586797714,
+      "stdout": "Refine Downward. Verify Upward.\n\nUsage: intentower [COMMAND]\n\nCommands:\n  verify    Re-run the POG and SMT checks, write <out>/report.json\n  gate      Re-run the POG and SMT checks, write a report, exit 0 PASS / 1 FAIL / 2 INCOMPLETE\n  report    Render a written report as a Markdown review summary (display only, runs nothing)\n  baseline  Compare the human-frozen baseline against the working tree (read-only; exits 2 on any change)\n  feedback  Render the repair feedback packet for one failed round (≤ 8 KB; exits 2 rather than truncating)\n  escalate  T34: map one report's failure categories to a prescribed next step (reads the report only; agent claims are not an input)\n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help     Print help\n  -V, --version  Print version\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "report",
+        "artifacts/refine/T41-demo/pass/report.json",
+        "--format",
+        "md",
+        "--out",
+        "artifacts/refine/T41-demo/pass/summary.md"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.0064236316829919815,
+      "stdout": "PASS 6 obligations, 0 not proved\nsummary: \"artifacts/refine/T41-demo/pass/summary.md\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "escalate",
+        "artifacts/refine/T41-demo/fail/report.json",
+        "--next-step-only"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.008910316973924637,
+      "stdout": "EXPERT_OR_SHRINK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "escalate",
+        "artifacts/refine/T41-demo/fail/report.json",
+        "--out",
+        "artifacts/refine/T41-demo/fail/escalation.md"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.019461780786514282,
+      "stdout": "escalation: \"artifacts/refine/T41-demo/fail/escalation.md\"\nESCALATE MODEL-002 next=EXPERT_OR_SHRINK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "feedback",
+        "artifacts/refine/T41-demo/fail/report.json",
+        "--max-bytes",
+        "8192",
+        "--out",
+        "artifacts/refine/T41-demo/fail/packet.md"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.056304676458239555,
+      "stdout": "PACKET 3755 bytes of 8192: 2 failed obligations, 2 quoted in full\npacket: \"artifacts/refine/T41-demo/fail/packet.md\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/validate-report.py",
+        "--expect",
+        "valid",
+        "artifacts/refine/T41-demo/pass/report.json",
+        "artifacts/refine/T41-demo/fail/report.json",
+        "artifacts/refine/T41-demo/incomplete/report.json",
+        "artifacts/refine/T41-demo/m0/report.json",
+        "artifacts/refine/T41-demo/m1/report.json",
+        "artifacts/refine/T41-demo/verify/report.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.21946050599217415,
+      "stdout": "OK   artifacts/refine/T41-demo/pass/report.json: expected valid, valid\nOK   artifacts/refine/T41-demo/fail/report.json: expected valid, valid\nOK   artifacts/refine/T41-demo/incomplete/report.json: expected valid, valid\nOK   artifacts/refine/T41-demo/m0/report.json: expected valid, valid\nOK   artifacts/refine/T41-demo/m1/report.json: expected valid, valid\nOK   artifacts/refine/T41-demo/verify/report.json: expected valid, valid\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "env",
+        "DRY_RUN=1",
+        "ALLOW_EXISTING_M1=1",
+        "bash",
+        "scripts/run-refinement.sh",
+        "models/counter",
+        "MODEL-004",
+        "models/counter/counter_machine.eventb"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.38365625217556953,
+      "stdout": "run dir: artifacts/refine/run-20261111T094037Z-3\nBASELINE OK: 9 hashes, 5 model ids pinned\nround 1: DRY_RUN — no LLM call, model unchanged\nBASELINE OK: 9 hashes, 5 model ids pinned\nround 1: gate exit 0 in 0s (PASS)\nBASELINE OK: 9 hashes, 5 model ids pinned\nescalation: \"artifacts/refine/run-20261111T094037Z-3/escalation.md\"\nESCALATE MODEL-004 next=NONE\n# 下一步（升级路径）\n\n- 模型：`MODEL-004`，本轮判定 `PASS`\n- 编排器用量：验证 1 次，修复 0 次\n- 停止原因：`pass`\n- **下一步：`NONE`**\n\n下一步只由 gate 报告与编排器计数器决定。Agent 自述“已解决”不改变下面任何一行；\n只有重新运行 gate 得到的新报告才能改变它。\n\n本轮没有未通过的义务，没有需要升级的失败类别。\n\nrun.json: 1 verifications, 0 repairs, stop=pass\nfinal gate exit: 0 (pass)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "AGENTS.md",
+        "Intentower_Phase1_Research_Development_Plan.md",
+        "approvals",
+        "models",
+        "project.json",
+        "schemas",
+        "Cargo.toml",
+        "Cargo.lock",
+        "docs/INT-*.md",
+        "docs/SPEC-*.md",
+        "crates",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.004385495558381081,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.005360323935747147,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "README local link/anchor/code-fence check; tar member digest and set comparison; git diff scope/whitespace check",
+      "exit_code": 0,
+      "result": {
+        "local_links": 24,
+        "missing": [],
+        "archive_members": 148,
+        "tracked_changes": [
+          "README.md"
+        ],
+        "diff_check_exit": 0
+      }
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "README capabilities, limitations and Phase 2 candidates reflect current implementation",
+      "status": "passed"
+    },
+    {
+      "check": "Quick-start build/help/baseline and real PASS/FAIL/INCOMPLETE cases",
+      "status": "passed"
+    },
+    {
+      "check": "Gate M0/M1, verify/report/feedback/escalate/schema and no-LLM loop reproduction",
+      "status": "passed"
+    },
+    {
+      "check": "Existing full suites cited as historical rather than rerun/proof",
+      "status": "passed"
+    },
+    {
+      "check": "Non-author bounded content/evidence review",
+      "status": "passed",
+      "evidence": "evidence/examples/P5-T41-review.json (initial one Pi preflight documentation finding resolved)"
+    },
+    {
+      "check": "Final link/archive/diff/protected checks",
+      "status": "passed",
+      "result": {
+        "local_links": 24,
+        "missing": [],
+        "archive_members": 148,
+        "tracked_changes": [
+          "README.md"
+        ],
+        "diff_check_exit": 0
+      }
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "demonstration_models": {
+    "pass": {
+      "path": "artifacts/refine/T41-demo/pass/report.json",
+      "model_id": "MODEL-004",
+      "exit_code": 0,
+      "po_total": 6,
+      "status_counts": {
+        "SMT_DISCHARGED": 6
+      },
+      "gate": {
+        "reasons": [],
+        "status": "PASS"
+      },
+      "report_sha256": "1634a8adcb403dbe391d50db48111828e5593a611806b440ce453f9e3dbf9e1f"
+    },
+    "fail": {
+      "path": "artifacts/refine/T41-demo/fail/report.json",
+      "model_id": "MODEL-002",
+      "exit_code": 1,
+      "po_total": 20,
+      "status_counts": {
+        "SMT_DISCHARGED": 18,
+        "UNSUPPORTED": 1,
+        "NOT_DISCHARGED": 1
+      },
+      "gate": {
+        "reasons": [
+          "1 obligation(s) NOT_DISCHARGED (candidate counterexample): m1_badadd::add/inv3/INV",
+          "1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS"
+        ],
+        "status": "FAIL"
+      },
+      "report_sha256": "f353c66215a1183461b70cdb63f1a8cdfd706fb1ee766d12196133d69bccc7ee"
+    },
+    "incomplete": {
+      "path": "artifacts/refine/T41-demo/incomplete/report.json",
+      "model_id": "MODEL-001",
+      "exit_code": 2,
+      "po_total": 20,
+      "status_counts": {
+        "SMT_DISCHARGED": 19,
+        "UNSUPPORTED": 1
+      },
+      "gate": {
+        "reasons": [
+          "1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS"
+        ],
+        "status": "INCOMPLETE"
+      },
+      "report_sha256": "c2b94240968bb89d71b576b9a1bf6f8ed663d135d7ac9d0c6e0224c24d7e5ca1"
+    },
+    "m0": {
+      "path": "artifacts/refine/T41-demo/m0/report.json",
+      "model_id": "MODEL-007",
+      "exit_code": 0,
+      "po_total": 96,
+      "status_counts": {
+        "SMT_DISCHARGED": 96
+      },
+      "gate": {
+        "reasons": [],
+        "status": "PASS"
+      },
+      "report_sha256": "cd2ce8ffde56d29e24e19286d86156dd7294bb4a5e401b567d6ac05022844e78"
+    },
+    "m1": {
+      "path": "artifacts/refine/T41-demo/m1/report.json",
+      "model_id": "MODEL-008",
+      "exit_code": 0,
+      "po_total": 270,
+      "status_counts": {
+        "SMT_DISCHARGED": 270
+      },
+      "gate": {
+        "reasons": [],
+        "status": "PASS"
+      },
+      "report_sha256": "68ad9e30814fc92c158f0e0dc54f1426f66e9de88ce69be7586e2a13f61214c7"
+    },
+    "verify": {
+      "path": "artifacts/refine/T41-demo/verify/report.json",
+      "model_id": "MODEL-004",
+      "exit_code": 0,
+      "po_total": 6,
+      "status_counts": {
+        "SMT_DISCHARGED": 6
+      },
+      "gate": {
+        "reasons": [],
+        "status": "PASS"
+      },
+      "report_sha256": "e31087dde614882f742ad5c2f871ee9eff089e75a96f2f3608dadfc04912ebea"
+    }
+  },
+  "remaining_risks": [
+    "Source-code checks and counting-model SMT results do not prove the Rust implementation or natural-language Intent capture.",
+    "Recorded agent experiments and two microchanges per workflow do not establish general closed-book synthesis or causal review-cost benefits.",
+    "Reproduction requires preprovisioned native tools, exact pinned version strings, Cargo dependency cache and Linux/GNU timeout.",
+    "Historical reviewed Specs/evaluation records retain then-current progress and risks; README links later fixes without changing frozen history."
+  ],
+  "intent_or_spec_changed": false,
+  "production_changed": false,
+  "committed": false,
+  "public_release_created": false,
+  "full_source_suites_this_task": "not_run; no production change, previous 210 Rust / 97 Python results cited",
+  "independent_review": {
+    "initial": "evidence/examples/P5-T41-initial-review.json",
+    "final": "evidence/examples/P5-T41-review.json",
+    "verdict": "accept",
+    "repair_rounds": 1,
+    "change": "Document the existing pi executable preflight requirement for DRY_RUN; production behavior unchanged."
+  },
+  "next_task_suggestion": "Inspect and commit T41 documentation when authorized; select any Phase 2 scope through a separate task.",
+  "evidence_archive": "evidence/examples/P5-T41-reproduction.tar.gz",
+  "evidence_manifest": "evidence/examples/P5-T41-reproduction-manifest.json",
+  "snapshot_note": "Completion snapshot before any commit; historical test/review records are not rewritten.",
+  "frozen_sha256": {
+    "README.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "tasks/TASK-T41.md": "59e9dc831c28f6bbc61b067e9ba69304ee9188b0aa9749b22520d589d0c61bce",
+    "evidence/examples/P5-T41-commands.json": "d1f4f48e64a66b13606e68e502e7ba7661987e8f032060b68fbe2646a9dcf4b0",
+    "evidence/examples/P5-T41-reproduction-manifest.json": "d34bc3448045f6ead7a02133869376605b5d688a159254c691215b3614c992e8",
+    "evidence/examples/P5-T41-reproduction.tar.gz": "12d3dbc5b5fef27737445ab1ad96b97f196b30c7efa05f14501a4e38de05c1f8",
+    "evidence/examples/P5-T41-review.json": "4d89c7a02d6ffb079b11c0a3196fb900ec2bacf60bdf872acc9912bfa5b51388",
+    "evidence/examples/P5-T41-initial-review.json": "ef765ac8db5b4ffa515d002345d75ec9b7d1d93f3a19c3c223aba508a592a42d"
+  }
+}
