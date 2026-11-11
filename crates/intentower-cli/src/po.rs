@@ -154,10 +154,17 @@ pub fn load_project(dir: &Path) -> Result<Vec<Po>, String> {
             .to_str()
             .ok_or_else(|| format!("{file:?}: not utf-8"))?
             .to_string();
-        project.insert(
-            name.clone(),
-            PoFile::read(contents.as_slice()).map_err(|err| format!("{file:?}: {err}"))?,
-        );
+        let parsed = PoFile::read(contents.as_slice()).map_err(|err| format!("{file:?}: {err}"))?;
+        let mut seen = std::collections::BTreeSet::new();
+        for entry in parsed.sequents() {
+            if !seen.insert(&entry.name) {
+                return Err(format!(
+                    "{name}: ambiguous duplicate PO {}: Rossi 0.2.3 cannot load this occurrence independently; project not solved",
+                    entry.name
+                ));
+            }
+        }
+        project.insert(name.clone(), parsed);
         names.push(name);
     }
 

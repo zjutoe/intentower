@@ -80,8 +80,8 @@ impl Cvc5 {
             return match &result {
                 Ok(run) => tool_error(
                     &format!(
-                        "{reason}; solver status {}; timed_out={}",
-                        run.output.status, run.timed_out
+                        "{reason}; solver status {}; timed_out={}; stdout bytes: {:02x?}; stderr bytes: {:02x?}",
+                        run.output.status, run.timed_out, run.output.stdout, run.output.stderr
                     ),
                     &String::from_utf8_lossy(&run.output.stdout),
                     &String::from_utf8_lossy(&run.output.stderr),
@@ -97,21 +97,35 @@ impl Cvc5 {
                 return Outcome::ToolError(format!("cannot run `{}`: {err}", self.bin.display()));
             }
         };
+        let status = result.output.status;
+        let (stdout, stderr) = match (
+            std::str::from_utf8(&result.output.stdout),
+            std::str::from_utf8(&result.output.stderr),
+        ) {
+            (Ok(stdout), Ok(stderr)) => (stdout, stderr),
+            _ => {
+                return tool_error(
+                    &format!(
+                        "solver output is not UTF-8 ({status}); stdout bytes: {:02x?}; stderr bytes: {:02x?}",
+                        result.output.stdout, result.output.stderr
+                    ),
+                    &String::from_utf8_lossy(&result.output.stdout),
+                    &String::from_utf8_lossy(&result.output.stderr),
+                );
+            }
+        };
         if result.timed_out {
             return Outcome::Timeout;
         }
-        let status = result.output.status;
-        let stdout = String::from_utf8(result.output.stdout).expect("solver stdout is not UTF-8");
-        let stderr = String::from_utf8(result.output.stderr).expect("solver stderr is not UTF-8");
 
         match status.code() {
             None => tool_error(
                 &format!("solver killed by signal ({status})"),
-                &stdout,
-                &stderr,
+                stdout,
+                stderr,
             ),
-            Some(0) => verdict(&stdout, &stderr),
-            Some(code) => tool_error(&format!("solver exited {code}"), &stdout, &stderr),
+            Some(0) => verdict(stdout, stderr),
+            Some(code) => tool_error(&format!("solver exited {code}"), stdout, stderr),
         }
     }
 }

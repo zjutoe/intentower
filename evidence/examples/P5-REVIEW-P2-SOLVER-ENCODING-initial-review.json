@@ -1,0 +1,85 @@
+{
+  "scope": "REVIEW-P2-SOLVER-ENCODING",
+  "root": "/tmp/intentower-encoding-independent-py7epvrb",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/solver/cvc5.rs": "bd03b22e7a7b5f73fb1bbbfbd08f2b52acddd719935930a27197759cd7e42476",
+    "tests/test_solver_tempfiles.py": "e770316b38c31c08a99314ffb06d22e9eb2d748c9a3030230ecfcb143bc55167",
+    "tasks/TASK-REVIEW-P2-SOLVER-ENCODING.md": "831baa551ca66f8fa019252c1f43889e2a7b730a91b4f7228bb0232ca7289aad",
+    "target/debug/intentower": "a26e9636c87290644cb40b50c3fcedc5c59b53878f33470a183692eb214e7642"
+  },
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-independent-py7epvrb/tmp/intentower-solver-temp-test-pj87bsar/normal",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\nos.write(1,b'out-marker\\xff\\n')\nos.write(2,b'err-marker\\xfe\\n')\nsys.exit(7)\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-independent-py7epvrb/tmp/intentower-solver-temp-test-22b5ggm1/cleanup",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\nos.write(1,b'out-marker\\xff\\n')\nos.write(2,b'err-marker\\xfe\\n')\nPath(sys.argv[-1]).unlink()\nsys.exit(7)\n"
+    }
+  ],
+  "probes": [
+    {
+      "cleanup": false,
+      "checks": {
+        "exit2": true,
+        "toolerror": true,
+        "readable_both": true,
+        "exit7": true,
+        "raw_ff": true,
+        "raw_fe": true
+      },
+      "detail": "solver output is not UTF-8 (exit status: 7); stdout bytes: [75, 6e, 73, 61, 74, 0a, 6f, 75, 74, 2d, 6d, 61, 72, 6b, 65, 72, ff, 0a]; stderr bytes: [65, 72, 72, 2d, 6d, 61, 72, 6b, 65, 72, fe, 0a]; stdout:\nunsat\nout-marker\ufffd\n\nstderr:\nerr-marker\ufffd\n"
+    },
+    {
+      "cleanup": true,
+      "checks": {
+        "exit2": true,
+        "toolerror": true,
+        "readable_both": true,
+        "exit7": true,
+        "raw_ff": false,
+        "raw_fe": false
+      },
+      "detail": "cannot remove temporary SMT input \"/tmp/intentower-encoding-independent-py7epvrb/tmp/intentower-solver-temp-test-22b5ggm1/shared-tmp/intentower-smt-95-1794382966518244899-0.smt2\": No such file or directory (os error 2); solver status exit status: 7; timed_out=false; stdout:\nunsat\nout-marker\ufffd\n\nstderr:\nerr-marker\ufffd\n"
+    }
+  ],
+  "freeze_unchanged": true,
+  "verdict": "needs_changes",
+  "findings": [
+    {
+      "severity": "P2",
+      "path": "crates/intentower-cli/src/solver/cvc5.rs",
+      "line": 81,
+      "issue": "When script cleanup fails, adapter returns before UTF-8 validation and formats both streams lossily. Invalid raw stdout/stderr bytes are lost; no hex or non-UTF8 reason survives, violating task output evidence contract.",
+      "reproduction": "Real cvc5 unsat, emit stdout ff and stderr fe, remove input script, exit 7. Result is TOOL_ERROR/exit2 with readable output and exit7, but both original byte encodings absent."
+    }
+  ]
+}

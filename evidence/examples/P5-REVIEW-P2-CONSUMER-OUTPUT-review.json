@@ -1,0 +1,570 @@
+{
+  "scope": "REVIEW-P2-CONSUMER-OUTPUT",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "c3e42d6bcb0ad1aaaef54b54a23a4937eb1fc4bb2039270b0108f5506260bdbc",
+    "tests/test_output_aliases.py": "a29fa20d2688fbfa419846e5c7328bcaac2efac1fbea0272a9422a9f341ee5e8",
+    "tasks/TASK-REVIEW-P2-CONSUMER-OUTPUT.md": "d36f90dd3af7670bac4072586dc952f51d54262409b906e17922fb14b4eb957a",
+    "target/debug/intentower": "99b41e1493e69cca1cffe04435ecfe83eaa6cd096de20172b684d5c9c019d212"
+  },
+  "commands": [
+    {
+      "name": "report-report",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "report-report-parent/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"report-report-parent/report.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json\"\n"
+    },
+    {
+      "name": "report-model",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "report-model-parent/m.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"report-model-parent/m.eventb\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/models/m.eventb\"\n"
+    },
+    {
+      "name": "report-po",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "report-po-parent/base.bpo"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"report-po-parent/base.bpo\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/pog/run-3-1794383422538383147/model-001/base.bpo\"\n"
+    },
+    {
+      "name": "report-policy",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "report-policy-parent/policy.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"report-policy-parent/policy.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/policy.json\"\n"
+    },
+    {
+      "name": "report-safe",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/report/summary.md"
+      ],
+      "exit_code": 1,
+      "stdout": "FAIL 6 obligations, 1 not proved\nsummary: \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/report/summary.md\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "report-write-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/report-directory"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot write \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/report-directory\": Is a directory (os error 21)\n"
+    },
+    {
+      "name": "report-mkdir-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/report-blocker/child/summary.md"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot create \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/report-blocker/child\": Not a directory (os error 20)\n"
+    },
+    {
+      "name": "feedback-report",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "feedback-report-parent/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"feedback-report-parent/report.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json\"\n"
+    },
+    {
+      "name": "feedback-model",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "feedback-model-parent/m.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"feedback-model-parent/m.eventb\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/models/m.eventb\"\n"
+    },
+    {
+      "name": "feedback-po",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "feedback-po-parent/base.bpo"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"feedback-po-parent/base.bpo\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/pog/run-3-1794383422538383147/model-001/base.bpo\"\n"
+    },
+    {
+      "name": "feedback-policy",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "feedback-policy-parent/policy.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"feedback-policy-parent/policy.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/policy.json\"\n"
+    },
+    {
+      "name": "feedback-safe",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/feedback/summary.md"
+      ],
+      "exit_code": 0,
+      "stdout": "PACKET 2394 bytes of 8192: 1 failed obligations, 1 quoted in full\npacket: \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/feedback/summary.md\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "feedback-write-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/feedback-directory"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot write \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/feedback-directory\": Is a directory (os error 21)\n"
+    },
+    {
+      "name": "feedback-mkdir-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "feedback",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/feedback-blocker/child/summary.md"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot create \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/feedback-blocker/child\": Not a directory (os error 20)\n"
+    },
+    {
+      "name": "escalate-report",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "escalate-report-parent/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"escalate-report-parent/report.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json\"\n"
+    },
+    {
+      "name": "escalate-model",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "escalate-model-parent/m.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"escalate-model-parent/m.eventb\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/models/m.eventb\"\n"
+    },
+    {
+      "name": "escalate-po",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "escalate-po-parent/base.bpo"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"escalate-po-parent/base.bpo\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/pog/run-3-1794383422538383147/model-001/base.bpo\"\n"
+    },
+    {
+      "name": "escalate-policy",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "escalate-policy-parent/policy.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"escalate-policy-parent/policy.json\" overlaps \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/policy.json\"\n"
+    },
+    {
+      "name": "escalate-safe",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/escalate/summary.md"
+      ],
+      "exit_code": 0,
+      "stdout": "escalation: \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/safe/escalate/summary.md\"\nESCALATE MODEL-001 next=REPAIR_ROUND\n",
+      "stderr": ""
+    },
+    {
+      "name": "escalate-write-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/escalate-directory"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot write \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/escalate-directory\": Is a directory (os error 21)\n"
+    },
+    {
+      "name": "escalate-mkdir-error",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "escalate",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/escalate-blocker/child/summary.md"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: cannot create \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/escalate-blocker/child\": Not a directory (os error 20)\n"
+    },
+    {
+      "name": "stale-safe",
+      "argv": [
+        "/usr/bin/timeout",
+        "10s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "report",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/out/report.json",
+        "--out",
+        "/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/stale.md"
+      ],
+      "exit_code": 2,
+      "stdout": "FAIL 6 obligations, 1 not proved\n  - STALE: /tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/models/m.eventb: recorded 2c04ae1ae1f8e3a16d93726aef8f1bb6e0e305239a2874b18141ff95494cc9e3 != current d61664a1b3f7c47f1d2b7965b66ed65b5988e2b066939042b4aa6a11c62c699c\nsummary: \"/tmp/intentower-consumer-independent-ose5z_4x/tmp/intentower-output-alias-zaiv_7t9/case/stale.md\"\n",
+      "stderr": ""
+    }
+  ],
+  "probes": [
+    {
+      "name": "report-report",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-model",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-po",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-policy",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-safe",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-write-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-mkdir-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-report",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-model",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-po",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-policy",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-safe",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-write-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "feedback-mkdir-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-report",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-model",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-po",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-policy",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-safe",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-write-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "escalate-mkdir-error",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    },
+    {
+      "name": "stale-safe",
+      "checks": {
+        "exit": true,
+        "no_panic": true,
+        "protected_unchanged": true,
+        "message": true,
+        "output": true
+      }
+    }
+  ],
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "limits": [
+    "Protection uses existing conservative path resolver; uncertain/dangling aliases can be rejected.",
+    "Source tests and real tool fixture only; no formal source verification."
+  ]
+}

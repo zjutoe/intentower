@@ -215,10 +215,26 @@ while [ "$verify" -lt "$MAX_VERIFY" ]; do
 
   if [ "$gate_exit" -eq 0 ]; then
     current_sources=$(candidate_binding "$round/report.json") || stop 2 "gate PASS is not bound to this round's sources"
+  fi
+  # A process exit alone is not a valid report. Use the same strict reader
+  # that the final escalation uses before either accepting or repairing it.
+  "$BIN" escalate "$round/report.json" --next-step-only \
+    > "$round/next-step.txt" 2> "$round/escalation.log" || stop 2 "round $verify report validation failed; see $round/escalation.log"
+  next_step=$(cat "$round/next-step.txt")
+  if [ "$gate_exit" -eq 0 ]; then
+    [ "$next_step" = NONE ] || stop 2 "gate exit 0 conflicts with next step $next_step"
     [ "$current_sources" = "$MODEL_SOURCES" ] || stop 2 "selected model sources changed during round $verify"
     stop_reason=pass
     break
   fi
+  case "$next_step" in
+    REPAIR_ROUND) ;;
+    TOOLCHAIN_FIRST|EXPERT_OR_SHRINK|CODEX_REVIEW|UNCLASSIFIED_STOP)
+      stop_reason="escalation_$next_step"
+      break
+      ;;
+    *) stop 2 "gate exit $gate_exit has no authorized repair step: $next_step" ;;
+  esac
   if [ "$verify" -ge "$MAX_VERIFY" ]; then
     stop_reason=verify_cap_exhausted
     break
@@ -257,6 +273,7 @@ else
     echo
     echo "**下一步：\`TOOLCHAIN_FIRST\`**"
   } > "$RUN_DIR/escalation.md"
+  stop 2 "final report validation/escalation failed; see $RUN_DIR/escalation.md"
 fi
 cat "$RUN_DIR/escalation.md"
 
@@ -323,7 +340,7 @@ for d in sorted(root.glob("round-*")):
     })
 # anything in the evidence directory that the orchestrator did not create is reported, not deleted
 expected = {"run.json", "stop.json", "escalation.md"}
-own = {"prompt.md", "pi.jsonl", "pi.err", "pi.exit", "pi.seconds", "gate.log",
+own = {"prompt.md", "pi.jsonl", "pi.err", "pi.exit", "pi.seconds", "gate.log", "next-step.txt", "escalation.log",
        "gate.exit", "gate.seconds", "report.json", "packet.md", "feedback.log"}
 for d in root.glob("round-*"):
     if (d / "pi.jsonl").is_file():

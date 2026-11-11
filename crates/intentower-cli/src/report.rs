@@ -335,8 +335,8 @@ pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
             "reasons": decision.reasons,
         },
         "scope": {
-            // SMT ran only if there were obligations to hand it.
-            "eventb_model_smt_checked": !decision.outcomes.is_empty(),
+            // Retain actual attempt evidence even after freshness normalization.
+            "eventb_model_smt_checked": decision.raw_outcomes.iter().any(|row| row.smt_checked),
             "implementation_formally_verified": false,
         },
     })
@@ -359,11 +359,17 @@ pub fn inventory_failure(model_id: &str, decision: &Decision, tools: Value) -> V
 }
 
 pub fn write(path: &Path, report: &Value) -> io::Result<()> {
+    validate(report).map_err(|err| io::Error::new(io::ErrorKind::InvalidData, err))?;
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         std::fs::create_dir_all(parent)?;
     }
     let text = serde_json::to_string_pretty(report).map_err(io::Error::other)?;
     std::fs::write(path, format!("{text}\n"))
+}
+
+/// Producers and consumers share the frozen report contract.
+pub fn validate(report: &Value) -> Result<(), String> {
+    validation::validate(report)
 }
 
 /// T28: read a written report back for display. Every check here is a

@@ -158,6 +158,13 @@ fn command() -> Command {
             Command::new("escalate")
                 .about("T34: map one report's failure categories to a prescribed next step (reads the report only; agent claims are not an input)")
                 .arg(
+                    Arg::new("next_step_only")
+                        .long("next-step-only")
+                        .action(clap::ArgAction::SetTrue)
+                        .conflicts_with("out")
+                        .help("print only the machine-readable next-step token after validating the report"),
+                )
+                .arg(
                     Arg::new("report_json")
                         .required(true)
                         .value_name("REPORT_JSON")
@@ -208,11 +215,9 @@ fn feedback_command(sub: &clap::ArgMatches) -> ExitCode {
         Ok(packet) => packet,
         Err(err) => return fail(err),
     };
-    if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
-        std::fs::create_dir_all(parent)
-            .unwrap_or_else(|err| panic!("cannot create {parent:?}: {err}"));
+    if let Err(err) = write_review_output(&path, &value, &out, &packet) {
+        return fail(err);
     }
-    std::fs::write(&out, &packet).unwrap_or_else(|err| panic!("cannot write {out:?}: {err}"));
     println!(
         "PACKET {} bytes of {budget}: {} failed obligations, {} quoted in full",
         feedback::bytes_of(&packet),
@@ -238,14 +243,23 @@ fn escalate_command(sub: &clap::ArgMatches) -> ExitCode {
         Err(err) => return fail(err),
     };
 
+    if sub.get_flag("next_step_only") {
+        println!(
+            "{}",
+            feedback::next_step(
+                &feedback::grouped(&value),
+                &stop_reason,
+                feedback::is_stale(&value)
+            )
+        );
+        return ExitCode::SUCCESS;
+    }
     let record = feedback::escalation(&value, &stop_reason, verifications, repairs);
     if let Some(out) = sub.get_one::<String>("out") {
         let out = PathBuf::from(out);
-        if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
-            std::fs::create_dir_all(parent)
-                .unwrap_or_else(|err| panic!("cannot create {parent:?}: {err}"));
+        if let Err(err) = write_review_output(&path, &value, &out, &record) {
+            return fail(err);
         }
-        std::fs::write(&out, &record).unwrap_or_else(|err| panic!("cannot write {out:?}: {err}"));
         println!("escalation: {out:?}");
     } else {
         print!("{record}");
@@ -297,6 +311,27 @@ fn fail(message: impl std::fmt::Display) -> ExitCode {
     ExitCode::from(2)
 }
 
+/// Derived text must not destroy either its report or the inputs it describes.
+fn write_review_output(
+    report_path: &std::path::Path,
+    value: &serde_json::Value,
+    out: &std::path::Path,
+    contents: &str,
+) -> Result<(), String> {
+    let mut inputs = vec![report_path.to_path_buf()];
+    inputs.extend(
+        report::recorded(value)
+            .into_iter()
+            .map(|input| PathBuf::from(input.path)),
+    );
+    output_paths::check(&[out], &inputs)?;
+    if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)
+            .map_err(|err| format!("cannot create {parent:?}: {err}"))?;
+    }
+    std::fs::write(out, contents).map_err(|err| format!("cannot write {out:?}: {err}"))
+}
+
 /// T28: display a past run. Nothing is re-checked except the input hashes,
 /// and the summary is written even when it says STALE, so the reviewer sees
 /// why the old verdict no longer applies.
@@ -310,11 +345,9 @@ fn report_command(sub: &clap::ArgMatches) -> ExitCode {
 
     let stale = report::freshness(&value);
     let summary = report::render_md(&value, &path, &stale);
-    if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
-        std::fs::create_dir_all(parent)
-            .unwrap_or_else(|err| panic!("cannot create {parent:?}: {err}"));
+    if let Err(err) = write_review_output(&path, &value, &out, &summary) {
+        return fail(err);
     }
-    std::fs::write(&out, summary).unwrap_or_else(|err| panic!("cannot write {out:?}: {err}"));
 
     let verdict = value["gate"]["status"].as_str().unwrap();
     let not_proved = value["obligations"]
@@ -612,6 +645,24 @@ fn main() -> ExitCode {
         };
     }
     let report = report::build(&model_id, &decision, tools);
+    if let Err(err) = report::validate(&report) {
+        let failure = json!({
+            "artifact_type": "report_format_failure",
+            "format_version": 1,
+            "operation": name,
+            "verification_started": true,
+            "validation_error": err,
+            "rejected_report": report,
+        });
+        return match report::write_preflight_failure(&report_path, &failure) {
+            Ok(path) => fail(format!(
+                "invalid verification report: {err}; previous report preserved; diagnostic: {path:?}"
+            )),
+            Err(write_err) => fail(format!(
+                "invalid verification report: {err}; cannot write diagnostic: {write_err}; previous report preserved"
+            )),
+        };
+    }
     if let Err(err) = report::write(&report_path, &report) {
         return fail(format!(
             "cannot write verification report {report_path:?}: {err}"

@@ -1,0 +1,309 @@
+{
+  "scope": "REVIEW-P2-SMT-SCOPE",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate/policy.rs": "6b7d90867a07d3cf2e17d96e3c2d613111f224761a96160a8c3d7aff068bd54f",
+    "crates/intentower-cli/src/report.rs": "97b04318562b87e325b337e5ec86a04f96a97a790a33f9944e969f7b15234b82",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "6d5ba81a02a17b0394dce21c4c266fb0dd850867deb5311c65c893ad3a688723",
+    "tasks/TASK-REVIEW-P2-SMT-SCOPE.md": "5d880cceed194c948affef1550fd9210906e5e5d2904270fd51a12213056a686",
+    "target/debug/intentower": "3eedd69b3493f2b43f0cc69f081d28125c7093bedaf7c90ad8c32f017e5b4b48"
+  },
+  "commands": [
+    {
+      "name": "all-unsupported",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/all-unsupported/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/all-unsupported/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/all-unsupported/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) UNSUPPORTED (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/all-unsupported/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "mixed",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/mixed/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/mixed/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/mixed/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 2 obligations, inputs 5\n  - 1 obligation(s) UNSUPPORTED (not decided): m::INITIALISATION/inv2/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/mixed/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "unsat",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unsat/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unsat/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unsat/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 0,
+      "stdout": "PASS 1 obligations, inputs 5\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unsat/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "sat",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/sat/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/sat/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/sat/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 1,
+      "stdout": "FAIL 1 obligations, inputs 5\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/sat/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "missing-solver",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/missing-solver/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/missing-solver/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/missing-solver/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/missing-solver/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "metadata",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/metadata/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/metadata/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/metadata/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/metadata/out/report.json.error.json\"\n"
+    },
+    {
+      "name": "stale",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: 1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\n  - Before input drift: STALE: /tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/models/m.eventb: recorded d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006 != current 38df44003e663c89df67c8f50ee13b6f8c506845dbb3df0f778e190449c23372\n  - STALE: input changed since starting snapshot: /tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/models/m.eventb\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/stale/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unknown/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unknown/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unknown/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) UNKNOWN (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/unknown/out/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "name": "solver-unsupported",
+      "argv": [
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/solver-unsupported/models",
+        "--out",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/solver-unsupported/out/report.json",
+        "--policy",
+        "/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/solver-unsupported/policy.json",
+        "--timeout-secs",
+        "5"
+      ],
+      "outer_timeout_seconds": 15,
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 5\n  - 1 obligation(s) UNSUPPORTED (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/intentower-scope-independent-30va5l3d/tmp/intentower-output-alias-68k8nbq5/solver-unsupported/out/report.json\"\n",
+      "stderr": ""
+    }
+  ],
+  "probes": [
+    {
+      "name": "all-unsupported",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true,
+        "zero_solver_calls": true,
+        "unsupported_rows": true
+      },
+      "solver_calls": 0,
+      "statuses": [
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "name": "mixed",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true,
+        "mixed_rows": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "SMT_DISCHARGED",
+        "UNSUPPORTED"
+      ]
+    },
+    {
+      "name": "unsat",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "SMT_DISCHARGED"
+      ]
+    },
+    {
+      "name": "sat",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "NOT_DISCHARGED"
+      ]
+    },
+    {
+      "name": "missing-solver",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true,
+        "toolerror_rows": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "TOOL_ERROR"
+      ]
+    },
+    {
+      "name": "metadata",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true,
+        "zero_solver_calls": true,
+        "toolerror_rows": true
+      },
+      "solver_calls": 0,
+      "statuses": [
+        "TOOL_ERROR",
+        "TOOL_ERROR"
+      ]
+    },
+    {
+      "name": "stale",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true,
+        "stale_rows": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "STALE"
+      ]
+    },
+    {
+      "name": "unknown",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "name": "solver-unsupported",
+      "checks": {
+        "exit": true,
+        "scope": true,
+        "implementation_false": true,
+        "no_internal_field": true
+      },
+      "solver_calls": 1,
+      "statuses": [
+        "UNSUPPORTED"
+      ]
+    }
+  ],
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "limits": [
+    "TOOL_ERROR can conservatively understate a started solver, as documented; no false positive claim.",
+    "Runtime fault-injection evidence is not formal source verification."
+  ]
+}

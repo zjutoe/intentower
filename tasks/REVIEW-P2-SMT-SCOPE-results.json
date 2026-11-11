@@ -1,0 +1,61 @@
+{
+  "task_id": "REVIEW-P2-SMT-SCOPE",
+  "changed_files": [
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/src/report.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-REVIEW-P2-SMT-SCOPE.md",
+    "evidence/examples/P5-REVIEW-P2-SMT-SCOPE-review.json",
+    "tasks/REVIEW-P2-SMT-SCOPE-results.json"
+  ],
+  "acceptance": [
+    "passed: all encoding-rejected obligations report scope=false and no solver calls",
+    "passed: actual responses/mixed and STALE retained scope evidence",
+    "passed: library/gate_policy/schema/T38 tests"
+  ],
+  "remaining_risks": [
+    "TOOL_ERROR conservatively reports no established SMT check even if the process started before failing; scope=true does not mean proof or current evidence."
+  ],
+  "repair_rounds": 0,
+  "next_task_suggestion": "REVIEW-P2-LOOP-ESCALATION",
+  "independent_review": "evidence/examples/P5-REVIEW-P2-SMT-SCOPE-review.json",
+  "status": "done",
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--test",
+        "t38_gate_boundaries",
+        "--test",
+        "gate_policy",
+        "--test",
+        "report_schema"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 6.92580278031528,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/smt-scope.log"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate/policy.rs": "6b7d90867a07d3cf2e17d96e3c2d613111f224761a96160a8c3d7aff068bd54f",
+    "crates/intentower-cli/src/report.rs": "97b04318562b87e325b337e5ec86a04f96a97a790a33f9944e969f7b15234b82",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "6d5ba81a02a17b0394dce21c4c266fb0dd850867deb5311c65c893ad3a688723",
+    "tasks/TASK-REVIEW-P2-SMT-SCOPE.md": "5d880cceed194c948affef1550fd9210906e5e5d2904270fd51a12213056a686",
+    "evidence/examples/P5-REVIEW-P2-SMT-SCOPE-review.json": "545d2d33b0a28f310a7eb6c71a73f8a01c2124b05307fd9709d1ecfafb27bb09"
+  },
+  "snapshot_note": "Per-task completion snapshot; later authorized tasks may extend shared files."
+}

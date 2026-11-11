@@ -1,0 +1,91 @@
+{
+  "task_id": "REVIEW-P2-LOOP-ESCALATION",
+  "changed_files": [
+    "crates/intentower-cli/src/main.rs",
+    "scripts/run-refinement.sh",
+    "tests/test_refinement_binding.py",
+    "tests/test_refinement_timeouts.py",
+    "tasks/TASK-REVIEW-P2-LOOP-ESCALATION.md",
+    "evidence/examples/P5-REVIEW-P2-LOOP-ESCALATION-review.json",
+    "tasks/REVIEW-P2-LOOP-ESCALATION-results.json"
+  ],
+  "acceptance": [
+    "passed: TOOL_ERROR and UNSUPPORTED stop after one verification with zero model repairs",
+    "passed: failure classification reuses existing next_step priorities",
+    "passed: 25 loop tests and feedback tests retain timeout/candidate/schema/cap guards"
+  ],
+  "remaining_risks": [
+    "Pi is stubbed in orchestration tests; no paid LLM calls or claims of model improvement."
+  ],
+  "repair_rounds": 1,
+  "repair_note": "Updated previous no-summary assertion to the intended early escalation summary after invalid-model/Pi-timeout, retaining actual exit and kill checks; original failed run preserved.",
+  "next_task_suggestion": "REVIEW-P2-PO-MEMBERSHIP",
+  "independent_review": "evidence/examples/P5-REVIEW-P2-LOOP-ESCALATION-review.json",
+  "status": "done",
+  "commands_run": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_refinement_*.py",
+        "-v"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 18.88808472454548,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/loop-escalation.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_refinement_*.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 18.788293197751045,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/loop-escalation-r1.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "feedback"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.5662109237164259,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/loop-escalation-rust.log"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "73f66edd2e53e904d0c43b1ca61b429ac60c50b24e0a91be09c7a7171bd636ac",
+    "scripts/run-refinement.sh": "16fef92199277a20bcef509f96bb7439a19e668e206852ab658df45ed138ef61",
+    "tests/test_refinement_binding.py": "6d25ca044182b873db2ce61060c1c9c4596553a687a4fc4512d912edbe7e89f4",
+    "tests/test_refinement_timeouts.py": "b4d2392bb5546aff8f8a96a5d35c808b17a93e83996943c273480dd1d7d9fe07",
+    "tasks/TASK-REVIEW-P2-LOOP-ESCALATION.md": "8cbba3019dab225b4876ec6bc310d9ddb8bc45005e4c317c57edaf11d413549a",
+    "evidence/examples/P5-REVIEW-P2-LOOP-ESCALATION-review.json": "59afa589034e225f9e984a9be7008ff5998c2b769676ec826c028c7ac8032e2a"
+  },
+  "snapshot_note": "Per-task completion snapshot; later authorized tasks may extend shared files."
+}

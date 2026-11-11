@@ -1,0 +1,259 @@
+{
+  "scope": "REVIEW-P2-PO-MEMBERSHIP",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate/policy.rs": "db82086d9b11ccdc5a0b7fcd1ec45d3962950e96d7282903ca241082c78e291b",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "33a874382af4171452513acc8ef580d89c42b019c287c25784bc0755812456c7",
+    "tasks/TASK-REVIEW-P2-PO-MEMBERSHIP.md": "6a6d72c32167722e02b232e1f12377f5e8fecd1d74a092d9ae9a51614011ef49",
+    "target/debug/intentower": "c2e9c8116ec2254434d8f6dac1b9eecf125b1dc54f02514debf1d5790c4881ec"
+  },
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30s",
+        "rustc",
+        "--edition=2024",
+        "/tmp/intentower-membership-independent-02klu9e4/probe.rs",
+        "--extern",
+        "intentower_cli=/home/mye/src/llm/intentower/target/debug/deps/libintentower_cli-7d33cfea909f7b67.rlib",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "-o",
+        "/tmp/intentower-membership-independent-02klu9e4/probe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/add-unsat",
+        "stale",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=SmtDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: new PO artifact after inventory: /tmp/intentower-membership-independent-02klu9e4/add-unsat/pog/run-38-1794383940071260924/project/added.bpo\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/add-sat",
+        "stale",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=NotDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: new PO artifact after inventory: /tmp/intentower-membership-independent-02klu9e4/add-sat/pog/run-124-1794383940130096724/project/added.bpo\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/rename-unsat",
+        "stale",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=SmtDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: /tmp/intentower-membership-independent-02klu9e4/rename-unsat/pog/run-210-1794383940188589637/project/m.bpo: cannot re-read input: cannot inspect input \\\"/tmp/intentower-membership-independent-02klu9e4/rename-unsat/pog/run-210-1794383940188589637/project/m.bpo\\\": No such file or directory (os error 2)\", \"STALE: new PO artifact after inventory: /tmp/intentower-membership-independent-02klu9e4/rename-unsat/pog/run-210-1794383940188589637/project/renamed.bpo\", \"STALE: PO artifact removed after inventory: /tmp/intentower-membership-independent-02klu9e4/rename-unsat/pog/run-210-1794383940188589637/project/m.bpo\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/rename-sat",
+        "stale",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=NotDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: /tmp/intentower-membership-independent-02klu9e4/rename-sat/pog/run-296-1794383940246273066/project/m.bpo: cannot re-read input: cannot inspect input \\\"/tmp/intentower-membership-independent-02klu9e4/rename-sat/pog/run-296-1794383940246273066/project/m.bpo\\\": No such file or directory (os error 2)\", \"STALE: new PO artifact after inventory: /tmp/intentower-membership-independent-02klu9e4/rename-sat/pog/run-296-1794383940246273066/project/renamed.bpo\", \"STALE: PO artifact removed after inventory: /tmp/intentower-membership-independent-02klu9e4/rename-sat/pog/run-296-1794383940246273066/project/m.bpo\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/fifo-unsat",
+        "stale",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=SmtDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: cannot recheck PO inventory: input is not a regular file: \\\"/tmp/intentower-membership-independent-02klu9e4/fifo-unsat/pog/run-382-1794383940305478776/project/added.bpo\\\"\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/fifo-sat",
+        "stale",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=NotDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: cannot recheck PO inventory: input is not a regular file: \\\"/tmp/intentower-membership-independent-02klu9e4/fifo-sat/pog/run-468-1794383940362979215/project/added.bpo\\\"\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/directory-unsat",
+        "stale",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=SmtDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: cannot recheck PO inventory: input is not a regular file: \\\"/tmp/intentower-membership-independent-02klu9e4/directory-unsat/pog/run-554-1794383940421633956/project/added.bpo\\\"\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/directory-sat",
+        "stale",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Incomplete; raw=NotDischarged; current=Stale; pinned_po_count=1; reasons=[\"1 obligation(s) STALE (not decided): m::INITIALISATION/inv1/INV\", \"STALE: cannot recheck PO inventory: input is not a regular file: \\\"/tmp/intentower-membership-independent-02klu9e4/directory-sat/pog/run-640-1794383940479047296/project/added.bpo\\\"\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/text-unsat",
+        "unchanged",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Pass; raw=SmtDischarged; current=SmtDischarged; pinned_po_count=1; reasons=[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/text-sat",
+        "unchanged",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Fail; raw=NotDischarged; current=NotDischarged; pinned_po_count=1; reasons=[\"1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\"]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/other-dir-unsat",
+        "unchanged",
+        "unsat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Pass; raw=SmtDischarged; current=SmtDischarged; pinned_po_count=1; reasons=[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "15s",
+        "/tmp/intentower-membership-independent-02klu9e4/probe",
+        "/tmp/intentower-membership-independent-02klu9e4/other-dir-sat",
+        "unchanged",
+        "sat"
+      ],
+      "exit_code": 0,
+      "stdout": "verdict=Fail; raw=NotDischarged; current=NotDischarged; pinned_po_count=1; reasons=[\"1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\"]\n",
+      "stderr": ""
+    }
+  ],
+  "probes": [
+    {
+      "mode": "add",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "add",
+      "polarity": "sat",
+      "passed": true
+    },
+    {
+      "mode": "rename",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "rename",
+      "polarity": "sat",
+      "passed": true
+    },
+    {
+      "mode": "fifo",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "fifo",
+      "polarity": "sat",
+      "passed": true
+    },
+    {
+      "mode": "directory",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "directory",
+      "polarity": "sat",
+      "passed": true
+    },
+    {
+      "mode": "text",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "text",
+      "polarity": "sat",
+      "passed": true
+    },
+    {
+      "mode": "other-dir",
+      "polarity": "unsat",
+      "passed": true
+    },
+    {
+      "mode": "other-dir",
+      "polarity": "sat",
+      "passed": true
+    }
+  ],
+  "probe_source_sha256": "fdca84075444d73f72694b7cd6b6caa86adf201438a1531761384b7c76e7864d",
+  "linked_rlib": {
+    "path": "/home/mye/src/llm/intentower/target/debug/deps/libintentower_cli-7d33cfea909f7b67.rlib",
+    "sha256": "fddd52cc7689d7e4060a210fef9fd70c763a26bedaf368fbf1017dfbb12c8189"
+  },
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "limits": [
+    "Snapshot/recheck workflow guards do not provide malicious concurrent filesystem isolation.",
+    "Independent library entrypoint tests run real Rossi/cvc5; no new formal source proof."
+  ]
+}

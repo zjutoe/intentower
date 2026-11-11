@@ -169,6 +169,38 @@ print(json.dumps({'type': 'message_end', 'message': {
         self.assertEqual(len(candidate_rows), 1)
         self.assertEqual(candidate_rows[0]["sha256"], hashlib.sha256(self.candidate.read_bytes()).hexdigest())
 
+    def test_tool_error_stops_before_any_model_repair(self):
+        real = shutil.which("cvc5", path=self.env["PATH"])
+        wrapper = self.root / "bin/cvc5"
+        wrapper.write_text(f"""#!/usr/bin/env python3
+import os, sys
+if '--version' in sys.argv:
+    os.execv({real!r}, [{real!r}, *sys.argv[1:]])
+print('intentional solver failure', file=sys.stderr)
+sys.exit(7)
+""")
+        wrapper.chmod(0o755)
+        result = self.run_script()
+        self.assertEqual(result.returncode, 2, result)
+        summaries = list(self.root.glob("artifacts/refine/run-*/run.json"))
+        self.assertEqual(len(summaries), 1)
+        summary = json.loads(summaries[0].read_text())
+        self.assertEqual(summary["verifications_used"], 1)
+        self.assertEqual(summary["repairs_used"], 0)
+        self.assertEqual(summary["stop_reason"], "escalation_TOOLCHAIN_FIRST")
+        self.assertEqual(set(summary["rounds"][0]["gate"]["status_counts"]), {"TOOL_ERROR"})
+        self.assertEqual(list(self.root.glob("artifacts/refine/run-*/round-*/packet.md")), [])
+
+    def test_unsupported_stops_for_expert_before_model_repair(self):
+        self.env["TEST_MODEL_TEXT"] = CANDIDATE.replace("y >= 0", "∀z·z ∈ ℤ ⇒ y >= 0")
+        result = self.run_script()
+        self.assertEqual(result.returncode, 2, result)
+        summary = json.loads(next(self.root.glob("artifacts/refine/run-*/run.json")).read_text())
+        self.assertEqual(summary["verifications_used"], 1)
+        self.assertEqual(summary["repairs_used"], 0)
+        self.assertEqual(summary["stop_reason"], "escalation_EXPERT_OR_SHRINK")
+        self.assertIn("UNSUPPORTED", summary["rounds"][0]["gate"]["status_counts"])
+
     def report_mutator(self, mutation):
         # This wrapper runs the real gate, then injects a report fault at the
         # orchestration boundary. It never supplies a fake solver verdict.
@@ -184,6 +216,10 @@ if result.returncode != 0:
     sys.exit(result.returncode)
 path = pathlib.Path(args[args.index('--out') + 1])
 report = json.loads(path.read_text())
+if os.environ['TEST_REPORT_FAULT'] == 'schema':
+    report['obligations'][0]['id'] = 'candidate::tick_α/inv1/INV'
+    path.write_text(json.dumps(report))
+    sys.exit(0)
 candidate = pathlib.Path(os.environ['TEST_CANDIDATE']).resolve()
 for row in list(report['inputs']):
     if row['role'] == 'model_source' and pathlib.Path(row['path']).resolve() == candidate:
@@ -199,6 +235,11 @@ path.write_text(json.dumps(report))
             "TEST_REAL_CLI": str(CLI),
             "TEST_REPORT_FAULT": mutation,
         })
+
+    def test_schema_invalid_pass_is_rejected_before_acceptance(self):
+        self.report_mutator("schema")
+        self.assert_rejected(self.run_script(), "report validation failed")
+        self.assertEqual(list(self.root.glob("artifacts/refine/run-*/round-*/packet.md")), [])
 
     def test_pass_report_missing_candidate_is_rejected(self):
         self.report_mutator("missing")

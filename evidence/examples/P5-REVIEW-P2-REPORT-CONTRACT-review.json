@@ -1,0 +1,415 @@
+{
+  "scope": "REVIEW-P2-REPORT-CONTRACT",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "45aad6c457dc2d9024aa602680e07a6ee1eb4a9efab60894bba2371a190dd3fb",
+    "crates/intentower-cli/src/report.rs": "e8bbd5d69f6c434c2a1afd2be2b11c3456cf424d2002fec4569f0f47583831d9",
+    "scripts/run-refinement.sh": "bae121a8b2e3c093cd7724a77298fc28be53aed5425e5ca28e677c74b53c2092",
+    "tests/test_refinement_binding.py": "91a14e7440881efcad4f78455d67b8e16579a028c1b547302f5d1af99ff853a6",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "0077095d26ed9ebe277414497b54d4a6e29b983328c44e7098a9bd75623d0434",
+    "tasks/TASK-REVIEW-P2-REPORT-CONTRACT.md": "2398f33e92ff54ac92ab3cd2a72357463bb6fb87b98d184ea6284296a0590d77",
+    "target/debug/intentower": "8a4df9c2b4f99e1a291c616e030868c6256b68dfe7eece10518d1325a49a0a32"
+  },
+  "commands": [
+    {
+      "name": "unicode-gate",
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "models",
+        "--model-id",
+        "MODEL-006",
+        "--out",
+        "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/out/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: invalid verification report: obligations/3/id is not a component-qualified PO id; previous report preserved; diagnostic: \"/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/out/report.json.error.json\"\n"
+    },
+    {
+      "name": "unicode-verify",
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--model-id",
+        "MODEL-006",
+        "--out",
+        "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-t4tasjff/out"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: invalid verification report: obligations/3/id is not a component-qualified PO id; previous report preserved; diagnostic: \"/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-t4tasjff/out/report.json.error.json\"\n"
+    },
+    {
+      "name": "alias-formal",
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "models",
+        "--model-id",
+        "MODEL-006",
+        "--out",
+        "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-dtmy7vze/out/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-dtmy7vze/out/report.json.error.json\" overlaps \"/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-dtmy7vze/out/report.json\"\n"
+    },
+    {
+      "name": "alias-pinned",
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "gate",
+        "models",
+        "--model-id",
+        "MODEL-006",
+        "--out",
+        "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-50w55m_r/out/report.json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-50w55m_r/out/report.json.error.json\" overlaps \"models/base.eventb\"\n"
+    },
+    {
+      "name": "invalid-pass",
+      "argv": [
+        "timeout",
+        "35s",
+        "bash",
+        "/home/mye/src/llm/intentower/scripts/run-refinement.sh",
+        "models",
+        "MODEL-006",
+        "models/candidate.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "run dir: artifacts/refine/run-20261111T074738Z-804\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: pi exit 0 in 0s, log artifacts/refine/run-20261111T074738Z-804/round-1/pi.jsonl\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: gate exit 0 in 0s (PASS)\n",
+      "stderr": "STOP: round 1 report validation failed; see artifacts/refine/run-20261111T074738Z-804/round-1/escalation.log\n"
+    },
+    {
+      "name": "invalid-fail",
+      "argv": [
+        "timeout",
+        "35s",
+        "bash",
+        "/home/mye/src/llm/intentower/scripts/run-refinement.sh",
+        "models",
+        "MODEL-006",
+        "models/candidate.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "run dir: artifacts/refine/run-20261111T074738Z-932\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: pi exit 0 in 0s, log artifacts/refine/run-20261111T074738Z-932/round-1/pi.jsonl\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: gate exit 1 in 1s (FAIL)\n",
+      "stderr": "STOP: round 1 report validation failed; see artifacts/refine/run-20261111T074738Z-932/round-1/escalation.log\n"
+    },
+    {
+      "name": "final-consumer-failure",
+      "argv": [
+        "timeout",
+        "35s",
+        "bash",
+        "/home/mye/src/llm/intentower/scripts/run-refinement.sh",
+        "models",
+        "MODEL-006",
+        "models/candidate.eventb"
+      ],
+      "exit_code": 2,
+      "stdout": "run dir: artifacts/refine/run-20261111T074739Z-1058\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: pi exit 0 in 0s, log artifacts/refine/run-20261111T074739Z-1058/round-1/pi.jsonl\nBASELINE OK: 2 hashes, 1 model ids pinned\nround 1: gate exit 0 in 0s (PASS)\nBASELINE OK: 2 hashes, 1 model ids pinned\n",
+      "stderr": "INDEPENDENT_FINAL_FAILURE\nSTOP: final report validation/escalation failed; see artifacts/refine/run-20261111T074739Z-1058/escalation.md\n"
+    }
+  ],
+  "probes": [
+    {
+      "name": "unicode-gate",
+      "checks": {
+        "exit2": true,
+        "old_report_preserved": true,
+        "pinned_preserved": true,
+        "diagnostic": true,
+        "original_unicode": true,
+        "real_solver_status": true,
+        "reason": true
+      },
+      "evidence": {
+        "artifact_type": "report_format_failure",
+        "format_version": 1,
+        "operation": "gate",
+        "rejected_report": {
+          "build_ok": true,
+          "gate": {
+            "reasons": [],
+            "status": "PASS"
+          },
+          "inputs": [
+            {
+              "path": "models/base.eventb",
+              "role": "model_source",
+              "sha256": "85843ea17644c9c2261afe9fe20ecb06269418142b2d2638a215d988c69d0fce"
+            },
+            {
+              "path": "models/candidate.eventb",
+              "role": "model_source",
+              "sha256": "0e2d846b06f5c57e270a2d3df1ef88325aea0dc8c66b136f0928a9ccd7f98289"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/out/pog/run-104-1794383257069512102/model-006/base.bpo",
+              "role": "po_artifact",
+              "sha256": "956edc05a5dadf7e652dbd9dc3ea72ddce5748d169a220808167b21fb4dd2d09"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/out/pog/run-104-1794383257069512102/model-006/candidate.bpo",
+              "role": "po_artifact",
+              "sha256": "7cf692a579f83882b13fb213e319eaba2ca8c6061144bef2cc5a0b62cadbecea"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/approvals/baseline.json",
+              "role": "other",
+              "sha256": "f11b53424dee46bb1177220be03ca44e5f6e283b37a2a6da37026b91e546c409"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-uyfpatf3/project.json",
+              "role": "policy",
+              "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+            },
+            {
+              "path": "models/models.json",
+              "role": "other",
+              "sha256": "492091149f270d82e5221642258598e7b24f67efbc7ac0a76880eb1ed7912b9f"
+            }
+          ],
+          "issues": [
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-006",
+          "obligations": [
+            {
+              "elapsed_ms": 8,
+              "id": "base::INITIALISATION/inv1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 8,
+              "id": "base::tick/inv1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 7,
+              "id": "candidate::INITIALISATION/inv2/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 7,
+              "id": "candidate::INITIALISATION/inv_\u03b1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 7,
+              "id": "candidate::tick/inv2/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 8,
+              "id": "candidate::tick/inv_\u03b1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            }
+          ],
+          "po_total": 6,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": true,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "validation_error": "obligations/3/id is not a component-qualified PO id",
+        "verification_started": true
+      }
+    },
+    {
+      "name": "unicode-verify",
+      "checks": {
+        "exit2": true,
+        "old_report_preserved": true,
+        "pinned_preserved": true,
+        "diagnostic": true,
+        "original_unicode": true,
+        "real_solver_status": true,
+        "reason": true
+      },
+      "evidence": {
+        "artifact_type": "report_format_failure",
+        "format_version": 1,
+        "operation": "verify",
+        "rejected_report": {
+          "build_ok": true,
+          "gate": {
+            "reasons": [],
+            "status": "PASS"
+          },
+          "inputs": [
+            {
+              "path": "models/base.eventb",
+              "role": "model_source",
+              "sha256": "85843ea17644c9c2261afe9fe20ecb06269418142b2d2638a215d988c69d0fce"
+            },
+            {
+              "path": "models/candidate.eventb",
+              "role": "model_source",
+              "sha256": "0e2d846b06f5c57e270a2d3df1ef88325aea0dc8c66b136f0928a9ccd7f98289"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-t4tasjff/out/pog/run-304-1794383257259842847/model-006/base.bpo",
+              "role": "po_artifact",
+              "sha256": "956edc05a5dadf7e652dbd9dc3ea72ddce5748d169a220808167b21fb4dd2d09"
+            },
+            {
+              "path": "/tmp/intentower-report-contract-independent-5ub9vmec/tmp/intentower-binding-test-t4tasjff/out/pog/run-304-1794383257259842847/model-006/candidate.bpo",
+              "role": "po_artifact",
+              "sha256": "7cf692a579f83882b13fb213e319eaba2ca8c6061144bef2cc5a0b62cadbecea"
+            }
+          ],
+          "issues": [
+            {
+              "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+              "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+            }
+          ],
+          "model_id": "MODEL-006",
+          "obligations": [
+            {
+              "elapsed_ms": 8,
+              "id": "base::INITIALISATION/inv1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 8,
+              "id": "base::tick/inv1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 7,
+              "id": "candidate::INITIALISATION/inv2/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 8,
+              "id": "candidate::INITIALISATION/inv_\u03b1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 7,
+              "id": "candidate::tick/inv2/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            },
+            {
+              "elapsed_ms": 8,
+              "id": "candidate::tick/inv_\u03b1/INV",
+              "kind": "INV",
+              "status": "SMT_DISCHARGED"
+            }
+          ],
+          "po_total": 6,
+          "schema_version": "1.0",
+          "scope": {
+            "eventb_model_smt_checked": true,
+            "implementation_formally_verified": false
+          },
+          "tools": {
+            "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+            "rossi": "rossi 0.2.3"
+          }
+        },
+        "validation_error": "obligations/3/id is not a component-qualified PO id",
+        "verification_started": true
+      }
+    },
+    {
+      "name": "alias-formal",
+      "checks": {
+        "exit2": true,
+        "old_report_preserved": true,
+        "pinned_preserved": true,
+        "alias_rejected": true
+      },
+      "evidence": null
+    },
+    {
+      "name": "alias-pinned",
+      "checks": {
+        "exit2": true,
+        "old_report_preserved": true,
+        "pinned_preserved": true,
+        "alias_rejected": true
+      },
+      "evidence": null
+    },
+    {
+      "name": "invalid-pass",
+      "checks": {
+        "exit2": true,
+        "no_summary": true,
+        "no_repair": true,
+        "reason": true,
+        "one_round": true
+      },
+      "evidence": {
+        "wrapper": "#!/usr/bin/env python3\nimport sys,os,pathlib,json,subprocess\ncli='/home/mye/src/llm/intentower/target/debug/intentower'\nmode='invalid-pass'\na=sys.argv[1:]\nif mode=='final-consumer-failure' and a[0]=='escalate' and '--stop-reason' in a:\n print('INDEPENDENT_FINAL_FAILURE',file=sys.stderr);sys.exit(9)\nif mode.startswith('invalid') and a[0]=='gate':\n p=subprocess.run([cli,*a],timeout=20)\n if p.returncode not in (0,1):sys.exit(p.returncode)\n path=pathlib.Path(a[a.index('--out')+1]);d=json.loads(path.read_text());d['obligations'][0]['id']='candidate::tick_\u03b1/inv1/INV';path.write_text(json.dumps(d));sys.exit(p.returncode)\nos.execv(cli,[cli,*a])\n"
+      }
+    },
+    {
+      "name": "invalid-fail",
+      "checks": {
+        "exit2": true,
+        "no_summary": true,
+        "no_repair": true,
+        "reason": true,
+        "one_round": true
+      },
+      "evidence": {
+        "wrapper": "#!/usr/bin/env python3\nimport sys,os,pathlib,json,subprocess\ncli='/home/mye/src/llm/intentower/target/debug/intentower'\nmode='invalid-fail'\na=sys.argv[1:]\nif mode=='final-consumer-failure' and a[0]=='escalate' and '--stop-reason' in a:\n print('INDEPENDENT_FINAL_FAILURE',file=sys.stderr);sys.exit(9)\nif mode.startswith('invalid') and a[0]=='gate':\n p=subprocess.run([cli,*a],timeout=20)\n if p.returncode not in (0,1):sys.exit(p.returncode)\n path=pathlib.Path(a[a.index('--out')+1]);d=json.loads(path.read_text());d['obligations'][0]['id']='candidate::tick_\u03b1/inv1/INV';path.write_text(json.dumps(d));sys.exit(p.returncode)\nos.execv(cli,[cli,*a])\n"
+      }
+    },
+    {
+      "name": "final-consumer-failure",
+      "checks": {
+        "exit2": true,
+        "no_summary": true,
+        "no_repair": true,
+        "reason": true,
+        "one_round": true
+      },
+      "evidence": {
+        "wrapper": "#!/usr/bin/env python3\nimport sys,os,pathlib,json,subprocess\ncli='/home/mye/src/llm/intentower/target/debug/intentower'\nmode='final-consumer-failure'\na=sys.argv[1:]\nif mode=='final-consumer-failure' and a[0]=='escalate' and '--stop-reason' in a:\n print('INDEPENDENT_FINAL_FAILURE',file=sys.stderr);sys.exit(9)\nif mode.startswith('invalid') and a[0]=='gate':\n p=subprocess.run([cli,*a],timeout=20)\n if p.returncode not in (0,1):sys.exit(p.returncode)\n path=pathlib.Path(a[a.index('--out')+1]);d=json.loads(path.read_text());d['obligations'][0]['id']='candidate::tick_\u03b1/inv1/INV';path.write_text(json.dumps(d));sys.exit(p.returncode)\nos.execv(cli,[cli,*a])\n"
+      }
+    }
+  ],
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "limits": [
+    "Local real Rossi/cvc5 and CLI evidence with Pi stub/fault injection; not source formal verification."
+  ]
+}

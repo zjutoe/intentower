@@ -1,0 +1,91 @@
+{
+  "task_id": "REVIEW-P2-CONSUMER-OUTPUT",
+  "changed_files": [
+    "crates/intentower-cli/src/main.rs",
+    "tests/test_output_aliases.py",
+    "tasks/TASK-REVIEW-P2-CONSUMER-OUTPUT.md",
+    "evidence/examples/P5-REVIEW-P2-CONSUMER-OUTPUT-review.json",
+    "tasks/REVIEW-P2-CONSUMER-OUTPUT-results.json"
+  ],
+  "acceptance": [
+    "passed: consumers preserve report and all declared inputs through direct/symbolic/hardlink aliases",
+    "passed: separate outputs keep normal status/contents",
+    "passed: 26 Python aliases and targeted report/feedback Rust"
+  ],
+  "remaining_risks": [
+    "Path guards prevent accidental overlap; they are not hostile-process isolation."
+  ],
+  "repair_rounds": 1,
+  "repair_note": "Initial M0-only fixture could not produce a feedback packet; corrected to a real M0/M1 counterexample, preserving the failed run.",
+  "next_task_suggestion": "REVIEW-P2-SMT-SCOPE",
+  "independent_review": "evidence/examples/P5-REVIEW-P2-CONSUMER-OUTPUT-review.json",
+  "status": "done",
+  "commands_run": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_output_aliases.py",
+        "-v"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 3.719166772440076,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/consumer-aliases.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_output_aliases.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.4700914695858955,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/consumer-aliases-r1.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "cli_report",
+        "--test",
+        "report_validation",
+        "--test",
+        "feedback"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.4677132293581963,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/consumer-rust.log"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "c3e42d6bcb0ad1aaaef54b54a23a4937eb1fc4bb2039270b0108f5506260bdbc",
+    "tests/test_output_aliases.py": "a29fa20d2688fbfa419846e5c7328bcaac2efac1fbea0272a9422a9f341ee5e8",
+    "tasks/TASK-REVIEW-P2-CONSUMER-OUTPUT.md": "d36f90dd3af7670bac4072586dc952f51d54262409b906e17922fb14b4eb957a",
+    "evidence/examples/P5-REVIEW-P2-CONSUMER-OUTPUT-review.json": "bc684bf0813d59a670087746dcfe4ce0c7f0cb37e4f108a063f86d0c42756f23"
+  },
+  "snapshot_note": "Per-task completion snapshot; later authorized tasks may extend shared files."
+}

@@ -1,0 +1,113 @@
+{
+  "task_id": "REVIEW-P2-REPORT-CONTRACT",
+  "changed_files": [
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/src/report.rs",
+    "scripts/run-refinement.sh",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tests/test_refinement_binding.py",
+    "tasks/TASK-REVIEW-P2-REPORT-CONTRACT.md",
+    "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-review.json",
+    "tasks/REVIEW-P2-REPORT-CONTRACT-results.json",
+    "crates/intentower-cli/tests/smt_labels.rs",
+    "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-labels-review.json"
+  ],
+  "acceptance": [
+    "passed: Unicode ID remains original in diagnostic; exit2 and old report retained",
+    "passed: strict report consumers reject invalid loop PASS",
+    "passed: targeted Rust and 23 loop tests"
+  ],
+  "remaining_risks": [
+    "Frozen schema 1.0 still cannot represent Unicode PO IDs; this task refuses publication rather than extending the schema."
+  ],
+  "repair_rounds": 1,
+  "next_task_suggestion": "REVIEW-P2-CONSUMER-OUTPUT",
+  "independent_review": "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-review.json",
+  "status": "done",
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries",
+        "--test",
+        "cli_report",
+        "--test",
+        "report_validation"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 5.574038924649358,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/report-contract-rust.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_refinement_*.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 18.33758580312133,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/report-contract-loop.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 101,
+      "elapsed_seconds": 5.473629590123892,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/final-rust.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "smt_labels"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.5162061396986246,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/report-contract-labels.log"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "45aad6c457dc2d9024aa602680e07a6ee1eb4a9efab60894bba2371a190dd3fb",
+    "crates/intentower-cli/src/report.rs": "e8bbd5d69f6c434c2a1afd2be2b11c3456cf424d2002fec4569f0f47583831d9",
+    "scripts/run-refinement.sh": "bae121a8b2e3c093cd7724a77298fc28be53aed5425e5ca28e677c74b53c2092",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "0077095d26ed9ebe277414497b54d4a6e29b983328c44e7098a9bd75623d0434",
+    "tests/test_refinement_binding.py": "91a14e7440881efcad4f78455d67b8e16579a028c1b547302f5d1af99ff853a6",
+    "tasks/TASK-REVIEW-P2-REPORT-CONTRACT.md": "f736b2a6ed71d853db0c7e6ad472daf83df14ca2a092da26b1a0f3b2971c2749",
+    "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-review.json": "c1dd1752a0a466217641aca6caa725be5ce2d7a40ce8937ad9eec9f8c47f3bdb",
+    "crates/intentower-cli/tests/smt_labels.rs": "06291cb314f4d3255cc24de553cf5582544a901fed65c156464ece7660c369f1",
+    "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-labels-review.json": "550e4c1728d3178ca10e5f5aed9eba1bac946bd6b41201b0af5a9b8b5ed0269b"
+  },
+  "snapshot_note": "Per-task completion snapshot; later authorized tasks may extend shared files.",
+  "integration_followup": {
+    "review": "evidence/examples/P5-REVIEW-P2-REPORT-CONTRACT-labels-review.json",
+    "reason": "full suite exposed old illegal-label publication expectation; now read original solver evidence from rejected_report and retain all injection safety assertions",
+    "status": "accepted"
+  }
+}

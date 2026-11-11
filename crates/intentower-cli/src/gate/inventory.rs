@@ -43,9 +43,19 @@ fn issue(code: &'static str, message: impl Into<String>) -> Issue {
 }
 
 #[derive(Debug)]
+pub struct UnloadedPo {
+    pub id: String,
+    pub kind: String,
+    pub file: String,
+    pub detail: String,
+}
+
+#[derive(Debug)]
 pub struct Inventory {
     pub dir: PathBuf,
     pub obligations: Vec<po::Po>,
+    /// Metadata only, in document order; never a substitute typed formula.
+    pub unloaded_obligations: Vec<UnloadedPo>,
     /// `(bpo file, obligations from the loader, poSequent tags in the file)`
     pub per_file: Vec<(String, usize, usize)>,
     pub issues: Vec<Issue>,
@@ -64,6 +74,9 @@ impl Inventory {
         let mut counts: BTreeMap<String, usize> = BTreeMap::new();
         for po in &self.obligations {
             *counts.entry(po.kind.as_str().to_string()).or_insert(0) += 1;
+        }
+        for po in &self.unloaded_obligations {
+            *counts.entry(po.kind.clone()).or_insert(0) += 1;
         }
         counts
     }
@@ -121,6 +134,7 @@ pub fn collect(dir: &Path) -> Inventory {
     let mut inv = Inventory {
         dir: dir.to_path_buf(),
         obligations: Vec::new(),
+        unloaded_obligations: Vec::new(),
         per_file: Vec::new(),
         issues: Vec::new(),
     };
@@ -145,6 +159,7 @@ pub fn collect(dir: &Path) -> Inventory {
         return inv;
     }
 
+    let mut metadata = Vec::new();
     for file in &files {
         let name = file.file_name().unwrap().to_string_lossy().to_string();
         match std::fs::read(file) {
@@ -152,6 +167,16 @@ pub fn collect(dir: &Path) -> Inventory {
                 .issues
                 .push(issue(PARSE_FAILURE, format!("{file:?}: {err}"))),
             Ok(bytes) => {
+                if let Ok(parsed) = rossi_prove::PoFile::read(bytes.as_slice()) {
+                    for entry in parsed.sequents() {
+                        metadata.push(UnloadedPo {
+                            id: format!("{}::{}", name.trim_end_matches(".bpo"), entry.name),
+                            kind: entry.name.rsplit('/').next().unwrap().to_string(),
+                            file: name.clone(),
+                            detail: String::new(),
+                        });
+                    }
+                }
                 let (tags, has_root) = scan(&bytes);
                 if !has_root {
                     inv.issues.push(issue(
@@ -166,7 +191,16 @@ pub fn collect(dir: &Path) -> Inventory {
 
     match po::load_project(dir) {
         Ok(obligations) => inv.obligations = obligations,
-        Err(err) => inv.issues.push(issue(PARSE_FAILURE, err)),
+        Err(err) => {
+            for entry in &mut metadata {
+                entry.detail = format!(
+                    "{}: typed project loading failed; not solved: {err}",
+                    entry.file
+                );
+            }
+            inv.unloaded_obligations = metadata;
+            inv.issues.push(issue(PARSE_FAILURE, err));
+        }
     }
 
     for po in &inv.obligations {
@@ -193,7 +227,12 @@ pub fn collect(dir: &Path) -> Inventory {
         }
     }
 
-    let entries: Vec<String> = inv.obligations.iter().map(po::Po::full_id).collect();
+    let entries: Vec<String> = inv
+        .obligations
+        .iter()
+        .map(po::Po::full_id)
+        .chain(inv.unloaded_obligations.iter().map(|po| po.id.clone()))
+        .collect();
     for id in duplicate_ids(&entries) {
         let mut dup = issue(
             DUPLICATE_PO,
@@ -203,7 +242,7 @@ pub fn collect(dir: &Path) -> Inventory {
         inv.issues.push(dup);
     }
 
-    if inv.obligations.is_empty() && !inv.codes().contains(&ZERO_PO) {
+    if entries.is_empty() && !inv.codes().contains(&ZERO_PO) {
         inv.issues
             .push(issue(ZERO_PO, "the POG produced no obligation"));
     }

@@ -259,8 +259,12 @@ if result.returncode != 0:
         self.assertEqual((directory / "round-1/gate.exit").read_text().strip(), "2")
         self.assertFalse(self.report()["build_ok"])
         self.assertEqual(self.report()["gate"]["status"], "INCOMPLETE")
-        self.assertFalse((directory / "run.json").exists())
-        self.assertEqual(json.loads((directory / "stop.json").read_text())["exit"], 2)
+        summary = json.loads((directory / "run.json").read_text())
+        self.assertEqual(summary["gate_exit"], 2)
+        self.assertEqual(summary["stop_reason"], "escalation_TOOLCHAIN_FIRST")
+        self.assertEqual(summary["verifications_used"], 1)
+        self.assertEqual(summary["repairs_used"], 0)
+        self.assertFalse((directory / "round-1/packet.md").exists())
 
     def test_gate_ignoring_term_without_report_is_stopped(self):
         self.write_gate(blocked=True)

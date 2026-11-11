@@ -107,12 +107,17 @@ fn a_duplicated_obligation_in_a_bpo_is_duplicate_po() {
         inv.codes()
     );
     assert!(!inv.is_complete());
-    assert_eq!(inv.codes(), vec![DUPLICATE_PO]);
-    // Rossi does not deduplicate, so the count grows; the duplicate id is
-    // what makes the inventory untrustworthy, and it is named.
-    assert_eq!(inv.obligations.len(), 21);
+    assert_eq!(inv.codes(), vec![PARSE_FAILURE, DUPLICATE_PO]);
+    // Metadata retains every occurrence; no ambiguous typed formula is used.
+    assert!(inv.obligations.is_empty());
+    assert_eq!(inv.unloaded_obligations.len(), 21);
+    assert!(
+        intentower_cli::po::load_project(&dir)
+            .unwrap_err()
+            .contains("ambiguous duplicate")
+    );
     assert_eq!(
-        inv.issues[0].obligation_id.as_deref(),
+        inv.issues[1].obligation_id.as_deref(),
         Some("m1::add/inv1/INV")
     );
 }
@@ -162,7 +167,8 @@ fn an_unloadable_sequent_is_a_parse_failure_not_a_silent_drop() {
     let inv = inventory::collect(&dir);
     println!("ghost sequent: issues {:?}", inv.codes());
     assert!(!inv.is_complete());
-    assert_eq!(inv.codes(), vec![PARSE_FAILURE, ZERO_PO]);
+    assert_eq!(inv.codes(), vec![PARSE_FAILURE]);
+    assert_eq!(inv.unloaded_obligations.len(), 21);
 }
 
 #[test]

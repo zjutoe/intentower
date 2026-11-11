@@ -19,7 +19,7 @@
 //! `FAIL` outranks `INCOMPLETE`: if a counterexample exists, saying "we could
 //! not check everything" would hide it.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -57,6 +57,9 @@ pub struct Outcome {
     pub status: Status,
     pub elapsed_ms: u128,
     pub detail: Option<String>,
+    /// Conservative evidence of an SMT attempt, not proof or freshness.
+    /// Tool errors may occur before launch, so cannot establish this fact.
+    pub smt_checked: bool,
 }
 
 #[derive(Debug)]
@@ -157,6 +160,23 @@ pub fn judge(build_ok: bool, inventory_complete: bool, outcomes: Vec<Outcome>) -
 
 /// Verify every obligation with the real solver.
 fn outcomes_of(inventory: &inventory::Inventory, solver: &Cvc5) -> Vec<Outcome> {
+    if !inventory.unloaded_obligations.is_empty() {
+        return inventory
+            .unloaded_obligations
+            .iter()
+            .map(|po| Outcome {
+                id: po.id.clone(),
+                kind: match po.kind.as_str() {
+                    "INV" | "GRD" | "SIM" | "FIS" | "SEQ" => po.kind.clone(),
+                    _ => "OTHER".to_string(),
+                },
+                status: Status::ToolError,
+                elapsed_ms: 0,
+                detail: Some(po.detail.clone()),
+                smt_checked: false,
+            })
+            .collect();
+    }
     inventory
         .obligations
         .iter()
@@ -172,6 +192,15 @@ fn outcomes_of(inventory: &inventory::Inventory, solver: &Cvc5) -> Vec<Outcome> 
                 kind,
                 status: verdict.status,
                 elapsed_ms: verdict.elapsed_ms,
+                smt_checked: verdict.script.is_some()
+                    && matches!(
+                        verdict.status,
+                        Status::SmtDischarged
+                            | Status::NotDischarged
+                            | Status::Unknown
+                            | Status::Timeout
+                            | Status::Unsupported
+                    ),
                 detail: verdict.detail,
             }
         })
@@ -278,7 +307,28 @@ pub fn run_with(
     };
     let mut outcomes = outcomes_of(&inv, &solver);
     let raw_outcomes = outcomes.clone();
-    let changed = changed_inputs(&inputs);
+    let mut changed = changed_inputs(&inputs);
+    // Hashes of known files cannot detect an added obligation artifact.
+    // Re-enumerate only this run's POG, without treating new files as checked.
+    match artifact_inputs(&dir) {
+        Ok(current) => {
+            let before: BTreeSet<_> = inputs
+                .iter()
+                .filter(|input| input.role == provenance::PO_ARTIFACT)
+                .map(|input| input.path.as_str())
+                .collect();
+            let after: BTreeSet<_> = current.iter().map(|input| input.path.as_str()).collect();
+            for path in after.difference(&before) {
+                changed.push(format!("STALE: new PO artifact after inventory: {path}"));
+            }
+            for path in before.difference(&after) {
+                changed.push(format!(
+                    "STALE: PO artifact removed after inventory: {path}"
+                ));
+            }
+        }
+        Err(err) => changed.push(format!("STALE: cannot recheck PO inventory: {err}")),
+    }
     if !changed.is_empty() {
         for outcome in &mut outcomes {
             outcome.detail = Some(format!(
@@ -431,6 +481,7 @@ mod tests {
                 status: *status,
                 elapsed_ms: 1,
                 detail: None,
+                smt_checked: false,
             })
             .collect()
     }
@@ -518,6 +569,7 @@ mod tests {
                 status: Status::NotDischarged,
                 elapsed_ms: 1,
                 detail: None,
+                smt_checked: false,
             }],
         );
         assert!(

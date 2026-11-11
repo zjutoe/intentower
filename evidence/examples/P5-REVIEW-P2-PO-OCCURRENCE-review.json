@@ -1,0 +1,82 @@
+{
+  "scope": "REVIEW-P2-PO-OCCURRENCE",
+  "reviewer": "non-author p2_occurrence_design_review",
+  "root": "/tmp/intentower-occurrence-independent-ajfnpf70",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/po.rs": "cc363e9eccd2b36aad37d11793a9b9915244c65d9f3ad28b2a22f4b6286ae782",
+    "crates/intentower-cli/src/gate/inventory.rs": "41703d3468db055b7f7972c1b469202e4d8d2f7c7498fb104d63a3070d80f5fa",
+    "crates/intentower-cli/src/gate/policy.rs": "973076474a88767357bebf5573f4bd46353918eb88830944e8b44e3fab96273d",
+    "crates/intentower-cli/tests/inventory.rs": "c48fedd8dd83ce1611e13f748fab2b7b5d67f2c56b6f4bcda931a44f12dc9691",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "f74c28fd112ccb423f189994aa658e7d5cf36b45a7d564d7113056ec0c942c0b",
+    "tasks/TASK-REVIEW-P2-PO-OCCURRENCE.md": "93f02d1cf4fbecd7f607d54217c14fa8a5c52383881f0a1afaaa2a06acb88330",
+    "Cargo.lock": "ce2ea65e3bf607cb7e175b7bf6e327217a01794a5d6098abfa7e4bc8c84a899f",
+    "target/debug/intentower": "c9d9ad1fa0befa35a223583841da8f3a2f99c09981db04c1782f2831dbd19514",
+    "target/debug/deps/t38_gate_boundaries-23f233c87f9497df": "7364521c7c8faa8edba68dcd45ac929b25878b43cc031d152724f9b5522de459"
+  },
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "60s",
+        "/home/mye/src/llm/intentower/target/debug/deps/t38_gate_boundaries-23f233c87f9497df",
+        "review_p2_same_file_duplicates_keep_metadata_without_solving_first_formula_twice",
+        "--exact",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "output": "\nrunning 1 test\ntest review_p2_same_file_duplicates_keep_metadata_without_solving_first_formula_twice ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.56s\n\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "60s",
+        "/home/mye/src/llm/intentower/target/debug/deps/t38_gate_boundaries-23f233c87f9497df",
+        "t38_r1_raw_duplicate_rows_survive_both_freshness_layers",
+        "--exact",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "output": "\nrunning 1 test\ntest t38_r1_raw_duplicate_rows_survive_both_freshness_layers ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.89s\n\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "30s",
+        "rustc",
+        "--edition=2024",
+        "/tmp/intentower-occurrence-independent-ajfnpf70/probe.rs",
+        "--extern",
+        "intentower_cli=/home/mye/src/llm/intentower/target/debug/deps/libintentower_cli-7d33cfea909f7b67.rlib",
+        "-L",
+        "dependency=/home/mye/src/llm/intentower/target/debug/deps",
+        "-o",
+        "/tmp/intentower-occurrence-independent-ajfnpf70/probe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "30s",
+        "/tmp/intentower-occurrence-independent-ajfnpf70/probe",
+        "/tmp/intentower-occurrence-independent-ajfnpf70/tmp",
+        "/home/mye/src/llm/intentower/artifacts/spike/counter-m0m1-rodin"
+      ],
+      "exit_code": 0,
+      "output": "duplicate: retained 21 metadata rows including 7 from independent file, 0 typed claims, explicit root cause, no false ZERO_PO\nuntyped: retained 21 metadata rows including 7 from independent file, 0 typed claims, explicit root cause, no false ZERO_PO\nnormal: 20 typed obligations preserved\n"
+    }
+  ],
+  "probe_sha256": "ffc03acc55fb2913c0c4bfea33e80c505eb9d692e9c52eaaaff6b6a21409702b",
+  "linked_rlib": {
+    "path": "/home/mye/src/llm/intentower/target/debug/deps/libintentower_cli-7d33cfea909f7b67.rlib",
+    "sha256": "065b25b89da5cfb6980ef43f1c80f1758341bb9885c67d029231d02edde0786d"
+  },
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "limits": [
+    "Source tests and local dependency API review only; no new formal model proof.",
+    "Malformed XML cannot recover unparseable metadata; existing PARSE_FAILURE remains fail-closed."
+  ]
+}

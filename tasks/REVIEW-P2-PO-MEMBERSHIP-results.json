@@ -1,0 +1,59 @@
+{
+  "task_id": "REVIEW-P2-PO-MEMBERSHIP",
+  "changed_files": [
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-REVIEW-P2-PO-MEMBERSHIP.md",
+    "evidence/examples/P5-REVIEW-P2-PO-MEMBERSHIP-review.json",
+    "tasks/REVIEW-P2-PO-MEMBERSHIP-results.json"
+  ],
+  "acceptance": [
+    "passed: added/removed/new FIFO artifacts prevent PASS for actual unsat and sat runs",
+    "passed: original observations and pinned input set preserved",
+    "passed: non-PO side files and other directories do not invalidate current inventory",
+    "passed: T38/provenance/gate_policy tests"
+  ],
+  "remaining_risks": [
+    "Filesystem freshness checks are workflow guards, not atomic snapshots or isolation against hostile concurrent mutation."
+  ],
+  "repair_rounds": 0,
+  "next_task_suggestion": "P2 sequence integration verification",
+  "independent_review": "evidence/examples/P5-REVIEW-P2-PO-MEMBERSHIP-review.json",
+  "status": "done",
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries",
+        "--test",
+        "provenance",
+        "--test",
+        "gate_policy"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 5.623890466988087,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/po-membership.log"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate/policy.rs": "db82086d9b11ccdc5a0b7fcd1ec45d3962950e96d7282903ca241082c78e291b",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "33a874382af4171452513acc8ef580d89c42b019c287c25784bc0755812456c7",
+    "tasks/TASK-REVIEW-P2-PO-MEMBERSHIP.md": "6a6d72c32167722e02b232e1f12377f5e8fecd1d74a092d9ae9a51614011ef49",
+    "evidence/examples/P5-REVIEW-P2-PO-MEMBERSHIP-review.json": "7d0437ca23ed56203d7055835e742d59a7cb3c65dee1326b5b71bb5834fc5362"
+  },
+  "snapshot_note": "Per-task completion snapshot; later authorized tasks may extend shared files."
+}

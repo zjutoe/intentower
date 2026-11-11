@@ -119,6 +119,40 @@ sys.exit(result.returncode)
         report = json.loads((root / "out/report.json").read_text())
         self.assertEqual(report["obligations"][0]["status"], "SMT_DISCHARGED")
 
+    def test_non_utf8_and_cleanup_failure_keep_both_raw_streams(self):
+        root = self.fixture("non-utf8-cleanup")
+        env = self.wrapper(root, """subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)
+os.write(1, b'\\xff')
+os.write(2, b'\\xfe')
+os.unlink(sys.argv[-1])
+sys.exit(7)
+""")
+        p = subprocess.run(self.command(), cwd=root, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(p.returncode, 2, p)
+        row = json.loads((root / "out/report.json").read_text())["obligations"][0]
+        self.assertEqual(row["status"], "TOOL_ERROR")
+        for detail in ("cannot remove", "ff", "fe", "unsat", "exit status: 7"):
+            self.assertIn(detail, row["detail"])
+
+    def test_non_utf8_solver_streams_are_tool_errors_not_panics(self):
+        for stream in (1, 2):
+            for exit_code in (0, 7):
+                with self.subTest(stream=stream, exit_code=exit_code):
+                    root = self.fixture(f"non-utf8-{stream}-{exit_code}")
+                    env = self.wrapper(root, f"""subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)
+os.write({stream}, b'original-byte-marker\\xff\\n')
+sys.exit({exit_code})
+""")
+                    p = subprocess.run(self.command(), cwd=root, env=env, capture_output=True, text=True, timeout=15)
+                    self.assertEqual(p.returncode, 2, p)
+                    self.assertNotIn("panicked", p.stderr)
+                    report = json.loads((root / "out/report.json").read_text())
+                    row = report["obligations"][0]
+                    self.assertEqual(row["status"], "TOOL_ERROR")
+                    self.assertEqual(report["gate"]["status"], "INCOMPLETE")
+                    for detail in ("not UTF-8", "ff", "unsat", "original-byte-marker"):
+                        self.assertIn(detail, row["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

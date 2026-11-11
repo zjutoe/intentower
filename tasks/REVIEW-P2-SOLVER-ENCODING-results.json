@@ -1,0 +1,114 @@
+{
+  "task_id": "REVIEW-P2-SOLVER-ENCODING",
+  "status": "done",
+  "changed_files": [
+    "crates/intentower-cli/src/solver/cvc5.rs",
+    "tests/test_solver_tempfiles.py",
+    "tasks/TASK-REVIEW-P2-SOLVER-ENCODING.md",
+    "evidence/examples/P5-REVIEW-P2-SOLVER-ENCODING-review.json",
+    "evidence/examples/P5-REVIEW-P2-SOLVER-ENCODING-initial-review.json",
+    "tasks/REVIEW-P2-SOLVER-ENCODING-results.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "solver::cvc5::tests"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.66795021481812,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/encoding-rust.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_solver_tempfiles.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.8659681808203459,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/encoding-python.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_solver_tempfiles.py",
+        "-v"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.965502517297864,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/encoding-python-r1.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_solver_tempfiles.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.9656831510365009,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/encoding-python-r2.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "solver::cvc5::tests"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.56770508736372,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/encoding-rust-r2.log"
+    }
+  ],
+  "acceptance": [
+    "passed: 12 solver tests and 5 Python tests",
+    "passed: independent normal/cleanup/timeout raw byte probes"
+  ],
+  "independent_review": "evidence/examples/P5-REVIEW-P2-SOLVER-ENCODING-review.json",
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "repair_rounds": 2,
+  "repair_note": "R1 cleanup hex fix; R2 test wrapper NameError correction. Original failed run retained.",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/solver/cvc5.rs": "5b1e4663ac1005b070239df495e9c2e0744cf9c4cfdf0525c411031d65bf2b98",
+    "tests/test_solver_tempfiles.py": "3213913294cff58998d18e83a0bbba21d8960fb66b3ed9e2ff96cc0a0198f4bc",
+    "tasks/TASK-REVIEW-P2-SOLVER-ENCODING.md": "831baa551ca66f8fa019252c1f43889e2a7b730a91b4f7228bb0232ca7289aad",
+    "evidence/examples/P5-REVIEW-P2-SOLVER-ENCODING-review.json": "8207f0a0d1856defa864eb4e030eee6cd9346836276b1ab6703066c82ff97fa8",
+    "evidence/examples/P5-REVIEW-P2-SOLVER-ENCODING-initial-review.json": "8d65658327fa8157ba4f43c45b6b12d409df1a665154918b6b0168a01a06d085"
+  },
+  "next_task_suggestion": "REVIEW-P2-REPORT-CONTRACT"
+}

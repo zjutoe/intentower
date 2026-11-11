@@ -1,0 +1,139 @@
+{
+  "scope": "REVIEW-P2-SOLVER-ENCODING correction",
+  "root": "/tmp/intentower-encoding-r2-independent-a1si36zs",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/solver/cvc5.rs": "5b1e4663ac1005b070239df495e9c2e0744cf9c4cfdf0525c411031d65bf2b98",
+    "tests/test_solver_tempfiles.py": "3213913294cff58998d18e83a0bbba21d8960fb66b3ed9e2ff96cc0a0198f4bc",
+    "tasks/TASK-REVIEW-P2-SOLVER-ENCODING.md": "831baa551ca66f8fa019252c1f43889e2a7b730a91b4f7228bb0232ca7289aad",
+    "target/debug/intentower": "1ceca9b873d091c6df1e39cb85f6b1fd4c5c15a43b0c647c67812c414f233841"
+  },
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-r2-independent-a1si36zs/tmp/intentower-solver-temp-test-st427_29/normal",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\nos.write(1,b'out-marker\\xff\\n')\nos.write(2,b'err-marker\\xfe\\n')\nsys.exit(7)\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-r2-independent-a1si36zs/tmp/intentower-solver-temp-test-4nx84ei5/cleanup",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\nos.write(1,b'out-marker\\xff\\n')\nos.write(2,b'err-marker\\xfe\\n')\nPath(sys.argv[-1]).unlink()\nsys.exit(7)\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-r2-independent-a1si36zs/tmp/intentower-solver-temp-test-hqtacf4_/invalid-timeout",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\nos.write(1,b'out-marker\\xff\\n')\nos.write(2,b'err-marker\\xfe\\n')\ntime.sleep(7)\nsys.exit(7)\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "20s",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "models",
+        "--out",
+        "out",
+        "--timeout-secs",
+        "5"
+      ],
+      "cwd": "/tmp/intentower-encoding-r2-independent-a1si36zs/tmp/intentower-solver-temp-test-7v5o_x_7/valid-timeout",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 2\n  - 1 obligation(s) TIMEOUT (not decided): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n",
+      "stderr": "",
+      "wrapper": "subprocess.run([real,*sys.argv[1:]],check=True,timeout=4)\ntime.sleep(7)\nsys.exit(7)\n"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "normal",
+      "checks": {
+        "exit2": true,
+        "status": true,
+        "readable_both": true,
+        "raw_ff": true,
+        "raw_fe": true,
+        "status_evidence": true
+      },
+      "detail": "solver output is not UTF-8 (exit status: 7); stdout bytes: [75, 6e, 73, 61, 74, 0a, 6f, 75, 74, 2d, 6d, 61, 72, 6b, 65, 72, ff, 0a]; stderr bytes: [65, 72, 72, 2d, 6d, 61, 72, 6b, 65, 72, fe, 0a]; stdout:\nunsat\nout-marker\ufffd\n\nstderr:\nerr-marker\ufffd\n"
+    },
+    {
+      "mode": "cleanup",
+      "checks": {
+        "exit2": true,
+        "status": true,
+        "readable_both": true,
+        "raw_ff": true,
+        "raw_fe": true,
+        "status_evidence": true,
+        "cleanup_cause": true
+      },
+      "detail": "cannot remove temporary SMT input \"/tmp/intentower-encoding-r2-independent-a1si36zs/tmp/intentower-solver-temp-test-4nx84ei5/shared-tmp/intentower-smt-95-1794383055573782699-0.smt2\": No such file or directory (os error 2); solver status exit status: 7; timed_out=false; stdout bytes: [75, 6e, 73, 61, 74, 0a, 6f, 75, 74, 2d, 6d, 61, 72, 6b, 65, 72, ff, 0a]; stderr bytes: [65, 72, 72, 2d, 6d, 61, 72, 6b, 65, 72, fe, 0a]; stdout:\nunsat\nout-marker\ufffd\n\nstderr:\nerr-marker\ufffd\n"
+    },
+    {
+      "mode": "invalid-timeout",
+      "checks": {
+        "exit2": true,
+        "status": true,
+        "readable_both": true,
+        "raw_ff": true,
+        "raw_fe": true,
+        "status_evidence": true
+      },
+      "detail": "solver output is not UTF-8 (signal: 9 (SIGKILL)); stdout bytes: [75, 6e, 73, 61, 74, 0a, 6f, 75, 74, 2d, 6d, 61, 72, 6b, 65, 72, ff, 0a]; stderr bytes: [65, 72, 72, 2d, 6d, 61, 72, 6b, 65, 72, fe, 0a]; stdout:\nunsat\nout-marker\ufffd\n\nstderr:\nerr-marker\ufffd\n"
+    },
+    {
+      "mode": "valid-timeout",
+      "checks": {
+        "exit2": true,
+        "status": true
+      },
+      "detail": ""
+    }
+  ],
+  "freeze_unchanged": true,
+  "verdict": "accept",
+  "findings": [],
+  "prior_finding": "cleanup raw hex omission resolved and independently reproduced",
+  "limits": [
+    "Source/API review and real CLI fault probes; no new formal proof."
+  ],
+  "reviewer_probe_correction": "Initial probe expected exit 124 on timeout; actual bounded runner terminates with SIGKILL. Recorded signal 9 is correct status evidence; assertion corrected after inspecting actual output, without changing or rerunning production."
+}

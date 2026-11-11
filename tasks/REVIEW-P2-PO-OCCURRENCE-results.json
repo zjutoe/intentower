@@ -1,0 +1,67 @@
+{
+  "task_id": "REVIEW-P2-PO-OCCURRENCE",
+  "status": "done",
+  "parent": [
+    "INT-003 I-01/I-05/Q-07/R8",
+    "SPEC-003 B-03/B-17"
+  ],
+  "changed_files": [
+    "crates/intentower-cli/src/po.rs",
+    "crates/intentower-cli/src/gate/inventory.rs",
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/tests/inventory.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-REVIEW-P2-PO-OCCURRENCE.md",
+    "evidence/examples/P5-REVIEW-P2-PO-OCCURRENCE-review.json",
+    "tasks/REVIEW-P2-PO-OCCURRENCE-results.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--test",
+        "inventory",
+        "--test",
+        "t38_gate_boundaries"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 6.626707833260298,
+      "log": "/tmp/intentower-p2-fixes-jc8ktsvy/occurrence.log"
+    }
+  ],
+  "acceptance": [
+    "passed: typed load rejects ambiguous same-file names before solving",
+    "passed: 75 lib/6 inventory/22 T38 tests",
+    "passed: independent 21-metadata across files, generic typed failure, normal20typed and CLI/freshness checks"
+  ],
+  "independent_review": "evidence/examples/P5-REVIEW-P2-PO-OCCURRENCE-review.json",
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Rossi 0.2.3 cannot solve same-name occurrences independently; diagnostic explicitly records TOOL_ERROR/not solved."
+  ],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "repair_rounds": 0,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/po.rs": "cc363e9eccd2b36aad37d11793a9b9915244c65d9f3ad28b2a22f4b6286ae782",
+    "crates/intentower-cli/src/gate/inventory.rs": "41703d3468db055b7f7972c1b469202e4d8d2f7c7498fb104d63a3070d80f5fa",
+    "crates/intentower-cli/src/gate/policy.rs": "973076474a88767357bebf5573f4bd46353918eb88830944e8b44e3fab96273d",
+    "crates/intentower-cli/tests/inventory.rs": "c48fedd8dd83ce1611e13f748fab2b7b5d67f2c56b6f4bcda931a44f12dc9691",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "f74c28fd112ccb423f189994aa658e7d5cf36b45a7d564d7113056ec0c942c0b",
+    "tasks/TASK-REVIEW-P2-PO-OCCURRENCE.md": "93f02d1cf4fbecd7f607d54217c14fa8a5c52383881f0a1afaaa2a06acb88330",
+    "evidence/examples/P5-REVIEW-P2-PO-OCCURRENCE-review.json": "e0ebced6c30cd4aa0e4860b03cc9b5d62d257b131a02599ece413c6ca1dcb985"
+  },
+  "snapshot_note": "Per-task completion snapshot; later explicitly authorized P2 tasks may extend shared files.",
+  "next_task_suggestion": "REVIEW-P2-SOLVER-ENCODING"
+}

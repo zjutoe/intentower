@@ -18,6 +18,7 @@ import unittest
 from gate_test_project import gate_test_project
 
 from test_cli_timeouts import MODEL
+from test_refinement_binding import BASE, CANDIDATE
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +92,40 @@ os.execv({self.real[tool]!r}, [{self.real[tool]!r}, *args])
         )
         self.assertNotIn("panicked", result.stderr)
         return result
+
+    def test_consumers_preserve_reports_and_declared_inputs_through_aliases(self):
+        c = self.workspace("consumers")
+        (c.models / "base.eventb").write_text(BASE)
+        c.source.write_text(CANDIDATE.replace("y := y + 1", "y := y + 2"))
+        c.manifest.write_text(json.dumps({"MODEL-001": ["base.eventb", "m.eventb"]}))
+        p = self.run_cli(c)
+        self.assertEqual(p.returncode, 1, p)
+        value = json.loads(c.report.read_text())
+        targets = [c.report] + [Path(row["path"]) for row in value["inputs"]]
+        before = {path: path.read_bytes() for path in targets}
+        for consumer in ("report", "feedback", "escalate"):
+            for index, target in enumerate(targets):
+                for kind in ("direct", "symlink", "hardlink"):
+                    with self.subTest(consumer=consumer, target=target, kind=kind):
+                        out = target
+                        if kind != "direct":
+                            out = c.root / f"{consumer}-{index}-{kind}"
+                            if kind == "symlink":
+                                out.symlink_to(target)
+                            else:
+                                os.link(target, out)
+                        p = subprocess.run([str(CLI), consumer, str(c.report), "--out", str(out)],
+                                           cwd=c.root, env=c.env, capture_output=True, text=True, timeout=10)
+                        self.assertEqual(p.returncode, 2, p)
+                        self.assertIn("output", p.stderr)
+                        self.assertNotIn("panicked", p.stderr)
+                        self.assert_bytes_unchanged(before)
+            out = c.root / f"{consumer}.md"
+            p = subprocess.run([str(CLI), consumer, str(c.report), "--out", str(out)],
+                               cwd=c.root, env=c.env, capture_output=True, text=True, timeout=10)
+            self.assertEqual(p.returncode, 1 if consumer == "report" else 0, p)
+            self.assertGreater(out.stat().st_size, 0)
+            self.assert_bytes_unchanged(before)
 
     def input_bytes(self, c, *extra):
         return {path: path.read_bytes() for path in (c.source, c.manifest, c.policy, *extra)

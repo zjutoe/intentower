@@ -13,7 +13,8 @@ use serde_json::{Value, json};
 const BIN: &str = env!("CARGO_BIN_EXE_intentower");
 const MODEL: &str = "MACHINE m\nVARIABLES x\nINVARIANTS\n @inv1 x >= 0\nEVENTS\n EVENT INITIALISATION\n THEN\n  @act1 x := 0\n END\nEND\n";
 static SERIAL: AtomicU64 = AtomicU64::new(0);
-const DUPLICATE_EXPORT: &str = "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    p=next(project.glob('*.bpo'))\n    tree=ET.parse(p)\n    node=next(x for x in tree.getroot() if x.tag=='org.eventb.core.poSequent')\n    tree.getroot().append(copy.deepcopy(node))\n    tree.write(p,encoding='utf-8')\n    (root/'current-project').write_text(str(project))\n";
+// Separate files keep typed loads unambiguous while final IDs still collide.
+const DUPLICATE_EXPORT: &str = "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    p=next(project.glob('*.bpo'))\n    p.with_name(p.name+'.bpo').write_bytes(p.read_bytes())\n    (root/'current-project').write_text(str(project))\n";
 
 fn real_tool(name: &str) -> String {
     let out = Command::new("which").arg(name).output().unwrap();
@@ -406,6 +407,7 @@ fn t38_all_statuses_and_po_preconditions_have_explicit_verdicts() {
                     status: *status,
                     elapsed_ms: 0,
                     detail: None,
+                    smt_checked: false,
                 })
                 .collect();
             let decision = policy::judge(build, inventory, rows);
@@ -544,6 +546,7 @@ fn t38_input_drift_outranks_even_a_real_counterexample() {
             let value = f.checked_report(&output, 2, "INCOMPLETE");
             assert_eq!(value["po_total"], 1);
             assert_eq!(value["obligations"][0]["status"], "STALE");
+            assert_eq!(value["scope"]["eventb_model_smt_checked"], true);
             if counterexample {
                 assert!(
                     value["obligations"][0]["detail"]
@@ -607,6 +610,10 @@ fn t38_solver_failures_build_failure_and_missing_source_never_pass() {
         let value = f.checked_report(&f.run("gate", &[]), 2, "INCOMPLETE");
         assert_eq!(value["po_total"], 1);
         assert_eq!(value["obligations"][0]["status"], status);
+        assert_eq!(
+            value["scope"]["eventb_model_smt_checked"],
+            status != "TOOL_ERROR"
+        );
         assert!(
             value["gate"]["reasons"]
                 .as_array()
@@ -658,6 +665,68 @@ fn t38_preflight_preserves_previous_report_without_reusing_it() {
         f.json("out/report.json.error.json")["artifact_type"],
         "gate_preflight_failure"
     );
+}
+
+#[test]
+fn review_p2_same_file_duplicates_keep_metadata_without_solving_first_formula_twice() {
+    for previous in [false, true] {
+        let f = Fixture::new(&format!("ambiguous-occurrences-{previous}"));
+        let old = if previous {
+            f.checked_report(&f.run("gate", &[]), 0, "PASS");
+            Some(std::fs::read(&f.report).unwrap())
+        } else {
+            None
+        };
+        f.write(
+            "models/m.eventb",
+            MODEL.replace(
+                "@inv1 x >= 0",
+                "@inv1 x >= 0\n @middle x >= 0\n @last x >= 1",
+            ),
+        );
+        f.wrapper("rossi", "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    p=project/'m.bpo'\n    tree=ET.parse(p); doc=tree.getroot()\n    rows=[next(n for n in doc if n.tag=='org.eventb.core.poSequent' and n.attrib['name']==f'INITIALISATION/{label}/INV') for label in ['inv1','middle','last']]\n    for n in rows: doc.remove(n)\n    rows[2].set('name',rows[0].attrib['name'])\n    for n in rows: doc.append(n)\n    tree.write(p,encoding='utf-8')\n    sys.exit(0)");
+        f.wrapper(
+            "cvc5",
+            "if phase=='run':\n    (root/'unexpected-solver-call').touch()",
+        );
+        let output = f.run("gate", &[]);
+        assert_eq!(output.status.code(), Some(2), "{output:?}");
+        assert!(!f.root.join("unexpected-solver-call").exists());
+        match old {
+            Some(bytes) => assert_eq!(std::fs::read(&f.report).unwrap(), bytes),
+            None => assert!(!f.report.exists()),
+        }
+        let diag = f.json("out/report.json.error.json");
+        assert_eq!(diag["po_total"], 3);
+        let rows = diag["raw_obligations"].as_array().unwrap();
+        assert_eq!(
+            rows.iter()
+                .map(|r| r["id"].as_str().unwrap())
+                .collect::<Vec<_>>(),
+            [
+                "m::INITIALISATION/inv1/INV",
+                "m::INITIALISATION/middle/INV",
+                "m::INITIALISATION/inv1/INV"
+            ]
+        );
+        assert!(rows.iter().all(|r| r["status"] == "TOOL_ERROR"
+            && r["elapsed_ms"] == 0
+            && r["detail"].as_str().unwrap().contains("not solved")));
+        assert!(
+            diag["issues"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|i| i["code"] == "DUPLICATE_PO")
+        );
+        assert!(
+            !diag["issues"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|i| i["code"] == "ZERO_PO")
+        );
+    }
 }
 
 #[test]
@@ -1117,6 +1186,149 @@ fn t38_r1_actual_manifest_source_and_po_reads_refuse_fifos() {
                 );
             } else {
                 assert_eq!(value["po_total"], 0);
+            }
+        }
+    }
+}
+
+#[test]
+fn review_p2_unicode_ids_are_preserved_in_failure_diagnostics_only() {
+    for old in [false, true] {
+        let f = Fixture::new("unicode-report");
+        f.write("models/m.eventb", MODEL.replace("@inv1", "@inv_α"));
+        if old {
+            std::fs::create_dir_all(f.report.parent().unwrap()).unwrap();
+            std::fs::write(&f.report, b"old formal report\n").unwrap();
+        }
+        let output = f.run("gate", &[]);
+        assert_eq!(output.status.code(), Some(2), "{output:?}");
+        let diagnostic = f.json("out/report.json.error.json");
+        assert_eq!(diagnostic["artifact_type"], "report_format_failure");
+        assert!(diagnostic.get("schema_version").is_none());
+        assert!(diagnostic.get("gate").is_none());
+        let rejected = &diagnostic["rejected_report"];
+        assert_eq!(
+            rejected["obligations"][0]["id"],
+            "m::INITIALISATION/inv_α/INV"
+        );
+        assert_eq!(rejected["obligations"][0]["status"], "SMT_DISCHARGED");
+        assert!(report::validate(rejected).is_err());
+        if old {
+            assert_eq!(std::fs::read(&f.report).unwrap(), b"old formal report\n");
+        } else {
+            assert!(!f.report.exists());
+        }
+    }
+}
+
+#[test]
+fn review_p2_scope_requires_solver_evidence_not_just_obligations() {
+    for (label, model, expected_scope, exit) in [
+        (
+            "all-unsupported",
+            MODEL.replace("x >= 0", "∀z·z ∈ ℤ ⇒ x >= 0"),
+            false,
+            2,
+        ),
+        (
+            "mixed",
+            MODEL.replace("@inv1 x >= 0", "@inv1 x >= 0\n @inv2 ∀z·z ∈ ℤ ⇒ x >= 0"),
+            true,
+            2,
+        ),
+        ("sat", MODEL.replace("x := 0", "x := -1"), true, 1),
+        ("unsat", MODEL.to_string(), true, 0),
+    ] {
+        let f = Fixture::new(label);
+        f.write("models/m.eventb", model);
+        let output = f.run("gate", &[]);
+        assert_eq!(output.status.code(), Some(exit), "{output:?}");
+        let value = report::read(&f.report).unwrap();
+        assert!(value["po_total"].as_u64().unwrap() > 0);
+        assert_eq!(value["scope"]["eventb_model_smt_checked"], expected_scope);
+        if !expected_scope {
+            assert!(
+                value["obligations"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|row| row["status"] == "UNSUPPORTED")
+            );
+            let calls = std::fs::read_to_string(f.root.join("calls.jsonl")).unwrap();
+            assert!(!calls.lines().any(|line| {
+                let call: Value = serde_json::from_str(line).unwrap();
+                call["tool"] == "cvc5" && call["phase"] == "run"
+            }));
+        }
+    }
+}
+
+#[test]
+fn review_p2_new_po_artifacts_during_solving_invalidate_the_inventory() {
+    for (fault, edit, stale) in [
+        (
+            "new-bpo",
+            "p.with_name('added.bpo').write_bytes(p.read_bytes())",
+            true,
+        ),
+        ("new-fifo", "os.mkfifo(p.with_name('added.bpo'))", true),
+        ("removed-bpo", "p.unlink()", true),
+        (
+            "unrelated-text",
+            "p.with_name('notes.txt').write_text('not a PO')",
+            false,
+        ),
+        (
+            "other-run",
+            "q=p.parent.parent/'other-run'; q.mkdir(); (q/'added.bpo').write_bytes(p.read_bytes())",
+            false,
+        ),
+    ] {
+        for counterexample in [false, true] {
+            let f = Fixture::new(fault);
+            if counterexample {
+                f.write("models/m.eventb", MODEL.replace("x := 0", "x := -1"));
+            }
+            f.wrapper(
+                "cvc5",
+                &format!(
+                    "if phase=='run':\n    p=next((root/'out/pog').rglob('m.bpo'))\n    {edit}"
+                ),
+            );
+            let (exit, verdict) = if stale {
+                (2, "INCOMPLETE")
+            } else if counterexample {
+                (1, "FAIL")
+            } else {
+                (0, "PASS")
+            };
+            let value = f.checked_report(&f.run("gate", &[]), exit, verdict);
+            assert_eq!(value["po_total"], 1);
+            assert_eq!(value["scope"]["eventb_model_smt_checked"], true);
+            if stale {
+                assert_eq!(value["obligations"][0]["status"], "STALE");
+                let detail = value["obligations"][0]["detail"].as_str().unwrap();
+                assert!(detail.contains(if counterexample {
+                    "NOT_DISCHARGED"
+                } else {
+                    "SMT_DISCHARGED"
+                }));
+                assert!(
+                    value["gate"]["reasons"]
+                        .to_string()
+                        .contains(if fault == "removed-bpo" {
+                            "m.bpo"
+                        } else {
+                            "added.bpo"
+                        })
+                );
+                assert!(
+                    value["inputs"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .all(|row| !row["path"].as_str().unwrap().ends_with("added.bpo"))
+                );
             }
         }
     }

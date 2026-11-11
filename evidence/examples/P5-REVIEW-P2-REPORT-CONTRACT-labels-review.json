@@ -1,0 +1,35 @@
+{
+  "scope": "REVIEW-P2-REPORT-CONTRACT integration-only smt_labels test adaptation",
+  "verdict": "accept",
+  "frozen_sha256": {
+    "crates/intentower-cli/tests/smt_labels.rs": "06291cb314f4d3255cc24de553cf5582544a901fed65c156464ece7660c369f1",
+    "tasks/TASK-REVIEW-P2-REPORT-CONTRACT.md": "f736b2a6ed71d853db0c7e6ad472daf83df14ca2a092da26b1a0f3b2971c2749",
+    "target/debug/deps/smt_labels-7410f849a9eadc45": "44186f0ad49dfeebd5dcfab7495c796ab231cce840896caf1ee1c20c0fdcd4dc",
+    "target/debug/intentower": "c2e9c8116ec2254434d8f6dac1b9eecf125b1dc54f02514debf1d5790c4881ec"
+  },
+  "freeze_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "35s",
+        "/home/mye/src/llm/intentower/target/debug/deps/smt_labels-7410f849a9eadc45",
+        "--exact",
+        "labels_cannot_turn_a_broken_initialisation_into_a_proof",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 1 test\ntest labels_cannot_turn_a_broken_initialisation_into_a_proof ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s\n\n",
+      "stderr": ""
+    }
+  ],
+  "findings": [],
+  "review_basis": [
+    "Only invalid-label publication contract changes from formal report to rejected_report with exit2.",
+    "Original label, PO count, build acceptance, true SMT discharged/not-discharged, and inner PASS/FAIL assertions remain mandatory.",
+    "Normal labels retain original exit0/1 behavior; no proof assertion replaced with mere rejection."
+  ],
+  "limits": [
+    "Four real CLI/Rossi/cvc5 scenarios; no new formal source proof."
+  ]
+}
