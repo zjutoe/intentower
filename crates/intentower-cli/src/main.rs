@@ -579,7 +579,18 @@ fn main() -> ExitCode {
         Some(context) => context.finish(decision, manifest_input),
         None => decision,
     };
-    if let Err(error) = check_outputs() {
+    // POG artifacts only exist after verification. Protect these actual
+    // inputs too: neither writer may invalidate the evidence it publishes.
+    input_paths.extend(
+        decision
+            .inputs
+            .iter()
+            .map(|input| PathBuf::from(&input.path)),
+    );
+    if let Err(error) = output_paths::check(
+        &[report_path.as_path(), failure_path.as_path()],
+        &input_paths,
+    ) {
         return fail(error);
     }
     if name == "gate"

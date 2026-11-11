@@ -1,0 +1,189 @@
+{
+  "task_id": "REVIEW-P1-SOLVER-TEMP",
+  "verdict": "accept",
+  "findings": [],
+  "reviewer": "independent non-author /root/review_p1_sequence_439",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "e7be2f208b087e69a469ffdba05b80e837edf9aca6753832acb2c64714960fd7",
+    "crates/intentower-cli/src/gate/inventory.rs": "d9ac67f39db52e588da2af9fd50dc56e7c9a94f2bcf7e0341dfd5f155be623ce",
+    "crates/intentower-cli/src/solver/cvc5.rs": "e12dd3cafa73d9e5212f91106a64a59db9ed1e47acdc8183470469013646efd0",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "a00da1c19f2b261d58c11a655aa9d57665cb52d7d4b384ada4387799e33c18cd",
+    "tests/test_solver_tempfiles.py": "5fbeed301dc3a0d44f467b3492d5e11fc8fff6f2f77b574af76557bf72d4530c",
+    "target/debug/intentower": "240cece4fa7baf2e6735c77be18dbe5c9e118f3eb2b41210d5955861966449ed"
+  },
+  "probe_cases": [
+    {
+      "case": "success-private-mode",
+      "exit_code": 0,
+      "stdout": "PASS 1 obligations, inputs 3\nreport: \"/tmp/review-p1-solver-temp-439.QfNVJd/success-private-mode/out/report.json\"\n",
+      "stderr": "",
+      "report_verdict": "PASS",
+      "obligation": {
+        "elapsed_ms": 40,
+        "id": "m::INITIALISATION/inv1/INV",
+        "kind": "INV",
+        "status": "SMT_DISCHARGED"
+      },
+      "tmpdir_empty": true
+    },
+    {
+      "case": "solver-missing",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 3\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-solver-temp-439.QfNVJd/solver-missing/out/report.json\"\n",
+      "stderr": "",
+      "report_verdict": "INCOMPLETE",
+      "obligation": {
+        "detail": "solver exited 127; stdout:\n\nstderr:\ntimeout: failed to run command ‘/tmp/review-p1-solver-temp-439.QfNVJd/solver-missing/bin/cvc5’: No such file or directory\n",
+        "elapsed_ms": 1,
+        "id": "m::INITIALISATION/inv1/INV",
+        "kind": "INV",
+        "status": "TOOL_ERROR"
+      },
+      "tmpdir_empty": true
+    },
+    {
+      "case": "timeout-launch-missing",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 3\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-solver-temp-439.QfNVJd/timeout-launch-missing/out/report.json\"\n",
+      "stderr": "",
+      "report_verdict": "INCOMPLETE",
+      "obligation": {
+        "detail": "cannot run `/tmp/review-p1-solver-temp-439.QfNVJd/timeout-launch-missing/bin/cvc5`: cannot start GNU timeout for /tmp/review-p1-solver-temp-439.QfNVJd/timeout-launch-missing/bin/cvc5: No such file or directory (os error 2)",
+        "elapsed_ms": 0,
+        "id": "m::INITIALISATION/inv1/INV",
+        "kind": "INV",
+        "status": "TOOL_ERROR"
+      },
+      "tmpdir_empty": true
+    },
+    {
+      "case": "cleanup-and-solver-error",
+      "exit_code": 2,
+      "stdout": "INCOMPLETE 1 obligations, inputs 3\n  - 1 obligation(s) TOOL_ERROR (not decided): m::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-solver-temp-439.QfNVJd/cleanup-and-solver-error/out/report.json\"\n",
+      "stderr": "",
+      "report_verdict": "INCOMPLETE",
+      "obligation": {
+        "detail": "cannot remove temporary SMT input \"/tmp/review-p1-solver-temp-439.QfNVJd/cleanup-and-solver-error/private-tmp/intentower-smt-270-1794381838788286957-0.smt2\": No such file or directory (os error 2); solver status exit status: 1; timed_out=false; stdout:\nindependent-cleanup-stdout-marker\n\nstderr:\n(error \"Error in option parsing: can't understand option `--review-invalid-option'\")\n\nPlease use --help to get help on command-line options.\nindependent-cleanup-stderr-marker\n",
+        "elapsed_ms": 66,
+        "id": "m::INITIALISATION/inv1/INV",
+        "kind": "INV",
+        "status": "TOOL_ERROR"
+      },
+      "tmpdir_empty": true
+    }
+  ],
+  "cross_namespace_author_evidence_independently_inspected": {
+    "before": {
+      "good": {
+        "path": "/tmp/intentower-p1-fixes-2yiyydxn/cross-namespace-before/shared-tmp/intentower-22-0-m__INITIALISATION_inv1_INV.smt2",
+        "pid_namespace": "pid:[4026533989]"
+      },
+      "bad": {
+        "path": "/tmp/intentower-p1-fixes-2yiyydxn/cross-namespace-before/shared-tmp/intentower-22-0-m__INITIALISATION_inv1_INV.smt2",
+        "pid_namespace": "pid:[4026533909]"
+      },
+      "tool_results": {
+        "good": {
+          "chunk_id": "dca09c",
+          "wall_time_seconds": 0.068854131,
+          "exit_code": 101,
+          "original_token_count": 83,
+          "output": "\nthread 'main' (22) panicked at crates/intentower-cli/src/solver/cvc5.rs:132:57:\ncannot remove \"/tmp/intentower-p1-fixes-2yiyydxn/cross-namespace-before/shared-tmp/intentower-22-0-m__INITIALISATION_inv1_INV.smt2\": No such file or directory (os error 2)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+        },
+        "bad": {
+          "chunk_id": "73fdc7",
+          "wall_time_seconds": 0.069566046,
+          "exit_code": 1,
+          "original_token_count": 37,
+          "output": "FAIL 1 obligations, inputs 2\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n"
+        }
+      }
+    },
+    "after": {
+      "good": {
+        "path": "/tmp/intentower-p1-fixes-2yiyydxn/cross-namespace-after/shared-tmp/intentower-smt-22-1794381675758628582-0.smt2",
+        "pid_namespace": "pid:[4026533986]"
+      },
+      "bad": {
+        "path": "/tmp/intentower-p1-fixes-2yiyydxn/cross-namespace-after/shared-tmp/intentower-smt-22-1794381675758936703-0.smt2",
+        "pid_namespace": "pid:[4026533907]"
+      },
+      "tool_results": {
+        "good": {
+          "chunk_id": "149cc6",
+          "wall_time_seconds": 0.078026939,
+          "exit_code": 0,
+          "original_token_count": 14,
+          "output": "PASS 1 obligations, inputs 2\nreport: \"out/report.json\"\n"
+        },
+        "bad": {
+          "chunk_id": "21c7f1",
+          "wall_time_seconds": 0.068402055,
+          "exit_code": 1,
+          "original_token_count": 37,
+          "output": "FAIL 1 obligations, inputs 2\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\nreport: \"out/report.json\"\n"
+        }
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": "TMPDIR=/tmp/review-p1-solver-temp-439.QfNVJd PYTHONDONTWRITEBYTECODE=1 timeout 90s python3 /tmp/review-p1-solver-temp-439.QfNVJd/probe.py",
+      "exit_code": 0
+    }
+  ],
+  "static_checks": [
+    "create_new prevents truncate/follow of existing paths; failure returns before cleanup",
+    "mode 0600 restricts newly created solver files",
+    "write failure closes own handle and attempts cleanup; all errors become ToolError",
+    "solver completion or launch failure attempts cleanup before result parsing",
+    "cleanup failure keeps solver status, timeout flag and both streams",
+    "fixed bounded filename independent of label; no dependency/schema/intent changes"
+  ],
+  "limits": [
+    "No full suite rerun by reviewer; author suite evidence separate.",
+    "Cross-PID-namespace evidence inspected, not rerun by reviewer.",
+    "Existing-path race/link tests reviewed; create_new total collision not independently rerun here.",
+    "Write-all disk/full IO failure not injected by reviewer.",
+    "No malicious local process isolation claim; non-UTF8 stream P2 excluded.",
+    "Temporary real tool runs test source behavior, not formal implementation proof."
+  ],
+  "acceptance": {
+    "atomic_exclusive_creation_and_existing_entry_preservation": "passed static review; author forced-collision and symlink tests inspected",
+    "successful_solve_private_mode_and_cleanup": "passed independent probe",
+    "missing_solver_cleanup": "passed independent probe",
+    "bounded_output_start_failure_cleanup": "passed independent probe",
+    "cleanup_failure_keeps_original_solver_error_and_streams": "passed independent probe",
+    "real_cross_namespace_before_after": "passed evidence inspection; not rerun",
+    "prior_two_fixes_frozen_hashes": "passed"
+  },
+  "read_only_review_commands": [
+    {
+      "command": "timeout 10s cat tasks/TASK-REVIEW-P1-SOLVER-TEMP.md",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git diff -- crates/intentower-cli/src/solver/cvc5.rs",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s cat tests/test_solver_tempfiles.py",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git status --short",
+      "exit_code": 0
+    }
+  ],
+  "author_reported_final_checks": {
+    "rust": "206 passed, 0 failed, 0 ignored",
+    "python": "91 passed",
+    "baseline": "9/5 OK",
+    "format_diff_protected_files": "passed",
+    "provenance": "reported by author; not independently rerun"
+  }
+}

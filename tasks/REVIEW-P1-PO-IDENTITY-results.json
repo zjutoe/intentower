@@ -1,0 +1,86 @@
+{
+  "task_id": "REVIEW-P1-PO-IDENTITY",
+  "status": "done",
+  "parent": [
+    "INT-003 I-02/S-01/Q-07/R8",
+    "SPEC-003 G-B/B-03/B-17"
+  ],
+  "changed_files": [
+    "crates/intentower-cli/src/gate/inventory.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-REVIEW-P1-PO-IDENTITY.md",
+    "evidence/examples/P5-REVIEW-P1-PO-IDENTITY-review.json",
+    "tasks/REVIEW-P1-PO-IDENTITY-results.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries",
+        "review_p1_duplicate_report_ids_across_files_are_rejected",
+        "--",
+        "--exact"
+      ],
+      "exit": 101
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries",
+        "--test",
+        "inventory"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "gate::inventory::tests"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "cargo fmt --all -- --check; git diff --check",
+      "exit": 0
+    }
+  ],
+  "acceptance": [
+    "passed: original duplicate full IDs falsely PASS before fix",
+    "passed: T38 21, inventory integration6 and inventory unit3 checks",
+    "passed: independent6 cases including3 occurrences and actual2-machine positive controls"
+  ],
+  "independent_review": "evidence/examples/P5-REVIEW-P1-PO-IDENTITY-review.json",
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "P2 same-file duplicate occurrence formula binding remains open; this task changes only identity checks"
+  ],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "repair_rounds": 0,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/gate/inventory.rs": "d9ac67f39db52e588da2af9fd50dc56e7c9a94f2bcf7e0341dfd5f155be623ce",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "a00da1c19f2b261d58c11a655aa9d57665cb52d7d4b384ada4387799e33c18cd",
+    "tasks/TASK-REVIEW-P1-PO-IDENTITY.md": "1630c3e79c3313cc460b0199f0819590f213fbe612b7bc55c04c4ad3de48ab5b",
+    "evidence/examples/P5-REVIEW-P1-PO-IDENTITY-review.json": "c2e741be3813477a9ebd16df006c556cb61f9cbd1123519309eace6e38c272fd"
+  },
+  "next_task_suggestion": "REVIEW-P1-SOLVER-TEMP (already authorized next in sequence)"
+}

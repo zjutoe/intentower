@@ -1,0 +1,101 @@
+{
+  "task_id": "REVIEW-P1-PO-OUTPUT",
+  "status": "done",
+  "parent": [
+    "INT-003 I-01/I-02/I-05/I-06/S-02",
+    "SPEC-003 G-I/B-05/R8"
+  ],
+  "changed_files": [
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs",
+    "tasks/TASK-REVIEW-P1-PO-OUTPUT.md",
+    "evidence/examples/P5-REVIEW-P1-PO-OUTPUT-review.json",
+    "tasks/REVIEW-P1-PO-OUTPUT-results.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries",
+        "review_p1_outputs_preserve_current_po_artifacts",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "exit": 101
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "t38_gate_boundaries"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_output_aliases.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "target/debug/intentower baseline",
+      "exit": 0,
+      "result": "9 hashes/5 model ids"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "note": "Initial formatting-only failure corrected before final hash capture."
+    },
+    {
+      "command": "git diff --check and protected-file diff",
+      "exit": 0
+    }
+  ],
+  "acceptance": [
+    "passed: regression fails against original behavior (exit0 instead of2)",
+    "passed: T38 20 tests and output alias25 tests",
+    "passed: actual BPO preserved for late symbolic/hard links, both commands and both outputs",
+    "passed: independent8 cases accept"
+  ],
+  "independent_review": "evidence/examples/P5-REVIEW-P1-PO-OUTPUT-review.json",
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Other review findings not handled here",
+    "Workflow guard; no malicious-local-process isolation or check/write atomicity guarantee"
+  ],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "repair_rounds": 0,
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "e7be2f208b087e69a469ffdba05b80e837edf9aca6753832acb2c64714960fd7",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "5c8eaaec7e5569913b5a7c71816886529a171d36ce4a0ec91306248d17440b82",
+    "tasks/TASK-REVIEW-P1-PO-OUTPUT.md": "910ddfcad7a18ef2d17b0ef945802603362dedf1fcb14e3ac876fab5bf3d8f59",
+    "evidence/examples/P5-REVIEW-P1-PO-OUTPUT-review.json": "b720ce2a92489a332cfdfed6ce7566a580a670c6a426de81afe4716189b25fd1"
+  },
+  "next_task_suggestion": "REVIEW-P1-PO-IDENTITY (already authorized next in sequence)",
+  "frozen_sha256_note": "Per-task completion snapshot. The next explicitly authorized identity task appends its independent regression to t38_gate_boundaries.rs; it does not change this task’s regression or production fix."
+}

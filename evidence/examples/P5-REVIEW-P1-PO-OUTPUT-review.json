@@ -1,0 +1,128 @@
+{
+  "task_id": "REVIEW-P1-PO-OUTPUT",
+  "verdict": "accept",
+  "findings": [],
+  "reviewer": "independent non-author agent /root/review_p1_sequence_439",
+  "probe_cases": [
+    {
+      "case": "normal-gate-False",
+      "exit_code": 0,
+      "stdout": "PASS 1 obligations, inputs 5\nreport: \"/tmp/review-p1-po-output-439.maFP6d/normal-gate-False/out/report.json\"\n",
+      "stderr": "",
+      "verdict": "PASS"
+    },
+    {
+      "case": "normal-gate-True",
+      "exit_code": 1,
+      "stdout": "FAIL 1 obligations, inputs 5\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-po-output-439.maFP6d/normal-gate-True/out/report.json\"\n",
+      "stderr": "",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "relative-late-po-gate-False",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-gate-False/out/report.json\" overlaps \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-gate-False/out/pog/run-271-1794381119536408244/model-001/m.bpo\"\n",
+      "po_preserved": true,
+      "relative_alias": "pog/run-271-1794381119536408244/model-001/m.bpo",
+      "previous_report_preserved": false
+    },
+    {
+      "case": "relative-late-po-gate-True",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-gate-True/out/report.json.error.json\" overlaps \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-gate-True/out/pog/run-449-1794381119861187309/model-001/m.bpo\"\n",
+      "po_preserved": true,
+      "relative_alias": "pog/run-449-1794381119861187309/model-001/m.bpo",
+      "previous_report_preserved": true
+    },
+    {
+      "case": "normal-verify-False",
+      "exit_code": 0,
+      "stdout": "PASS 1 obligations, inputs 3\nreport: \"/tmp/review-p1-po-output-439.maFP6d/normal-verify-False/out/report.json\"\n",
+      "stderr": "",
+      "verdict": "PASS"
+    },
+    {
+      "case": "normal-verify-True",
+      "exit_code": 1,
+      "stdout": "FAIL 1 obligations, inputs 3\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-po-output-439.maFP6d/normal-verify-True/out/report.json\"\n",
+      "stderr": "",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "relative-late-po-verify-False",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-verify-False/out/report.json\" overlaps \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-verify-False/out/pog/run-808-1794381120541679941/model-001/m.bpo\"\n",
+      "po_preserved": true,
+      "relative_alias": "pog/run-808-1794381120541679941/model-001/m.bpo",
+      "previous_report_preserved": false
+    },
+    {
+      "case": "relative-late-po-verify-True",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: output path \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-verify-True/out/report.json.error.json\" overlaps \"/tmp/review-p1-po-output-439.maFP6d/relative-late-po-verify-True/out/pog/run-986-1794381120856047954/model-001/m.bpo\"\n",
+      "po_preserved": true,
+      "relative_alias": "pog/run-986-1794381120856047954/model-001/m.bpo",
+      "previous_report_preserved": true
+    }
+  ],
+  "commands": [
+    {
+      "command": "TMPDIR=/tmp/review-p1-po-output-439.maFP6d PYTHONDONTWRITEBYTECODE=1 timeout 90s python3 /tmp/review-p1-po-output-439.maFP6d/probe.py",
+      "exit_code": 0
+    }
+  ],
+  "scope": [
+    "src/main.rs final output protection union",
+    "new review_p1_outputs_preserve_current_po_artifacts regression"
+  ],
+  "limits": [
+    "No full suite run by reviewer; author suite results independently reported separately.",
+    "No P2 consumers/artifact-set extension review.",
+    "No claim of malicious concurrency or check/write race elimination.",
+    "Model proof not applicable; real temporary solver runs test source behavior."
+  ],
+  "executed_source_sha256": {
+    "crates/intentower-cli/src/main.rs": "e7be2f208b087e69a469ffdba05b80e837edf9aca6753832acb2c64714960fd7",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "5c8eaaec7e5569913b5a7c71816886529a171d36ce4a0ec91306248d17440b82",
+    "target/debug/intentower": "2811468414a63ecc411859c93f5c1f31d5a234dc7d9e5086b79c462a4dc64abc"
+  },
+  "final_frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "e7be2f208b087e69a469ffdba05b80e837edf9aca6753832acb2c64714960fd7",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "5c8eaaec7e5569913b5a7c71816886529a171d36ce4a0ec91306248d17440b82",
+    "target/debug/intentower": "2811468414a63ecc411859c93f5c1f31d5a234dc7d9e5086b79c462a4dc64abc"
+  },
+  "format_only_change": "After probe completed, author wrapped only the input_paths.extend expression. Reviewer inspected git diff and confirmed identical semantics; tests not repeated.",
+  "acceptance": {
+    "both_command_formal_and_diagnostic_guard_static_review": "passed",
+    "independent_real_pass_fail_four_cases": "passed",
+    "independent_late_relative_po_symlink_four_cases": "passed",
+    "protected_files_unchanged_git_status": "passed",
+    "author_full_T38_and_output_alias_suite": "reported by author, not rerun by reviewer"
+  },
+  "read_only_review_commands": [
+    {
+      "command": "timeout 10s cat AGENTS.md tasks/TASK-REVIEW-P1-PO-OUTPUT.md",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git status --short",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git diff -- crates/intentower-cli/src/main.rs crates/intentower-cli/tests/t38_gate_boundaries.rs",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s target/debug/intentower gate --help",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s sha256sum crates/intentower-cli/src/main.rs crates/intentower-cli/tests/t38_gate_boundaries.rs target/debug/intentower",
+      "exit_code": 0
+    }
+  ]
+}

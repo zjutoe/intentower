@@ -94,9 +94,10 @@ fn scan(bytes: &[u8]) -> (usize, bool) {
     )
 }
 
-/// `(bpo file, obligation id)` pairs that occur more than once.
-fn duplicate_ids(entries: &[(String, String)]) -> Vec<(String, String)> {
-    let mut seen: BTreeMap<&(String, String), usize> = BTreeMap::new();
+/// Component-qualified report IDs that occur more than once. File identity
+/// is insufficient: different artifact names may resolve to the same PO ID.
+fn duplicate_ids(entries: &[String]) -> Vec<String> {
+    let mut seen: BTreeMap<&String, usize> = BTreeMap::new();
     for entry in entries {
         *seen.entry(entry).or_insert(0) += 1;
     }
@@ -192,14 +193,13 @@ pub fn collect(dir: &Path) -> Inventory {
         }
     }
 
-    let entries: Vec<(String, String)> = inv
-        .obligations
-        .iter()
-        .map(|po| (po.source.bpo.clone(), po.id.clone()))
-        .collect();
-    for (file, id) in duplicate_ids(&entries) {
-        let mut dup = issue(DUPLICATE_PO, format!("{file} declares {id} more than once"));
-        dup.obligation_id = Some(format!("{}::{id}", file.trim_end_matches(".bpo")));
+    let entries: Vec<String> = inv.obligations.iter().map(po::Po::full_id).collect();
+    for id in duplicate_ids(&entries) {
+        let mut dup = issue(
+            DUPLICATE_PO,
+            format!("{id} occurs more than once in the PO inventory"),
+        );
+        dup.obligation_id = Some(id);
         inv.issues.push(dup);
     }
 
@@ -217,15 +217,15 @@ mod tests {
     #[test]
     fn a_repeated_obligation_id_is_reported_once_per_id() {
         let entries = [
-            ("m1.bpo".to_string(), "add/inv1/INV".to_string()),
-            ("m1.bpo".to_string(), "add/inv1/INV".to_string()),
-            ("m1.bpo".to_string(), "sub/inv1/INV".to_string()),
-            ("m0.bpo".to_string(), "add/inv1/INV".to_string()),
+            "m1::add/inv1/INV".to_string(),
+            "m1::add/inv1/INV".to_string(),
+            "m1::sub/inv1/INV".to_string(),
+            "m0::add/inv1/INV".to_string(),
         ];
         assert_eq!(
             duplicate_ids(&entries),
-            vec![("m1.bpo".to_string(), "add/inv1/INV".to_string())],
-            "the same id in a different file is not a duplicate"
+            vec!["m1::add/inv1/INV".to_string()],
+            "the same local id in a different component is not a duplicate"
         );
     }
 

@@ -6,14 +6,17 @@
 //! with SIGABRT, see docs/cvc5-smoke.md), so timing out is the adapter's job.
 
 use std::ffi::OsString;
-use std::path::PathBuf;
-use std::time::Duration;
+use std::io::Write;
+use std::os::unix::fs::OpenOptionsExt;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use super::Outcome;
 
 pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(30);
 
-/// Temporary files must never collide between concurrent obligations.
+/// Distinguish calls within this process. Filesystem exclusivity, not PID or
+/// this counter, protects calls from different PID namespaces sharing TMPDIR.
 static SEQUENCE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 pub struct Cvc5 {
@@ -43,19 +46,24 @@ impl Cvc5 {
 
     /// Run one SMT-LIB script and report the solver's own verdict.
     ///
-    /// `label` only names the temporary files, so two obligations never
-    /// overwrite each other.
+    /// `label` is diagnostic text, never part of a filesystem name.
     pub fn check_sat(&self, label: &str, script: &str) -> Outcome {
-        let stem = format!(
-            "intentower-{}-{}-{}",
+        let nonce = match SystemTime::now().duration_since(UNIX_EPOCH) {
+            Ok(now) => now.as_nanos(),
+            Err(err) => {
+                return Outcome::ToolError(format!(
+                    "cannot timestamp SMT input for {label}: {err}"
+                ));
+            }
+        };
+        let script_path = std::env::temp_dir().join(format!(
+            "intentower-smt-{}-{nonce}-{}.smt2",
             std::process::id(),
             SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
-            label.replace(|c: char| !c.is_ascii_alphanumeric(), "_")
-        );
-        let dir = std::env::temp_dir();
-        let script_path = dir.join(format!("{stem}.smt2"));
-        std::fs::write(&script_path, script)
-            .unwrap_or_else(|err| panic!("cannot write {script_path:?}: {err}"));
+        ));
+        if let Err(err) = write_script(&script_path, script) {
+            return Outcome::ToolError(format!("SMT input for {label}: {err}"));
+        }
 
         let result = crate::report::bounded_output(
             &self.bin,
@@ -67,7 +75,22 @@ impl Cvc5 {
             ],
             self.timeout,
         );
-        cleanup(&[&script_path]);
+        if let Err(err) = std::fs::remove_file(&script_path) {
+            let reason = format!("cannot remove temporary SMT input {script_path:?}: {err}");
+            return match &result {
+                Ok(run) => tool_error(
+                    &format!(
+                        "{reason}; solver status {}; timed_out={}",
+                        run.output.status, run.timed_out
+                    ),
+                    &String::from_utf8_lossy(&run.output.stdout),
+                    &String::from_utf8_lossy(&run.output.stderr),
+                ),
+                Err(tool_err) => {
+                    Outcome::ToolError(format!("{reason}; cannot run solver: {tool_err}"))
+                }
+            };
+        }
         let result = match result {
             Ok(result) => result,
             Err(err) => {
@@ -127,10 +150,23 @@ fn tool_error(reason: &str, stdout: &str, stderr: &str) -> Outcome {
     Outcome::ToolError(format!("{reason}; stdout:\n{stdout}\nstderr:\n{stderr}"))
 }
 
-fn cleanup(paths: &[&PathBuf]) {
-    for path in paths {
-        std::fs::remove_file(path).unwrap_or_else(|err| panic!("cannot remove {path:?}: {err}"));
+/// Reserve a path atomically. Never truncate, follow or clean up an existing
+/// entry: only a successful create_new gives this call ownership of the file.
+fn write_script(path: &Path, script: &str) -> Result<(), String> {
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(path)
+        .map_err(|err| format!("cannot create temporary SMT input {path:?}: {err}"))?;
+    if let Err(err) = file.write_all(script.as_bytes()) {
+        drop(file);
+        let cleanup = std::fs::remove_file(path);
+        return Err(format!(
+            "cannot write temporary SMT input {path:?}: {err}; cleanup: {cleanup:?}"
+        ));
     }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -155,6 +191,70 @@ mod tests {
             timeout: DEFAULT_TIMEOUT,
             ..Cvc5::from_env()
         }
+    }
+
+    #[test]
+    fn competing_reservations_cannot_overwrite_another_solver_input() {
+        // Force identical names, as if PID, counter and timestamp all collided.
+        let path = std::env::temp_dir().join(format!(
+            "intentower-reservation-test-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let barrier = std::sync::Barrier::new(2);
+        let scripts = [
+            script("qf_lia_unsat.smt2"),
+            script("qf_lia_sat_counterexample.smt2"),
+        ];
+        let results = std::thread::scope(|scope| {
+            let jobs: Vec<_> = scripts
+                .iter()
+                .map(|script| {
+                    let barrier = &barrier;
+                    let path = &path;
+                    scope.spawn(move || {
+                        barrier.wait();
+                        write_script(path, script)
+                    })
+                })
+                .collect();
+            jobs.into_iter()
+                .map(|job| job.join().unwrap())
+                .collect::<Vec<_>>()
+        });
+        assert_eq!(results.iter().filter(|result| result.is_ok()).count(), 1);
+        let winner = results.iter().position(|result| result.is_ok()).unwrap();
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), scripts[winner]);
+        assert!(write_script(&path, "replacement").is_err());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), scripts[winner]);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn an_existing_symlink_is_not_followed_or_removed() {
+        let root = std::env::temp_dir().join(format!(
+            "intentower-reservation-link-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir(&root).unwrap();
+        let victim = root.join("original");
+        let link = root.join("input.smt2");
+        std::fs::write(&victim, "other run's input").unwrap();
+        std::os::unix::fs::symlink(&victim, &link).unwrap();
+        assert!(write_script(&link, "replacement").is_err());
+        assert_eq!(
+            std::fs::read_to_string(&victim).unwrap(),
+            "other run's input"
+        );
+        assert!(link.is_symlink());
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     /// Absolute path of the configured solver, for tests that need a real

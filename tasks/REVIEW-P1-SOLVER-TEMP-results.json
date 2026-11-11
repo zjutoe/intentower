@@ -1,0 +1,303 @@
+{
+  "task_id": "REVIEW-P1-SOLVER-TEMP",
+  "status": "done",
+  "parent": [
+    "INT-001 C-02/C-03/C-05/C-06",
+    "INT-003 I-01/I-02/I-03/I-06",
+    "SPEC-001 SP-G2/SP-G3; SPEC-003 G-I/B-16"
+  ],
+  "changed_files": [
+    "crates/intentower-cli/src/solver/cvc5.rs",
+    "tests/test_solver_tempfiles.py",
+    "tasks/TASK-REVIEW-P1-SOLVER-TEMP.md",
+    "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-review.json",
+    "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-artifacts.tar.gz",
+    "tasks/REVIEW-P1-SOLVER-TEMP-results.json"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_solver_tempfiles.py",
+        "-v"
+      ],
+      "exit": 1
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "solver::cvc5::tests"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_solver_tempfiles.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "cross namespace before/after parallel exec commands (exact commands/cwd in archived author/cross-namespace-summary.json)",
+      "result": {
+        "before": {
+          "good": 101,
+          "bad": 1
+        },
+        "after": {
+          "good": 0,
+          "bad": 1
+        }
+      }
+    },
+    {
+      "command": "cargo fmt --all -- --check; git diff --check; protected-file diff; target/debug/intentower baseline",
+      "exit": 0,
+      "result": "9 hashes/5 model ids; initial formatting-only failure corrected"
+    }
+  ],
+  "acceptance": [
+    "passed: real RR01 reproduced across different PID namespaces with samePID22 and sharedTMPDIR; original good run101",
+    "passed: same fixtures after fix use distinct script paths; good0/PASS and bad1/FAIL",
+    "passed: forced identical-path concurrent reservation permits exactly one writer; existing file/link not overwritten/removed",
+    "passed: solver12 targeted and Python3 new tests; cleanup failures exit2 with solver streams retained; legal longlabel PASS",
+    "passed: final Rust206 and Python91 tests, no ignored source tests",
+    "passed: independent4 probes plus source and crossnamespace evidence review",
+    "passed: approved inputs/baseline and earlier fixes preserved; formatting/diff checks"
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "regression_model_results": {
+    "scope": "Temporary positive/negative cases only, not a new formal proof of implementation",
+    "cross_namespace_after": {
+      "good": {
+        "total": 1,
+        "discharged": 1,
+        "exit": 0
+      },
+      "bad": {
+        "total": 1,
+        "not_discharged": 1,
+        "exit": 1
+      }
+    }
+  },
+  "independent_review": "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-review.json",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/solver/cvc5.rs": "e12dd3cafa73d9e5212f91106a64a59db9ed1e47acdc8183470469013646efd0",
+    "tests/test_solver_tempfiles.py": "5fbeed301dc3a0d44f467b3492d5e11fc8fff6f2f77b574af76557bf72d4530c",
+    "tasks/TASK-REVIEW-P1-SOLVER-TEMP.md": "00a72fb173e7ac7c7db809f21131717f1795af09a601782eedcdbb3f22be5664",
+    "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-review.json": "e2b7802f6129afab6309daf5dd661d58427b6692abf78b65cbeead9014f49ee1",
+    "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-artifacts.tar.gz": "b781fb9c69c2da261eb22a5fcc39659606ce9b7f2361719d3934f94d29c720b9"
+  },
+  "archive": {
+    "path": "evidence/examples/P5-REVIEW-P1-SOLVER-TEMP-artifacts.tar.gz",
+    "sha256": "b781fb9c69c2da261eb22a5fcc39659606ce9b7f2361719d3934f94d29c720b9",
+    "members_sha256": {
+      "author/before-p1-solver.rs": "af55ace9ba19f081db935e1f0c9a38346ef8d8ae4876680895fc81c24cff9ecf",
+      "author/cross-namespace-summary.json": "ee2720f94bcd4092a4870ff03863e5bcb6cacc5c457d5316fdab397988961641",
+      "author/final-suite-0.json": "0b9bde4b5c4d82be4dfa8b449203ec333bbd3d869488f8363bde1b83101d34fd",
+      "author/final-suite-0.log": "a61088615316442901f372204e1a77618a81b2e0b0d615080d9413e0778898d5",
+      "author/final-suite-1.json": "5ada29e459c98c3d45562cfc7b3b530ea83942e8048f686c3e0049f78e81dfa2",
+      "author/final-suite-1.log": "53d3a913588e75d3d0a5c699d41658df6cf3343ff4d332d1ade4c4f70b428ae9",
+      "author/p1-solver-after-0.json": "d600aed904b03746996c866498094adef2abec210070bb18d98f7c629de1e28d",
+      "author/p1-solver-after-0.log": "cb9af2e02a40aeb41b29bad77f5dbd017beb57bcd2596ce0f1020d183de88152",
+      "author/p1-solver-after-1.json": "673ee21962589140c84888c22a92bfdb70d6a573a40575fc76cd93bb8b39c3a5",
+      "author/p1-solver-after-1.log": "ea7373b8ea1d52dd25009da712d23af6cdaaa4f913c8d791ed6a623b46cb52f6",
+      "author/p1-solver-after-2.json": "0cb5b2817a65f8a2e5817c268f392717bd8568185765df0717caddea740f931d",
+      "author/p1-solver-after-2.log": "24f131737d35a6300679af8416d51224c697e452117a73edd0133ef6ebdb314d",
+      "author/p1-solver-before.json": "1b0b582a5b33b09bbe33158663856fffc288459ce0527ef25c32353ab9508de3",
+      "author/p1-solver-before.log": "1ff826b2951a8a547459a38c2cdee7a6ad1629b473ff2023bc75cb7f01e8ff66",
+      "cross-namespace-after/bad/before.smt2": "5d31af9b13b6dfc562c5e28fda700cc51cab61c6590953759989befcbd963ed4",
+      "cross-namespace-after/bad/input-info.json": "bcdc0b719965b6811684db52ebc4fdf8f78774d2330fff0bcea1264c5d97361c",
+      "cross-namespace-after/bad/models/m.eventb": "0fb73dc73907d44619ecc034c183678da2352377ba767b5fd7cb7640467491f3",
+      "cross-namespace-after/bad/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/m.bcm": "ff9cae32b04a795a0f6ad6dda80e8ce8ad15c6eba6db22376138fd74bd7c359e",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/m.bpo": "1a192ed101586b6cd3f040625398765c035075a1469850611c12ddbf86a0719f",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/model-001/m.bum": "c8d4265951c4f0907bc68a9238fc40967f472f90d2790341bd2b10944454b2be",
+      "cross-namespace-after/bad/out/pog/run-22-1794381675741779397/sources/0/m.eventb": "0fb73dc73907d44619ecc034c183678da2352377ba767b5fd7cb7640467491f3",
+      "cross-namespace-after/bad/out/report.json": "c0371571de5671e2a4272648d4ab69e6eef1d3b66443dcec1981d24c58558118",
+      "cross-namespace-after/bad/solver": "c64410be274cc61b6a2d74b8ad228430e11314d13cd597295a6c1e78098d583f",
+      "cross-namespace-after/barrier/bad": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cross-namespace-after/barrier/good": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cross-namespace-after/good/before.smt2": "75bbe0cc54e3501b7a4be4d94c42cb5d00d8cf15b3c1777d58207c66835e504b",
+      "cross-namespace-after/good/input-info.json": "131f126049b28175fa07c58fdbfeea0d55a341aa847cef331408fc40502cb1fe",
+      "cross-namespace-after/good/models/m.eventb": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491",
+      "cross-namespace-after/good/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "cross-namespace-after/good/out/pog/run-22-1794381675741920027/sources/0/m.eventb": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491",
+      "cross-namespace-after/good/out/report.json": "524a923cc2b9bebbc6da8ed9c01b06ec8996e1ff3e69de68663959a6edf20fa2",
+      "cross-namespace-after/good/solver": "7e38d53676e3f7e402464acecf07d99c753759b6ccf3b927bb870d44066315c4",
+      "cross-namespace-after/tool-results.json": "f1d3a52be7489a878d8800381803f0a16c40b26f53829ad51eafc45efc982f47",
+      "cross-namespace-before/bad/before.smt2": "5d31af9b13b6dfc562c5e28fda700cc51cab61c6590953759989befcbd963ed4",
+      "cross-namespace-before/bad/input-info.json": "d0871dd9f2f8edd3b3374398a303b7aad9ee4511275f04b77765c97c84cffa50",
+      "cross-namespace-before/bad/models/m.eventb": "0fb73dc73907d44619ecc034c183678da2352377ba767b5fd7cb7640467491f3",
+      "cross-namespace-before/bad/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/m.bcm": "ff9cae32b04a795a0f6ad6dda80e8ce8ad15c6eba6db22376138fd74bd7c359e",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/m.bpo": "1a192ed101586b6cd3f040625398765c035075a1469850611c12ddbf86a0719f",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/model-001/m.bum": "c8d4265951c4f0907bc68a9238fc40967f472f90d2790341bd2b10944454b2be",
+      "cross-namespace-before/bad/out/pog/run-22-1794381575114166074/sources/0/m.eventb": "0fb73dc73907d44619ecc034c183678da2352377ba767b5fd7cb7640467491f3",
+      "cross-namespace-before/bad/out/report.json": "b8021db9d8a568641915c79209082ae28e8ee7e9cc9f922fb55e68669cb9f968",
+      "cross-namespace-before/bad/solver": "02303ecbc1106ff6a73be9b37addb376ef77049bff458244accf97804bf0192b",
+      "cross-namespace-before/barrier/bad": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cross-namespace-before/barrier/good": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cross-namespace-before/good/before.smt2": "5d31af9b13b6dfc562c5e28fda700cc51cab61c6590953759989befcbd963ed4",
+      "cross-namespace-before/good/input-info.json": "99b0301c499129c22b52449c8d38a6e43cfa2212073f8053e7f6708b405394fb",
+      "cross-namespace-before/good/models/m.eventb": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491",
+      "cross-namespace-before/good/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "cross-namespace-before/good/out/pog/run-22-1794381575112818079/sources/0/m.eventb": "bb9559607eb00dd39e45dfe4c74b40cba329d47a7d19882252871d4126d52491",
+      "cross-namespace-before/good/solver": "63cb64450136831c7ddbd6fedff779fbe8123a6419c4ee9dbbd8070239e29093",
+      "cross-namespace-before/tool-results.json": "838f05d98c5660ba7898ccc18a0fa04e1e71c8dcdc4a02d70c8e8d7c32503f2b",
+      "independent/cleanup-and-solver-error/approvals/baseline.json": "42533058d95de9804d7264358f0e219c25515f819803488cb6efaec832d338a9",
+      "independent/cleanup-and-solver-error/bin/cvc5": "e70e4f96d27d14165e0fa4b3dd517662615f1939a161fc320011307bdf28d197",
+      "independent/cleanup-and-solver-error/bin/rossi": "8603d9cd983f5ea7474fa84bfd4c6b6f7e593683da1a8adc196ba2ecdd37e655",
+      "independent/cleanup-and-solver-error/calls.jsonl": "1f8c42858721af67e92585beb17ec14123f76bd9fdc5ec2edc55ef5540864069",
+      "independent/cleanup-and-solver-error/models/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/cleanup-and-solver-error/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "independent/cleanup-and-solver-error/out/pog/run-270-1794381838742874113/sources/0/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/cleanup-and-solver-error/out/report.json": "6f5989c058714a6a0209d211da561c96ee099b4f2820ab8aecbc195b49c73ae3",
+      "independent/cleanup-and-solver-error/policy.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+      "independent/probe.py": "3caa1f3cecd8d2af89f2ba6272e99794ed252cc47147ecb273da6d54f0b09632",
+      "independent/review.json": "e2b7802f6129afab6309daf5dd661d58427b6692abf78b65cbeead9014f49ee1",
+      "independent/solver-missing/approvals/baseline.json": "42533058d95de9804d7264358f0e219c25515f819803488cb6efaec832d338a9",
+      "independent/solver-missing/bin/rossi": "59675fcc438d59063dbef8fea4b9c4d766d97b4f87c1a075807b322ae07b1d18",
+      "independent/solver-missing/calls.jsonl": "12c10f3df17cce1a25cf2fe6f4e358660b4ab3eb2701e92155413c34e45f331b",
+      "independent/solver-missing/models/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/solver-missing/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "independent/solver-missing/out/pog/run-93-1794381838491552742/sources/0/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/solver-missing/out/report.json": "37d16f8c6deb2d4b04df88a4cec2e6742fc35580a8534a2845d3d734cd4fa3ca",
+      "independent/solver-missing/policy.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+      "independent/success-private-mode/approvals/baseline.json": "42533058d95de9804d7264358f0e219c25515f819803488cb6efaec832d338a9",
+      "independent/success-private-mode/bin/cvc5": "bd1872784343697abaad1d870f0b86bb11027fde29a0a1e1ab2dc22617150273",
+      "independent/success-private-mode/bin/rossi": "ddb0801856577c278ab1be3a75cb96ab762d22f3c40bbff560c161b8f5a432b5",
+      "independent/success-private-mode/calls.jsonl": "1bd4acd457a1301db40cc1ec86432f9c56680668e4611b96a268c69f54c52930",
+      "independent/success-private-mode/models/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/success-private-mode/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "independent/success-private-mode/out/pog/run-4-1794381838326145819/sources/0/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/success-private-mode/out/report.json": "341146ffb96f321b9918fba8d342774a4743db5fdddf17df569c3f0b6fe71fc9",
+      "independent/success-private-mode/policy.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+      "independent/success-private-mode/script-info.json": "7de54ee540bc03b1c066c255541bc3536ab2d136b2bcfaa456614a82970d568d",
+      "independent/timeout-launch-missing/approvals/baseline.json": "42533058d95de9804d7264358f0e219c25515f819803488cb6efaec832d338a9",
+      "independent/timeout-launch-missing/bin/cvc5": "683c4d3428b0469c024bb43ab3dff7dfb7c2c974b90714344a09dd47837c561c",
+      "independent/timeout-launch-missing/bin/rossi": "615cf95bd402afcc11175e0f459d33e939585fe5c70e08a9346c943742bf0b0f",
+      "independent/timeout-launch-missing/calls.jsonl": "12c10f3df17cce1a25cf2fe6f4e358660b4ab3eb2701e92155413c34e45f331b",
+      "independent/timeout-launch-missing/models/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/timeout-launch-missing/models/models.json": "3c14ecb7a07e354b197235b7a272d0e570c16c26753eadf984953c6728b6118b",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/.project": "d8177a99c2a44b63eb420a8f07a3719c73bc63628f04ab16d14cdb7d242cae19",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/m.bcm": "268ef0cce5aef7a6986ba61c3dadcb09befbcaec5c9982ea5a70a4851efb38d9",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/m.bpo": "ae45736e2221a95458549bd87e82999a3e25c6db6748fd44a05f0e5a71315f57",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/m.bps": "a73a63c5aa9565e9cd6e2f80d2cf0ff9b1c64a30a815b3f9eb1f6b44deaebc71",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/model-001/m.bum": "43b302e43eef3328e112e02c3f58b2bddd9c3f9bc9f6449efab77ccd169df968",
+      "independent/timeout-launch-missing/out/pog/run-182-1794381838618085824/sources/0/m.eventb": "d3bab56ab7ae6b273b22681b666dca717cd3bde81d4f2a92039e55e4b92b9006",
+      "independent/timeout-launch-missing/out/report.json": "5d4cb59c919dc39f406cc03459f5f4f3d94fa3ea2e97c1edd0d74e39698502f3",
+      "independent/timeout-launch-missing/policy.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+    }
+  },
+  "repair_rounds": 0,
+  "remaining_risks": [
+    "Other P2/P3 review findings remain open; removing labels from filenames incidentally fixes the long-label subcase, but non-UTF8 error-stream panic is still open.",
+    "No malicious local-process isolation or formal source-code correctness claim.",
+    "Cleanup errors are explicit TOOL_ERROR; forced process death may leave an exclusively named scratch file.",
+    "Identical timestamp/PID/counter collision is refused explicitly rather than retried.",
+    "Independent reviewer did not rerun crossnamespace or full suites; checked raw evidence and ran4 separate CLI probes."
+  ],
+  "intent_or_spec_changed": false,
+  "committed": false,
+  "next_task_suggestion": "User-directed next task; do not auto-start T41 or P2 fixes",
+  "sequence_completed": [
+    "REVIEW-P1-PO-OUTPUT",
+    "REVIEW-P1-PO-IDENTITY",
+    "REVIEW-P1-SOLVER-TEMP"
+  ]
+}

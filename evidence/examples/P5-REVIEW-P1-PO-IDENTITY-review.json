@@ -1,0 +1,238 @@
+{
+  "task_id": "REVIEW-P1-PO-IDENTITY",
+  "verdict": "accept",
+  "findings": [],
+  "reviewer": "independent non-author /root/review_p1_sequence_439",
+  "frozen_sha256": {
+    "crates/intentower-cli/src/main.rs": "e7be2f208b087e69a469ffdba05b80e837edf9aca6753832acb2c64714960fd7",
+    "crates/intentower-cli/src/gate/inventory.rs": "d9ac67f39db52e588da2af9fd50dc56e7c9a94f2bcf7e0341dfd5f155be623ce",
+    "crates/intentower-cli/tests/t38_gate_boundaries.rs": "a00da1c19f2b261d58c11a655aa9d57665cb52d7d4b384ada4387799e33c18cd",
+    "target/debug/intentower": "438199acad9531e87d8af9a104f66e52dd5878cf6925964ace8d993c998a1838"
+  },
+  "probe_cases": [
+    {
+      "case": "triple-identity-False-False",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: \"/tmp/review-p1-po-identity-439.OSg4yi/triple-identity-False-False/out/report.json.error.json\"\n",
+      "raw_obligations": [
+        {
+          "elapsed_ms": 38,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 40,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 36,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        }
+      ],
+      "duplicate_issues": [
+        {
+          "code": "DUPLICATE_PO",
+          "message": "m::INITIALISATION/inv1/INV occurs more than once in the PO inventory",
+          "obligation_id": "m::INITIALISATION/inv1/INV"
+        }
+      ],
+      "previous_report_preserved": false,
+      "report_absent": true
+    },
+    {
+      "case": "triple-identity-False-True",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: \"/tmp/review-p1-po-identity-439.OSg4yi/triple-identity-False-True/out/report.json.error.json\"\n",
+      "raw_obligations": [
+        {
+          "elapsed_ms": 38,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 35,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 36,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        }
+      ],
+      "duplicate_issues": [
+        {
+          "code": "DUPLICATE_PO",
+          "message": "m::INITIALISATION/inv1/INV occurs more than once in the PO inventory",
+          "obligation_id": "m::INITIALISATION/inv1/INV"
+        }
+      ],
+      "previous_report_preserved": false,
+      "report_absent": true
+    },
+    {
+      "case": "triple-identity-True-False",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: \"/tmp/review-p1-po-identity-439.OSg4yi/triple-identity-True-False/out/report.json.error.json\"\n",
+      "raw_obligations": [
+        {
+          "elapsed_ms": 38,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 37,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 35,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        }
+      ],
+      "duplicate_issues": [
+        {
+          "code": "DUPLICATE_PO",
+          "message": "m::INITIALISATION/inv1/INV occurs more than once in the PO inventory",
+          "obligation_id": "m::INITIALISATION/inv1/INV"
+        }
+      ],
+      "previous_report_preserved": true,
+      "report_absent": false
+    },
+    {
+      "case": "triple-identity-True-True",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "intentower: DUPLICATE_PO: invalid inventory; previous verification report preserved; failure diagnostic: \"/tmp/review-p1-po-identity-439.OSg4yi/triple-identity-True-True/out/report.json.error.json\"\n",
+      "raw_obligations": [
+        {
+          "elapsed_ms": 38,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 36,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 36,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        }
+      ],
+      "duplicate_issues": [
+        {
+          "code": "DUPLICATE_PO",
+          "message": "m::INITIALISATION/inv1/INV occurs more than once in the PO inventory",
+          "obligation_id": "m::INITIALISATION/inv1/INV"
+        }
+      ],
+      "previous_report_preserved": true,
+      "report_absent": false
+    },
+    {
+      "case": "actual-distinct-machines-False",
+      "exit_code": 0,
+      "stdout": "PASS 2 obligations, inputs 7\nreport: \"/tmp/review-p1-po-identity-439.OSg4yi/actual-distinct-machines-False/out/report.json\"\n",
+      "stderr": "",
+      "obligations": [
+        {
+          "elapsed_ms": 38,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 37,
+          "id": "n::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "case": "actual-distinct-machines-True",
+      "exit_code": 1,
+      "stdout": "FAIL 2 obligations, inputs 7\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): n::INITIALISATION/inv1/INV\nreport: \"/tmp/review-p1-po-identity-439.OSg4yi/actual-distinct-machines-True/out/report.json\"\n",
+      "stderr": "",
+      "obligations": [
+        {
+          "elapsed_ms": 39,
+          "id": "m::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "SMT_DISCHARGED"
+        },
+        {
+          "elapsed_ms": 38,
+          "id": "n::INITIALISATION/inv1/INV",
+          "kind": "INV",
+          "status": "NOT_DISCHARGED"
+        }
+      ],
+      "verdict": "FAIL"
+    }
+  ],
+  "commands": [
+    {
+      "command": "TMPDIR=/tmp/review-p1-po-identity-439.OSg4yi PYTHONDONTWRITEBYTECODE=1 timeout 90s python3 /tmp/review-p1-po-identity-439.OSg4yi/probe.py",
+      "exit_code": 0
+    }
+  ],
+  "scope": [
+    "inventory.rs duplicate identity based on Po::full_id",
+    "new T38 duplicate identity regression only; previous main fix retained"
+  ],
+  "limits": [
+    "No full suite rerun; author T38/inventory/unit results separate.",
+    "P2 occurrence formula loading not reviewed.",
+    "Temporary real solver runs verify source behavior, not formal implementation proof."
+  ],
+  "acceptance": {
+    "full_id_key_matches_report_identity": "passed",
+    "triple_cross_file_duplicate_with_without_previous_and_counterexample": "passed: 4 cases",
+    "real_two_component_local_id_positive_and_counterexample": "passed: 2 cases",
+    "occurrences_retained_and_single_issue_per_duplicate_id": "passed",
+    "previous_main_fix_hash_unchanged": "passed",
+    "new_test_scope_compared_to_prior_snapshot": "passed"
+  },
+  "read_only_review_commands": [
+    {
+      "command": "timeout 10s cat tasks/TASK-REVIEW-P1-PO-IDENTITY.md",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s git diff -- crates/intentower-cli/src/gate/inventory.rs",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 10s diff -u /tmp/intentower-p1-fixes-2yiyydxn/after-p1-t38.rs crates/intentower-cli/tests/t38_gate_boundaries.rs",
+      "exit_code": 1,
+      "result": "expected difference: single new identity regression"
+    },
+    {
+      "command": "timeout 10s git status --short",
+      "exit_code": 0
+    }
+  ]
+}

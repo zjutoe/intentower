@@ -661,6 +661,108 @@ fn t38_preflight_preserves_previous_report_without_reusing_it() {
 }
 
 #[test]
+fn review_p1_outputs_preserve_current_po_artifacts() {
+    for operation in ["gate", "verify"] {
+        for diagnostic in [false, true] {
+            for hardlink in [false, true] {
+                let f = Fixture::new(&format!("po-output-{operation}-{diagnostic}-{hardlink}"));
+                f.checked_report(&f.run(operation, &[]), 0, "PASS");
+                let previous = std::fs::read(&f.report).unwrap();
+                // The diagnostic variant must exercise the duplicate-inventory writer.
+                if diagnostic && operation == "gate" {
+                    f.wrapper("rossi", &format!("{DUPLICATE_EXPORT}    sys.exit(0)"));
+                }
+                let target = if diagnostic {
+                    "out/report.json.error.json"
+                } else {
+                    "out/report.json"
+                };
+                let link = if hardlink {
+                    "os.link(p, out)"
+                } else {
+                    "out.symlink_to(p)"
+                };
+                f.wrapper("cvc5", &format!(
+                    "if phase=='run' and not (root/'po-before').exists():\n    p=max((root/'out/pog').rglob('m.bpo'), key=lambda p:p.stat().st_mtime_ns)\n    (root/'po-before').write_bytes(p.read_bytes())\n    (root/'po-path').write_text(str(p))\n    out=root/{target}\n    if out.exists(): out.unlink()\n    {link}",
+                    target=json!(target)
+                ));
+                let output = f.run(operation, &[]);
+                assert_eq!(output.status.code(), Some(2), "{output:?}");
+                assert!(String::from_utf8_lossy(&output.stderr).contains("overlaps"));
+                let po = std::fs::read_to_string(f.root.join("po-path")).unwrap();
+                assert_eq!(
+                    std::fs::read(po).unwrap(),
+                    std::fs::read(f.root.join("po-before")).unwrap()
+                );
+                if diagnostic {
+                    assert_eq!(std::fs::read(&f.report).unwrap(), previous);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn review_p1_duplicate_report_ids_across_files_are_rejected() {
+    for previous in [false, true] {
+        for counterexample in [false, true] {
+            for duplicate in [false, true] {
+                let f = Fixture::new(&format!("po-id-{previous}-{counterexample}-{duplicate}"));
+                let old = if previous {
+                    f.checked_report(&f.run("gate", &[]), 0, "PASS");
+                    Some(std::fs::read(&f.report).unwrap())
+                } else {
+                    None
+                };
+                if counterexample {
+                    f.write("models/m.eventb", MODEL.replace("x := 0", "x := -1"));
+                }
+                let other = if duplicate { "m.bpo.bpo" } else { "m2.bpo" };
+                f.wrapper("rossi", &format!(
+                    "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    p=project/'m.bpo'\n    (project/{other}).write_bytes(p.read_bytes())\n    sys.exit(0)",other=json!(other)
+                ));
+                let output = f.run("gate", &[]);
+                if duplicate {
+                    assert_eq!(output.status.code(), Some(2), "{output:?}");
+                    match old {
+                        Some(bytes) => assert_eq!(std::fs::read(&f.report).unwrap(), bytes),
+                        None => assert!(!f.report.exists()),
+                    }
+                    let diag = f.json("out/report.json.error.json");
+                    assert_eq!(diag["artifact_type"], "gate_inventory_failure");
+                    assert!(diag.get("schema_version").is_none() && diag.get("gate").is_none());
+                    let raw = diag["raw_obligations"].as_array().unwrap();
+                    assert_eq!(raw.len(), 2);
+                    assert_eq!(raw[0]["id"], raw[1]["id"]);
+                    assert!(raw.iter().all(|row| row["status"]
+                        == if counterexample {
+                            "NOT_DISCHARGED"
+                        } else {
+                            "SMT_DISCHARGED"
+                        }));
+                    assert!(
+                        diag["issues"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|issue| issue["code"] == "DUPLICATE_PO"
+                                && issue["obligation_id"] == raw[0]["id"])
+                    );
+                } else {
+                    let value = f.checked_report(
+                        &output,
+                        if counterexample { 1 } else { 0 },
+                        if counterexample { "FAIL" } else { "PASS" },
+                    );
+                    assert_eq!(value["po_total"], 2);
+                    assert_ne!(value["obligations"][0]["id"], value["obligations"][1]["id"]);
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn t38_r1_duplicates_keep_each_observation_and_previous_report() {
     for previous in [false, true] {
         for observation in ["discharged", "mixed", "context-stale"] {
