@@ -1,0 +1,155 @@
+{
+  "task_id": "COMMIT-C01-C04",
+  "status": "done",
+  "record_boundary": "This receipt is packaged in batch5 itself. First four commit hashes are explicit; resolve the containing fifth commit with git log -1 -- tasks/COMMIT-C01-C04-results.json. Listed command results precede that containing commit; final post-commit checks are reported in the session.",
+  "changed_files": [
+    "Previously completed C-01, C-01-v2, C-02, C-03, REVIEW-COST-PROXY and C-04 deliverables, staged without changing bytes",
+    "tasks/TASK-COMMIT-C01-C04.md",
+    "tasks/COMMIT-C01-C04-results.json"
+  ],
+  "commits": [
+    {
+      "batch": 1,
+      "commit": "4f162f13a651cdf6da6caa2b45e0aaf50a852fe2",
+      "subject": "docs: record C-01 comprehension observation and limits",
+      "checks": {
+        "batch": 1,
+        "files": 47,
+        "staged_paths_exact": true,
+        "staged_bytes_match_authorized_worktree": true,
+        "git_diff_cached_check_exit_code": 2,
+        "preserved_historical_whitespace_paths": [
+          "evidence/experiments/C-01/#participant.md#",
+          "evidence/experiments/C-01/participant-annotations.diff"
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "commit": "a2b5982dc4b11902cb3829ccc4714e2b8a4b12d2",
+      "subject": "docs: record revised C-01 comprehension experiment",
+      "checks": {
+        "batch": 2,
+        "files": 44,
+        "staged_paths_exact": true,
+        "staged_bytes_match_authorized_worktree": true,
+        "git_diff_cached_check_exit_code": 0,
+        "preserved_historical_whitespace_paths": []
+      }
+    },
+    {
+      "batch": 3,
+      "commit": "0d690c639ac0aaf632a73d59319b1c9389cb8f4b",
+      "subject": "perf: archive fixed-workload Gate latency observations",
+      "checks": {
+        "batch": 3,
+        "files": 1533,
+        "staged_paths_exact": true,
+        "staged_bytes_match_authorized_worktree": true,
+        "git_diff_cached_check_exit_code": 2,
+        "preserved_historical_whitespace_paths": [
+          "evidence/experiments/C-02/inputs/Intentower_Phase1_Research_Development_Plan.md",
+          "evidence/experiments/C-02/inputs/approvals/baseline.json"
+        ]
+      }
+    },
+    {
+      "batch": 4,
+      "commit": "e83b8ef6c9f6898c92f104a8d491800cd281ad88",
+      "subject": "docs: adopt text-length review costs and close C-03",
+      "checks": {
+        "batch": 4,
+        "files": 58,
+        "staged_paths_exact": true,
+        "staged_bytes_match_authorized_worktree": true,
+        "git_diff_cached_check_exit_code": 2,
+        "preserved_historical_whitespace_paths": [
+          "evidence/experiments/C-03/candidates/01/README.diff",
+          "evidence/experiments/REVIEW-COST-PROXY/baseline-before.json",
+          "evidence/experiments/REVIEW-COST-PROXY/proposed-baseline.json"
+        ]
+      }
+    },
+    {
+      "batch": 5,
+      "commit": "self: commit introducing this receipt",
+      "subject": "docs: retain INT-002 as an unapproved historical draft",
+      "checks_before_receipt": {
+        "batch": 5,
+        "files": 18,
+        "staged_paths_exact": true,
+        "staged_bytes_match_authorized_worktree": true,
+        "git_diff_cached_check_exit_code": 2,
+        "preserved_historical_whitespace_paths": [
+          "evidence/experiments/C-04/disposition.diff",
+          "evidence/experiments/C-04/tracked-diff-before.patch"
+        ]
+      }
+    }
+  ],
+  "commands_run": [
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --check (initial tracked changes)",
+      "exit_code": 0
+    },
+    {
+      "command": "git add with exact NUL-delimited per-batch path lists",
+      "exit_code": 0,
+      "result": "Batches1-5 staged explicitly; editor lock excluded"
+    },
+    {
+      "command": "python3 check-stage.py for each batch",
+      "exit_code": 0,
+      "result": "Exact paths and byte equality verified; known historical whitespace separately recorded"
+    },
+    {
+      "command": "git commit --file for batches1-4",
+      "exit_code": 0,
+      "result": "Four commits verified against intended file sets; containing commit carries batch5 and this receipt"
+    },
+    {
+      "command": "python3 committed-path and original-byte comparison",
+      "exit_code": 0,
+      "result": "First four committed path sets exact; all existing source bytes match initial manifest"
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "Authorized grouping, dependencies and task/review completion checked",
+      "status": "passed"
+    },
+    {
+      "check": "No existing artifact bytes rewritten; locked editor file excluded",
+      "status": "passed"
+    },
+    {
+      "check": "Staged paths/content checked for five groups before receipt",
+      "status": "passed"
+    },
+    {
+      "check": "Independent baseline and original protected content remain consistent",
+      "status": "passed"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "git diff --cached --check returns2 for preserved historical diff context, frozen input whitespace and an autosave EOF; no frozen artifacts reformatted",
+    "The autosave #participant.md# is historical hash-bound input, not the official reading packet",
+    "Local editor lock evidence/experiments/C-01/.#participant.md remains untracked and untouched",
+    "No new model/source tests or proof claims; existing task evidence retained; no push performed"
+  ],
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "C-05: prepare a bounded Phase2 Intent proposal; no implementation or automatic start"
+}

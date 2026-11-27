@@ -1,0 +1,17 @@
+{
+  "task_id": "C-04",
+  "decision_date": "2026-11-27",
+  "source": "User reply in this thread to the reviewed C-04 A/B/C decision packet",
+  "source_text": "选A",
+  "selected_option": "A",
+  "disposition": "Retain INT-002 as a historical experimental draft, still unapproved; no current approval initiative. Review separately before future use as a new experimental Intent.",
+  "decision_packet": "evidence/experiments/C-04/decision-packet.md",
+  "applied_path": "docs/INT-002.md",
+  "operation": "Insert a historical-disposition note after the title; retain the original draft verbatim otherwise",
+  "content_approved": false,
+  "historical_P4_INT_approval_implied": false,
+  "MODEL005_approval_revoked": false,
+  "baseline_operation_required": false,
+  "baseline_reason": "INT-002 is not a pinned input; no model, policy, mapping or baseline bytes are changed",
+  "new_human_review_request": false
+}

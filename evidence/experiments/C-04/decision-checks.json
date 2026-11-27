@@ -1,0 +1,14 @@
+{
+  "task_id": "C-04",
+  "status": "passed",
+  "review_type": "author self-check of faithful recording of an already independently reviewed option and explicit human choice",
+  "source_text": "选A",
+  "selected_option": "A",
+  "original_draft_retained_verbatim": true,
+  "status_still_DRAFT": true,
+  "unchanged_preexisting_hashes": 1692,
+  "only_new_tracked_change": "docs/INT-002.md disposition note",
+  "baseline_bytes_unchanged": true,
+  "INT002_sha256": "f3111228c5ca5f8389d1c95e3880b2f477ac6024b0e6593f85cfddeb0fd6a927",
+  "new_human_review_request": false
+}

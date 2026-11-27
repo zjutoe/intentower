@@ -1,0 +1,78 @@
+{
+  "task_id": "C-04",
+  "status": "needs_review",
+  "changed_files": [
+    "tasks/TASK-C-04.md",
+    "tasks/C-04-results.json",
+    "evidence/experiments/C-04/**"
+  ],
+  "commands_run": [
+    {
+      "command": "rg -l INT-002 docs tasks approvals models crates tests",
+      "exit_code": 0,
+      "result": "Bounded source-reference search; no exhaustive runtime dependency claim"
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "python3 inline C-04 source/preservation/length checks",
+      "exit_code": 0,
+      "result": "1693 pre-existing hashes and tracked diff unchanged; status/pins/policy/model presence/links/counts checked",
+      "evidence": "evidence/experiments/C-04/checks.json"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "status": "passed",
+      "detail": "Current DRAFT, model-only historical approval, references and baseline/policy state verified"
+    },
+    {
+      "id": "A2",
+      "status": "passed",
+      "detail": "Three options and recommendation prepared; no retroactive approval or source mutation"
+    },
+    {
+      "id": "A3",
+      "status": "passed",
+      "detail": "Saved decision packet488 source characters; direct optional findings1789; no human timing requested"
+    },
+    {
+      "id": "A4",
+      "status": "passed",
+      "detail": "Independent source/option/authority review accepted; no findings. This does not select a human option.",
+      "evidence": "evidence/experiments/C-04/independent-review.json"
+    },
+    {
+      "id": "A5",
+      "status": "not_run",
+      "detail": "Human choice required; no option selected on behalf of user"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "INT-002 remains an unapproved draft pending human disposition",
+    "Future approval cannot establish that P4 originally ran under an approved INT-002",
+    "Choosing revision authorizes preparation, not approval of unseen new commitments",
+    "No model/source checks rerun; historical evidence cited with its original boundaries",
+    "Existing uncommitted work preserved; this task has not modified Intent/model/policy/baseline or committed"
+  ],
+  "intent_or_spec_changed": false,
+  "decision_packet": "evidence/experiments/C-04/decision-packet.md",
+  "next_task_suggestion": "Await human A/B/C decision, then faithfully record within C-04; do not start C-05 automatically",
+  "independent_review": "evidence/experiments/C-04/independent-review.json"
+}

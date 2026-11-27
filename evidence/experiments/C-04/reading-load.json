@@ -1,0 +1,21 @@
+{
+  "task_id": "C-04",
+  "metric": "non-whitespace Unicode source code points",
+  "required_text_chars": 488,
+  "required_sources": [
+    {
+      "path": "evidence/experiments/C-04/decision-packet.md",
+      "sha256": "a309e326c762d6374956a60bb35fdce4bcb91af22f84446e889f94a3015add67",
+      "chars": 488
+    }
+  ],
+  "optional_text_chars": 1789,
+  "optional_sources": [
+    {
+      "path": "evidence/experiments/C-04/findings.md",
+      "sha256": "54d9894eb581ce949f7e97aac33143170e2c879756a4c2ca88369dc5a002eb7e",
+      "chars": 1789
+    }
+  ],
+  "scope": "Single pending decision packet and its direct optional findings document. No recursive linked source count, whole-conversation total, actual-reading or human-time claim. Repeated navigation to the same packet is not a reread request."
+}

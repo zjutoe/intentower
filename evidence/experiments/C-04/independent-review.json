@@ -1,0 +1,127 @@
+{
+  "task_id": "C-04",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T07:21:00.601819+00:00",
+  "verdict": "accept",
+  "findings": [],
+  "reviewed_sha256": {
+    "tasks/TASK-C-04.md": "c994dc3f72a6b9e0a29be667b47d4a347904dd33be9858e3a70ae233ae9010e1",
+    "evidence/experiments/C-04/decision-packet.md": "a309e326c762d6374956a60bb35fdce4bcb91af22f84446e889f94a3015add67",
+    "evidence/experiments/C-04/findings.md": "54d9894eb581ce949f7e97aac33143170e2c879756a4c2ca88369dc5a002eb7e",
+    "evidence/experiments/C-04/checks.json": "3e3442e8b55b244b4bd495d154d1ac61a95c52db4430305e74294ca272921cbb",
+    "evidence/experiments/C-04/reading-load.json": "766edcae8edf6159be8b0ff8eecd056978b4aeb08a7c37514604d7d0325936b0",
+    "evidence/experiments/C-04/inputs-sha256.json": "e46b354e1643a9a8fae5f76dd480e9f393e531b6eaffc6bd4226fea61ba4f991",
+    "docs/INT-002.md": "a3c6658fd25a0efb916294ef3ee93aa15c58464a32c3d9b8d5b832f49c56d518",
+    "approvals/MODEL-005.md": "ec613381b15317a7fca42b0d9ba29798639bd317d94897b37a72ed0fef5b63ef",
+    "approvals/P4-GATE.md": "94b11e4eb1a650228fca58171c532971e91c1bab0977f3cdb177b8c601b9cc68",
+    "docs/decisions/ADR-0004-intent-id-for-the-gate.md": "efc7eaebc2191ea3518fdcb6c863797c5c411f6bcb9fac78346bd5753743b481",
+    "docs/phase1-closeout.md": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+    "approvals/baseline.json": "b52b35ea4590ce0257025ee2140f264b017a417ce9168577ad01ec824847a20f",
+    "project.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+    "models/thermostat/models.json": "e957103e30bd7c31a5d6e4300e672a925c5530f9fc9d4b84e04128264d6f5113",
+    "models/thermostat/th0.eventb": "a3afd84f2611522d0fec97ac8408cac2fa70070f9c5c3d4414d1a9881be136ea",
+    "evidence/experiments/models/th1-runA.eventb": "3485b71fd0d1394e01f172fb1ed431854008af815e778fc790738f003b5c971d"
+  },
+  "checks": {
+    "historical_INT002_draft_unapproved": true,
+    "MODEL005_approval_explicitly_not_INT_approval": true,
+    "P4_record_still_unapproved_first75lines": true,
+    "INT002_absent_current_pins_and_policy": true,
+    "current_pin_count": 9,
+    "current_model_mapping_count": 5,
+    "MODEL005_source_pin_matches": true,
+    "MODEL006_manifest_still_names_missing_working_th1": true,
+    "historical_archive_th1_runA_exists_and_refines_th0": true,
+    "SPEC002_absent_and_ADR_not_reusable": true,
+    "selected_before_manifest_hash_checks": {
+      "docs/INT-002.md": true,
+      "approvals/MODEL-005.md": true,
+      "approvals/P4-GATE.md": true,
+      "docs/decisions/ADR-0004-intent-id-for-the-gate.md": true,
+      "docs/phase1-closeout.md": true,
+      "approvals/baseline.json": true,
+      "project.json": true,
+      "models/thermostat/models.json": true,
+      "models/thermostat/th0.eventb": true
+    },
+    "relative_links": [
+      {
+        "from": "evidence/experiments/C-04/decision-packet.md",
+        "target": "findings.md",
+        "resolved": "evidence/experiments/C-04/findings.md"
+      },
+      {
+        "from": "evidence/experiments/C-04/findings.md",
+        "target": "../../../docs/INT-002.md",
+        "resolved": "docs/INT-002.md"
+      },
+      {
+        "from": "evidence/experiments/C-04/findings.md",
+        "target": "../../../approvals/MODEL-005.md",
+        "resolved": "approvals/MODEL-005.md"
+      },
+      {
+        "from": "evidence/experiments/C-04/findings.md",
+        "target": "../../../approvals/P4-GATE.md",
+        "resolved": "approvals/P4-GATE.md"
+      },
+      {
+        "from": "evidence/experiments/C-04/findings.md",
+        "target": "../../../docs/decisions/ADR-0004-intent-id-for-the-gate.md",
+        "resolved": "docs/decisions/ADR-0004-intent-id-for-the-gate.md"
+      }
+    ],
+    "text_counts": {
+      "required_text_chars": 488,
+      "optional_text_chars": 1789
+    }
+  },
+  "option_review": {
+    "A": "Recommendation only: preserve numbered original draft and unapproved status, annotate historical role, do not invent current product need or approval. Future new use requires review.",
+    "B": "SelectingB authorizes bounded revision preparation; unknown future wording is not preapproved. Actual semantic decision remains human. Derived downstream/baseline work not precommitted;SPEC002 remains unavailable.",
+    "C": "Invalidate future-use status of the unapproved draft while preserving file/references and prior model approval. Does not revoke MODEL005 or delete prior PO evidence.",
+    "all_options": "No retroactive assertion thatP4 had approved INT002; historic model approval/signatures remain unchanged. Current source body has not changed."
+  },
+  "acceptance": {
+    "A1": "passed for bounded cited sources/current state",
+    "A2": "passed: effects/recommendation distinct from decision",
+    "A3": "passed:488 required+1789 direct optional nonwhitespace codepoints, no recursive/time/actual-read/whole-chat claim",
+    "A4": "passed: this independent review",
+    "A5": "pending human A/B/C choice; task remains needs_review"
+  },
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c04-decision-check.py",
+      "exit_code": 0,
+      "result": "Independent key-source hashes, explicit approval wording, baseline/policy/model state, archive existence, reservedSPEC002, links and codepoint assertions pass."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    }
+  ],
+  "review_limits": [
+    "No model/solver/source-suite reruns. Historical PO success only cited as recorded; not newly verified.",
+    "Did not repeat all1693 prior hashes or exhaustive repository dependency search. Scoped key source hashes match initial manifest; current checks add no source/body change.",
+    "Human has not yet selected an option. Acceptance is technical readiness of decision packet, not approval/disposal ofINT002 or permission to startC05."
+  ],
+  "author_files_modified": false,
+  "intent_body_changed_by_reviewer": false,
+  "source_files_unchanged_at_completion": true,
+  "next_action": "Present existing concise packet for human A/B/C decision; record only the actual choice, then act within its scoped authorization. Do not request human timing."
+}

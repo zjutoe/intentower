@@ -1,0 +1,96 @@
+{
+  "task_id": "C-04",
+  "status": "done",
+  "changed_files": [
+    "tasks/TASK-C-04.md",
+    "tasks/C-04-results.json",
+    "evidence/experiments/C-04/**",
+    "docs/INT-002.md"
+  ],
+  "commands_run": [
+    {
+      "command": "rg -l INT-002 docs tasks approvals models crates tests",
+      "exit_code": 0,
+      "result": "Bounded source-reference search; no exhaustive runtime dependency claim"
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "python3 inline C-04 source/preservation/length checks",
+      "exit_code": 0,
+      "result": "1693 pre-existing hashes and tracked diff unchanged; status/pins/policy/model presence/links/counts checked",
+      "evidence": "evidence/experiments/C-04/checks.json"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 inline decision-recording preservation check",
+      "exit_code": 0,
+      "result": "Original draft preserved apart from one note;1692 other pre-existing hashes and tracked diff preserved; baseline unchanged",
+      "evidence": "evidence/experiments/C-04/decision-checks.json"
+    },
+    {
+      "command": "./target/debug/intentower baseline (after A)",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --check (after A)",
+      "exit_code": 0
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "status": "passed",
+      "detail": "Current DRAFT, model-only historical approval, references and baseline/policy state verified"
+    },
+    {
+      "id": "A2",
+      "status": "passed",
+      "detail": "Three options and recommendation prepared; no retroactive approval or source mutation"
+    },
+    {
+      "id": "A3",
+      "status": "passed",
+      "detail": "Saved decision packet488 source characters; direct optional findings1789; no human timing requested"
+    },
+    {
+      "id": "A4",
+      "status": "passed",
+      "detail": "Independent source/option/authority review accepted; no findings. This does not select a human option.",
+      "evidence": "evidence/experiments/C-04/independent-review.json"
+    },
+    {
+      "id": "A5",
+      "status": "passed",
+      "detail": "User explicitly chose A. Inserted historical-disposition note; original draft retained verbatim, status remains DRAFT; no retroactive approval or model approval revocation.",
+      "evidence": "evidence/experiments/C-04/decision-checks.json"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "INT-002 is deliberately retained as an unapproved historical draft; review separately before using as a new experimental Intent",
+    "P4 is not retroactively established as having run under an approved INT-002",
+    "No new source/model proof claimed; historical evidence and MODEL-005 approval retained",
+    "All work remains uncommitted; no baseline operation needed or performed"
+  ],
+  "intent_or_spec_changed": true,
+  "decision_packet": "evidence/experiments/C-04/decision-packet.md",
+  "next_task_suggestion": "C-05: discuss and scope one Phase 2 model-to-implementation objective in a separate Intent; do not begin implementation or assume scope approval.",
+  "independent_review": "evidence/experiments/C-04/independent-review.json",
+  "intent_change_scope": "INT-002 historical-disposition annotation only; no original behavioral commitment or approval status changed",
+  "decision_record": "evidence/experiments/C-04/decision.json"
+}
