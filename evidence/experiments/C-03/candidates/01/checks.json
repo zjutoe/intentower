@@ -1,0 +1,68 @@
+{
+  "task_id": "C-03",
+  "checked_at_utc": "2026-11-27T05:34:07.392538+00:00",
+  "candidate": "01",
+  "readme_before_sha256": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+  "readme_after_sha256": "ba6401aa2119b8b6be120ff4d677c180b3ec99568be1a8f0988755ef5ed6f576",
+  "diff_scope": "one inserted block, two paragraphs only",
+  "added_links": [
+    "docs/phase1-closeout.md",
+    "evidence/experiments/C-01/result.md",
+    "evidence/experiments/C-01-v2/result.md",
+    "evidence/experiments/C-02/result.md"
+  ],
+  "numeric_claims": {
+    "C01": 7,
+    "C01v2": 9,
+    "gate_attempts": 105,
+    "exit_counts": {
+      "0": 63,
+      "1": 21,
+      "2": 21
+    },
+    "largest_model_repetitions": 20,
+    "largest_model_p95_seconds": 4.261323589
+  },
+  "parent_hashes_unchanged": 8,
+  "prior_files_unchanged": 1627,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "nested_wall_seconds": 0.0059623271226882935
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        ".",
+        ":(exclude)README.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "nested_wall_seconds": 0.004659933969378471
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": "",
+      "nested_wall_seconds": 0.014325959607958794
+    }
+  ],
+  "model_proofs": "not_run; no model changes",
+  "source_suite": "not_run; documentation-only"
+}

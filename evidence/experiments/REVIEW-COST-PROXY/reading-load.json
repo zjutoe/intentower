@@ -1,0 +1,11 @@
+{
+  "task_id": "REVIEW-COST-PROXY",
+  "metric": "required_text_chars",
+  "unit": "non-whitespace Unicode code points in saved UTF-8 source text",
+  "required_packet": "evidence/experiments/REVIEW-COST-PROXY/approval-request.md",
+  "sha256": "46b6d87e1c4e4888d13983b9a50a0db082b00b1179e2166539445770d208788b",
+  "required_text_chars": 1436,
+  "scope": "One concrete baseline operation approval packet; a final chat link is navigation, not a second request to reread. No whole-task/historical total claimed.",
+  "optional_materials": "Full INT/plan/metric and evidence are optional drilldown; not included in this required packet count.",
+  "actual_human_time": null
+}

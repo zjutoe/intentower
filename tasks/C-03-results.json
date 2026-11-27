@@ -1,0 +1,153 @@
+{
+  "task_id": "C-03",
+  "status": "done",
+  "changed_files": [
+    "README.md",
+    "tasks/TASK-C-03.md",
+    "tasks/C-03-results.json",
+    "evidence/experiments/C-03/**"
+  ],
+  "commands_run": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --exit-code HEAD -- . ':(exclude)README.md'",
+      "exit_code": 0
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "python3 /tmp/intentower-c03-candidate-check.py (independent reviewer)",
+      "exit_code": 0,
+      "result": "Candidate equality, bounded insertion, links and numerical evidence passed"
+    },
+    {
+      "command": "python3 inline packaging validation",
+      "exit_code": 0,
+      "result": "1655 recorded hash comparisons, packet links, Python syntax and frozen event prefix passed; human values remain unfilled",
+      "evidence": "evidence/experiments/C-03/packaging-checks.json"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/summarize.py",
+      "exit_code": 0,
+      "result": "Immutable E027 snapshot; 8 directed handoffs, human phase open"
+    },
+    {
+      "command": "python3 inline interim ledger validation",
+      "exit_code": 0,
+      "result": "Prefix hash, handoff count, open phase and interval/gap reconciliation passed; final independent review pending"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/measure_text.py",
+      "exit_code": 0,
+      "result": "required_text_chars1685; optional_text_chars38369"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/summarize.py (E030 and E033)",
+      "exit_code": 0,
+      "result": "Preserved immutable snapshots; final11 known directed handoffs, no open phase, cutoffE033"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/check-closeout.py ledger-asof-E030.json",
+      "exit_code": 0,
+      "result": "1648 input hash checks and all source counts/as-of accounting passed"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/check-closeout.py ledger-asof-E033.json",
+      "exit_code": 0,
+      "result": "Final prefix/interval/gap/handoff/group reconciliation and unchanged inputs passed"
+    },
+    {
+      "command": "./target/debug/intentower baseline (closure)",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "git diff --check (closure)",
+      "exit_code": 0
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "D1-D4",
+      "status": "passed",
+      "evidence": "evidence/experiments/C-03/review/candidate01.json"
+    },
+    {
+      "id": "M1",
+      "status": "passed",
+      "evidence": "evidence/experiments/C-03/freeze.json"
+    },
+    {
+      "id": "M2",
+      "status": "passed",
+      "detail": "Marker intervals, known directed handoffs and explicit gaps reconciled through E033. Not complete activity cost or whole-conversation interaction coverage.",
+      "evidence": "evidence/experiments/C-03/checks-E033.json"
+    },
+    {
+      "id": "M3",
+      "status": "not_run",
+      "detail": "Original human-time collection not_run; superseded_by_user_decision on 2026-11-27. No human time/form response required. Future required-text length is a new proxy, not fulfillment of the old protocol."
+    },
+    {
+      "id": "M4",
+      "status": "passed",
+      "detail": "Two protocol root-cause findings resolved in one pre-execution repair; zero observed README findings/repairs. Final accounting review accepted with no findings; user metric decision is not a defect.",
+      "evidence": "evidence/experiments/C-03/review/final-accounting.json"
+    },
+    {
+      "id": "M5",
+      "status": "passed",
+      "detail": "Independent substantive review accepted limits and as-of accounting; final mechanical aggregation passed with cutoff and unmeasured tail disclosed.",
+      "evidence": "evidence/experiments/C-03/review/final-accounting.json"
+    },
+    {
+      "id": "M3-proxy",
+      "status": "passed",
+      "detail": "User-amended metric: retrospectively counted saved required delivery sources1685 characters; seven optional target texts38369 separately. Not original M3 completion or whole-task reading total.",
+      "evidence": "evidence/experiments/C-03/text-load.json"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Original human timing protocol discontinued by explicit user decision; original M3 remains not_run, no human README feedback claimed",
+    "Text counts are retrospective saved-material subtotals; navigation/chat not fully covered, optional targets do not imply reading",
+    "Event-call intervals are not active effort; pretracking work and final mechanical tail remain unmeasured, policy-migration gap excluded",
+    "One documentation case without a control cannot establish lower cognitive cost, general RQ-05 or Phase1 success",
+    "Previously approved policy changes belong to REVIEW-COST-PROXY; closure changed no protected inputs; all work remains uncommitted"
+  ],
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "C-04: prepare bounded options for the historical INT-002 draft status; require a human decision before changing its Intent. Do not start automatically.",
+  "interim_ledger": {
+    "path": "evidence/experiments/C-03/ledger-asof-E027.json",
+    "as_of_event": "E027",
+    "known_directed_handoffs": 8,
+    "open_phase": "awaiting_human",
+    "final_accounting": false
+  },
+  "protocol_amendment": "evidence/experiments/C-03/metric-amendment.md",
+  "final_ledger": {
+    "path": "evidence/experiments/C-03/ledger-asof-E033.json",
+    "as_of_event": "E033",
+    "known_directed_handoffs": 11,
+    "open_phase": null,
+    "closure_cutoff": "E033",
+    "whole_task_effort": null,
+    "unmeasured_tail": "mechanical final materialization, verdict/status/link/hash recording and chat delivery"
+  },
+  "independent_accounting_review": "evidence/experiments/C-03/review/final-accounting.json",
+  "result_report": "evidence/experiments/C-03/result.md",
+  "closeout_scope": "evidence/experiments/C-03/closeout-scope.md"
+}

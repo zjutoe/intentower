@@ -1,0 +1,89 @@
+{
+  "task_id": "C-03",
+  "candidate": "01",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T05:36:19.794879+00:00",
+  "verdict": "accept",
+  "scope": "README candidate content and measurement-note interpretation only; human observations/final ledger still pending.",
+  "reviewed_sha256": {
+    "README.md": "ba6401aa2119b8b6be120ff4d677c180b3ec99568be1a8f0988755ef5ed6f576",
+    "tasks/TASK-C-03.md": "023790662c422ea500bb60c7e6c11142bcea810d4098663051d41cd28628e526",
+    "evidence/experiments/C-03/README-before.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "evidence/experiments/C-03/candidates/01/README.md": "ba6401aa2119b8b6be120ff4d677c180b3ec99568be1a8f0988755ef5ed6f576",
+    "evidence/experiments/C-03/candidates/01/README.diff": "bd0ee655bce27205c19c61433e7ea2ddeeeddb479b3298f683ad21f07d526a3d",
+    "evidence/experiments/C-03/candidates/01/checks.json": "fc9bb8ebd109570ca30578a87d602ef9b567eb5ec830e0de39c73c7d400153be",
+    "evidence/experiments/C-03/measurement-notes.json": "967c1918e7fc266f09912e42de122f0f6247dec8781cccce9a243686fca1dc7d",
+    "docs/phase1-closeout.md": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+    "evidence/experiments/C-01/result.md": "fd8878aae0e0c6669a8519557250b5125253cdd59d7ff12e7541565215d8c755",
+    "evidence/experiments/C-01-v2/result.md": "52f0cbb927f21aab228b5df0bdd43ec6f84dd84bb89e056e0dea89fe8ebcf9f3",
+    "evidence/experiments/C-02/result.md": "f8b97def917d4ccfe7be44490cc27922ca6c240ca860b1a23851d51bf5145209"
+  },
+  "content_acceptance": {
+    "D1": {
+      "result": "passed",
+      "evidence": "Four added relative links exist and point to phase1 closeout and actual C01/v2/C02 result documents."
+    },
+    "D2": {
+      "result": "passed",
+      "evidence": "7/10 and9/10 written-content criteria stated, neither10/10. Single experienced reader, permitted rereading, prior feedback and instrument differences constrain inference; score difference not improvement estimate. Does not call scores true comprehension accuracy."
+    },
+    "D3": {
+      "result": "passed",
+      "evidence": "105 Gates and63/21/21 match linked accepted C02 result;270 PO model,20 subsequent repetitions and complete-command P954.261s have correct scope/rounding. One host/debug/cache/load limits retained."
+    },
+    "D4": {
+      "result": "passed",
+      "evidence": "No globalMVP success, source proof, cold-start, general performance orLLM/human workflow-cost claim. Old paragraphs and historical findings preserved without modification."
+    }
+  },
+  "actual_checks": {
+    "current_equals_archived_candidate": true,
+    "before_after_hashes_match_checks": true,
+    "exact_unified_diff_matches_archive": true,
+    "one_insert_only_two_paragraphs_within_research_status_section": true,
+    "all_four_links_resolve": true,
+    "claims_compared_with_linked_results": true
+  },
+  "independent_root_cause_findings": [],
+  "readme_observed_defects": 0,
+  "measurement_limitations": [
+    {
+      "id": "C03-L1",
+      "root_cause": "Markers are emitted when the tool executes, after the model composed that tool payload. The author discloses start marker and prepared patch in one payload.",
+      "classification": "Substantive activity-attribution limitation, not a README content defect and not evidence of corrupted original event times. No additional fixed-contract violation established because protocol already defines event-call boundaries and excludes active-effort claims.",
+      "supported_interpretation": "Report same-boot monotonic durations as intervals between recorded markers with nominal phase labels. The implementation interval is applying prepared text, not drafting plus application. Payload drafting/notification handling may fall in an earlier interval; exact activity location and duration unobserved.",
+      "unsupported_interpretation": "Do not call implementation-tag interval exact total implementation time, calculate precise instrumentation-versus-useful-work percentages, or infer agent active effort from phase tags.",
+      "retained_value": "Overall observed marker-to-marker elapsed window remains measurable; attribution to activities is approximate. Human self-report and directed handoff counts remain separate and can still be collected.",
+      "evidence_limit": "This review evaluates disclosed measurement-notes and known logger boundary semantics; no token-generation telemetry or retrospective drafting-duration estimate exists."
+    }
+  ],
+  "recommendations": [
+    "Keep original events and frozen protocol. Carry measurement-notes prominently into human summary/final ledger rather than silently reassigning elapsed durations.",
+    "Label phase tables as marked intervals/approximate activity attribution, with drafting and active effort explicitly unknown. MarkM2 at most as interval coverage, not complete activity-cost measurement.",
+    "Do not claim0 protocol/ledger limitations merely because README has0 observed content defects; keep setup findings, current measurement limitation and any later ledger defects separate.",
+    "Human review and closure remain pending; do not close task or cutoff before the preregistered conditions."
+  ],
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c03-candidate-check.py",
+      "exit_code": 0,
+      "result": "Candidate/current equality, archived hash/diff, insertion-only research section scope,4 links and numeric evidence assertions pass."
+    },
+    {
+      "command": "Read linked C01/C01v2/C02 results and relevant phase1 closeout introduction",
+      "exit_code": 0,
+      "result": "Manually checked numerical and research-boundary claims; reused prior independent C02 raw-data audit, no repeat model run."
+    }
+  ],
+  "not_run": [
+    "Model/solver/source test suites",
+    "README edit",
+    "Human active-minute collection",
+    "Final ledger accounting",
+    "Full protected/prior-file hash recheck (checks.json records author checks; not independently repeated here)"
+  ],
+  "author_files_modified": false,
+  "intent_or_spec_changed": false,
+  "next_step": "Deliver accepted change summary for genuine human observation; final ledger must preserve marker-attribution and unobserved-tail limits. No README repair required.",
+  "reviewed_inputs_unchanged": true
+}

@@ -1,0 +1,61 @@
+{
+  "task_id": "C-03",
+  "stage": "protocol round2 two-clause delta independent review",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T05:31:00.897541+00:00",
+  "verdict": "accept",
+  "reviewed_sha256": {
+    "/home/mye/src/llm/intentower/tasks/TASK-C-03.md": "023790662c422ea500bb60c7e6c11142bcea810d4098663051d41cd28628e526",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/protocol.json": "17cb0f8648afe7df691b072daa6d7e0d1848d15dc3b1e48582469040121ecd5d",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/log_event.py": "ecf66ca7355a797ce1bbf80311a7eb95454c66df377801757ef6d0b737025957",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/input-state.json": "19364bbeff9248ac472422d19d8a7722b954f47fb3c559e13b97f3fbb8af83f4",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/README-before.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/review/protocol-before-round1-repair.json": "397c5a664b2fa9a394ad6fbf21a95387ee554bb63246fd917acb0a68e3ed04c0",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/review/protocol-round1.json": "d0da1f9816724c6f0f74a81d3e30ffbf021bdaa11d9679e0f44e4ef7ff1417cb"
+  },
+  "delta_check": "Only timing.human wording changed and closure_cutoff object added; all other protocol clauses byte-equivalent after JSON parsing.",
+  "resolved_findings": [
+    {
+      "id": "C03-P1",
+      "status": "resolved",
+      "reason": "One named closure_cutoff follows actual human-data processing, corrections/checks and substantive accounting review. Interim tables name as_of_event; no cutoff while awaiting human. Final serialization/hash/index/verdict insertion/chat tail explicitly unmeasured and does not recursively move endpoint. Unchanged bookkeeping needs no repeat review."
+    },
+    {
+      "id": "C03-P2",
+      "status": "resolved",
+      "reason": "Unoccurred activity explicitly0; activity occurred but unmeasured/uncertain explicitlynull. Mutually exclusive active categories and no summing human minutes into agent wall remain intact."
+    }
+  ],
+  "new_findings": [],
+  "unchanged_static_inputs_against_round1": {
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/log_event.py": true,
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/input-state.json": true,
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/README-before.md": true,
+    "/home/mye/src/llm/intentower/tasks/TASK-C-03.md": true
+  },
+  "commands_run": [
+    {
+      "command": "python3 inline attempted comparison using review/protocol-round1.json as protocol",
+      "exit_code": 1,
+      "result": "KeyError timing: filename contains initial review, not prior protocol. No files changed; corrected to archived protocol-before-round1-repair.json."
+    },
+    {
+      "command": "python3 inline semantic diff of review/protocol-before-round1-repair.json vs protocol.json and read dynamic event tail",
+      "exit_code": 0,
+      "result": "Exactly two requested clauses changed; observed return/repair/new-review events present. Dynamic tail not frozen or treated as final ledger."
+    },
+    {
+      "command": "python3 inline delta assertions and review artifact writer",
+      "exit_code": 0,
+      "result": "Exact changed-key assertions pass; other reviewed static inputs match initial review hashes."
+    }
+  ],
+  "logger_tests": "Previously passing round1 isolation checks reused, not repeated.",
+  "not_run": [
+    "README change/content review",
+    "Baseline/model/solver/source tests",
+    "Final human or cost-ledger collection"
+  ],
+  "author_files_modified": false,
+  "next_step": "Freeze accepted protocol/task/logger/README-before with an immutable initial-event prefix; implement authorized bounded README change, then complete predeclared review and human observation. Protocol acceptance is not task/result completion."
+}

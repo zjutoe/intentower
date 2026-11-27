@@ -1,0 +1,105 @@
+{
+  "task_id": "REVIEW-COST-PROXY",
+  "status": "done",
+  "changed_files": [
+    "AGENTS.md",
+    "Intentower_Phase1_Research_Development_Plan.md",
+    "docs/INT-001.md",
+    "docs/review-cost-metric.md",
+    "tasks/TASK-REVIEW-COST-PROXY.md",
+    "tasks/REVIEW-COST-PROXY-results.json",
+    "tasks/C-03-results.json",
+    "evidence/experiments/C-03/status.md",
+    "evidence/experiments/C-03/metric-amendment.md",
+    "evidence/experiments/C-03/events.jsonl",
+    "evidence/experiments/REVIEW-COST-PROXY/**",
+    "approvals/baseline.json"
+  ],
+  "commands_run": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 2,
+      "result": "Expected drift in docs/INT-001.md only; no pin updated"
+    },
+    {
+      "command": "python3 inline policy-migration validation",
+      "exit_code": 0,
+      "result": "1642 preserved input hashes, event prefix, single-pin candidate, text counting/packet hash/command syntax/links passed",
+      "evidence": "evidence/experiments/REVIEW-COST-PROXY/checks.json"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/log_event.py (E028)",
+      "exit_code": 0,
+      "result": "Ended obsolete awaiting_human marker interval; no human time inferred"
+    },
+    {
+      "command": "Displayed Python baseline script in evidence/experiments/REVIEW-COST-PROXY/approved-command.txt",
+      "exit_code": 0,
+      "result": "Applied exactly the user-approved INT-001 pin replacement"
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "python3 inline post-operation comparison",
+      "exit_code": 0,
+      "result": "Applied bytes equal approved candidate; only one pin changed, eight other pins and five model mappings preserved"
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "User decision reflected in current INT/plan/agent instructions",
+      "status": "passed"
+    },
+    {
+      "check": "Reproducible required-text length proxy and limits",
+      "status": "passed"
+    },
+    {
+      "check": "Historical measurements and frozen protocols preserved; outstanding C-03 timing request withdrawn",
+      "status": "passed"
+    },
+    {
+      "check": "Independent technical review",
+      "status": "passed",
+      "evidence": "evidence/experiments/REVIEW-COST-PROXY/independent-review.json"
+    },
+    {
+      "check": "Concrete single-pin operation prepared",
+      "status": "passed"
+    },
+    {
+      "check": "Baseline repin and clean-baseline postcheck",
+      "status": "passed",
+      "evidence": "evidence/experiments/REVIEW-COST-PROXY/execution.json"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Text length is only a proxy; no reading-time conversion, comprehension proof or lower-cost claim",
+    "C-03 original human-time protocol remains uncompleted; agent final accounting under its explicit amendment is a separate follow-up",
+    "No commit made; previous README and C-01/v2/C-02 changes preserved"
+  ],
+  "intent_or_spec_changed": true,
+  "next_task_suggestion": "C-03 agent final accounting under metric-amendment.md, using required-text length; no human timing/form request",
+  "independent_review": {
+    "verdict": "accept",
+    "reviewer": "non-author /root/p2_occurrence_design_review",
+    "evidence": "evidence/experiments/REVIEW-COST-PROXY/independent-review.json",
+    "scope": "Policy migration, history preservation and concrete baseline proposal; excludes execution and final C-03 accounting"
+  },
+  "operation_evidence": "evidence/experiments/REVIEW-COST-PROXY/execution.json"
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "REVIEW-COST-PROXY",
+  "approval_source": "User reply 批准 to the displayed single-pin operation request in this thread",
+  "executed_at_utc": "2026-11-27T07:06:14.846679+00:00",
+  "command_file": "evidence/experiments/REVIEW-COST-PROXY/approved-command.txt",
+  "command_sha256": "2b650ea8734470ea273a5ff04501758214ef21bb58c5b50b61b726ec6f119639",
+  "script_exit_code": 0,
+  "baseline_check": {
+    "exit_code": 0,
+    "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned"
+  },
+  "exact_approved_candidate_match": true,
+  "changed_pins": [
+    "docs/INT-001.md"
+  ],
+  "unchanged_other_pins": 8,
+  "unchanged_model_mappings": 5,
+  "baseline_after_sha256": "b52b35ea4590ce0257025ee2140f264b017a417ce9168577ad01ec824847a20f",
+  "commit_performed": false
+}

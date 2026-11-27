@@ -1,0 +1,23 @@
+{
+  "task_id": "C-03",
+  "frozen_at_utc": "2026-11-27T05:32:02.375155+00:00",
+  "stage": "before_README_implementation",
+  "sha256": {
+    "tasks/TASK-C-03.md": "023790662c422ea500bb60c7e6c11142bcea810d4098663051d41cd28628e526",
+    "evidence/experiments/C-03/protocol.json": "17cb0f8648afe7df691b072daa6d7e0d1848d15dc3b1e48582469040121ecd5d",
+    "evidence/experiments/C-03/log_event.py": "ecf66ca7355a797ce1bbf80311a7eb95454c66df377801757ef6d0b737025957",
+    "evidence/experiments/C-03/input-state.json": "19364bbeff9248ac472422d19d8a7722b954f47fb3c559e13b97f3fbb8af83f4",
+    "evidence/experiments/C-03/README-before.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "evidence/experiments/C-03/events-pre-execution-prefix.jsonl": "aa053ef8552955194df26b3c9e8d6072a8a9479462390a8065b9cf69de2eeb9e",
+    "evidence/experiments/C-03/review/protocol-before-round1-repair.json": "397c5a664b2fa9a394ad6fbf21a95387ee554bb63246fd917acb0a68e3ed04c0",
+    "evidence/experiments/C-03/review/protocol-round1.json": "d0da1f9816724c6f0f74a81d3e30ffbf021bdaa11d9679e0f44e4ef7ff1417cb",
+    "evidence/experiments/C-03/review/protocol-round2.json": "5d50f670d6a9877bc8e606d7925186b2511966563760fe54ace9a3334161220c"
+  },
+  "review": "evidence/experiments/C-03/review/protocol-round2.json",
+  "mutable_exclusions": [
+    "README.md",
+    "evidence/experiments/C-03/events.jsonl",
+    "tasks/C-03-results.json"
+  ],
+  "note": "Research measurement contract, not product baseline approval. README-before and initial ledger prefix retained; future events append."
+}

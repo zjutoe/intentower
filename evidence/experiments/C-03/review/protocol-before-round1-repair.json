@@ -1,0 +1,44 @@
+{
+  "task_id": "C-03",
+  "version": 1,
+  "case": "Update the actual README research-status section with Phase1 closeout and C-01/v2/C-02 evidence links and bounded conclusions",
+  "case_rationale": "README currently lacks these completed follow-up reports; useful bounded documentation maintenance, not an invented feature or a source-code development sample",
+  "pre_execution_gate": "Independent review protocol/task/ledger rules, then freeze them and README-before before any README change. Preserve reviewer findings and repair cycles separately as measurement setup.",
+  "cost_windows": {
+    "before_tracking": "Necessary scope discovery and README reading already happened; duration unobserved/null. Never reconstruct from chat gaps or call it zero.",
+    "tracked_setup": "Starts at E001 before protocol/helper preparation; includes measurement design, protocol review, any fixes and freeze. This is research instrumentation overhead, reported separately, not hidden.",
+    "document_execution": "After protocol freeze, from implementation-start through delivery of checked README candidate, then actual human review/feedback and closure. All stages listed; interim data explicitly exclude future human/closure stages.",
+    "whole_task_total": "Not fully observed because pre-tracking work is missing. Never present sum of tracked phases as total task effort or full human/agent cost."
+  },
+  "timing": {
+    "agent_phases": ["measurement_setup", "protocol_review", "implementation", "document_checks", "technical_review", "evidence_maintenance", "awaiting_human", "closure"],
+    "basis": "Consecutive start/end events carry UTC, monotonic_ns and Linux boot_id. Only same-boot monotonic durations are numerical; other boundaries remain unknown. Event-call boundaries and interphase gaps are explicit, not silently assigned to active work.",
+    "meaning": "Observed elapsed wall time for a declared phase includes tool execution, model/agent scheduling and waiting. Not active agent effort, CPU time, tokens or money. Technical-review wall is dispatch-to-return observation including scheduling, not reviewer active time.",
+    "overlap": "Main-agent phases do not overlap. Reviewer works within the review phase; its own timings, if supplied, are nested and never added again. Progress messages/tool calls are not additional labor units.",
+    "human": "Self-report active minutes by reading summary, evidence drilldown, questions/corrections, and recordkeeping. Mutually exclusive categories; exclude breaks/waiting. No activity can be0; unmeasured/uncertain is null. Human minutes not added to elapsed agent phases to form effort.",
+    "human_boundary": "Instructions explain timer before the review packet; start at its marked content. Reading instructions before that and final numeric entry/submission are outside measured window and disclosed. Do not backfill prior task authorization or unobserved setup time.",
+    "approval_and_decision": "Log whether a consequential Intent decision or baseline operation was actually requested. If neither occurs, operation counts are0/not_applicable, not invented human minutes. Ordinary feedback on documentation is not product Intent/Spec approval."
+  },
+  "handoffs": {
+    "unit": "A directed transfer of responsibility to perform/review/respond to a bounded assignment. Count each dispatch and each return once with a correlation id and evidence reference.",
+    "included": "Root->independent reviewer and reviewer->root; root->human timed review and human->root response; actual clarification requests/responses and material re-review assignments/returns",
+    "excluded": "Tools, progress notifications, duplicate native final/status messages for the same return, and in-agent self-review",
+    "initial_authorization": "The actual user assignment is one known incoming handoff before tracking, recorded with source text and occurred_at null. Do not invent its timestamp or duration.",
+    "bounds": "Report setup/document-execution handoffs separately and total known count; planned events not sent remain uncounted."
+  },
+  "evidence_maintenance": {
+    "definition": "Observed phase wall for packaging before/after/diff/check logs, preserving review/raw human feedback, updating task handoff and producing the cost ledger/result; label instrumentation versus ordinary delivery where distinguishable",
+    "limits": "Mixed activities or unavailable active-effort telemetry are marked mixed/unobserved. File/byte counts are descriptive storage outputs, not estimates of maintenance time. Final report-writing and human-data processing remain pending until performed."
+  },
+  "defects_and_repairs": {
+    "unit": "Independently supported root cause violating D1-D4 or a fixed measurement requirement; deduplicate repeat messages/symptoms of the same cause with evidence",
+    "separate_domains": ["measurement_protocol_or_ledger", "README_content_or_links", "response_format_only"],
+    "not_defects": "Style suggestions, user uncertainty, typo with unchanged meaning, or a planned check that did not fail; record separately if relevant",
+    "repair_round": "One changed candidate after a failed scoped check/review, saved separately; at most2 rounds. Do not count reviewer messages, PO counts or unobserved drafting edits as repair rounds.",
+    "zero": "0 observed findings only after the scoped checks/review actually ran; not a claim of no latent defects."
+  },
+  "scope_checks": "Record README before/after and bounded diff; validate added relative links and every numeric claim against existing reports; independent review research claims; read-only baseline check; compare protected/prior artifacts. No model/solver/source-suite rerun for documentation.",
+  "human_collection": "Present useful change summary and optional exact diff/evidence links after technical review. Ask actual times, materials read and feedback/remaining concerns. Preserve first raw response before format normalization or feedback; later supplements separate. No scored comprehension test or request to approve a whole Spec.",
+  "completion": "Implementation/technical-review preparation can finish while human minutes are pending. Keep needs_review until actual feedback and final accounting are recorded; a missing observation can remain a disclosed measurement limit, never guessed.",
+  "limits": ["One small documentation task, not code/model development", "No baseline/control workflow or causal overhead estimate", "Research instrumentation itself adds overhead", "Pre-tracking work and some human boundary operations unobserved", "Agent active effort/token/dollar costs unavailable", "Human self-report and wall clocks measure different quantities", "No general RQ-05/Phase1 success conclusion"]
+}

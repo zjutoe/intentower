@@ -1,0 +1,14 @@
+{
+  "task_id": "C-03",
+  "active_minutes": {
+    "summary_reading": null,
+    "evidence_drilldown": null,
+    "questions_or_corrections": null,
+    "recordkeeping": null
+  },
+  "measured_total_active_minutes": null,
+  "timing_notes": "",
+  "materials_read": [],
+  "change_feedback": "",
+  "unmeasured_or_uncertain": ""
+}

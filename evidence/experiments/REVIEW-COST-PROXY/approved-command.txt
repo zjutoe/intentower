@@ -1,0 +1,13 @@
+python3 - <<'PYBASELINE'
+import hashlib
+from pathlib import Path
+baseline = Path("approvals/baseline.json")
+raw = baseline.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced", "Baseline changed; stop"
+assert hashlib.sha256(Path("docs/INT-001.md").read_bytes()).hexdigest() == "b8426018181906b81a21426a717e55f2491f9eb3e59bd4cb822cf54dfc7e5674", "Intent changed; stop"
+old = b"a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511"
+new = b"b8426018181906b81a21426a717e55f2491f9eb3e59bd4cb822cf54dfc7e5674"
+assert raw.count(old) == 1, "Expected one pin"
+baseline.write_bytes(raw.replace(old, new))
+PYBASELINE
+./target/debug/intentower baseline

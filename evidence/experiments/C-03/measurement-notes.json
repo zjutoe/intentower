@@ -1,0 +1,7 @@
+{
+  "task_id": "C-03",
+  "observed_at_utc": "2026-11-27T05:34:07.392974+00:00",
+  "phase_marker_limit": "Events timestamp execution of the local logging tool, not model token generation. The first implementation marker and patch were in the same already-composed tool payload; its interval measures applying prepared text, not drafting. Payload composition/return-notification handling can fall in the preceding marked interval. Do not interpret per-phase wall as precise activity allocation or agent active effort.",
+  "consequence": "Keep original events; disclose approximate phase attribution and unavailable drafting/active-effort timing. No retrospective redistribution or estimated missing durations.",
+  "review_request": "Ask independent reviewer to assess this limitation and interim ledger interpretation."
+}

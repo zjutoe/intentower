@@ -1,0 +1,70 @@
+{
+  "task_id": "C-03",
+  "measurement": "retrospective_saved_delivery_sources",
+  "rule": "docs/review-cost-metric.md",
+  "unit": "non-whitespace Unicode code points in UTF-8 source, including markup/URLs/code",
+  "delivery_event": "E027",
+  "required_sources": [
+    {
+      "path": "evidence/experiments/C-03/review-packet.md",
+      "sha256": "cd8249e82805232bf5b699018d8c614e053769cdf6ad5034efd59b536cb23669",
+      "chars": 1421
+    },
+    {
+      "path": "evidence/experiments/C-03/human-response.json",
+      "sha256": "83cd88c978375c355f8757f11043ac0d2e850d0af4b5355f25b56e6057e31c78",
+      "chars": 264
+    }
+  ],
+  "required_text_chars": 1685,
+  "optional_sources": [
+    {
+      "path": "evidence/experiments/C-03/candidates/01/README.diff",
+      "sha256": "bd0ee655bce27205c19c61433e7ea2ddeeeddb479b3298f683ad21f07d526a3d",
+      "chars": 1620
+    },
+    {
+      "path": "evidence/experiments/C-03/candidates/01/README.md",
+      "sha256": "ba6401aa2119b8b6be120ff4d677c180b3ec99568be1a8f0988755ef5ed6f576",
+      "chars": 19511
+    },
+    {
+      "path": "evidence/experiments/C-03/review/candidate01.json",
+      "sha256": "4ff4bb149f6b05c15de5e916ec869832ffe51d047273ef21100a1ffe8dea09d9",
+      "chars": 5453
+    },
+    {
+      "path": "docs/phase1-closeout.md",
+      "sha256": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+      "chars": 4791
+    },
+    {
+      "path": "evidence/experiments/C-01/result.md",
+      "sha256": "fd8878aae0e0c6669a8519557250b5125253cdd59d7ff12e7541565215d8c755",
+      "chars": 2044
+    },
+    {
+      "path": "evidence/experiments/C-01-v2/result.md",
+      "sha256": "52f0cbb927f21aab228b5df0bdd43ec6f84dd84bb89e056e0dea89fe8ebcf9f3",
+      "chars": 1917
+    },
+    {
+      "path": "evidence/experiments/C-02/result.md",
+      "sha256": "f8b97def917d4ccfe7be44490cc27922ca6c240ca860b1a23851d51bf5145209",
+      "chars": 3033
+    }
+  ],
+  "optional_text_chars": 38369,
+  "new_required_review_packet_at_closure": false,
+  "whole_task_required_text_chars": null,
+  "human_active_minutes": null,
+  "limits": [
+    "Old timing/form request withdrawn; counting it does not request rereading or response",
+    "Retrospective description, not the original preregistered measurement",
+    "Required subtotal covers both complete saved files, including old timing instructions",
+    "Optional target texts are separately counted once; no recursive links or actual-read claim",
+    "Navigation/chat not fully archived here; no whole-conversation/task total claimed",
+    "The separate REVIEW-COST-PROXY approval packet is not part of this README sample",
+    "Character length does not establish elapsed time, cognitive difficulty or comprehension"
+  ]
+}

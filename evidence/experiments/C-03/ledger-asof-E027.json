@@ -1,0 +1,265 @@
+{
+  "task_id": "C-03",
+  "as_of_event": "E027",
+  "event_prefix_sha256": "076b33780a0a345cacbeadd1c3095de3a20665a99cacd1f50cf4ac1808775b10",
+  "intervals": [
+    {
+      "phase": "measurement_setup",
+      "cost_window": "setup",
+      "start_event": "E001",
+      "end_event": "E003",
+      "wall_seconds": 57.906526813,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "start_event": "E004",
+      "end_event": "E007",
+      "wall_seconds": 193.910081884,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "measurement_setup",
+      "cost_window": "setup",
+      "start_event": "E008",
+      "end_event": "E009",
+      "wall_seconds": 20.283562706,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "start_event": "E010",
+      "end_event": "E013",
+      "wall_seconds": 110.016373439,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "evidence_maintenance",
+      "cost_window": "setup",
+      "start_event": "E014",
+      "end_event": "E015",
+      "wall_seconds": 0.082261308,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "implementation",
+      "cost_window": "document_execution",
+      "start_event": "E016",
+      "end_event": "E017",
+      "wall_seconds": 0.193702072,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "document_checks",
+      "cost_window": "document_execution",
+      "start_event": "E018",
+      "end_event": "E019",
+      "wall_seconds": 124.75255579,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "technical_review",
+      "cost_window": "document_execution",
+      "start_event": "E020",
+      "end_event": "E023",
+      "wall_seconds": 280.284248329,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    },
+    {
+      "phase": "evidence_maintenance",
+      "cost_window": "document_execution",
+      "start_event": "E024",
+      "end_event": "E025",
+      "wall_seconds": 439.882075241,
+      "meaning": "tool-marker interval, not precise activity/active-effort allocation"
+    }
+  ],
+  "groups": [
+    {
+      "cost_window": "document_execution",
+      "phase": "document_checks",
+      "closed_intervals": 1,
+      "known_wall_seconds": 124.75255579,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "document_execution",
+      "phase": "evidence_maintenance",
+      "closed_intervals": 1,
+      "known_wall_seconds": 439.882075241,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "document_execution",
+      "phase": "implementation",
+      "closed_intervals": 1,
+      "known_wall_seconds": 0.193702072,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "document_execution",
+      "phase": "technical_review",
+      "closed_intervals": 1,
+      "known_wall_seconds": 280.284248329,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "setup",
+      "phase": "evidence_maintenance",
+      "closed_intervals": 1,
+      "known_wall_seconds": 0.082261308,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "setup",
+      "phase": "measurement_setup",
+      "closed_intervals": 2,
+      "known_wall_seconds": 78.190089519,
+      "unknown_intervals": 0
+    },
+    {
+      "cost_window": "setup",
+      "phase": "protocol_review",
+      "closed_intervals": 2,
+      "known_wall_seconds": 303.926455323,
+      "unknown_intervals": 0
+    }
+  ],
+  "interphase_gaps": [
+    {
+      "from": "E003",
+      "to": "E004",
+      "seconds": 0.038593853
+    },
+    {
+      "from": "E007",
+      "to": "E008",
+      "seconds": 0.037584682
+    },
+    {
+      "from": "E009",
+      "to": "E010",
+      "seconds": 0.036905079
+    },
+    {
+      "from": "E013",
+      "to": "E014",
+      "seconds": 0.036454286
+    },
+    {
+      "from": "E015",
+      "to": "E016",
+      "seconds": 0.036901382
+    },
+    {
+      "from": "E017",
+      "to": "E018",
+      "seconds": 0.037595222
+    },
+    {
+      "from": "E019",
+      "to": "E020",
+      "seconds": 0.038373671
+    },
+    {
+      "from": "E023",
+      "to": "E024",
+      "seconds": 0.036968763
+    },
+    {
+      "from": "E025",
+      "to": "E026",
+      "seconds": 0.136297121
+    }
+  ],
+  "open_phase": {
+    "phase": "awaiting_human",
+    "start_event": "E026",
+    "observed_to_asof_seconds": 22.861430531,
+    "full_duration": null
+  },
+  "handoffs": [
+    {
+      "id": "E002",
+      "correlation_id": "assignment",
+      "direction": "user_to_root",
+      "phase": "before_tracking",
+      "cost_window": null,
+      "detail": "Current user message: 执行下一步. Known incoming assignment before tracking; occurrence timestamp unobserved."
+    },
+    {
+      "id": "E005",
+      "correlation_id": "protocol-review-r1",
+      "direction": "root_to_reviewer",
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "detail": "Native followup_task accepted by /root/p2_occurrence_design_review for bounded protocol review."
+    },
+    {
+      "id": "E006",
+      "correlation_id": "protocol-review-r1",
+      "direction": "reviewer_to_root",
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "detail": "Received needs_changes: closure cutoff and zero-vs-unmeasured human minutes; one return counted despite duplicate final/status notification."
+    },
+    {
+      "id": "E011",
+      "correlation_id": "protocol-review-r2",
+      "direction": "root_to_reviewer",
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "detail": "Native followup accepted for two-clause delta review; no README change."
+    },
+    {
+      "id": "E012",
+      "correlation_id": "protocol-review-r2",
+      "direction": "reviewer_to_root",
+      "phase": "protocol_review",
+      "cost_window": "setup",
+      "detail": "Received accept for the two clarifications; duplicate final notification not counted again."
+    },
+    {
+      "id": "E021",
+      "correlation_id": "candidate-review-01",
+      "direction": "root_to_reviewer",
+      "phase": "technical_review",
+      "cost_window": "document_execution",
+      "detail": "Native review request accepted for frozen README candidate01 and declared phase-marker limitations."
+    },
+    {
+      "id": "E022",
+      "correlation_id": "candidate-review-01",
+      "direction": "reviewer_to_root",
+      "phase": "technical_review",
+      "cost_window": "document_execution",
+      "detail": "Received accept: D1-D4 passed,0 observed README defects; phase attribution is a disclosed measurement limitation, not a new contract violation."
+    },
+    {
+      "id": "E027",
+      "correlation_id": "human-review-01",
+      "direction": "root_to_human",
+      "phase": "awaiting_human",
+      "cost_window": "document_execution",
+      "detail": "Async input tool accepted timed-review request linking packet and human-response.json; final chat reiteration is the same transfer, not another handoff."
+    }
+  ],
+  "known_handoff_count": 8,
+  "handoffs_by_window": {
+    "before_tracking": 1,
+    "setup": 4,
+    "document_execution": 3
+  },
+  "closure_cutoff": null,
+  "pre_tracking_duration": null,
+  "whole_task_effort": null,
+  "limits": [
+    "Window boundaries are tool-execution markers; payload composition may lie in prior interval",
+    "Implementation marker interval only covers applying prepared text, not full drafting",
+    "Wall time is not agent active effort; nested reviewer/tool durations must not be added again",
+    "Pre-tracking and final mechanical tail operations unobserved; open phases incomplete",
+    "Human actual active minutes are separate, never inferred from these clocks"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "task_id": "C-03",
+  "review_type": "Final substantive independent accounting review under user-directed text-length amendment",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "reviewed_at_utc": "2026-11-27T07:12:59.850654+00:00",
+  "verdict": "accept",
+  "findings": [],
+  "reviewed_sha256": {
+    "evidence/experiments/C-03/closeout-scope.md": "262028c5c363b906845b1841220ff27afb7f822991cad2f868b6b78fc679a72c",
+    "evidence/experiments/C-03/metric-amendment.md": "9eb801213271539e8c946bd0f3bd081e01e35c793dfea6dced96ffd8d39d731d",
+    "evidence/experiments/C-03/result.md": "937f7e554a118b882813dc4c68defa3a69cb61320d1383638a616abcbd29e99c",
+    "evidence/experiments/C-03/measure_text.py": "e3ee51c564cd1ff48576acde8c11a7583ece31745fbcad49436aeffcc7ab7660",
+    "evidence/experiments/C-03/text-load.json": "c17b7dce650752cb199a67f0adf65fb876dc8b3a6d9c0b58922c2bf204b6940a",
+    "evidence/experiments/C-03/summarize.py": "775e653c00b6a3a3c79c19c0dbfd6956b0aa1d9de744eabba7ae0583e2c77eff",
+    "evidence/experiments/C-03/ledger-asof-E030.json": "7817b9909f75a1dcae753ea58b3271995aec4565ff4ce243713db5be99311a71",
+    "evidence/experiments/C-03/check-closeout.py": "6b84ba9783fa65bae87529ac6c74ebbdd5b0604fbb88fa7900a9d364d24a2f06",
+    "evidence/experiments/C-03/checks-E030.json": "413bfe74da144ca5062a9ea68ece9aad4429a5dcfc4ff8fa2f78402ad1fbf78c",
+    "evidence/experiments/C-03/closure-input-sha256.json": "60b581344cbd9c3cb142df8a88884bebedc36bfe096188aa1f45e9768dbc63ae",
+    "evidence/experiments/C-03/protocol.json": "17cb0f8648afe7df691b072daa6d7e0d1848d15dc3b1e48582469040121ecd5d",
+    "evidence/experiments/C-03/freeze.json": "0620f8667f47ed5431ef5f6f9d6c7ddb8e6d12c5575fb7b70ac651b381f05361",
+    "evidence/experiments/C-03/review/protocol-round1.json": "d0da1f9816724c6f0f74a81d3e30ffbf021bdaa11d9679e0f44e4ef7ff1417cb",
+    "evidence/experiments/C-03/review/protocol-round2.json": "5d50f670d6a9877bc8e606d7925186b2511966563760fe54ace9a3334161220c",
+    "evidence/experiments/C-03/review/candidate01.json": "4ff4bb149f6b05c15de5e916ec869832ffe51d047273ef21100a1ffe8dea09d9",
+    "evidence/experiments/C-03/measurement-notes.json": "967c1918e7fc266f09912e42de122f0f6247dec8781cccce9a243686fca1dc7d",
+    "evidence/experiments/C-03/review-packet.md": "cd8249e82805232bf5b699018d8c614e053769cdf6ad5034efd59b536cb23669",
+    "evidence/experiments/C-03/human-response.json": "83cd88c978375c355f8757f11043ac0d2e850d0af4b5355f25b56e6057e31c78",
+    "docs/review-cost-metric.md": "708ae9b6babc75e2fce138cc8287214fb053895a569d3b4fde5ca29edeb9e310"
+  },
+  "review_boundary": {
+    "ledger": "ledger-asof-E030.json",
+    "prefix_sha256": "b5d18a44bc11830dea9e7517ad359c184a3caf94a3a6edaaf6b5a53081340f17",
+    "latest_actual_event_observed": "E031 dispatch of this review",
+    "no_future_handoffs_counted_in_E030": true,
+    "original_human_time_requirement": "Withdrawn by explicit user decision; not imposed as a closure gate. OriginalM3 stays not_run/superseded, new proxy is retrospective measurement not original protocol completion."
+  },
+  "text_measurement": {
+    "required_sources": [
+      {
+        "path": "evidence/experiments/C-03/review-packet.md",
+        "chars": 1421,
+        "sha256": "cd8249e82805232bf5b699018d8c614e053769cdf6ad5034efd59b536cb23669"
+      },
+      {
+        "path": "evidence/experiments/C-03/human-response.json",
+        "chars": 264,
+        "sha256": "83cd88c978375c355f8757f11043ac0d2e850d0af4b5355f25b56e6057e31c78"
+      }
+    ],
+    "required_total": 1685,
+    "optional_sources": [
+      {
+        "path": "evidence/experiments/C-03/candidates/01/README.diff",
+        "chars": 1620,
+        "sha256": "bd0ee655bce27205c19c61433e7ea2ddeeeddb479b3298f683ad21f07d526a3d"
+      },
+      {
+        "path": "evidence/experiments/C-03/candidates/01/README.md",
+        "chars": 19511,
+        "sha256": "ba6401aa2119b8b6be120ff4d677c180b3ec99568be1a8f0988755ef5ed6f576"
+      },
+      {
+        "path": "evidence/experiments/C-03/review/candidate01.json",
+        "chars": 5453,
+        "sha256": "4ff4bb149f6b05c15de5e916ec869832ffe51d047273ef21100a1ffe8dea09d9"
+      },
+      {
+        "path": "docs/phase1-closeout.md",
+        "chars": 4791,
+        "sha256": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9"
+      },
+      {
+        "path": "evidence/experiments/C-01/result.md",
+        "chars": 2044,
+        "sha256": "fd8878aae0e0c6669a8519557250b5125253cdd59d7ff12e7541565215d8c755"
+      },
+      {
+        "path": "evidence/experiments/C-01-v2/result.md",
+        "chars": 1917,
+        "sha256": "52f0cbb927f21aab228b5df0bdd43ec6f84dd84bb89e056e0dea89fe8ebcf9f3"
+      },
+      {
+        "path": "evidence/experiments/C-02/result.md",
+        "chars": 3033,
+        "sha256": "f8b97def917d4ccfe7be44490cc27922ca6c240ca860b1a23851d51bf5145209"
+      }
+    ],
+    "optional_total": 38369,
+    "method": "Independent UTF8 decode + count non-whitespace Unicode code points; full saved request packet and blank form, including obsolete timing instructions.",
+    "scope_check": "Seven optional paths exactly equal explicitly optional links in old review packet, counted once without recursive traversal; no actual-read claim.",
+    "not_claimed": [
+      "complete conversation/navigation length",
+      "whole-task reading total",
+      "minutes from text",
+      "actual comprehension/cognitive cost",
+      "new required review packet or human form"
+    ],
+    "retrospective_label_correct": true,
+    "separate_proxy_approval_packet_excluded": true
+  },
+  "ledger_recomputation": {
+    "known_handoffs_asofE030": 9,
+    "handoffs_by_window": {
+      "before_tracking": 1,
+      "setup": 4,
+      "document_execution": 4
+    },
+    "all_interval_pairs_match_events": true,
+    "all_interphase_gaps_match_events": true,
+    "phase_group_sums_match": true,
+    "unique_ids_directed_handoffs_and_ordered_same_boot_timestamps": true,
+    "span_seconds": 6155.215411749,
+    "closed_intervals_seconds": 5662.799364434,
+    "gaps_seconds": 492.280270871,
+    "open_closure_observed_seconds": 0.135776444,
+    "span_reconciles_exactly_using_integer_nanoseconds": true,
+    "awaiting_human_marker_seconds": 4435.487976852,
+    "excluded_rule_migration_gap_seconds": 491.844596812,
+    "open_closure_full_duration": null,
+    "interpretation": "Declared marker intervals only. Applying prepared text excludes prior drafting; other intervals may mix payload drafting/scheduling. Waiting interval is not human time; migration gap remains separate and excluded from README task costs."
+  },
+  "defect_and_repair_check": {
+    "protocol_independent_root_causes": 2,
+    "protocol_repair_rounds": 1,
+    "README_observed_defects": 0,
+    "README_repair_rounds": 0,
+    "evidence": "Initial protocol review listsC03-P1/P2; one revised protocol and accepting round2 resolves both. Candidate01 accepted without new README finding or revision. Marker-attribution limitation not silently converted to content defect; user metric choice not counted as repair."
+  },
+  "integrity_and_execution": {
+    "frozen_and_closure_manifest_hash_checks": 1648,
+    "all_match": true,
+    "README_equals_accepted_candidate": true,
+    "original_blank_human_minutes_still_null": true,
+    "original_events_prefix_preserved": true,
+    "original_author_checks_not_overwritten": true,
+    "isolated_E030_summary_exact_equal": true,
+    "isolated_synthetic_closure_cutoff_branch_passed": true,
+    "synthetic_events_never_added_to_original_ledger": true,
+    "baseline_read_only_exit": 0,
+    "git_diff_check_exit": 0
+  },
+  "research_conclusion": "Accept the real documentation delivery and bounded process accounting. It does not establish completed preregistered human-time observation, whole-task active effort, causal overhead reduction, globalRQ05 or Phase1 success. The report accurately discloses historical protocol discontinuation, missing navigation/active effort and post-cutoff mechanical tail.",
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c03-final-recompute.py",
+      "exit_code": 0,
+      "result": "Independent codepoint and integer-nanosecond ledger recomputation,1648 hash checks, review root-cause cross-checks, plus isolated original summarizer execution."
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "/tmp/intentower-c03-final-review-wugqrrm8/summarize.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ledger\": \"/tmp/intentower-c03-final-review-wugqrrm8/ledger-asof-E030.json\", \"as_of\": \"E030\", \"handoffs\": 9, \"open_phase\": {\"phase\": \"closure\", \"start_event\": \"E029\", \"observed_to_asof_seconds\": 0.135776444, \"full_duration\": null}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "/tmp/intentower-c03-final-review-wugqrrm8/summarize.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ledger\": \"/tmp/intentower-c03-final-review-wugqrrm8/ledger-asof-SYNTHETIC_CUTOFF.json\", \"as_of\": \"SYNTHETIC_CUTOFF\", \"handoffs\": 10, \"open_phase\": null}\n",
+      "stderr": "",
+      "fixture": "synthetic closure branch; not actual future events"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    }
+  ],
+  "raw_recomputation": "/tmp/intentower-c03-final-recompute.json",
+  "recompute_script": "/tmp/intentower-c03-final-recompute.py",
+  "scope_exclusions": [
+    "No author-file edits",
+    "No human timing request",
+    "No solver/model/source-suite rerun",
+    "No new policy/baseline modification",
+    "No task beyond C03 closure"
+  ],
+  "permitted_mechanical_completion_under_existing_scope": "Record the actual return of this review once, append actual closure_cutoff ending the open closure phase, and generate final ledger/handoff from real timestamps. Replace provisional status with done and actual final-ledger link/numbers while preserving E030 snapshot and originalM3 not_run/superseded. Verdict insertion/hash/index/final delivery remain disclosed unmeasured tail. No repeat review is needed for unchanged accepted verdict or mechanical interval aggregation.",
+  "actual_final_event_totals": "not_yet_observed; no future return/cutoff timestamps or counts are fabricated in this review",
+  "reviewed_files_unchanged": true,
+  "author_files_modified": false
+}

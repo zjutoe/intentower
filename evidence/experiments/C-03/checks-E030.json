@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "ledger": "ledger-asof-E030.json",
+  "as_of_event": "E030",
+  "manifest_hash_checks": 1648,
+  "known_directed_handoffs": 9,
+  "required_text_chars": 1685,
+  "optional_text_chars": 38369,
+  "checks": [
+    "event-prefix hash",
+    "same-boot ordered timestamps",
+    "span/interval/gap reconciliation",
+    "unique directed handoffs",
+    "phase group sums",
+    "frozen inputs and closure parents unchanged",
+    "README candidate unchanged",
+    "text source hashes/counts",
+    "human minutes remain null"
+  ]
+}

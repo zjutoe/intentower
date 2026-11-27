@@ -1,0 +1,9 @@
+{
+  "evidence/experiments/C-03/result.md": "cf349599ca6606e02dd3505d0d86863568fc16250e7215a3bd928aae61aea828",
+  "evidence/experiments/C-03/text-load.json": "c17b7dce650752cb199a67f0adf65fb876dc8b3a6d9c0b58922c2bf204b6940a",
+  "evidence/experiments/C-03/ledger-asof-E033.json": "09db92bed05a6c88a902b4732067098238f20c427b8584ea14899cb51dfd714b",
+  "evidence/experiments/C-03/checks-E033.json": "54732ba84d9c4ffb2ae1defad661591bbc16fdb4d9cc269f7033904ba38c34db",
+  "evidence/experiments/C-03/review/final-accounting.json": "2f65740979875c2179f6597dd10d505e1e1a9984eac09740a6e6e7b2fbf97cc7",
+  "evidence/experiments/C-03/review/result-as-reviewed.md": "937f7e554a118b882813dc4c68defa3a69cb61320d1383638a616abcbd29e99c",
+  "tasks/C-03-results.json": "54a8b5e147f256364f702d5e98c02647255eb01217f732935050a6617f2adcd1"
+}

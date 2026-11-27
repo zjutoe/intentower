@@ -55,6 +55,8 @@ This workflow replaces the former requirement that humans personally write the b
 
 ## 4. Traceability and refinement
 
+**Human review cost (user decision, 2026-11-27):** For subsequent work, use the length of text humans are required to read as the cost proxy, following `docs/review-cost-metric.md`. Agents count and preserve the required text; do not request human reading/answering/feedback times or time sheets. Preserve historical measurements and label protocol changes explicitly. Text length is not elapsed time, comprehension accuracy or a proof of reduced cognitive burden. This also withdraws the outstanding C-03 timing request; its original frozen protocol remains historical evidence.
+
 Maintain this relation where applicable:
 
 `INT-* -> SPEC-* -> MODEL-* (M0 -> M1) -> PO -> Evidence`

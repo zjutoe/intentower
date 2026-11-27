@@ -1,0 +1,102 @@
+{
+  "task_id": "C-03",
+  "status": "needs_review",
+  "changed_files": [
+    "README.md",
+    "tasks/TASK-C-03.md",
+    "tasks/C-03-results.json",
+    "evidence/experiments/C-03/**"
+  ],
+  "commands_run": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --exit-code HEAD -- . ':(exclude)README.md'",
+      "exit_code": 0
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit_code": 0,
+      "result": "BASELINE OK: 9 hashes, 5 model ids pinned"
+    },
+    {
+      "command": "python3 /tmp/intentower-c03-candidate-check.py (independent reviewer)",
+      "exit_code": 0,
+      "result": "Candidate equality, bounded insertion, links and numerical evidence passed"
+    },
+    {
+      "command": "python3 inline packaging validation",
+      "exit_code": 0,
+      "result": "1655 recorded hash comparisons, packet links, Python syntax and frozen event prefix passed; human values remain unfilled",
+      "evidence": "evidence/experiments/C-03/packaging-checks.json"
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/summarize.py",
+      "exit_code": 0,
+      "result": "Immutable E027 snapshot; 8 directed handoffs, human phase open"
+    },
+    {
+      "command": "python3 inline interim ledger validation",
+      "exit_code": 0,
+      "result": "Prefix hash, handoff count, open phase and interval/gap reconciliation passed; final independent review pending"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "D1-D4",
+      "status": "passed",
+      "evidence": "evidence/experiments/C-03/review/candidate01.json"
+    },
+    {
+      "id": "M1",
+      "status": "passed",
+      "evidence": "evidence/experiments/C-03/freeze.json"
+    },
+    {
+      "id": "M2",
+      "status": "not_run",
+      "detail": "Prospective marker intervals and directed handoffs recorded so far; final accounting pending. Intervals do not measure exact activity allocation or active effort."
+    },
+    {
+      "id": "M3",
+      "status": "not_run",
+      "detail": "Awaiting genuine human active minutes and feedback"
+    },
+    {
+      "id": "M4",
+      "status": "not_run",
+      "detail": "Interim: two protocol findings resolved in one repair round; zero observed README defects and zero README repairs. Human feedback and final accounting pending."
+    },
+    {
+      "id": "M5",
+      "status": "not_run",
+      "detail": "Limits disclosed; substantive final ledger review pending"
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "Human response and final independent accounting are pending; no final workflow-cost result",
+    "Pre-tracking time unknown; tool-marker intervals include scheduling/waiting and imperfect activity attribution",
+    "Implementation interval only measures applying prepared text, not full drafting",
+    "One documentation task without a control cannot establish general RQ-05 or Phase 1 success",
+    "Prior C-01/v2/C-02 uncommitted work preserved; no commit performed"
+  ],
+  "intent_or_spec_changed": false,
+  "next_task_suggestion": "Continue C-03 after actual timed review in review-packet.md and human-response.json; do not start C-04",
+  "interim_ledger": {
+    "path": "evidence/experiments/C-03/ledger-asof-E027.json",
+    "as_of_event": "E027",
+    "known_directed_handoffs": 8,
+    "open_phase": "awaiting_human",
+    "final_accounting": false
+  }
+}

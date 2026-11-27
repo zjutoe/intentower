@@ -1,0 +1,91 @@
+{
+  "task_id": "C-03",
+  "review_type": "Independent protocol and measurement boundary review before README edit",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T05:28:33.751530+00:00",
+  "verdict": "needs_changes",
+  "reviewed_sha256": {
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/protocol.json": "397c5a664b2fa9a394ad6fbf21a95387ee554bb63246fd917acb0a68e3ed04c0",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/log_event.py": "ecf66ca7355a797ce1bbf80311a7eb95454c66df377801757ef6d0b737025957",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/events.jsonl": "d3609053c88a9c80a4e7bb0750204060b4704499e7fe1dba13ac6393d8aa0060",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/input-state.json": "19364bbeff9248ac472422d19d8a7722b954f47fb3c559e13b97f3fbb8af83f4",
+    "/home/mye/src/llm/intentower/evidence/experiments/C-03/README-before.md": "bcf5873b283099876a5249c3e564193f4ee2c5ba8a1978800263ecba513ed52f",
+    "/home/mye/src/llm/intentower/tasks/TASK-C-03.md": "023790662c422ea500bb60c7e6c11142bcea810d4098663051d41cd28628e526"
+  },
+  "findings": [
+    {
+      "id": "C03-P1",
+      "severity": "medium",
+      "location": "protocol.json cost_windows.document_execution / evidence_maintenance / completion",
+      "issue": "There is no operational terminal event/cutoff for closure accounting. The protocol includes final report writing and ledger/result maintenance but does not specify which final materialization/last audit is inside the measured window, nor how recording the final event and writing a result based on that event are handled. A result reporting its own complete finalization cost can keep moving the endpoint; later accounting edits would otherwise be silently omitted or lead to repeated review cycles.",
+      "minimal_fix": "Define one explicit closure_cutoff event after the substantive human-data processing, result draft and intended final technical accounting check. Record all completed phases/handoffs through that event; name the remaining mechanical serialization/hash/index/final-chat delivery as post-cutoff unmeasured tail (or separately measured later phase without claiming recursive full coverage). Freeze this rule now. State provisional ledgers as as-of an explicit event, and do not require review of unchanged verdict bookkeeping. No new helper framework is needed."
+    },
+    {
+      "id": "C03-P2",
+      "severity": "low",
+      "location": "protocol.json timing.human",
+      "issue": "The sentence “No activity can be0; unmeasured/uncertain is null” is ambiguous in English: it can mean zero is forbidden rather than absence of activity is recorded as zero. This is the rule participants and final accounting rely on to distinguish no drilldown from missing measurement.",
+      "minimal_fix": "Write explicitly: “If no activity occurred in a category, record0; if activity occurred but its duration was not measured or is uncertain, record null.” Mirror that distinction in the eventual human instructions."
+    }
+  ],
+  "accepted_design_elements": [
+    "Actual README has no closeout/C01/v2/C02 follow-up entry; bounded research-status addition is a real document maintenance case.",
+    "Before-tracking discovery/reading remains unknown/null; tracked setup and frozen execution do not claim whole-task cost.",
+    "UTC plus same-boot monotonic phase timings are descriptive elapsed wall, not active effort/tokens/dollars.",
+    "Main phases non-overlapping; reviewer timing nested rather than summed again. Explicit event gaps can be computed; current setup-to-review gap is visible.",
+    "Directed handoff with correlation ID/evidence and duplicate notification exclusion is adequate; no need for a new event engine.",
+    "Root-cause defect domains and repair-round unit are specified; no observed defects is conditional on real scoped checks.",
+    "No extra content approval or baseline operation is required; absent operations have counts0/not_applicable.",
+    "Human first raw response/supplements and different time categories remain separate; no human+agent wall sum presented as effort.",
+    "Single small documentation case, research instrumentation itself adds overhead; no code-workflow/control/causal/RQ05 closure claim."
+  ],
+  "actual_checks": {
+    "two_timestamped_appends": true,
+    "duplicate_rejected_without_write": "Event id already recorded",
+    "timestamps_and_boot_id_actual": true,
+    "source_events_not_written": true
+  },
+  "observed_event_prefix": {
+    "observed_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005"
+    ],
+    "sha256": "d3609053c88a9c80a4e7bb0750204060b4704499e7fe1dba13ac6393d8aa0060",
+    "setup_seconds": 57.906526813,
+    "gap_before_review_seconds": 0.038593853,
+    "review_phase": "open; no duration imputed",
+    "known_assignment_before_tracking": "occurred_at_utc null, recorded later; correctly not zero-duration work"
+  },
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c03-protocol-check.py",
+      "exit_code": 0,
+      "result": "Imported logger with BASE redirected to exclusive/tmp; two real appends overwrite supplied timestamp with actual UTC/monotonic/boot ID; duplicate ID rejected without write; original ledger untouched. README-before hash equals input-state; current event prefix has unique IDs and ordered timestamps."
+    },
+    {
+      "command": "rg -n -A 8 -B 3 C-03/RQ-05 docs/phase1-closeout.md; rg -n U-03/G-01 docs/INT-001.md",
+      "exit_code": 0,
+      "result": "Read only relevant parent measurement/reader clauses; no parent modified."
+    }
+  ],
+  "raw_checks": "/tmp/intentower-c03-review-6c08cyh6/checks.json",
+  "static_files_unchanged": {
+    "protocol.json": true,
+    "log_event.py": true,
+    "input-state.json": true,
+    "README-before.md": true
+  },
+  "dynamic_events_original_prefix_preserved": true,
+  "scope_limits": [
+    "No README modification or content-review verdict yet.",
+    "No prior experiment/parent hash full reread or baseline/model/source-suite rerun.",
+    "Logger is deliberately append-only with minimal duplicate check; final ledger validator/review must check phase pairing, same boot, directed handoff deduplication. No new generalized schema required.",
+    "Current review phase remains open; its duration is not estimated."
+  ],
+  "author_files_modified": false,
+  "readme_changed_by_reviewer": false,
+  "next_step": "Make the two small pre-freeze measurement clarifications and review only their delta. Preserve initial findings/repair evidence as setup cost."
+}

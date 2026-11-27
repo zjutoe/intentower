@@ -1,0 +1,132 @@
+{
+  "task_id": "REVIEW-COST-PROXY",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T07:03:11.190906+00:00",
+  "verdict": "accept",
+  "findings": [],
+  "reviewed_sha256": {
+    "tasks/TASK-REVIEW-COST-PROXY.md": "8b1b6bdf5a353fff06a770944de1f5f3afb5d8d5da1abf1f099b383cb2a9328e",
+    "AGENTS.md": "8b90f8e7f3878a3f584dabd1321e0a0b61cb5eedc4ef7fa41a96cc45e0c6bcb4",
+    "docs/INT-001.md": "b8426018181906b81a21426a717e55f2491f9eb3e59bd4cb822cf54dfc7e5674",
+    "Intentower_Phase1_Research_Development_Plan.md": "c1fe7b2d211a413ad95d640662f33e373647f99ef31caefba70190b6f91a187e",
+    "docs/review-cost-metric.md": "708ae9b6babc75e2fce138cc8287214fb053895a569d3b4fde5ca29edeb9e310",
+    "evidence/experiments/C-03/metric-amendment.md": "9eb801213271539e8c946bd0f3bd081e01e35c793dfea6dced96ffd8d39d731d",
+    "evidence/experiments/C-03/status.md": "875537aced602022d9f76df918729165969ce6fa8b2692c8d2ad60cbf1d0f6b6",
+    "tasks/C-03-results.json": "ba8215bde655fd9726dad40d49d3a63d2dda677414b0106202e2dc6fafb92733",
+    "evidence/experiments/C-03/events.jsonl": "29f14b918efc8574ab26cf0a6e326174edf8cab30f6ef0bdf06f4e0c3b17ed98",
+    "evidence/experiments/REVIEW-COST-PROXY/before-sha256.json": "7acbc3c6632feccea38c2425762855d3454205153d7d7d56e5aff3eba8c9bff6",
+    "evidence/experiments/REVIEW-COST-PROXY/C-03-results-before.json": "40986b407780cc6d2b099fba107127732536c67a35ca18c5578cd1ba0ea24f10",
+    "evidence/experiments/REVIEW-COST-PROXY/baseline-before.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "evidence/experiments/REVIEW-COST-PROXY/proposed-baseline.json": "b52b35ea4590ce0257025ee2140f264b017a417ce9168577ad01ec824847a20f",
+    "evidence/experiments/REVIEW-COST-PROXY/baseline.diff": "a3911790ee5bef18d278d2110ef5a990504c2fe22a84498e1eab80792e4ce434",
+    "evidence/experiments/REVIEW-COST-PROXY/approved-command.txt": "2b650ea8734470ea273a5ff04501758214ef21bb58c5b50b61b726ec6f119639",
+    "evidence/experiments/REVIEW-COST-PROXY/approval-request.md": "46b6d87e1c4e4888d13983b9a50a0db082b00b1179e2166539445770d208788b",
+    "evidence/experiments/REVIEW-COST-PROXY/reading-load.json": "36f6433ffc35a8170ebf8deea834cc95c0def1ed6b94540fd80ed24f4528e7eb",
+    "evidence/experiments/REVIEW-COST-PROXY/checks.json": "565916091c2d0c3dd8744d8b62209bc4d9a6979d553f15be565cbf0e28a4d92a"
+  },
+  "decision_traceability": {
+    "user_decision": "我建议后续不必记录人类阅读和反馈的时间，改用需要人类阅读的文本长度作为人类审查成本的代理变量",
+    "faithful_application": "AGENTS/INT001 G01/current plan switch prospective human-cost collection to agent-counted required text. No added human time-sheet or whole-Spec approval request. Removing the obsolete30-minute future target without introducing a character threshold is faithful to changed metric.",
+    "comprehension_independent": "G01 behavioral comprehension criterion retained; lower length not interpreted as accuracy, time savings or reduced cognitive burden.",
+    "no_new_approval_identity": "Historical approved status/signatures preserved; new explicit user decision attributed without invented identity/signature."
+  },
+  "metric_review": {
+    "unit": "Non-whitespace Unicode code points from saved UTF8 source including Markdown/link/code/command text; reproducible Python isspace predicate.",
+    "required_scope": "Includes actual required request text and required linked targets; only-change reading vs whole-document reading distinguished. Optional material separate, unknown not zero.",
+    "repeat_scope": "Same-delivery duplicate references counted once only if one reading explicitly sufficient; later required reread/version counted again, with delivery history.",
+    "human_answer": "Answer length does not estimate cost; agent-authored required clarification text is counted.",
+    "sample_packet_chars": 1436,
+    "sample_unicode_codepoints": 3,
+    "sample_scope_limit": "1436 describes only one prepared concrete baseline-approval packet. Not a whole-task, historical, optional-drilldown or actual-reading total. Packet/current hashes permit precise later delivery/recomputation.",
+    "prohibited_inferences": [
+      "minutes from character count",
+      "new default length acceptance threshold",
+      "short text demonstrates comprehension",
+      "proxy directly measures cognitive cost"
+    ]
+  },
+  "historical_preservation": {
+    "unchanged_hash_checks": 1642,
+    "mismatches": [],
+    "README_existing_diff_preserved": true,
+    "C03_frozen_protocol_and_blank_form_preserved": true,
+    "C03_E001_E027_prefix_preserved": true,
+    "E028_appended_closes_awaiting_human_marker_only": true,
+    "C03_status_original_body_preserved_beneath_explicit_override": true,
+    "C03_results_original_preserved": true
+  },
+  "C03_transition": {
+    "current_wait": "Agent final aggregation/review only; no human timing/form required.",
+    "original_M3": "not_run / superseded_by_user_decision, not passed",
+    "original_protocol_success_claimed": false,
+    "user_metric_decision_claimed_as_README_feedback": false,
+    "new_policy_work_included_in_original_README_cost": false,
+    "final_C03_ledger_reviewed_this_task": false
+  },
+  "baseline_preparation": {
+    "actual_baseline_unchanged": true,
+    "only_proposed_pin_change": "docs/INT-001.md",
+    "old_pin": "a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511",
+    "new_pin": "b8426018181906b81a21426a717e55f2491f9eb3e59bd4cb822cf54dfc7e5674",
+    "current_baseline_sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "proposed_baseline_sha256": "b52b35ea4590ce0257025ee2140f264b017a417ce9168577ad01ec824847a20f",
+    "other8_pins_unchanged": true,
+    "all9_candidate_pins_match": true,
+    "all5_model_mappings_unchanged": true,
+    "historical_approval_fields_note_unchanged": true,
+    "proposed_bytes_exact_single_replacement": true,
+    "displayed_complete_script_matches_saved_command": true,
+    "script_syntax_checked_not_executed": true,
+    "script_checks_whole_baseline_and_int_hash_before_write": true,
+    "separate_concrete_operation_approval_still_required": true,
+    "approval_not_inferred_from_metric_decision": true
+  },
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-review-cost-proxy-check.py",
+      "exit_code": 0,
+      "result": "Independent preservation/hash/prefix/diff/metric/baseline-plan checks passed; proposed script parsed only."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 2,
+      "stdout": "  - protected file changed: docs/INT-001.md: recorded a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511 != current b8426018181906b81a21426a717e55f2491f9eb3e59bd4cb822cf54dfc7e5674\nBASELINE CHANGED: 1 protected inputs moved. stop the round; only a human may re-baseline.\n",
+      "stderr": ""
+    },
+    {
+      "command": "rg scoped human-time/metric terms in AGENTS,INT001,phase plan",
+      "exit_code": 0,
+      "result": "No residual prospective requirement for human minutes found in edited rules; historicalT40 and tool elapsed metrics explicitly retained."
+    }
+  ],
+  "read_only_baseline_result": "exit2 only docs/INT-001.md expected content drift; actual baseline remains old. No repinning executed.",
+  "raw_checks": "/tmp/intentower-review-cost-proxy-checks.json",
+  "check_script": "/tmp/intentower-review-cost-proxy-check.py",
+  "reviewed_files_unchanged": true,
+  "author_files_modified": false,
+  "repinning_executed": false,
+  "not_run": [
+    "Prepared baseline write command",
+    "Full source tests",
+    "Model/solver runs",
+    "C03 final cost ledger review"
+  ],
+  "remaining_limits": [
+    "Operational repin requires separate explicit approval of displayed command/content; this technical acceptance is not that approval.",
+    "C03 original frozen human-time protocol was discontinued, not completed; final proxy-based accounting remains a separate task.",
+    "Text length is a presentation-load proxy and excludes actual reading intensity/ability; optional and historical totals are not inferred from the1436-character example."
+  ]
+}
