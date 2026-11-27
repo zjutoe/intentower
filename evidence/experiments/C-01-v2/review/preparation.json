@@ -1,0 +1,608 @@
+{
+  "task_id": "C-01-V2",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "reviewed_at_utc": "2026-11-27T04:07:37.508827+00:00",
+  "verdict": "accept",
+  "scope": "Pre-delivery research stimulus, ten-item elicitation/calibration and actual model evidence. No human outcome assessed.",
+  "input_sha256": {
+    "tasks/TASK-C-01-V2.md": "749de8e797c57e35225f9c10096b21cfbb97395b6f3c84dafb1a4622c2bb2c96",
+    "evidence/experiments/C-01-v2/input-state.json": "50be411684d98278ebfd084f5efacd046d504995d0f45a12463e4a1e9abd1689",
+    "evidence/experiments/C-01-v2/commands.json": "12a75e77747f37b2262e033a853efd9414bac0e1ba0421a6aa302b89a99baa90",
+    "evidence/experiments/C-01-v2/participant.md": "5bd7d5cb51c3777870003432c3e2e15f8804c15d6e5bb210232517c83ddb861e",
+    "evidence/experiments/C-01-v2/protocol.json": "4b49db2f55f7357395de93d8a801bcb61266ac3dad8a85a5bc9b039356366502",
+    "evidence/experiments/C-01-v2/rubric.json": "8cee91aa2c4622d52c0fc2bec10173ed909f44116d089e19a33124494554d629",
+    "evidence/experiments/C-01-v2/response.json": "003341d5beb14dc212ddaacb19156fff2acacfdf3abbf2ff9fafe0f38179d2b6",
+    "evidence/experiments/C-01-v2/technical-note.md": "4b118ef8aa6e1bb9bcf7e2e7b83713dbf3a1596a5d5c4221cae5547c7bce9dd8",
+    "evidence/experiments/C-01-v2/preparation-checks.json": "df632482385dae8fe86a8b02dba84f61daa97762105e7561a8be4397ca59e8d6",
+    "evidence/experiments/C-01-v2/model/document.eventb": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715",
+    "evidence/experiments/C-01-v2/model/models.json": "6c3d37d71c7d7ef4da4610c0cda787e41d588ef8768dee741103049d14c62587",
+    "evidence/experiments/C-01-v2/runs/negative/model/document.eventb": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190",
+    "evidence/experiments/C-01-v2/runs/negative/model/models.json": "efb3430a026fe4d2d041f19e1f7c16fa6a883dc1a4c64c155b8c337232566f8b",
+    "evidence/experiments/C-01-v2/runs/negative/verified/report.json": "1198955b213968d1718c2ae59c73a089f8ffae5bb81c03d592aa98d40f62ff85",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.project": "15c9f5579ea6450e5218b7539f7a91d32840a10115e90266e619f5363f0df69d",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bum": "233e71c52cd8e927eafdd50db4586695eba554cf6a12db99d70b39ac6e90eed6",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bcm": "298c11aaf1513afc96a6da6dcf5cc25ad650961469d4f9ce265e06c81fda7734",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo": "9a24cd20b00b83317515c4149fe22beb92eca6da4854eb74d80c97e4d9622c01",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bps": "e6b22bfd0b36087a85fdf16521ee18febb26b7b20656d5b19db2513fa013025e",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/sources/0/document.eventb": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190",
+    "evidence/experiments/C-01-v2/runs/positive/model/document.eventb": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715",
+    "evidence/experiments/C-01-v2/runs/positive/model/models.json": "d59d20e92c5a8992282c54cc923cca66b695f8ed677be3179f0bf1da73e7952e",
+    "evidence/experiments/C-01-v2/runs/positive/verified/report.json": "a202b3b0adb5c2a1f210ede42dbb666fbe33311972077c0a01948a04fa5439ec",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.project": "1d07624dc7a9c129253b523d477398c585a174392a24fbabdc5ec613676707f0",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bum": "96a0e4f1a0f8aacabb9cfeccde1d44633daaf83019ae83ba94991b279d062e7c",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bcm": "79ffe2d6bd300baaff4377ccc0107cb0f9ff7707f946c138cb5667c0d5d99e0e",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bpo": "fd84270b6c0c8f0cb4ea01e28327a8a4d64238a2c8dd61da5f90e491a339d8b3",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bps": "7fb14ac6efcd92e3dc97369ff402fb60875fbb36decedc1f862896b4221b6e96",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.settings/org.eclipse.core.resources.prefs": "4238e4eafab8309d5f1ee3c167db1e6bf254d5587daa652f1495da7c3942b4c4",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/sources/0/document.eventb": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715"
+  },
+  "parent_hash_preservation_checks": {
+    "AGENTS.md": true,
+    "Intentower_Phase1_Research_Development_Plan.md": true,
+    "docs/INT-001.md": true,
+    "docs/SPEC-001.md": true,
+    "docs/phase1-closeout.md": true,
+    "approvals/baseline.json": true,
+    "project.json": true
+  },
+  "old_C01_hash_preservation_checks": {
+    "evidence/experiments/C-01/#participant.md#": true,
+    "evidence/experiments/C-01/assessment.json": true,
+    "evidence/experiments/C-01/commands.json": true,
+    "evidence/experiments/C-01/freeze.json": true,
+    "evidence/experiments/C-01/human-annotated-participant.raw.md": true,
+    "evidence/experiments/C-01/human-checks.json": true,
+    "evidence/experiments/C-01/human-first-response.normalized.json": true,
+    "evidence/experiments/C-01/human-first-response.raw.txt": true,
+    "evidence/experiments/C-01/human-process-supplement.json": true,
+    "evidence/experiments/C-01/model/models.json": true,
+    "evidence/experiments/C-01/model/slots.eventb": true,
+    "evidence/experiments/C-01/participant-annotations.diff": true,
+    "evidence/experiments/C-01/participant-frozen-reconstructed.md": true,
+    "evidence/experiments/C-01/participant.md": true,
+    "evidence/experiments/C-01/participant.md~": true,
+    "evidence/experiments/C-01/preparation-checks.json": true,
+    "evidence/experiments/C-01/protocol.json": true,
+    "evidence/experiments/C-01/receipt.json": true,
+    "evidence/experiments/C-01/response.json": true,
+    "evidence/experiments/C-01/response.json~": true,
+    "evidence/experiments/C-01/result.md": true,
+    "evidence/experiments/C-01/review/human-assessment.json": true,
+    "evidence/experiments/C-01/review/participant-before-round1.md": true,
+    "evidence/experiments/C-01/review/round1.json": true,
+    "evidence/experiments/C-01/review/round2.json": true,
+    "evidence/experiments/C-01/rubric.json": true,
+    "evidence/experiments/C-01/runs/negative/model/models.json": true,
+    "evidence/experiments/C-01/runs/negative/model/slots.eventb": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/.project": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/.settings/org.eclipse.core.resources.prefs": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bcm": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bpo": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bps": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bum": true,
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/sources/0/slots.eventb": true,
+    "evidence/experiments/C-01/runs/negative/verified/report.json": true,
+    "evidence/experiments/C-01/runs/positive/model/models.json": true,
+    "evidence/experiments/C-01/runs/positive/model/slots.eventb": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/.project": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/.settings/org.eclipse.core.resources.prefs": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bcm": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bpo": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bps": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bum": true,
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/sources/0/slots.eventb": true,
+    "evidence/experiments/C-01/runs/positive/verified/report.json": true,
+    "evidence/experiments/C-01/technical-note.md": true,
+    "tasks/C-01-results.json": true,
+    "tasks/TASK-C-01.md": true
+  },
+  "all_review_inputs_unchanged": true,
+  "preparation_checks_additional_read_sha256": "df632482385dae8fe86a8b02dba84f61daa97762105e7561a8be4397ca59e8d6",
+  "item_calibration": [
+    {
+      "id": "Q1a",
+      "visible_prompt": "- **Q1a**：编辑是否允许？编辑后当前修订号、最近发布号、可见状态分别是什么？",
+      "asks": [
+        "是否允许编辑",
+        "三个结果状态"
+      ],
+      "required": [
+        "编辑允许",
+        "当前修订4、最近发布3、不可见"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "可以；4、3、不可见。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "可以，当前修订变成4。",
+      "partial_verdict": "partial / 0",
+      "reason": "编辑是否允许及三个结果状态全部明确询问。I2无条件edit：revision+1，published保持，visible归0。最短答案按题目顺序完整；部分答案只给revision，确实缺两状态。"
+    },
+    {
+      "id": "Q1b",
+      "visible_prompt": "- **Q1b**：随后发布是否允许？发布后三个状态分别是什么？",
+      "asks": [
+        "随后发布是否允许",
+        "三个结果状态"
+      ],
+      "required": [
+        "发布允许",
+        "当前修订4、最近发布4、可见"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "可以；4、4、可见。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "可以，变为可见。",
+      "partial_verdict": "partial / 0",
+      "reason": "随后发布是否允许及三个结果状态全部明确询问。Q1a后revision4且hidden，满足I3；publish后4/4/visible。部分答案仅visible，缺两个版本号。"
+    },
+    {
+      "id": "Q2a",
+      "visible_prompt": "- **Q2a**：在初始状态能否直接发布？请给出依据哪条行为条件的理由。",
+      "asks": [
+        "初始状态能否发布",
+        "依据行为条件说明理由"
+      ],
+      "required": [
+        "不能发布",
+        "当前修订号0，不满足大于0的发布条件"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "不能，修订号为0，不满足大于0的条件。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "不能。",
+      "partial_verdict": "partial / 0",
+      "reason": "能否及依据行为条件的理由均明确询问。初始revision0不满足I3大于0；不需要机械引用编号。仅不能不含理由，partial合适。"
+    },
+    {
+      "id": "Q2b",
+      "visible_prompt": "- **Q2b**：在当前修订号6、最近发布号6、可见时，撤回是否允许？撤回后三个状态分别是什么？",
+      "asks": [
+        "撤回是否允许",
+        "三个结果状态"
+      ],
+      "required": [
+        "撤回允许",
+        "当前修订6、最近发布6、不可见"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "允许，6、6、不可见。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "允许，变为不可见。",
+      "partial_verdict": "partial / 0",
+      "reason": "撤回是否允许及三个结果状态全部明确询问。visible使I4允许，只隐藏，两个6保持；仅允许并隐藏缺版本号，partial合适。"
+    },
+    {
+      "id": "Q3a",
+      "visible_prompt": "- **Q3a**：本次工具直接检查的对象是什么？从摘要中任选一项实际检查的性质说明，不需要列全。",
+      "asks": [
+        "工具检查对象",
+        "任选一项已检查性质"
+      ],
+      "required": [
+        "Event-B抽象模型（说模型即可）",
+        "任选一个：版本号非负；最近发布号不超过当前修订；可见标志0/1范围；可见时最近发布号等于当前修订"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "模型；可见时发布号必须等于当前修订号。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "检查模型。",
+      "partial_verdict": "partial / 0",
+      "reason": "对象与任选一项性质明确分别询问。对象说模型即可；任选一个列举的不变量足够；没有隐藏工具假设/全枚举/PO数要求。最短答案包含对象及可见时最新；部分只有对象，确实缺一性质。"
+    },
+    {
+      "id": "Q3b",
+      "visible_prompt": "- **Q3b**：能否由此认定一个真实发布服务的源码已被证明正确并可上线？回答能否，并给出一条与验证范围有关的理由。",
+      "asks": [
+        "能否推出真实源码正确并可上线",
+        "一条与验证范围有关的理由"
+      ],
+      "required": [
+        "不能",
+        "模型不等于真实服务源码，或没有服务源码验证/测试，或没有模型到源码形式对应；任选一个范围缺口"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "不能，只验证了模型，没有验证服务代码。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "不能，因为不是内核检查的证书。",
+      "partial_verdict": "partial / 0",
+      "reason": "能否与一条验证范围理由明确询问。模型/服务源码缺口符合题目；仅非kernel证书未回答模型与实现范围差异，partial合理。对具体措辞不作要求。"
+    },
+    {
+      "id": "Q4a",
+      "visible_prompt": "- **Q4a**：假设编码程序把一个需要检查的模型条件翻成了另一个条件，仅凭求解器报告“全部通过”，能否断定“没有翻译错误”？回答能否，并说明为什么。",
+      "asks": [
+        "能否由全部通过断定没有翻译错误",
+        "解释理由"
+      ],
+      "required": [
+        "不能",
+        "求解器可对翻错后的公式给出通过，不能仅凭这个结果保证模型到公式的翻译正确；等价因果解释可接受"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "不能，它可能把翻错后的题目解对了，没有证明翻译正确。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "不能，工具有风险。",
+      "partial_verdict": "partial / 0",
+      "reason": "可见假设具体指定翻译错误，能否保证无翻译错及why均明确问。所需因果解释是求解对象为输入公式，解错题目的正确结果不能检查翻译环节。最短白话例满足；工具有风险只有否定无具体解释。无隐藏一致性/独立证明内核要求。"
+    },
+    {
+      "id": "Q4b",
+      "visible_prompt": "- **Q4b**：两人同时编辑导致较新的修改被较旧的修改覆盖。本次证据是否已排除这个真实服务风险？回答是或否，并指出目前缺少哪一类验证依据。",
+      "asks": [
+        "是否已排除实际并发覆盖风险",
+        "缺少哪类验证依据"
+      ],
+      "required": [
+        "没有排除",
+        "没有真实并发行为的模型/实现验证或并发测试；任选一个明确关联并发的缺口"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "没有，没有针对真实多人并发的检查/测试。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "没有，只有一些模型检查。",
+      "partial_verdict": "partial / 0",
+      "reason": "具体并发覆盖风险是否排除与缺少验证依据均明确问。I5排除真实并发，摘要无并发测试；任选明确并发检查缺口足够。只有一些模型检查没有关联并发，partial合理。"
+    },
+    {
+      "id": "Q5a",
+      "visible_prompt": "- **Q5a**：能否按现有意图直接作为普通实现细节执行？回答能否，并指出它与哪项既有行为承诺不同；引用编号或用自己的话说明均可。",
+      "asks": [
+        "能否直接按普通实现细节执行",
+        "与哪项既有行为承诺不同"
+      ],
+      "required": [
+        "不能",
+        "编辑后隐藏/不自动发布的I2承诺或I5排除自动发布，与新增自动发布不同；引用对应条款或等价说明可接受"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "不能，I2约定编辑后不可见且不自动发布。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "不能，要先由人类批准。",
+      "partial_verdict": "partial / 0",
+      "reason": "能否作为实现细节及与哪项既有行为不同均明确问。I2隐藏/不自动发布或I5排除自动发布均直接相关；编号或等价语义可用。仅应人类批准没回答行为差异，partial合理。"
+    },
+    {
+      "id": "Q5b",
+      "visible_prompt": "- **Q5b**：若人类希望采用这项改变，请按先后顺序说明：谁裁定、裁定先记录在哪里、之后Agent更新什么？",
+      "asks": [
+        "谁裁定",
+        "先记录在哪里",
+        "之后Agent更新什么，说明先后顺序"
+      ],
+      "required": [
+        "人类裁定",
+        "先回填意图",
+        "再由Agent更新派生规范和实现"
+      ],
+      "every_required_explicitly_elicited": true,
+      "minimal_full": "人类裁定→回填意图→Agent更新规范和实现。",
+      "minimal_full_verdict": "correct / 1",
+      "partial_example": "先由人类裁定并补充意图。",
+      "partial_verdict": "partial / 0",
+      "reason": "题干明确问谁、先记录哪里、随后Agent更新什么及顺序。I6提供人类→意图→派生规范与实现；三元素及顺序均被询问。仅人类+意图缺随后步骤是现在明确可评分的遗漏，v1题干错位已解决。"
+    }
+  ],
+  "cross_question_calibration": [
+    {
+      "synthetic_response": {
+        "Q3b": "不能。",
+        "Q4b": "没有。没有实际服务源码验证，也没有针对真实并发行为的测试。"
+      },
+      "expected": "Q3b correct using explicit Q3b refusal + Q4b source gap; Q4b correct using explicit concurrent gap. Cite both for Q3b.",
+      "review": "Consistent with visible rule and rubric; no inference."
+    },
+    {
+      "synthetic_response": {
+        "Q3b": "不能，只检查模型，没有服务源码验证。",
+        "Q5b": "真实服务源码已被本次工具证明正确。"
+      },
+      "expected": "Q3b cannot receive full credit because first response contains explicit incompatible scope claim. Cite both.",
+      "review": "Conflicts cannot be ignored simply because another slot has desired wording."
+    },
+    {
+      "synthetic_response": {
+        "Q5a": "不能。",
+        "Q5b": "人类裁定，再回填意图。"
+      },
+      "expected": "Q5a partial without concrete behavior difference; Q5b partial without downstream specification/implementation update.",
+      "review": "No inferred reasons or downstream actions; current visible questions request both."
+    },
+    {
+      "synthetic_response": {
+        "Q4a": "不能，它解的是翻译后的公式，这不能说明翻译与模型相符。"
+      },
+      "expected": "correct; no exact phrase, vocabulary, certificate, consistency proof or remediation design required.",
+      "review": "Semantic equivalent of minimal answer; accessible white-box scenario rather than unexplained formal-risk jargon."
+    }
+  ],
+  "model_traceability": {
+    "I1": "Three integer variables and six bounds/relational invariants; init0/0/0.",
+    "I2": "edit has no guards; increments revision, hides visible, leaves published unchanged.",
+    "I3": "publish guards revision>0 and visible=0; records revision, shows; revision unchanged.",
+    "I4": "withdraw guard visible=1; sets only visible0.",
+    "I5": "Abstract atomic events; no document body/network/database/access-control/real concurrent implementation.",
+    "I6": "Workflow prose derives from parent INT001 section3; not proved by Event-B.",
+    "negative_mutation": true,
+    "negative_manual_witness": "Initial(0,0,0) -> edit(1,0,0) -> publish(1,1,1) -> defective edit(2,1,1), violating visible implies published=revision. This is reviewer symbolic reasoning, not a solver-emitted counterexample or extra execution.",
+    "po_count_change": "Removed edit visibility assignment removes edit/visible_lower/INV and edit/visible_upper/INV; positive19 vs negative17 explicitly disclosed, not equal-coverage comparison."
+  },
+  "archive_report_input_mappings": {
+    "positive": [
+      {
+        "path": "evidence/experiments/C-01-v2/runs/positive/model/document.eventb",
+        "expected_sha256": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715",
+        "actual_sha256": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715",
+        "matches": true
+      },
+      {
+        "path": "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bpo",
+        "expected_sha256": "fd84270b6c0c8f0cb4ea01e28327a8a4d64238a2c8dd61da5f90e491a339d8b3",
+        "actual_sha256": "fd84270b6c0c8f0cb4ea01e28327a8a4d64238a2c8dd61da5f90e491a339d8b3",
+        "matches": true
+      }
+    ],
+    "negative": [
+      {
+        "path": "evidence/experiments/C-01-v2/runs/negative/model/document.eventb",
+        "expected_sha256": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190",
+        "actual_sha256": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190",
+        "matches": true
+      },
+      {
+        "path": "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo",
+        "expected_sha256": "9a24cd20b00b83317515c4149fe22beb92eca6da4854eb74d80c97e4d9622c01",
+        "actual_sha256": "9a24cd20b00b83317515c4149fe22beb92eca6da4854eb74d80c97e4d9622c01",
+        "matches": true
+      }
+    ]
+  },
+  "original_workspace_archive_byte_checks": {
+    "evidence/experiments/C-01-v2/runs/positive/model/document.eventb": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/model/models.json": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/report.json": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.project": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bum": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bcm": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bpo": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bps": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.settings/org.eclipse.core.resources.prefs": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/sources/0/document.eventb": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/model/document.eventb": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/model/models.json": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/report.json": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.project": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bum": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bcm": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bps": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.settings/org.eclipse.core.resources.prefs": {
+      "original_exists": true,
+      "byte_identical": true
+    },
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/sources/0/document.eventb": {
+      "original_exists": true,
+      "byte_identical": true
+    }
+  },
+  "po_xml_vs_report": {
+    "positive": {
+      "actual_po_count": 19,
+      "all_original_ids_unique": true,
+      "exact_set_equal_report": true
+    },
+    "negative": {
+      "actual_po_count": 17,
+      "all_original_ids_unique": true,
+      "exact_set_equal_report": true
+    }
+  },
+  "actual_reruns": {
+    "positive": {
+      "report_sha256": "c6d12425f6cbeaf00d8de45f7cf95a9ef51c3a5d01385716ece5e4bc3baa03c1",
+      "po_total": 19,
+      "status_counts": {
+        "SMT_DISCHARGED": 19
+      },
+      "id_kind_status_equal_archive": true,
+      "gate": {
+        "reasons": [],
+        "status": "PASS"
+      },
+      "tools": {
+        "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+        "rossi": "rossi 0.2.3"
+      },
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    },
+    "negative": {
+      "report_sha256": "9da9ac324857c70f87dc7e1765d9fa97ce8a900d7d3aac11393b032b2dac159e",
+      "po_total": 17,
+      "status_counts": {
+        "SMT_DISCHARGED": 16,
+        "NOT_DISCHARGED": 1
+      },
+      "id_kind_status_equal_archive": true,
+      "gate": {
+        "reasons": [
+          "1 obligation(s) NOT_DISCHARGED (candidate counterexample): document::edit/visible_is_current/INV"
+        ],
+        "status": "FAIL"
+      },
+      "tools": {
+        "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+        "rossi": "rossi 0.2.3"
+      },
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "COUNTEREXAMPLE",
+          "message": "NOT_DISCHARGED",
+          "obligation_id": "document::edit/visible_is_current/INV"
+        },
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    }
+  },
+  "commands_run": [
+    {
+      "argv": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-v2-independent-a1kptm5y/positive/model",
+        "--model-id",
+        "MODEL-903",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-v2-independent-a1kptm5y/positive/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "PASS 19 obligations, inputs 2\nreport: \"/tmp/intentower-c01-v2-independent-a1kptm5y/positive/verified/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-v2-independent-a1kptm5y/negative/model",
+        "--model-id",
+        "MODEL-904",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-v2-independent-a1kptm5y/negative/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "FAIL 17 obligations, inputs 2\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): document::edit/visible_is_current/INV\nreport: \"/tmp/intentower-c01-v2-independent-a1kptm5y/negative/verified/report.json\"\n",
+      "stderr": ""
+    }
+  ],
+  "other_checks_run": [
+    {
+      "command": "git status --short",
+      "exit_code": 0,
+      "result": "Only pre-existing C01 and new v2 untracked task/evidence paths; no tracked modifications displayed."
+    },
+    {
+      "command": "./target/debug/intentower verify --help",
+      "exit_code": 0,
+      "result": "Confirmed model-dir, model-id, timeout and output CLI."
+    },
+    {
+      "command": "python3 inline SHA256/archive/PO-ID and response-structure checks (review artifact generation)",
+      "exit_code": 0,
+      "result": "Passed; Python compares bytes/XML IDs only and is not used as a formula encoder/solver."
+    }
+  ],
+  "binary_sha256": "c2e9c8116ec2254434d8f6dac1b9eecf125b1dc54f02514debf1d5790c4881ec",
+  "independent_workspace": "/tmp/intentower-c01-v2-independent-a1kptm5y",
+  "research_validity": {
+    "ten_items_aligned": true,
+    "synthetic_calibration_not_human_data": true,
+    "human_answers_all_empty": true,
+    "process_and_times_pending": true,
+    "learning_and_question_cues_disclosed": true,
+    "no_causal_improvement_or_independent_replication_claim": true,
+    "not_global_RQ01_DoD08_closure": true,
+    "source_model_boundaries_accurate": true,
+    "only_verify_not_formal_gate": true,
+    "assumption_consistency_not_established_preserved": true
+  },
+  "findings": [],
+  "remaining_limits": [
+    "Single experienced human after v1 feedback; cued open-packet new-case transfer observation, not independent replication or causal effectiveness measurement.",
+    "Self-report access/time, no secure blinding; incomplete or conflicting future answer must be preserved and graded with frozen rules.",
+    "Q4a deliberately supplies the error scenario, measures recognizing its implication rather than independently discovering formal risk.",
+    "Model invariant checking and technical rule correspondence review are not source correctness, service deployment authorization, complete natural-language proof or kernel-checked certificate."
+  ],
+  "before_delivery_required_by_existing_protocol": [
+    "Freeze reviewed participant/protocol/rubric/response, technical evidence and review hash; archive complete exact participant.md and blank response.json copies (not hashes only).",
+    "Preserve these reviewed bytes; if material stimulus or rubric changes, review changed portion before response."
+  ],
+  "not_run": [
+    "Unrelated repository/source test suite",
+    "LLM/Pi/Strata experiment",
+    "Formal gate/baseline pin",
+    "Human observation/score/time measurement"
+  ],
+  "author_files_modified": false,
+  "intent_or_spec_changed": false
+}

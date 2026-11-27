@@ -1,0 +1,340 @@
+{
+  "task_id": "C-01-V2",
+  "status": "done",
+  "stage": "human_observation_and_fixed_rubric_assessment_complete;10_of10_case_criterion_not_met",
+  "changed_files": [
+    "tasks/TASK-C-01-V2.md",
+    "tasks/C-01-V2-results.json",
+    "evidence/experiments/C-01-v2/assessment.json",
+    "evidence/experiments/C-01-v2/commands.json",
+    "evidence/experiments/C-01-v2/freeze.json",
+    "evidence/experiments/C-01-v2/frozen/participant.md",
+    "evidence/experiments/C-01-v2/frozen/response-template.json",
+    "evidence/experiments/C-01-v2/human-checks.json",
+    "evidence/experiments/C-01-v2/human-first-response.json",
+    "evidence/experiments/C-01-v2/human-process-supplement.json",
+    "evidence/experiments/C-01-v2/human-process-update.raw.txt",
+    "evidence/experiments/C-01-v2/input-state.json",
+    "evidence/experiments/C-01-v2/model/document.eventb",
+    "evidence/experiments/C-01-v2/model/models.json",
+    "evidence/experiments/C-01-v2/participant.md",
+    "evidence/experiments/C-01-v2/preparation-checks.json",
+    "evidence/experiments/C-01-v2/protocol.json",
+    "evidence/experiments/C-01-v2/receipt.json",
+    "evidence/experiments/C-01-v2/response.json",
+    "evidence/experiments/C-01-v2/response.json~",
+    "evidence/experiments/C-01-v2/result.md",
+    "evidence/experiments/C-01-v2/review/human-assessment.json",
+    "evidence/experiments/C-01-v2/review/preparation.json",
+    "evidence/experiments/C-01-v2/rubric.json",
+    "evidence/experiments/C-01-v2/runs/negative/model/document.eventb",
+    "evidence/experiments/C-01-v2/runs/negative/model/models.json",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.project",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/.settings/org.eclipse.core.resources.prefs",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bcm",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bps",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bum",
+    "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/sources/0/document.eventb",
+    "evidence/experiments/C-01-v2/runs/negative/verified/report.json",
+    "evidence/experiments/C-01-v2/runs/positive/model/document.eventb",
+    "evidence/experiments/C-01-v2/runs/positive/model/models.json",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.project",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/.settings/org.eclipse.core.resources.prefs",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bcm",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bpo",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bps",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bum",
+    "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/sources/0/document.eventb",
+    "evidence/experiments/C-01-v2/runs/positive/verified/report.json",
+    "evidence/experiments/C-01-v2/technical-note.md"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "timeout",
+        "120",
+        "cargo",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:10.805120+00:00",
+      "seconds": 0.06939400173723698,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n"
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:10.874728+00:00",
+      "seconds": 0.0017156526446342468,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "intentower 0.1.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rossi",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:10.876632+00:00",
+      "seconds": 0.003748910501599312,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "rossi 0.2.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cvc5",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:10.880584+00:00",
+      "seconds": 0.003990288823843002,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]\ncompiled as a unrestricted build with GCC version 11.4.0 on Oct  8 2026 01:24:07\n\nCopyright (c) 2009-2026 by the authors and their institutional\naffiliations listed at https://cvc5.github.io/people.html\n\ncvc5 is open-source and is covered by the BSD license (modified).\n\nTHIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.\nUSE AT YOUR OWN RISK.\n\nThis version of cvc5 is linked against the following non-(L)GPL'ed\nthird party libraries.\n\n  CaDiCaL - Simplified Satisfiability Solver\n  See https://github.com/arminbiere/cadical for copyright information.\n\n  Editline Library\n  See https://thrysoee.dk/editline\n  for copyright information.\n\n  SymFPU - The Symbolic Floating Point Unit\n  See https://github.com/martin-cs/symfpu/tree/main for copyright information.\n\nThis version of cvc5 is linked against the following third party\nlibraries covered by the LGPLv3 license.\nSee licenses/lgpl-3.0.txt for more information.\n\n  GMP - Gnu Multi Precision Arithmetic Library\n  See http://gmplib.org for copyright information.\n\n  LibPoly polynomial library\n  See https://github.com/SRI-CSL/libpoly for copyright and\n  licensing information.\n\ncvc5 is statically linked against these libraries. To recompile\nthis version of cvc5 with different versions of these libraries\nfollow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md\n\nSee the file COPYING (distributed with the source code, and with\nall binaries) for the full cvc5 copyright, licensing, and (lack of)\nwarranty information.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-v2-e5__tnv4/positive/model",
+        "--model-id",
+        "MODEL-903",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-v2-e5__tnv4/positive/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:10.885319+00:00",
+      "seconds": 0.2435092944651842,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "PASS 19 obligations, inputs 2\nreport: \"/tmp/intentower-c01-v2-e5__tnv4/positive/verified/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-v2-e5__tnv4/negative/model",
+        "--model-id",
+        "MODEL-904",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-v2-e5__tnv4/negative/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:11.132375+00:00",
+      "seconds": 0.22366011142730713,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "FAIL 17 obligations, inputs 2\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): document::edit/visible_is_current/INV\nreport: \"/tmp/intentower-c01-v2-e5__tnv4/negative/verified/report.json\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:02:11.359224+00:00",
+      "seconds": 0.014117425307631493,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "acceptance": {
+    "A1_real_positive_negative_evidence": "passed",
+    "A2_question_rubric_alignment_and_independent_review": "passed",
+    "A3_frozen_delivery_and_preserved_prior_work": "passed",
+    "A4_real_first_response_and_process_data": "passed",
+    "A5_fixed_rubric_assessment_and_limits": "passed"
+  },
+  "proof_obligations": {
+    "status": "applicable",
+    "total": 36,
+    "discharged": 35,
+    "not_discharged": 1,
+    "unknown": 0,
+    "unsupported": 0,
+    "cases": [
+      {
+        "case": "positive",
+        "total": 19,
+        "discharged": 19,
+        "not_discharged": 0,
+        "exit_code": 0
+      },
+      {
+        "case": "intentional_negative_control",
+        "total": 17,
+        "discharged": 16,
+        "not_discharged": 1,
+        "exit_code": 1
+      }
+    ],
+    "interpretation": "Two distinct fixture runs; generated PO sets differ after deleting a variable assignment. Counts are not independent theorems or equal-coverage comparison; source implementation not proved."
+  },
+  "remaining_risks": [
+    "Q4a credit depends on its explicit encoding-correctness premise plus Q3a explicit formula-checking object; this is semantic cross-question grading, not a claim that the participant independently explained a full solver/encoder architecture.",
+    "Q5a local I6 citation alone would be partial; full credit uses the explicit I5-equivalent automatic-publication exclusion in Q3b as the predeclared whole-response rule permits. No new requirement to repeat that statement under Q5a is introduced.",
+    "Q5b document wording does not establish implementation update. The written-response criterion is unmet; actual unstated understanding remains unknown.",
+    "Open-packet copied or closely matching wording is permitted; this observation does not establish unaided recall, independent risk discovery, or robust understanding beyond the scored written evidence.",
+    "Same experienced participant after v1 feedback, n=1 new case and cueing; no independent replication, improvement estimate, causality, or combined success rate.",
+    "22.33 minutes is self-reported reading/answering time only, not whole G-01 review/decision/operational-approval cost.",
+    "Predefined10/10 criterion not met; global DoD08/RQ01/Phase1MVP not closed",
+    "Original C-01 editor backup hash changed before intake; all formal old evidence and protected parent inputs match; no task write to backup",
+    "PO results are preparation history, not rerun this turn"
+  ],
+  "intent_or_spec_changed": false,
+  "experimental_material_created": true,
+  "protected_baseline_changed": false,
+  "prior_C01_preserved": true,
+  "next_task_suggestion": "C-02: define and independently review bounded feedback latency measurement protocol; keep C-01/v2 limitations, do not auto-start another task or repeat cases for full marks",
+  "human_data": {
+    "first_response": "evidence/experiments/C-01-v2/human-first-response.json",
+    "score": {
+      "correct": 9,
+      "partial": 1,
+      "incorrect": 0,
+      "missing": 0,
+      "points": 9,
+      "maximum": 10,
+      "fixed_content_threshold_met": false
+    },
+    "timing": {
+      "reading_minutes": 5.33,
+      "answering_minutes": 17,
+      "total_minutes": 22.33,
+      "source": "participant self-report; no observed timing or full-workflow-cost measurement",
+      "within_30_minutes_session_only": true
+    },
+    "process_values": {
+      "only_packet_and_response_read": true,
+      "drilldown_needed": false,
+      "outside_help_used": false,
+      "prior_new_case_or_answer_exposure": false,
+      "materials_sufficient_to_understand_delivery": true
+    },
+    "feedback_given": true,
+    "feedback_file": "evidence/experiments/C-01-v2/result.md",
+    "criterion_met": false,
+    "original_answer_bytes_preserved": true,
+    "later_update_only_process_fields": true
+  },
+  "evidence": {
+    "commands": "evidence/experiments/C-01-v2/commands.json",
+    "preparation_checks": "evidence/experiments/C-01-v2/preparation-checks.json",
+    "review": "evidence/experiments/C-01-v2/review/preparation.json",
+    "freeze": "evidence/experiments/C-01-v2/freeze.json",
+    "first_response": "evidence/experiments/C-01-v2/human-first-response.json",
+    "receipt": "evidence/experiments/C-01-v2/receipt.json",
+    "process_supplement": "evidence/experiments/C-01-v2/human-process-supplement.json",
+    "human_assessment": "evidence/experiments/C-01-v2/review/human-assessment.json",
+    "assessment": "evidence/experiments/C-01-v2/assessment.json",
+    "case_result": "evidence/experiments/C-01-v2/result.md",
+    "human_checks": "evidence/experiments/C-01-v2/human-checks.json"
+  },
+  "source_tests": "not_run (no production change)",
+  "commit": "not_run (not authorized)",
+  "phase1_mvp_success_established": false,
+  "independent_review": {
+    "reviewer": "non-author /root/p2_occurrence_design_review",
+    "verdict": "accept",
+    "findings": [],
+    "semantic_calibration": "all10 question-required-minimal/partial examples; cross-answer and contradiction cases",
+    "independent_model_reruns": "positive19/19 exit0; negative16/17 exit1; original and rerun PO id/kind/status sets match",
+    "path": "evidence/experiments/C-01-v2/review/preparation.json"
+  },
+  "freeze_verification": {
+    "all_frozen_sha256_match": true,
+    "files": 33,
+    "freeze_sha256": "3754e1ee3e3caf640cac5b84e8315a60aa466d34f9467bf3ac0c0fc97ae4fb85",
+    "complete_packet_copy_matches": true,
+    "parent_files_unchanged": 7,
+    "prior_work_files_unchanged": 49,
+    "response_still_blank": true,
+    "performed_before_delivery": true
+  },
+  "acceptance_explanation": "Task requires genuine observation and honest fixed-rubric reporting, not a predetermined successful score. A3 and freeze_verification describe preparation; intake editor backup difference is documented separately.",
+  "preservation_this_turn": {
+    "original_C01_formal_evidence_unchanged": true,
+    "prior_editor_backup_observed_change": [
+      {
+        "path": "evidence/experiments/C-01/#participant.md#",
+        "captured_sha256": "130826eccf87e0d5658c7b40c962f6775fe82ad6083e2f3ace2b09e59195918d",
+        "current_sha256": "17cd81d6f84c8dca5148fb6b2c0e43b6bb478d9627609188b8764ce81e86578f"
+      }
+    ],
+    "protected_parent_inputs_unchanged": true,
+    "frozen_packet_and_rubric_unchanged": true
+  },
+  "new_checks_this_turn": {
+    "human_integrity_and_scoring": "passed; see human-checks.json",
+    "model_verification": "not_run; preparation evidence retained",
+    "source_tests": "not_run; no production changes"
+  }
+}

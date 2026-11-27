@@ -1,0 +1,147 @@
+{
+  "build_ok": true,
+  "gate": {
+    "reasons": [
+      "1 obligation(s) NOT_DISCHARGED (candidate counterexample): document::edit/visible_is_current/INV"
+    ],
+    "status": "FAIL"
+  },
+  "inputs": [
+    {
+      "path": "/tmp/intentower-c01-v2-e5__tnv4/negative/model/document.eventb",
+      "role": "model_source",
+      "sha256": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190"
+    },
+    {
+      "path": "/tmp/intentower-c01-v2-e5__tnv4/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo",
+      "role": "po_artifact",
+      "sha256": "9a24cd20b00b83317515c4149fe22beb92eca6da4854eb74d80c97e4d9622c01"
+    }
+  ],
+  "issues": [
+    {
+      "code": "COUNTEREXAMPLE",
+      "message": "NOT_DISCHARGED",
+      "obligation_id": "document::edit/visible_is_current/INV"
+    },
+    {
+      "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+      "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+    }
+  ],
+  "model_id": "MODEL-904",
+  "obligations": [
+    {
+      "elapsed_ms": 9,
+      "id": "document::INITIALISATION/published_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::INITIALISATION/published_not_ahead/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::INITIALISATION/revision_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::INITIALISATION/visible_is_current/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::INITIALISATION/visible_lower/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::INITIALISATION/visible_upper/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::edit/published_not_ahead/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::edit/revision_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::edit/visible_is_current/INV",
+      "kind": "INV",
+      "status": "NOT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::publish/published_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::publish/published_not_ahead/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::publish/visible_is_current/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::publish/visible_lower/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::publish/visible_upper/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::withdraw/visible_is_current/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "document::withdraw/visible_lower/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "document::withdraw/visible_upper/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    }
+  ],
+  "po_total": 17,
+  "schema_version": "1.0",
+  "scope": {
+    "eventb_model_smt_checked": true,
+    "implementation_formally_verified": false
+  },
+  "tools": {
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "rossi": "rossi 0.2.3"
+  }
+}

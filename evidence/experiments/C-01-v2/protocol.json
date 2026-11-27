@@ -1,0 +1,34 @@
+{
+  "task_id": "C-01-V2",
+  "version": 2,
+  "design": "One new open-packet document revision case, one experienced human, after feedback on v1; no control or randomisation",
+  "parents": ["INT-001 G-01 / U-03 / section3 / section4 / NG-04 / C-02 / C-06", "SPEC-001 verify", "phase1-closeout C-01 / DoD-08 / RQ-01"],
+  "stimulus_status": "Agent-authored research material, not approved product Intent; local MODEL-903/904 are fixture identifiers",
+  "participant_allowlist": ["participant.md", "response.json"],
+  "pre_delivery_gate": "Non-author review actual evidence/traceability and each question against every required rubric element; inspect shortest full and partial answer examples; resolve material findings; save complete original packet and freeze hashes before human response",
+  "primary_outcome": {
+    "units": "10 binary content items, exactly one for each visibly labelled subquestion Q1a through Q5b",
+    "correct": "All explicitly requested semantic elements present, no contradictory content anywhere in first response; equivalent language accepted",
+    "partial": "Some but not all requested elements; score0 with partial label, not called wrong",
+    "incorrect": "Explicit incompatible answer; score0 and cite contradiction",
+    "missing": "Empty or explicit uncertainty without substantive answer; score0 with missing label",
+    "cross_question_rule": "Explicit relevant statements anywhere in the same immutable first response may support an item. Cite every source subquestion. No inferring unstated causes/actions; conflicting statements prevent full credit unless unambiguously marked retracted before first submission.",
+    "no_hidden_requirements": "Only rubric requirements directly asked in that subquestion may be required; no extra vocabulary, proof certificate, reason or downstream step beyond what the visible prompt asks",
+    "case_support": "10/10 content items plus complete self-report of only allowed packet/response, no outside assistance and no prior exposure to this NEW case or key",
+    "process_fields": "Record drilldown needed and personal sufficiency judgement, not as scored content. Actual outside reading/help/pre-exposure excludes packet-only support; need/desire to drill down without doing so is reported separately.",
+    "time": "Report real self-reported times separately; missing time makes timed outcome incomplete. No speed cutoff added to comprehension score.",
+    "ambiguity": "Preserve ambiguity, missingness and score. Do not change rubric/drop items/reclassify corrected answers to claim original success. A new stimulus needs a new version/case."
+  },
+  "timing": {
+    "reading_minutes": "Active time from case intent through summary and questions before answering",
+    "answering_minutes": "Active answering including rereading packet",
+    "excluded": "Interruptions, idle/chat waiting, unrelated work; missing is null, never agent-estimated",
+    "units": "Numeric minutes; report reading, answering and sum. <=30min is only this session, not whole G-01 costs."
+  },
+  "first_response": "Save original bytes and annotated materials if any, compute hashes before feedback; normalize only unambiguous format separately; preserve initial nulls and collect process supplements separately; later corrections never replace first responses",
+  "known_learning": "Same participant has v1 content feedback, including formal/model-code boundaries and intent authority. v2 is follow-up transfer to a new case after feedback; no score/time difference is an improvement estimate or independent replication. Record NEW case exposure separately.",
+  "technical_oracle": "New real model: positive verify exit0,19/19 discharged; negative omits edit hide action, exit1,16/17 discharged with one visible_is_current invariant not discharged. Deleting action changes generated PO set; do not compare counts as equivalent coverage or independent theorem totals.",
+  "scope": "verify only; no formal Gate approval, service implementation, model-to-code proof, new product Intent approval, or Pi/Strata experiment",
+  "after_response": "Independent review fixed-rubric assessment and limits; preserve v1 result, original answer and new-case result regardless of success; do not automatically close global DoD08/RQ01/Phase1MVP",
+  "limitations": ["n=1 new case, no control", "previous feedback and project experience", "self-reported access and time; shared files are not secure blinding", "questions cue particular distinctions; no unaided discovery claim", "agent-authored intent not real product approval", "no full-workflow cost or causal improvement measurement"]
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "C-01-V2",
+  "received_at_utc": "2026-11-27T04:43:46.705319+00:00",
+  "source": "User explicitly says response.json updated; later file snapshot",
+  "raw_snapshot": "human-process-update.raw.txt",
+  "raw_sha256": "a493630ea83f39ddde62e7ec0b62ba27e8f25b06c8e1b214fcdc6bcd04bfc7de",
+  "first_response_sha256": "e3c0053433c4e02d2e02ae54d9ede63649ce9b9c02a3e6d1200414513b4f2db2",
+  "original_json_parse_error": "Expecting value: line 8 column 36 (char 628)",
+  "normalization": [
+    {
+      "field": "only_packet_and_response_read",
+      "original_token": "yes",
+      "normalized_boolean": true
+    },
+    {
+      "field": "drilldown_needed",
+      "original_token": "no",
+      "normalized_boolean": false
+    },
+    {
+      "field": "outside_help_used",
+      "original_token": "no",
+      "normalized_boolean": false
+    },
+    {
+      "field": "prior_new_case_or_answer_exposure",
+      "original_token": "no",
+      "normalized_boolean": false
+    },
+    {
+      "field": "materials_sufficient_to_understand_delivery",
+      "original_token": "yes",
+      "normalized_boolean": true
+    }
+  ],
+  "changed_fields": [
+    "drilldown_needed",
+    "materials_sufficient_to_understand_delivery",
+    "only_packet_and_response_read",
+    "outside_help_used",
+    "prior_new_case_or_answer_exposure"
+  ],
+  "answer_strings_unchanged": true,
+  "time_values_unchanged": true,
+  "values": {
+    "only_packet_and_response_read": true,
+    "drilldown_needed": false,
+    "outside_help_used": false,
+    "prior_new_case_or_answer_exposure": false,
+    "materials_sufficient_to_understand_delivery": true
+  },
+  "content_feedback_given_before_supplement": false,
+  "interpretation": "Explicit yes/no normalized to JSON booleans; original update bytes saved; first answers unchanged; self-report only"
+}

@@ -1,0 +1,103 @@
+{
+  "task_id": "C-01-V2",
+  "checked_at_utc": "2026-11-27T04:05:56.996389+00:00",
+  "checks": [
+    {
+      "case": "positive",
+      "po_total": 19,
+      "counts": {
+        "SMT_DISCHARGED": 19
+      },
+      "non_discharged_ids": [],
+      "input_hashes": [
+        {
+          "archived_path": "evidence/experiments/C-01-v2/runs/positive/model/document.eventb",
+          "sha256": "01862020523e3d29419a28584556fcacd4ce8fdef98267004d9c89488af79715",
+          "matches_report": true
+        },
+        {
+          "archived_path": "evidence/experiments/C-01-v2/runs/positive/verified/pog/run-39-1795752130901963473/model-903/document.bpo",
+          "sha256": "fd84270b6c0c8f0cb4ea01e28327a8a4d64238a2c8dd61da5f90e491a339d8b3",
+          "matches_report": true
+        }
+      ],
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    },
+    {
+      "case": "negative",
+      "po_total": 17,
+      "counts": {
+        "SMT_DISCHARGED": 16,
+        "NOT_DISCHARGED": 1
+      },
+      "non_discharged_ids": [
+        "document::edit/visible_is_current/INV"
+      ],
+      "input_hashes": [
+        {
+          "archived_path": "evidence/experiments/C-01-v2/runs/negative/model/document.eventb",
+          "sha256": "2b839792e8cd35187a37a335174474c91fb21982aea0623868c394eaa33df190",
+          "matches_report": true
+        },
+        {
+          "archived_path": "evidence/experiments/C-01-v2/runs/negative/verified/pog/run-165-1795752131149065319/model-904/document.bpo",
+          "sha256": "9a24cd20b00b83317515c4149fe22beb92eca6da4854eb74d80c97e4d9622c01",
+          "matches_report": true
+        }
+      ],
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "COUNTEREXAMPLE",
+          "message": "NOT_DISCHARGED",
+          "obligation_id": "document::edit/visible_is_current/INV"
+        },
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prior_work_files_unchanged": 49,
+  "parent_files_unchanged": 7,
+  "positive_matches_authored_model": true,
+  "negative_only_omits_edit_hide_action": true,
+  "ten_distinct_question_rubric_response_ids_match": true,
+  "human_response_blank": true,
+  "syntax_json_valid": true,
+  "semantic_rubric_alignment": "pending independent review; structural checks do not establish alignment"
+}

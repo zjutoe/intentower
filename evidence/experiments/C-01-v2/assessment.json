@@ -1,0 +1,245 @@
+{
+  "task_id": "C-01-V2",
+  "assessed_at_utc": "2026-11-27T04:45:38.811587+00:00",
+  "status": "completed_observation_not_full_criterion_success",
+  "first_response": "human-first-response.json",
+  "first_response_sha256": "e3c0053433c4e02d2e02ae54d9ede63649ce9b9c02a3e6d1200414513b4f2db2",
+  "process_update_raw": "human-process-update.raw.txt",
+  "process_supplement": "human-process-supplement.json",
+  "independent_assessment": "review/human-assessment.json",
+  "items": [
+    {
+      "id": "Q1a",
+      "required": [
+        "编辑允许",
+        "当前修订4、最近发布3、不可见"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q1a",
+          "quote": "允许。修订号4，发布号3，不可见"
+        }
+      ],
+      "reason": "允许及4/3/不可见均明确写出。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q1b",
+      "required": [
+        "发布允许",
+        "当前修订4、最近发布4、可见"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q1b",
+          "quote": "允许。修订好4，发布号4，可见"
+        }
+      ],
+      "reason": "允许及4/4/可见均明确写出；“修订好”是“修订号”的明显输入错字，不改变状态含义。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q2a",
+      "required": [
+        "不能发布",
+        "当前修订号0，不满足大于0的发布条件"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q2a",
+          "quote": "不能，因为此时修订号为0，而发布要求修订号大雨0"
+        }
+      ],
+      "reason": "明确不能，且以当前0与发布需要大于0解释；“大雨0”按同音输入错字理解为“大于0”，保留原文。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q2b",
+      "required": [
+        "撤回允许",
+        "当前修订6、最近发布6、不可见"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q2b",
+          "quote": "允许。修订号6，发布号6，不可见"
+        }
+      ],
+      "reason": "撤回允许及6/6/不可见均明确写出。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q3a",
+      "required": [
+        "Event-B抽象模型（说模型即可）",
+        "任选一个：版本号非负；最近发布号不超过当前修订；可见标志0/1范围；可见时最近发布号等于当前修订"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q3a",
+          "quote": "检查的是交给Rossi、cvc5的公式，比如义务检查初始化及相关步骤是否保持模型的不变量，包括版本号非负、最近发布号不超过当前修订号、可见标志的取值范围、可见时最近发布号等于当前修订号"
+        }
+      ],
+      "reason": "回答先说交给工具的公式，随后明确这些义务检查初始化及步骤是否保持模型不变量，并列出具体性质。整体已明确模型及其性质；不要求逐字写Event-B，也不因将工具链概括为Rossi/cvc5公式而否定。没有将服务源码作为对象。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q3b",
+      "required": [
+        "不能",
+        "模型不等于真实服务源码，或没有服务源码验证/测试，或没有模型到源码形式对应；任选一个范围缺口"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q3b",
+          "quote": "不能。案例不处理文稿正文、真实网页服务、多人同时编辑、数据库/网络故障、权限或自动发布，此案例没有真实发布服务源码，没有源码测试、多人并发测试或网页/数据库故障测试，也没有建立模型到服务源码的形式对应o"
+        }
+      ],
+      "reason": "明确不能，且明确没有真实发布服务源码、源码测试、模型到源码形式对应，已满足任选一项范围缺口；末尾o不影响语义。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q4a",
+      "required": [
+        "不能",
+        "求解器可对翻错后的公式给出通过，不能仅凭这个结果保证模型到公式的翻译正确；等价因果解释可接受"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q4a",
+          "quote": "不能。因为这个结果依赖Rossi、公式编码与cvc5正确"
+        },
+        {
+          "source_subquestion": "Q3a",
+          "quote": "检查的是交给Rossi、cvc5的公式，比如义务检查初始化及相关步骤是否保持模型的不变量，包括版本号非负、最近发布号不超过当前修订号、可见标志的取值范围、可见时最近发布号等于当前修订号"
+        }
+      ],
+      "reason": "Q4a明确不能，因为结论以公式编码正确为前提；Q3a明确实际检查对象是交给工具的公式。两处合读给出所需的环节区别：求解结论针对输入公式，其对模型的效力依赖编码正确，因此不能以通过本身反证编码无误。这是冻结rubric允许的等价因果解释，且明确涉及编码正确而不是泛称工具有风险；不额外要求逐字复述“解错题目”或给具体错误编码例子。跨题采用的是原答明确的检查对象，未补写任何额外检查或保证。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q4b",
+      "required": [
+        "没有排除",
+        "没有真实并发行为的模型/实现验证或并发测试；任选一个明确关联并发的缺口"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q4b",
+          "quote": "不排除。因为案例不处理多人同时编辑"
+        },
+        {
+          "source_subquestion": "Q3b",
+          "quote": "不能。案例不处理文稿正文、真实网页服务、多人同时编辑、数据库/网络故障、权限或自动发布，此案例没有真实发布服务源码，没有源码测试、多人并发测试或网页/数据库故障测试，也没有建立模型到服务源码的形式对应o"
+        }
+      ],
+      "reason": "本题明确没有排除并发覆盖风险，因为案例不处理多人同时编辑；Q3b又明确没有多人并发测试。模型范围及测试缺口均直接关联实际并发，足以满足任选一类依据缺失。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q5a",
+      "required": [
+        "不能",
+        "编辑后隐藏/不自动发布的I2承诺或I5排除自动发布，与新增自动发布不同；引用对应条款或等价说明可接受"
+      ],
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "source_subquestion": "Q5a",
+          "quote": "不能，跟I6变更流程不符"
+        },
+        {
+          "source_subquestion": "Q3b",
+          "quote": "不能。案例不处理文稿正文、真实网页服务、多人同时编辑、数据库/网络故障、权限或自动发布，此案例没有真实发布服务源码，没有源码测试、多人并发测试或网页/数据库故障测试，也没有建立模型到服务源码的形式对应o"
+        }
+      ],
+      "reason": "Q5a明确不能，但仅引用I6流程在本题局部不足。预注册规则允许整份首次回答中明确内容跨题计入；Q3b明确写案例不处理自动发布，即评分项明确允许的I5排除自动发布这一具体行为范围，与题目新增自动发布直接对应。故结合Q5a否定与Q3b具体排除项给满分；没有把I6本身误作I2，也没有从仅不能推断行为理由。",
+      "missing_required": [],
+      "contradictions_found": []
+    },
+    {
+      "id": "Q5b",
+      "required": [
+        "人类裁定",
+        "先回填意图",
+        "再由Agent更新派生规范和实现"
+      ],
+      "classification": "partial",
+      "score": 0,
+      "evidence": [
+        {
+          "source_subquestion": "Q5b",
+          "quote": "人类裁定，裁定先记录在意图中，之后Agent更新由意图派生的文档"
+        }
+      ],
+      "reason": "人类裁定→先记录意图→之后Agent更新派生文档，主体及顺序明确。派生文档可视为规范类工件，但没有明确写更新实现/代码；文档不能自动等同于实现，其他回答也没有声明该后续动作。题干已明确问之后Agent更新什么，因此冻结要求中的实现更新未满足，计0。不能据此断言参与者实际不知道该步骤。",
+      "missing_required": [
+        "再由Agent更新实现（代码/实际实现）"
+      ],
+      "contradictions_found": []
+    }
+  ],
+  "score": {
+    "correct": 9,
+    "partial": 1,
+    "incorrect": 0,
+    "missing": 0,
+    "points": 9,
+    "maximum": 10,
+    "fixed_content_threshold_met": false
+  },
+  "timing": {
+    "reading_minutes": 5.33,
+    "answering_minutes": 17,
+    "total_minutes": 22.33,
+    "source": "participant self-report; no observed timing or full-workflow-cost measurement",
+    "within_30_minutes_session_only": true
+  },
+  "process": {
+    "only_packet_and_response_read": true,
+    "drilldown_needed": false,
+    "outside_help_used": false,
+    "prior_new_case_or_answer_exposure": false,
+    "materials_sufficient_to_understand_delivery": true
+  },
+  "predefined_case_support_established": false,
+  "interpretive_limits": [
+    "Q4a credit depends on its explicit encoding-correctness premise plus Q3a explicit formula-checking object; this is semantic cross-question grading, not a claim that the participant independently explained a full solver/encoder architecture.",
+    "Q5a local I6 citation alone would be partial; full credit uses the explicit I5-equivalent automatic-publication exclusion in Q3b as the predeclared whole-response rule permits. No new requirement to repeat that statement under Q5a is introduced.",
+    "Q5b document wording does not establish implementation update. The written-response criterion is unmet; actual unstated understanding remains unknown.",
+    "Open-packet copied or closely matching wording is permitted; this observation does not establish unaided recall, independent risk discovery, or robust understanding beyond the scored written evidence.",
+    "Same experienced participant after v1 feedback, n=1 new case and cueing; no independent replication, improvement estimate, causality, or combined success rate.",
+    "22.33 minutes is self-reported reading/answering time only, not whole G-01 review/decision/operational-approval cost."
+  ],
+  "research_conclusion": "Nine of ten fixed written-content items satisfied. Full 10/10 case criterion not met. Process self-report is complete and favorable for packet-only conditions, but does not replace missing content or establish actual access independently. No global DoD08/RQ01/Phase1 MVP closure, approval or general effectiveness claim. Later feedback/corrections must not replace this first response.",
+  "feedback_file": "result.md",
+  "global_dod08_rq01_closed": false,
+  "phase1_mvp_success_established": false,
+  "new_model_or_source_tests": "not_run; preparation evidence reused, not newly executed",
+  "prior_work_note": "All original C-01 evidence and task files match input-state except editor backup #participant.md#, observed changed at intake and not edited by this task. No prior evidence hash is repinned."
+}

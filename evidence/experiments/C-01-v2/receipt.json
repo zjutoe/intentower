@@ -1,0 +1,26 @@
+{
+  "task_id": "C-01-V2",
+  "received_at_utc": "2026-11-27T04:41:41.525744+00:00",
+  "source": "User says filled; current response.json bytes",
+  "snapshot": "evidence/experiments/C-01-v2/human-first-response.json",
+  "snapshot_sha256": "e3c0053433c4e02d2e02ae54d9ede63649ce9b9c02a3e6d1200414513b4f2db2",
+  "source_equals_snapshot": true,
+  "json_valid": true,
+  "normalization_performed": false,
+  "answer_text_preserved_verbatim": true,
+  "freeze_sha256": "3754e1ee3e3caf640cac5b84e8315a60aa466d34f9467bf3ac0c0fc97ae4fb85",
+  "frozen_files_checked": 33,
+  "frozen_mismatches": [],
+  "old_work_mismatches": [
+    "evidence/experiments/C-01/#participant.md#"
+  ],
+  "parent_mismatches": [],
+  "feedback_given_before_snapshot": false,
+  "missing_process_fields": [
+    "only_packet_and_response_read",
+    "drilldown_needed",
+    "outside_help_used",
+    "prior_new_case_or_answer_exposure",
+    "materials_sufficient_to_understand_delivery"
+  ]
+}

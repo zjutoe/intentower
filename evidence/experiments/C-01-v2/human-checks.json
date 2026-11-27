@@ -1,0 +1,49 @@
+{
+  "task_id": "C-01-V2",
+  "checked_at_utc": "2026-11-27T04:46:26.238805+00:00",
+  "checks": {
+    "raw_first_and_process_update_hashes": "passed",
+    "five_process_updates_only_original_answers_and_times_unchanged": "passed",
+    "original_five_nulls_preserved": "passed",
+    "time_sum22_33": "passed",
+    "review_input_hashes": "passed",
+    "33_frozen_material_hashes": "passed",
+    "7_parent_input_hashes": "passed",
+    "10_unique_items_fixed_score9_and_original_quotes": "passed",
+    "original_C01_formal_evidence_unchanged": "passed",
+    "result_links": "passed"
+  },
+  "old_workspace_changes": [
+    {
+      "path": "evidence/experiments/C-01/#participant.md#",
+      "captured_sha256": "130826eccf87e0d5658c7b40c962f6775fe82ad6083e2f3ace2b09e59195918d",
+      "current_sha256": "17cd81d6f84c8dca5148fb6b2c0e43b6bb478d9627609188b8764ce81e86578f"
+    }
+  ],
+  "old_workspace_note": "Observed editor backup change, not written by this task; original expected hash preserved, no repinning",
+  "commands_run": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "new_model_verification": "not_run",
+  "source_tests": "not_run"
+}

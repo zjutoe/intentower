@@ -1,0 +1,42 @@
+MACHINE document
+VARIABLES
+    revision
+    published
+    visible
+INVARIANTS
+    @revision_nonnegative revision >= 0
+    @published_nonnegative published >= 0
+    @published_not_ahead published <= revision
+    @visible_lower visible >= 0
+    @visible_upper visible <= 1
+    @visible_is_current (visible = 1) ⇒ (published = revision)
+EVENTS
+    EVENT INITIALISATION
+    THEN
+        @revision_zero revision := 0
+        @published_zero published := 0
+        @hidden visible := 0
+    END
+
+    EVENT edit
+    THEN
+        @new_revision revision := revision + 1
+        @hide_on_edit visible := 0
+    END
+
+    EVENT publish
+    WHERE
+        @has_content revision > 0
+        @not_visible visible = 0
+    THEN
+        @record_revision published := revision
+        @show visible := 1
+    END
+
+    EVENT withdraw
+    WHERE
+        @is_visible visible = 1
+    THEN
+        @hide visible := 0
+    END
+END

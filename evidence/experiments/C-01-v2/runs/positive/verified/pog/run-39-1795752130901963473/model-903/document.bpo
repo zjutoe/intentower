@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="published" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="revision" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="visible" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="INITIALISATION/revision_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#revision_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#revision_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/revision_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/published_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/published_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/published_not_ahead/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≤0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/published_not_ahead\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/visible_lower/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/visible_lower\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/visible_upper/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≤1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/visible_upper\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/visible_is_current/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishee"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒0=0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#INITIALISATION\/visible_is_current\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpublishee" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="published'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="revision'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="visible'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpublishee" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTIDENTpublishee" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poSequent name="edit/revision_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishef"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="revision+1≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#revision_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#edit"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#revision_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#edit\/revision_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="edit/published_not_ahead/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishef"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="published≤revision+1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#edit"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#edit\/published_not_ahead\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="edit/visible_lower/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishef"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#edit"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#edit\/visible_lower\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="edit/visible_upper/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishef"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≤1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#edit"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#edit\/visible_upper\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="edit/visible_is_current/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublishef"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒published=revision+1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#edit"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#edit\/visible_is_current\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpublishef" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="revision'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="visible'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpublishef" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTIDENTpublishef" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poSequent name="publish/published_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="revision≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#publish\/published_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="publish/published_not_ahead/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="revision≤revision" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#publish\/published_not_ahead\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="publish/visible_lower/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#publish\/visible_lower\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="publish/visible_upper/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1≤1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#publish\/visible_upper\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="publish/visible_is_current/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=1⇒revision=revision" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#publish\/visible_is_current\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpublisheg" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="published'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="visible'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpublisheg" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTIDENTpublisheg" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="revision&gt;0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish|org.eventb.core.guard#has_content"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="visible=0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#publish|org.eventb.core.guard#not_visible"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="withdraw/visible_lower/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#withdraw"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#withdraw\/visible_lower\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="withdraw/visible_upper/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≤1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#withdraw"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#withdraw\/visible_upper\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="withdraw/visible_is_current/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTALLHYPpublisheh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒published=revision" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#withdraw"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poSequent#withdraw\/visible_is_current\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpublisheh" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="visible'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpublisheh" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#EVTIDENTpublisheh" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="visible=1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.event#withdraw|org.eventb.core.guard#is_visible"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/model-903/document.bpo|org.eventb.core.poFile#document|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="revision≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#revision_nonnegative"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="published≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_nonnegative"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="published≤revision" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#published_not_ahead"/>
+<org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="visible≥0" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_lower"/>
+<org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="visible≤1" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_upper"/>
+<org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="visible=1⇒published=revision" org.eventb.core.source="/model-903/document.bum|org.eventb.core.machineFile#document|org.eventb.core.invariant#visible_is_current"/>
+</org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

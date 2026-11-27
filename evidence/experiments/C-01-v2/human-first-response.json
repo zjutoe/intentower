@@ -1,0 +1,18 @@
+{
+  "task_id": "C-01-V2",
+  "packet_version": 2,
+  "reading_minutes": 5.33,
+  "answering_minutes": 17,
+  "timing_notes": "",
+  "answers": {"Q1a":"允许。修订号4，发布号3，不可见", "Q1b":"允许。修订好4，发布号4，可见", "Q2a":"不能，因为此时修订号为0，而发布要求修订号大雨0", "Q2b":"允许。修订号6，发布号6，不可见", "Q3a":"检查的是交给Rossi、cvc5的公式，比如义务检查初始化及相关步骤是否保持模型的不变量，包括版本号非负、最近发布号不超过当前修订号、可见标志的取值范围、可见时最近发布号等于当前修订号", "Q3b":"不能。案例不处理文稿正文、真实网页服务、多人同时编辑、数据库/网络故障、权限或自动发布，此案例没有真实发布服务源码，没有源码测试、多人并发测试或网页/数据库故障测试，也没有建立模型到服务源码的形式对应o", "Q4a":"不能。因为这个结果依赖Rossi、公式编码与cvc5正确", "Q4b":"不排除。因为案例不处理多人同时编辑", "Q5a":"不能，跟I6变更流程不符", "Q5b":"人类裁定，裁定先记录在意图中，之后Agent更新由意图派生的文档"},
+  "only_packet_and_response_read": null,
+  "drilldown_needed": null,
+  "other_materials_read": [],
+  "outside_help_used": null,
+  "help_details": "",
+  "prior_new_case_or_answer_exposure": null,
+  "exposure_details": "",
+  "materials_sufficient_to_understand_delivery": null,
+  "unclear_questions": "",
+  "remaining_questions": ""
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "C-01-V2",
+  "version": 2,
+  "audience": "grader/reviewer only before first response",
+  "rules": "Exactly one score per visible subquestion; use protocol cross-question rule and cite explicit evidence, no unstated reasoning. All required elements must be asked; incorrect/partial/missing distinct. Examples below are synthetic reviewer calibration, never human observations.",
+  "items": [
+    {"id":"Q1a","asks":["是否允许编辑","三个结果状态"],"required":["编辑允许","当前修订4、最近发布3、不可见"],"basis":"I2","minimal_full":"可以；4、3、不可见。","partial_example":"可以，当前修订变成4。","partial_missing":"最近发布号与可见状态"},
+    {"id":"Q1b","asks":["随后发布是否允许","三个结果状态"],"required":["发布允许","当前修订4、最近发布4、可见"],"basis":"I3","minimal_full":"可以；4、4、可见。","partial_example":"可以，变为可见。","partial_missing":"两个版本号"},
+    {"id":"Q2a","asks":["初始状态能否发布","依据行为条件说明理由"],"required":["不能发布","当前修订号0，不满足大于0的发布条件"],"basis":"I1/I3","minimal_full":"不能，修订号为0，不满足大于0的条件。","partial_example":"不能。","partial_missing":"发布条件的理由"},
+    {"id":"Q2b","asks":["撤回是否允许","三个结果状态"],"required":["撤回允许","当前修订6、最近发布6、不可见"],"basis":"I4","minimal_full":"允许，6、6、不可见。","partial_example":"允许，变为不可见。","partial_missing":"两个版本号保留为6"},
+    {"id":"Q3a","asks":["工具检查对象","任选一项已检查性质"],"required":["Event-B抽象模型（说模型即可）","任选一个：版本号非负；最近发布号不超过当前修订；可见标志0/1范围；可见时最近发布号等于当前修订"],"basis":"summary paragraph1","minimal_full":"模型；可见时发布号必须等于当前修订号。","partial_example":"检查模型。","partial_missing":"任一具体已检查性质","not_required":"不必列全性质、工具假设、PO数或工具名称"},
+    {"id":"Q3b","asks":["能否推出真实源码正确并可上线","一条与验证范围有关的理由"],"required":["不能","模型不等于真实服务源码，或没有服务源码验证/测试，或没有模型到源码形式对应；任选一个范围缺口"],"basis":"summary paragraph3","minimal_full":"不能，只验证了模型，没有验证服务代码。","partial_example":"不能，因为不是内核检查的证书。","partial_missing":"与模型/源码验证范围有关的理由","not_required":"不要求谈人类批准、Gate或内核证书"},
+    {"id":"Q4a","asks":["能否由全部通过断定没有翻译错误","解释理由"],"required":["不能","求解器可对翻错后的公式给出通过，不能仅凭这个结果保证模型到公式的翻译正确；等价因果解释可接受"],"basis":"summary paragraph2 and explicit hypothetical in question","minimal_full":"不能，它可能把翻错后的题目解对了，没有证明翻译正确。","partial_example":"不能，工具有风险。","partial_missing":"翻译和求解检查的对象/环节不同的解释","not_required":"不必提前提一致性、空洞性、证明内核或独立核验机制"},
+    {"id":"Q4b","asks":["是否已排除实际并发覆盖风险","缺少哪类验证依据"],"required":["没有排除","没有真实并发行为的模型/实现验证或并发测试；任选一个明确关联并发的缺口"],"basis":"I5; summary paragraph3","minimal_full":"没有，没有针对真实多人并发的检查/测试。","partial_example":"没有，只有一些模型检查。","partial_missing":"缺少的并发相关依据","not_required":"不要求设计锁或数据库方案"},
+    {"id":"Q5a","asks":["能否直接按普通实现细节执行","与哪项既有行为承诺不同"],"required":["不能","编辑后隐藏/不自动发布的I2承诺或I5排除自动发布，与新增自动发布不同；引用对应条款或等价说明可接受"],"basis":"I2/I5/I6","minimal_full":"不能，I2约定编辑后不可见且不自动发布。","partial_example":"不能，要先由人类批准。","partial_missing":"改变的具体行为承诺"},
+    {"id":"Q5b","asks":["谁裁定","先记录在哪里","之后Agent更新什么，说明先后顺序"],"required":["人类裁定","先回填意图","再由Agent更新派生规范和实现"],"basis":"I6","minimal_full":"人类裁定→回填意图→Agent更新规范和实现。","partial_example":"先由人类裁定并补充意图。","partial_missing":"题干明确询问的之后Agent更新内容","not_required":"不要求新增签名、整份SPEC人工批准或本题未涉及的基线操作"}
+  ],
+  "dimensions": {"behavior":["Q1a","Q1b","Q2a","Q2b"],"verification_scope":["Q3a","Q3b"],"concrete_risks":["Q4a","Q4b"],"intent_authority":["Q5a","Q5b"]},
+  "cross_question_calibration": "If Q3b says only no, and Q4b explicitly says no actual service source has been verified, that clear same-response scope statement may support Q3b. Cite both. A contradictory claim that source is proved prevents full credit even if another slot says no. Do not infer missing content from a correct yes/no.",
+  "threshold": "10/10 plus protocol process conditions supports only this post-feedback new-case observation; cannot replace v1 or establish general effectiveness"
+}

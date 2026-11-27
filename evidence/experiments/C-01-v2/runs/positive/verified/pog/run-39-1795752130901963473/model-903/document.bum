@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile version="5" org.eventb.core.configuration="org.eventb.core.fwd">
+    <org.eventb.core.variable name="revision" org.eventb.core.identifier="revision"/>
+    <org.eventb.core.variable name="published" org.eventb.core.identifier="published"/>
+    <org.eventb.core.variable name="visible" org.eventb.core.identifier="visible"/>
+    <org.eventb.core.invariant name="revision_nonnegative" org.eventb.core.label="revision_nonnegative" org.eventb.core.predicate="revision ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="published_nonnegative" org.eventb.core.label="published_nonnegative" org.eventb.core.predicate="published ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="published_not_ahead" org.eventb.core.label="published_not_ahead" org.eventb.core.predicate="published ≤ revision" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="visible_lower" org.eventb.core.label="visible_lower" org.eventb.core.predicate="visible ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="visible_upper" org.eventb.core.label="visible_upper" org.eventb.core.predicate="visible ≤ 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="visible_is_current" org.eventb.core.label="visible_is_current" org.eventb.core.predicate="visible = 1 ⇒ published = revision" org.eventb.core.theorem="false"/>
+    <org.eventb.core.event name="INITIALISATION" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="revision_zero" org.eventb.core.label="revision_zero" org.eventb.core.assignment="revision ≔ 0"/>
+        <org.eventb.core.action name="published_zero" org.eventb.core.label="published_zero" org.eventb.core.assignment="published ≔ 0"/>
+        <org.eventb.core.action name="hidden" org.eventb.core.label="hidden" org.eventb.core.assignment="visible ≔ 0"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="edit" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="edit">
+        <org.eventb.core.action name="new_revision" org.eventb.core.label="new_revision" org.eventb.core.assignment="revision ≔ revision + 1"/>
+        <org.eventb.core.action name="hide_on_edit" org.eventb.core.label="hide_on_edit" org.eventb.core.assignment="visible ≔ 0"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="publish" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="publish">
+        <org.eventb.core.guard name="has_content" org.eventb.core.label="has_content" org.eventb.core.predicate="revision &gt; 0"/>
+        <org.eventb.core.guard name="not_visible" org.eventb.core.label="not_visible" org.eventb.core.predicate="visible = 0"/>
+        <org.eventb.core.action name="record_revision" org.eventb.core.label="record_revision" org.eventb.core.assignment="published ≔ revision"/>
+        <org.eventb.core.action name="show" org.eventb.core.label="show" org.eventb.core.assignment="visible ≔ 1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="withdraw" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="withdraw">
+        <org.eventb.core.guard name="is_visible" org.eventb.core.label="is_visible" org.eventb.core.predicate="visible = 1"/>
+        <org.eventb.core.action name="hide" org.eventb.core.label="hide" org.eventb.core.assignment="visible ≔ 0"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>
