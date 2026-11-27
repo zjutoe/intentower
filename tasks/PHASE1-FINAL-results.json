@@ -1,0 +1,143 @@
+{
+  "task_id": "PHASE1-FINAL",
+  "status": "done",
+  "implementation_checked": "4ba5eb9284cfd0e39a7869be9b546c9a22867b45",
+  "previously_pushed_base": "4e6ca50",
+  "changed_files": [
+    "AGENTS.md",
+    "Intentower_Phase1_Research_Development_Plan.md",
+    "README.md",
+    "approvals/baseline.json",
+    "crates/intentower-cli/src/feedback.rs",
+    "crates/intentower-cli/src/gate/policy.rs",
+    "crates/intentower-cli/src/gate/provenance.rs",
+    "crates/intentower-cli/src/gate_context.rs",
+    "crates/intentower-cli/src/main.rs",
+    "crates/intentower-cli/src/report.rs",
+    "crates/intentower-cli/src/solver.rs",
+    "crates/intentower-cli/src/solver/cvc5.rs",
+    "crates/intentower-cli/src/verify.rs",
+    "crates/intentower-cli/tests/cli_report.rs",
+    "crates/intentower-cli/tests/feedback_repair_target.rs",
+    "docs/INT-003.md",
+    "docs/SPEC-003.md",
+    "docs/methodology.md",
+    "docs/phase1-final.md",
+    "evidence/experiments/C-02/review/independent-recompute.py",
+    "evidence/experiments/C-02/review/round2-probes/README.md",
+    "evidence/experiments/C-02/review/round2-probes/original-results.json",
+    "evidence/experiments/C-02/review/round2-probes/original.py",
+    "evidence/experiments/C-02/review/round2-probes/portable.patch",
+    "evidence/experiments/C-03/measure_text.py",
+    "scripts/run-refinement.sh",
+    "tasks/PHASE1-FINAL-results.json",
+    "tasks/TASK-TEMPLATE.md",
+    "tests/test_gate_isolation.py",
+    "tests/test_refinement_binding.py"
+  ],
+  "commands_run": [
+    {
+      "command": "cargo test --locked --offline",
+      "exit": 0,
+      "passed": 225
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'",
+      "exit": 0,
+      "passed": 102
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check 4e6ca50..HEAD",
+      "exit": 0
+    },
+    {
+      "command": "./target/debug/intentower baseline",
+      "exit": 0,
+      "hashes": 9,
+      "model_ids": 5
+    },
+    {
+      "command": "./target/debug/intentower gate models/gate --model-id MODEL-008 --out ../gate/report.json",
+      "exit": 0,
+      "verdict": "PASS",
+      "total": 270,
+      "counts": {
+        "SMT_DISCHARGED": 270
+      }
+    },
+    {
+      "command": "./target/debug/intentower gate models/counter --model-id MODEL-002 --out ../counterexample/report.json",
+      "exit": 1,
+      "verdict": "FAIL",
+      "total": 20,
+      "counts": {
+        "SMT_DISCHARGED": 18,
+        "UNSUPPORTED": 1,
+        "NOT_DISCHARGED": 1
+      }
+    },
+    {
+      "command": "./target/debug/intentower gate models/counter --model-id MODEL-001 --out ../incomplete/report.json",
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "total": 20,
+      "counts": {
+        "SMT_DISCHARGED": 19,
+        "UNSUPPORTED": 1
+      }
+    },
+    {
+      "command": "python3 evidence/experiments/C-02/review/independent-recompute.py --out ../c02.json",
+      "exit": 0,
+      "archived_attempts": 105,
+      "verified_manifest_entries": 1472,
+      "all_recomputed_summary_fields_equal": true
+    },
+    {
+      "command": "C-02 round2-probes/README.md portable replay (new temporary script)",
+      "exit": 0,
+      "synthetic_checks_passed": 6
+    },
+    {
+      "command": "python3 evidence/experiments/C-03/measure_text.py",
+      "exit": 0,
+      "required_text_chars": 1685,
+      "optional_text_chars": 38369
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "Reproduce the final implementation from a clean checkout and compare all three Gate exits",
+      "result": "passed"
+    },
+    {
+      "check": "Recompute archived C-02/C-03 observations without changing historical data",
+      "result": "passed"
+    },
+    {
+      "check": "Reconcile RQ-01 through RQ-05, original DoD, and C-01 through C-05 with historical limits",
+      "result": "passed",
+      "review": "Non-author reviewed the research conclusions and README entry against the original plan and cited records. The numerical results of the final verification run were recorded separately."
+    }
+  ],
+  "proof_obligations": {
+    "status": "not_applicable",
+    "total": null,
+    "discharged": null,
+    "not_discharged": null,
+    "unknown": null,
+    "unsupported": null
+  },
+  "remaining_risks": [
+    "DoD-08/RQ-01 remains unestablished under the original criterion.",
+    "Single-host performance and one text-load sample do not establish general limits or overall cost savings.",
+    "Model proof still depends on Rossi, encoding and solver correctness. Formal model-to-code correspondence remains open."
+  ],
+  "intent_or_spec_changed": true,
+  "intent_or_spec_change_scope": "Included the previously authorized Q-08 INT-003/SPEC-003 delta and existing baseline pins in 4a9c746. No fresh content ruling or repin was required at closeout.",
+  "next_task_suggestion": null
+}

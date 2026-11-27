@@ -166,7 +166,7 @@ cargo test --locked --offline
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The last full implementation check at `25838eb` passed **210 Rust tests and 97 Python tests**, with independent review records and raw logs in [the P2 handoff](tasks/REVIEW-P2-SEQUENCE-results.json). T41 reruns the quick-start commands and checks documentation; it does not count those historical suites as a new test run or a source-code proof.
+The final Phase 1 check at `4ba5eb9` passed **225 Rust tests and 102 Python tests** in a clean checkout. The closeout also reproduced all three Gate verdicts. [Final verification record](tasks/PHASE1-FINAL-results.json)
 
 ## Evidence and acceptance
 
@@ -217,7 +217,7 @@ The P4 records include three main open-book passes and one separately conditione
 
 These runs do not establish general closed-book synthesis. [T40](docs/evaluation.md) records two microchanges per workflow, four human self-reported reading times and a common audit; its Codex participants are not Pi/Strata performance measurements. Small samples, fixed reading order and feedback effects prevent statistical, causal or general cognitive-cost claims.
 
-The [Phase 1 closeout](docs/phase1-closeout.md) maps delivered evidence to the original acceptance criteria and leaves overall MVP success unestablished. Follow-up [C-01](evidence/experiments/C-01/result.md) and [C-01 v2](evidence/experiments/C-01-v2/result.md) comprehension observations recorded 7/10 and 9/10 fully satisfied content items; neither met its predefined 10/10 condition. One experienced reader, permitted rereading, prior feedback and differences in the instruments limit interpretation; the score difference is not an improvement estimate.
+The [final Phase 1 closeout](docs/phase1-final.md) records the prototype delivery, the five research conclusions and the evidence still missing for overall MVP success. The [original assessment](docs/phase1-closeout.md) maps the ten completion criteria. Follow-up [C-01](evidence/experiments/C-01/result.md) and [C-01 v2](evidence/experiments/C-01-v2/result.md) comprehension observations recorded 7/10 and 9/10 fully satisfied content items; neither met its predefined 10/10 condition. One experienced reader, permitted rereading, prior feedback and differences in the instruments limit interpretation; the score difference is not an improvement estimate.
 
 [C-02](evidence/experiments/C-02/result.md) measured 105 current Gate invocations across five fixed workloads: 63 PASS, 21 expected FAIL and 21 expected INCOMPLETE. For the 270-PO Gate refinement model, the 20 subsequent repetitions had a complete-command P95 of 4.261 seconds. These are observations on one host with the current debug build and uncontrolled caches/load, not cold-start measurements, a general performance guarantee, or LLM/human workflow costs. Expected-outcome agreement includes the deliberately non-PASS workloads.
 
