@@ -352,3 +352,17 @@ fn replay_uses_the_recorded_manifest_directory_for_nested_sources() {
         "{replay}"
     );
 }
+
+#[test]
+fn freshness_names_an_unlistable_artifact_directory() {
+    let parent = std::path::Path::new(file!()).join("unlistable");
+    let report = serde_json::json!({"inputs":[{
+        "role":"po_artifact","path": parent.join("unseen.bpo"),"sha256":"0".repeat(64)
+    }]});
+    let reasons = intentower_cli::report::freshness(&report);
+    assert!(
+        reasons
+            .iter()
+            .any(|s| s.contains("cannot enumerate PO directory") && s.contains("unlistable"))
+    );
+}

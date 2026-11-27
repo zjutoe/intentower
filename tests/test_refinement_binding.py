@@ -133,6 +133,24 @@ print(json.dumps({'type': 'message_end', 'message': {
         self.assert_rejected(result, "is not a source of MODEL-006")
         self.assertFalse(self.candidate.exists(), "Pi must not run for an unrelated candidate")
 
+    def test_seed_cannot_overwrite_protected_base_directly_or_through_alias(self):
+        seed = self.root / "seed.eventb"
+        seed.write_text(CANDIDATE)
+        self.env.update(ALLOW_EXISTING_M1="1", SEED_M1=str(seed))
+        for kind in ("direct", "hardlink", "symlink"):
+            with self.subTest(kind=kind):
+                target = self.base
+                if kind != "direct":
+                    target = self.root / "models" / (kind + ".eventb")
+                    if kind == "hardlink":
+                        os.link(self.base, target)
+                    else:
+                        target.symlink_to(self.base)
+                    self.write_manifest([target.name, "candidate.eventb"])
+                self.assert_rejected(self.run_script(str(target)), "protected input")
+                self.assertEqual(self.base.read_text(), BASE)
+                self.assertFalse(self.candidate.exists())
+
     def test_malformed_missing_empty_or_wrong_shape_mapping_is_rejected(self):
         for body in ("{", "{}", json.dumps({MODEL_ID: []}), json.dumps({MODEL_ID: "candidate.eventb"})):
             with self.subTest(manifest=body):
@@ -147,6 +165,21 @@ print(json.dumps({'type': 'message_end', 'message': {
         self.assert_rejected(result, "candidate binding changed after round 1")
         self.assertTrue(self.candidate.exists())
         self.assertEqual(list(self.root.glob("artifacts/refine/run-*/round-*/report.json")), [])
+
+    def test_other_pinned_manifest_is_protected_before_seeding(self):
+        other = self.root / "other"
+        other.mkdir()
+        manifest = other / "models.json"
+        original = json.dumps({"MODEL-OTHER": ["base.eventb"]})
+        manifest.write_text(original)
+        baseline = self.root / "approvals/baseline.json"
+        data = json.loads(baseline.read_text())
+        data["model_ids"]["MODEL-OTHER"] = ["other/base.eventb"]
+        baseline.write_text(json.dumps(data))
+        self.write_manifest(["../other/models.json"])
+        self.env.update(ALLOW_EXISTING_M1="1", SEED_M1=str(self.base))
+        self.assert_rejected(self.run_script(str(manifest)), "protected input")
+        self.assertEqual(manifest.read_text(), original)
 
     def test_bound_candidate_with_canonical_path_is_verified_by_real_tools(self):
         result = self.run_script("models/../models/candidate.eventb")

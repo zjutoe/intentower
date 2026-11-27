@@ -151,6 +151,12 @@ fn command() -> Command {
                         .help("Markdown packet to write"),
                 )
                 .arg(
+                    Arg::new("candidate")
+                        .long("candidate")
+                        .value_name("FILE")
+                        .help("require this file to be the unique writable refinement leaf"),
+                )
+                .arg(
                     Arg::new("max_bytes")
                         .long("max-bytes")
                         .value_parser(clap::value_parser!(usize))
@@ -215,7 +221,8 @@ fn feedback_command(sub: &clap::ArgMatches) -> ExitCode {
         Err(err) => return fail(err),
     };
 
-    let packet = match feedback::render(&value, budget) {
+    let candidate = sub.get_one::<String>("candidate").map(PathBuf::from);
+    let packet = match feedback::render_for_candidate(&value, budget, candidate.as_deref()) {
         Ok(packet) => packet,
         Err(err) => return fail(err),
     };
@@ -486,16 +493,13 @@ fn main() -> ExitCode {
         path: manifest_path.to_string_lossy().to_string(),
         sha256: provenance::sha256(text.as_bytes()),
     };
-    let Some(sources) = manifest.get(&model_id) else {
+    let Some(files) = manifest.get(&model_id) else {
         return fail(format!(
             "{model_id} is not in {manifest_path:?}; known ids: {}",
             manifest.keys().cloned().collect::<Vec<_>>().join(", ")
         ));
     };
-    let sources: Vec<PathBuf> = sources
-        .iter()
-        .map(|source| model_dir.join(source))
-        .collect();
+    let sources: Vec<PathBuf> = files.iter().map(|source| model_dir.join(source)).collect();
 
     let failure_path = report::preflight_failure_path(&report_path);
     let mut input_paths = sources.clone();
@@ -526,7 +530,12 @@ fn main() -> ExitCode {
         ) {
             return fail(err);
         }
-        match starting.prepare(policy_path.as_deref().unwrap()) {
+        let selection = gate_context::ModelSelection {
+            id: &model_id,
+            directory: &model_dir,
+            files,
+        };
+        match starting.prepare(policy_path.as_deref().unwrap(), selection) {
             Ok(context) => Some(context),
             Err(err) => {
                 let failure = json!({

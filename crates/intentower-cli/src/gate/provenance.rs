@@ -115,6 +115,22 @@ pub fn hash_file(path: &Path) -> String {
     sha256(&std::fs::read(path).unwrap_or_else(|err| panic!("{path:?}: {err}")))
 }
 
+pub fn artifact_paths(dir: &Path) -> Result<Vec<PathBuf>, String> {
+    let entries = std::fs::read_dir(dir)
+        .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?;
+    let mut files = Vec::new();
+    for entry in entries {
+        let path = entry
+            .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?
+            .path();
+        if path.extension().is_some_and(|ext| ext == "bpo") {
+            files.push(path);
+        }
+    }
+    files.sort();
+    Ok(files)
+}
+
 /// Everything a report must be pinned to: the model sources that produced the
 /// POG, the `.bpo` files that were enumerated, and the policy if one was used.
 pub fn collect(model_sources: &[PathBuf], po_dir: &Path, policy: Option<&Path>) -> Vec<Input> {

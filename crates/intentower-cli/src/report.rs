@@ -492,7 +492,7 @@ pub fn recorded(report: &Value) -> Vec<Input> {
 /// is never treated as fresh.
 pub fn freshness(report: &Value) -> Vec<String> {
     let recorded = recorded(report);
-    let untraceable = if recorded
+    let mut untraceable = if recorded
         .iter()
         .any(|input| input.role == provenance::PO_ARTIFACT)
     {
@@ -519,11 +519,14 @@ pub fn freshness(report: &Value) -> Vec<String> {
         .map(|parent| parent.to_string_lossy().to_string())
         .collect();
     for dir in dirs {
-        for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
-            let path = entry.path();
-            if !path.extension().is_some_and(|ext| ext == "bpo") {
+        let paths = match provenance::artifact_paths(Path::new(&dir)) {
+            Ok(paths) => paths,
+            Err(error) => {
+                untraceable.push(error);
                 continue;
             }
+        };
+        for path in paths {
             let path = path.to_string_lossy().to_string();
             if !current.iter().any(|input| input.path == path) {
                 current.push(Input {

@@ -10,7 +10,8 @@
 //! This is the machine half of `prompts/repair.md`; the prompt states the same
 //! rules for the human and the agent, the tests keep the two in step.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::Value;
@@ -289,19 +290,147 @@ fn sequents(report: &Value) -> Result<BTreeMap<String, Po>, String> {
     Ok(found)
 }
 
-fn model_sources(report: &Value) -> Vec<String> {
-    let mut paths: Vec<String> = report::recorded(report)
+struct RepairSources {
+    files: Vec<(String, String)>,
+    writable: usize,
+}
+
+/// Select one refinement leaf from parsed components, never from comments or
+/// filenames. A writable file must contain only that component.
+fn repair_sources(report: &Value) -> Result<RepairSources, String> {
+    let inputs = report::recorded(report);
+    let mut sources: Vec<_> = inputs
         .iter()
         .filter(|input| input.role == MODEL_SOURCE)
-        .map(|input| input.path.clone())
         .collect();
-    paths.sort();
-    paths
+    sources.sort_by(|a, b| a.path.cmp(&b.path));
+    let mut files = Vec::new();
+    let mut component_names = BTreeSet::new();
+    let mut machines = BTreeMap::new();
+    let mut component_counts = Vec::new();
+    for input in sources {
+        let body = std::fs::read_to_string(&input.path)
+            .map_err(|err| format!("cannot read model source {}: {err}", input.path))?;
+        if crate::gate::provenance::sha256(body.as_bytes()) != input.sha256 {
+            return Err(format!(
+                "model source changed while preparing feedback: {}",
+                input.path
+            ));
+        }
+        let components = rossi::parser::parse_components(&body)
+            .map_err(|err| format!("cannot parse model source {}: {err}", input.path))?;
+        component_counts.push(components.len());
+        for component in components {
+            if !component_names.insert(component.name().to_string()) {
+                return Err(format!(
+                    "ambiguous component name in repair sources: {}",
+                    component.name()
+                ));
+            }
+            if let rossi::ast::Component::Machine(machine) = component {
+                machines.insert(machine.name, (files.len(), machine.refines));
+            }
+        }
+        files.push((input.path.clone(), body));
+    }
+    let mut parents = BTreeSet::new();
+    for (name, (_, parent)) in &machines {
+        let mut visited = BTreeSet::from([name.as_str()]);
+        let mut ancestor = parent.as_deref();
+        while let Some(parent) = ancestor {
+            if !visited.insert(parent) {
+                return Err(format!("cyclic refinement ancestry for {name}"));
+            }
+            let (_, next) = machines
+                .get(parent)
+                .ok_or_else(|| format!("missing abstract machine {parent} in repair sources"))?;
+            parents.insert(parent);
+            ancestor = next.as_deref();
+        }
+    }
+    let leaves: Vec<_> = machines
+        .iter()
+        .filter(|(name, (_, parent))| parent.is_some() && !parents.contains(name.as_str()))
+        .collect();
+    if leaves.len() != 1 {
+        return Err(format!(
+            "expected one refinement leaf to repair, found {}",
+            leaves.len()
+        ));
+    }
+    let (leaf, (writable, _)) = leaves[0];
+    let writable = *writable;
+    if component_counts[writable] != 1 {
+        return Err(format!(
+            "refinement leaf {leaf} shares its source file with read-only components: {}",
+            files[writable].0
+        ));
+    }
+
+    // Gate reports identify their starting baseline. Older/verify reports may
+    // omit it, but any baseline in the execution root still protects its pins.
+    let mut baselines: BTreeSet<PathBuf> = inputs
+        .iter()
+        .filter(|input| {
+            input.role == crate::gate::provenance::OTHER
+                && Path::new(&input.path).ends_with("approvals/baseline.json")
+        })
+        .map(|input| PathBuf::from(&input.path))
+        .collect();
+    let local = std::env::current_dir()
+        .map_err(|err| err.to_string())?
+        .join("approvals/baseline.json");
+    match std::fs::metadata(&local) {
+        Ok(_) => {
+            baselines.insert(local);
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+        Err(err) => return Err(format!("cannot inspect baseline {local:?}: {err}")),
+    }
+    let target = Path::new(&files[writable].0);
+    let target_path = std::fs::canonicalize(target).map_err(|err| err.to_string())?;
+    let target_metadata = std::fs::metadata(target).map_err(|err| err.to_string())?;
+    for path in baselines {
+        if !path.is_file() {
+            return Err(format!("baseline is not a regular file: {path:?}"));
+        }
+        let baseline = crate::baseline::read(&path)?;
+        let root = path
+            .parent()
+            .and_then(Path::parent)
+            .ok_or_else(|| format!("baseline has no project root: {path:?}"))?;
+        for pinned in baseline.sha256.keys() {
+            let pinned = root.join(pinned);
+            let resolved = std::fs::canonicalize(&pinned)
+                .map_err(|err| format!("cannot resolve protected input {pinned:?}: {err}"))?;
+            let metadata = std::fs::metadata(&pinned)
+                .map_err(|err| format!("cannot inspect protected input {pinned:?}: {err}"))?;
+            if resolved == target_path
+                || (metadata.dev(), metadata.ino())
+                    == (target_metadata.dev(), target_metadata.ino())
+            {
+                return Err(format!(
+                    "refinement leaf is a pinned read-only input: {target:?}"
+                ));
+            }
+        }
+    }
+    Ok(RepairSources { files, writable })
 }
 
 /// Render the packet. `Err` means the packet does not fit the budget, or the
 /// report cannot be traced to its inputs — never a shortened packet.
 pub fn render(report: &Value, budget: usize) -> Result<String, String> {
+    render_for_candidate(report, budget, None)
+}
+
+/// An explicit candidate may assert the selected leaf, never authorize another
+/// file or resolve an ambiguous refinement graph.
+pub fn render_for_candidate(
+    report: &Value,
+    budget: usize,
+    candidate: Option<&Path>,
+) -> Result<String, String> {
     let stale = report::freshness(report);
     if !stale.is_empty() {
         return Err(format!(
@@ -311,21 +440,6 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
     }
 
     let groups = grouped(report);
-    let sources = model_sources(report);
-    let refined: Vec<&String> = sources
-        .iter()
-        .filter(|path| {
-            std::fs::read_to_string(path)
-                .map(|body| body.to_uppercase().contains("REFINES"))
-                .unwrap_or(false)
-        })
-        .collect();
-    if refined.is_empty() {
-        return Err(format!(
-            "no model source of {} carries REFINES: there is no refinement layer to repair",
-            report["model_id"].as_str().unwrap_or("?")
-        ));
-    }
     if groups.is_empty() {
         return Err(format!(
             "{} has no unproved obligation to quote in a repair packet (recorded result: {}); consult the report's run-level reasons",
@@ -333,7 +447,18 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
             report::result(report)["status"].as_str().unwrap_or("?"),
         ));
     }
-
+    let sources = repair_sources(report)?;
+    if let Some(candidate) = candidate {
+        let actual = std::fs::canonicalize(candidate)
+            .map_err(|err| format!("cannot resolve repair candidate {candidate:?}: {err}"))?;
+        let selected = std::fs::canonicalize(&sources.files[sources.writable].0)
+            .map_err(|err| format!("cannot resolve refinement leaf: {err}"))?;
+        if actual != selected {
+            return Err(format!(
+                "repair candidate {candidate:?} does not match the unique refinement leaf {selected:?}"
+            ));
+        }
+    }
     let sequents = sequents(report)?;
     let quoted = quoted_statuses(&groups);
     let round = PathBuf::from(ROUND_OUT);
@@ -417,28 +542,24 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
         ));
     }
 
-    out.push_str("## 4. 相关模型片段（本轮涉及的两个文件，全文）\n\n");
-    for path in &sources {
-        let body = std::fs::read_to_string(path)
-            .unwrap_or_else(|err| panic!("cannot read pinned model source {path}: {err}"));
+    out.push_str("## 4. 相关模型片段（本轮源文件，全文）\n\n");
+    for (path, body) in &sources.files {
         out.push_str(&format!("### `{path}`\n\n```eventb\n{body}```\n\n"));
     }
 
     out.push_str("## 5. 只改这一处\n\n");
     out.push_str(&format!(
-        "- 可写：{}\n",
-        refined
-            .iter()
-            .map(|path| format!("`{path}`"))
-            .collect::<Vec<_>>()
-            .join(", ")
+        "- 可写：`{}`\n",
+        sources.files[sources.writable].0,
     ));
     out.push_str(&format!(
         "- 只读：{}\n",
         sources
+            .files
             .iter()
-            .filter(|path| !refined.contains(path))
-            .map(|path| format!("`{path}`"))
+            .enumerate()
+            .filter(|(index, _)| *index != sources.writable)
+            .map(|(_, (path, _))| format!("`{path}`"))
             .collect::<Vec<_>>()
             .join(", ")
     ));

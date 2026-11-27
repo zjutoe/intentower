@@ -75,8 +75,19 @@ try:
     if len(set(sources)) != len(sources):
         raise ValueError(f"{model_id} lists a source more than once")
     candidate = str(pathlib.Path(candidate).resolve())
+    target = pathlib.Path(candidate)
+    baseline_path = pathlib.Path("approvals/baseline.json")
+    baseline = json.loads(baseline_path.read_text())
+    protected = [baseline_path, directory / "models.json", *map(pathlib.Path, baseline["sha256"])]
+    protected.extend(pathlib.Path(files[0]).parent / "models.json"
+                     for files in (baseline.get("model_ids") or {}).values() if files)
+    for path in protected:
+        if target == path.resolve() or (target.exists() and path.samefile(target)):
+            raise ValueError(f"candidate is a protected input: {path}")
     if candidate not in sources:
         raise ValueError(f"candidate {candidate} is not a source of {model_id}")
+    if target.exists() and any(target.samefile(p) for p in sources if p != candidate and pathlib.Path(p).exists()):
+        raise ValueError(f"candidate aliases another selected source: {candidate}")
     if report_path:
         report = json.loads(pathlib.Path(report_path).read_text())
         if report.get("model_id") != model_id or report.get("gate", {}).get("status") != "PASS":
@@ -241,7 +252,7 @@ while [ "$verify" -lt "$MAX_VERIFY" ]; do
   fi
 
   # ---- one repair packet per failed round; over budget is an error, not a truncation ----
-  "$BIN" feedback "$round/report.json" --out "$round/packet.md" --max-bytes "$FEEDBACK_BUDGET" \
+  "$BIN" feedback "$round/report.json" --out "$round/packet.md" --max-bytes "$FEEDBACK_BUDGET" --candidate "$M1_FILE" \
     > "$round/feedback.log" 2>&1
   fb_exit=$?
   if [ "$fb_exit" -ne 0 ]; then

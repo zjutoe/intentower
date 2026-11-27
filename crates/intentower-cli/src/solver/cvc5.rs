@@ -175,7 +175,9 @@ fn verdict(stdout: &str, stderr: &str) -> Outcome {
         1 => match words[0] {
             "sat" => Outcome::Sat,
             "unsat" => Outcome::Unsat,
-            "unknown" => Outcome::Unknown,
+            "unknown" => Outcome::Unknown(format!(
+                "no proof conclusion; stdout:\n{stdout}\nstderr:\n{stderr}"
+            )),
             _ => Outcome::Unsupported,
         },
         _ => tool_error(
@@ -337,7 +339,7 @@ mod tests {
     fn unknown_script_decides_unknown() {
         assert_eq!(
             solver().check_sat("unknown_quantified", &script("unknown_quantified.smt2")),
-            Outcome::Unknown
+            Outcome::Unknown("no proof conclusion; stdout:\nunknown\n\nstderr:\n".to_string())
         );
     }
 

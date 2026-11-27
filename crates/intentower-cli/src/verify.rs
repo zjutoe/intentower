@@ -62,7 +62,7 @@ pub fn status_for(outcome: &Outcome) -> Status {
     match outcome {
         Outcome::Unsat => Status::SmtDischarged,
         Outcome::Sat => Status::NotDischarged,
-        Outcome::Unknown => Status::Unknown,
+        Outcome::Unknown(_) => Status::Unknown,
         Outcome::Timeout => Status::Timeout,
         Outcome::Unsupported => Status::Unsupported,
         Outcome::ToolError(_) => Status::ToolError,
@@ -114,7 +114,11 @@ pub(crate) fn verify_with_artifact(
     let elapsed_ms = started.elapsed().as_millis();
 
     let detail = match &outcome {
-        Outcome::ToolError(why) => Some(why.clone()),
+        Outcome::ToolError(why) | Outcome::Unknown(why) => Some(why.clone()),
+        Outcome::Timeout => Some(format!(
+            "solver exceeded its configured timeout of {} seconds",
+            solver.timeout.as_secs_f64()
+        )),
         Outcome::Unsupported => Some("solver reported `unsupported`".to_string()),
         _ => None,
     };
@@ -195,7 +199,7 @@ mod tests {
         let cases = [
             (Outcome::Unsat, Status::SmtDischarged),
             (Outcome::Sat, Status::NotDischarged),
-            (Outcome::Unknown, Status::Unknown),
+            (Outcome::Unknown("unknown".into()), Status::Unknown),
             (Outcome::Timeout, Status::Timeout),
             (Outcome::Unsupported, Status::Unsupported),
             (
@@ -208,7 +212,7 @@ mod tests {
         }
         for outcome in [
             Outcome::Sat,
-            Outcome::Unknown,
+            Outcome::Unknown("unknown".into()),
             Outcome::Timeout,
             Outcome::Unsupported,
             Outcome::ToolError("boom".to_string()),
@@ -224,7 +228,7 @@ mod tests {
     #[test]
     fn unknown_timeout_and_unsupported_never_pass() {
         for outcome in [
-            Outcome::Unknown,
+            Outcome::Unknown("unknown".into()),
             Outcome::Timeout,
             Outcome::Unsupported,
             Outcome::ToolError("boom".to_string()),

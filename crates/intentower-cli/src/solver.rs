@@ -7,7 +7,7 @@ pub mod cvc5;
 pub enum Outcome {
     Sat,
     Unsat,
-    Unknown,
+    Unknown(String),
     /// The solver printed `unsupported` (an option or feature it lacks).
     Unsupported,
     /// The external timeout fired; the solver was killed.

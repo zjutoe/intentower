@@ -89,6 +89,43 @@ os.execv({self.cvc5!r}, [{self.cvc5!r}, *sys.argv[1:]])
         env["INTENTOWER_CVC5"] = solver
         return env
 
+    def test_pinned_id_is_reserved_by_its_project_manifest(self):
+        official = self.models("official")
+        other = self.models("other")
+        files = json.loads((official / "models.json").read_text())["MODEL-004"]
+        baseline = self.root / "approvals/baseline.json"
+        pins = json.loads(baseline.read_text())
+        pins["model_ids"] = {"MODEL-004": ["official/" + file for file in files]}
+        baseline.write_text(json.dumps(pins))
+        report = self.root / "out/report.json"
+        alias = self.root / "official-alias"
+        alias.symlink_to(official, target_is_directory=True)
+        self.assertEqual(self.gate(alias, report)[0].returncode, 0)
+        previous = report.read_bytes()
+        (other / "models.json").write_text(json.dumps({"MODEL-004": files, "MODEL-990": files}))
+        args = self.command(other, report)
+        refused = subprocess.run(args, cwd=self.root, env=self.env, capture_output=True, timeout=30)
+        self.assertEqual(refused.returncode, 2)
+        error = json.loads(Path(str(report) + ".error.json").read_text())
+        self.assertFalse(error["verification_started"])
+        self.assertIn("reserved", error["error"]["message"])
+        self.assertEqual(report.read_bytes(), previous)
+        args[args.index("MODEL-004")] = "MODEL-990"
+        self.assertEqual(subprocess.run(args, cwd=self.root, env=self.env, capture_output=True,
+                                        timeout=30).returncode, 0)
+        verify = subprocess.run([str(CLI), "verify", str(other), "--model-id", "MODEL-004",
+                                 "--out", str(self.root / "verify")], cwd=self.root, env=self.env,
+                                capture_output=True, timeout=30)
+        self.assertEqual(verify.returncode, 0, verify.stderr)
+
+        env = self.solver_edit(f"    path = Path({str(alias)!r})\n"
+                               "    path.unlink()\n"
+                               f"    path.symlink_to({str(other)!r}, target_is_directory=True)")
+        (other / "models.json").write_bytes((official / "models.json").read_bytes())
+        result, drifted = self.gate(alias, report, env=env)
+        self.assert_stale(result, drifted)
+        self.assertTrue(any("reserved" in reason for reason in drifted["gate"]["reasons"]))
+
     def assert_stale(self, result, report):
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertEqual(report["gate"]["status"], "INCOMPLETE")
@@ -120,6 +157,17 @@ os.execv({self.cvc5!r}, [{self.cvc5!r}, *sys.argv[1:]])
         result, report = self.gate(models, self.root / "out/report.json", env=env)
         self.assert_stale(result, report)
         self.assertTrue(any(row["path"] == str(source) for row in report["inputs"]))
+
+    def test_source_drift_preserves_the_preceding_solver_diagnostic(self):
+        models = self.models()
+        source = models / "counter_machine.eventb"
+        env = self.solver_edit(f"    Path({str(source)!r}).unlink()\n"
+                               "    print('original solver diagnostic', file=sys.stderr)\n"
+                               "    sys.exit(7)")
+        result, report = self.gate(models, self.root / "out/report.json", env=env)
+        self.assert_stale(result, report)
+        self.assertTrue(any("original solver diagnostic" in row["detail"]
+                            and "TOOL_ERROR" in row["detail"] for row in report["obligations"]))
 
     def test_policy_edit_during_solving_is_stale(self):
         models = self.models()

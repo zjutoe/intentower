@@ -5,7 +5,6 @@ use std::path::{Path, PathBuf};
 use intentower_cli::baseline::{self, Baseline};
 use intentower_cli::gate::policy::{self, Decision};
 use intentower_cli::gate::provenance::{self, Input};
-use intentower_cli::verify::Status;
 use serde_json::Value;
 
 pub struct StartingBaseline {
@@ -14,7 +13,14 @@ pub struct StartingBaseline {
     input: Input,
 }
 
-pub struct GateContext {
+pub struct ModelSelection<'a> {
+    pub id: &'a str,
+    pub directory: &'a Path,
+    pub files: &'a [String],
+}
+
+pub struct GateContext<'a> {
+    selection: ModelSelection<'a>,
     starting: StartingBaseline,
     inputs: Vec<Input>,
     pub expected_versions: BTreeMap<String, String>,
@@ -71,7 +77,41 @@ impl StartingBaseline {
         paths
     }
 
-    fn problems(&self) -> Vec<String> {
+    fn check_selection(&self, selected: &ModelSelection<'_>) -> Result<(), String> {
+        let Some(pinned) = self.baseline.model_ids.get(selected.id) else {
+            return Ok(());
+        };
+        let owner = pinned
+            .first()
+            .and_then(|p| Path::new(p).parent())
+            .ok_or_else(|| format!("pinned {} has no manifest directory", selected.id))?;
+        let expected = self.root.join(owner);
+        let resolve = |path: &Path| {
+            path.canonicalize()
+                .map_err(|err| format!("cannot resolve model directory {path:?}: {err}"))
+        };
+        if resolve(selected.directory)? != resolve(&expected)? {
+            return Err(format!(
+                "{} is reserved by {:?}; selected {:?}",
+                selected.id,
+                expected.join("models.json"),
+                selected.directory.join("models.json")
+            ));
+        }
+        let mut actual: Vec<_> = selected.files.iter().map(|p| owner.join(p)).collect();
+        let mut frozen: Vec<_> = pinned.iter().map(Path::new).collect();
+        actual.sort();
+        frozen.sort();
+        if actual != frozen {
+            return Err(format!(
+                "{} selected sources {actual:?} differ from pinned sources {frozen:?}",
+                selected.id
+            ));
+        }
+        Ok(())
+    }
+
+    fn problems(&self, selected: &ModelSelection<'_>) -> Vec<String> {
         // Reject stable special/unreadable files before calling the legacy
         // hash API. This is a workflow guard, not concurrent-process isolation.
         let unreadable: Vec<_> = self
@@ -85,13 +125,18 @@ impl StartingBaseline {
         baseline::check(&self.root, &self.baseline)
             .iter()
             .map(ToString::to_string)
+            .chain(self.check_selection(selected).err())
             .collect()
     }
 
-    pub fn prepare(self, policy: &Path) -> Result<GateContext, String> {
+    pub fn prepare<'a>(
+        self,
+        policy: &Path,
+        selection: ModelSelection<'a>,
+    ) -> Result<GateContext<'a>, String> {
         let policy_bytes = read_regular(policy)
             .map_err(|err| format!("cannot read selected policy {policy:?}: {err}"))?;
-        let problems = self.problems();
+        let problems = self.problems(&selection);
         if !problems.is_empty() {
             return Err(format!(
                 "baseline {:?} rejected: {}",
@@ -151,6 +196,7 @@ impl StartingBaseline {
             },
         ];
         Ok(GateContext {
+            selection,
             starting: self,
             inputs,
             expected_versions,
@@ -158,13 +204,13 @@ impl StartingBaseline {
     }
 }
 
-impl GateContext {
+impl GateContext<'_> {
     pub fn finish(&self, mut decision: Decision, manifest: Input) -> Decision {
         decision.inputs.extend(self.inputs.iter().cloned());
         decision.inputs.push(manifest);
         let mut changed: Vec<String> = self
             .starting
-            .problems()
+            .problems(&self.selection)
             .iter()
             .map(|err| format!("STALE: starting baseline: {err}"))
             .collect();
@@ -181,15 +227,9 @@ impl GateContext {
         if changed.is_empty() {
             return decision;
         }
+        let reason = changed.join("; ");
         for row in &mut decision.outcomes {
-            let prior_detail = row.detail.take().unwrap_or_default();
-            row.detail = Some(format!(
-                "{} before input drift; {}; {}",
-                row.status.as_str(),
-                prior_detail,
-                changed.join("; ")
-            ));
-            row.status = Status::Stale;
+            row.mark_stale(&reason);
         }
         let prior_reasons = decision.reasons;
         let raw_outcomes = decision.raw_outcomes;

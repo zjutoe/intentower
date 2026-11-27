@@ -62,6 +62,17 @@ pub struct Outcome {
     pub smt_checked: bool,
 }
 
+impl Outcome {
+    pub fn mark_stale(&mut self, reason: &str) {
+        let prior = self.detail.take().unwrap_or_default();
+        self.detail = Some(format!(
+            "{} before input drift; {prior}; {reason}",
+            self.status.as_str()
+        ));
+        self.status = Status::Stale;
+    }
+}
+
 #[derive(Debug)]
 pub struct Decision {
     pub verdict: Verdict,
@@ -412,13 +423,9 @@ fn build_and_verify(
         Err(err) => changed.push(format!("STALE: cannot recheck PO inventory: {err}")),
     }
     if !changed.is_empty() {
+        let reason = changed.join("; ");
         for outcome in &mut outcomes {
-            outcome.detail = Some(format!(
-                "{} was obtained before input drift; re-run verification: {}",
-                outcome.status.as_str(),
-                changed.join("; ")
-            ));
-            outcome.status = Status::Stale;
+            outcome.mark_stale(&reason);
         }
     }
     let mut decision = judge(build, inv.is_complete(), outcomes);
@@ -481,19 +488,7 @@ fn read_regular(path: &Path) -> Result<Vec<u8>, String> {
 /// Record artifact hashes from readable ordinary files before the typed loader
 /// or solver can consume them. A broken artifact is an explicit refusal.
 fn artifact_inputs(dir: &Path) -> Result<Vec<provenance::Input>, String> {
-    let entries = std::fs::read_dir(dir)
-        .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?;
-    let mut files = Vec::new();
-    for entry in entries {
-        let path = entry
-            .map_err(|err| format!("cannot enumerate PO directory {dir:?}: {err}"))?
-            .path();
-        if path.extension().is_some_and(|ext| ext == "bpo") {
-            files.push(path);
-        }
-    }
-    files.sort();
-    files
+    provenance::artifact_paths(dir)?
         .into_iter()
         .map(|path| {
             let bytes = read_regular(&path)?;
