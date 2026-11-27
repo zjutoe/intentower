@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Retrospective source-text counts for the archived C-03 delivery only."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -40,5 +41,20 @@ result = {
         "Navigation/chat not fully archived here; no whole-conversation/task total claimed",
         "The separate REVIEW-COST-PROXY approval packet is not part of this README sample",
         "Character length does not establish elapsed time, cognitive difficulty or comprehension"]}
-(BASE / "text-load.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--out", type=Path, help="save a new observation of current sources to a new file")
+args = parser.parse_args()
+if args.out:
+    result.update(measurement="current_checkout_source_text", delivery_event=None,
+                  reference_delivery_event="E027")
+    with args.out.open("x", encoding="utf-8") as output:
+        json.dump(result, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+else:
+    archived = json.loads((BASE / "text-load.json").read_text(encoding="utf-8"))
+    if archived != result:
+        recorded = {row["path"]: row for key in ("required_sources", "optional_sources")
+                    for row in archived[key]}
+        drift = [row["path"] for row in required + optional if recorded.get(row["path"]) != row]
+        parser.exit(1, "Archived E027 measurement differs: " + ", ".join(drift or ["measurement metadata"]) + "\n")
 print(json.dumps({k: result[k] for k in ["required_text_chars", "optional_text_chars"]}))

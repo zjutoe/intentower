@@ -1,0 +1,4083 @@
+{
+  "workspace": "/tmp/intentower-c02-r2-independent-ynb66b1x",
+  "reviewed_sha256": {
+    "evidence/experiments/C-02/benchmark.py": "d0af0126d2a3300bc228c69382ddbf106aed3290ca8951a67d0b5ca052e3f054",
+    "evidence/experiments/C-02/protocol.json": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+    "evidence/experiments/C-02/calibration.json": "5de202652a5fa29f14b506c71bd13e682b9e10b79b29f1a3c44fdd3e98005e8d",
+    "evidence/experiments/C-02/review/benchmark-round1.py": "8917c907aaa7582c3769c0a4ad43f144b4cf728fa2d9e55cc202d166d9c1b9c5",
+    "evidence/experiments/C-02/review/protocol-round1.json": "eda42d5b5e5ddec9b34392f49817db1c5fcf516673291fad75ad3591e07f079d",
+    "evidence/experiments/C-02/review/preparation-round1.json": "98179175ec69f8e3642f7dada2464284aa9a1f213ba8910bab815040afd4363b"
+  },
+  "probes": {
+    "F1_deleted_tool": {
+      "exception": null,
+      "campaign": {
+        "task_id": "C-02",
+        "started_at_utc": "2026-11-27T05:06:05.261292+00:00",
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass"
+          }
+        ],
+        "attempts": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass",
+            "command": [
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/fake-tool",
+              "gate",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/models/counter",
+              "--model-id",
+              "MODEL-004",
+              "--policy",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/project.json",
+              "--timeout-secs",
+              "10",
+              "--out",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/runtime/runs/001-small_pass/report.json"
+            ],
+            "invocation_state": "returned",
+            "wall_seconds": 0.25,
+            "exit_code": 0,
+            "outer_timeout": false,
+            "launch_error": null,
+            "runtime_path": "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/runtime/runs/001-small_pass",
+            "archive_status": "complete",
+            "archive": "evidence/experiments/C-02/runs/001-small_pass",
+            "wall_ns": 250000000,
+            "cleanup_error": null,
+            "stdout_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "stderr_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "report": {
+              "valid": true,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              },
+              "po_total": 6,
+              "errors": [],
+              "inputs": [
+                {
+                  "original": "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/runtime/runs/001-small_pass/probe.bpo",
+                  "archived": "evidence/experiments/C-02/runs/001-small_pass/probe.bpo",
+                  "sha256": "5dd1758045705f08b5e9e987e0f0391682bb9c6c25edec62635d2187755d7e43",
+                  "role": "po_artifact"
+                }
+              ],
+              "report_sha256": "976ef14ecc0b4305d283982a6ffa25c90ec064073efbda616669ba004502b9d2",
+              "build_ok": true,
+              "po_signature_sha256": "77ce66c8467258cff382f5c437d865d0c10fbee4643b024eda47cb2fb424e011"
+            },
+            "po_signature_matches_reference": true,
+            "expected_outcome": true
+          }
+        ],
+        "not_attempted": [],
+        "stop_reason": null,
+        "freeze_sha256": "0fcd9f2770a2ac291f1bc3d49896c13ff374a66dca1c700b0e0c4bed6fb6702a",
+        "protocol_used": {
+          "task_id": "C-02",
+          "version": 1,
+          "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+          "cases": [
+            {
+              "id": "small_pass",
+              "directory": "models/counter",
+              "model_id": "MODEL-004",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              }
+            },
+            {
+              "id": "gate_m0_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-007",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 96
+              }
+            },
+            {
+              "id": "gate_m1_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-008",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 270
+              }
+            },
+            {
+              "id": "counter_fail",
+              "directory": "models/counter",
+              "model_id": "MODEL-002",
+              "exit_code": 1,
+              "gate": "FAIL",
+              "counts": {
+                "SMT_DISCHARGED": 18,
+                "NOT_DISCHARGED": 1,
+                "UNSUPPORTED": 1
+              }
+            },
+            {
+              "id": "counter_incomplete",
+              "directory": "models/counter",
+              "model_id": "MODEL-001",
+              "exit_code": 2,
+              "gate": "INCOMPLETE",
+              "counts": {
+                "SMT_DISCHARGED": 19,
+                "UNSUPPORTED": 1
+              }
+            }
+          ],
+          "repetitions": {
+            "first_observed_per_case": 1,
+            "subsequent_per_case": 20,
+            "planned_total": 105
+          },
+          "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+          "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+          "limits": {
+            "tool_timeout_seconds": 10,
+            "outer_timeout_seconds": 120,
+            "termination_grace_seconds": 5,
+            "campaign_budget_seconds": 900,
+            "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+          },
+          "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+          "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+          "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+          "outcomes": {
+            "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+            "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+            "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+            "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+            "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+            "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+            "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+            "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+            "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+          },
+          "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+          "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+          "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+          "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+          "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+          "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+          "limits_of_conclusion": [
+            "n20 per workload with uncontrolled cache/load",
+            "debug binary and one host/tool set",
+            "CLI timing excludes model authoring and LLM/human time",
+            "no auto-refinement or repair success-rate measurement",
+            "no cold-start or stable tail-latency estimate",
+            "no new source correctness proof or overall Phase1 success"
+          ]
+        },
+        "protocol_used_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+        "ended_at_utc": "2026-11-27T05:06:05.266787+00:00",
+        "elapsed_seconds": 0.005052627995610237,
+        "repository_drift_at_end": [],
+        "executable_drift_at_end": [
+          "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/fake-tool: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/intentower-c02-r2-independent-ynb66b1x/F1_deleted_tool/fake-tool'"
+        ],
+        "freeze_drift_at_end": [],
+        "prior_workspace_drift_at_end": [],
+        "host_at_end": {
+          "synthetic_host": true
+        },
+        "fixed_input_environment_intact": false
+      },
+      "summary": {
+        "task_id": "C-02",
+        "campaign_sha256": "c7ff72f7c710b4f63b35d98f92430cbf0f6919ecc9249baa28c55f9319715ad8",
+        "groups": [
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 1,
+            "valid_reports": 1,
+            "expected_outcomes": 1,
+            "pass_count": 1,
+            "gate_counts": {
+              "PASS": 1
+            },
+            "exit_counts": {
+              "0": 1
+            },
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {
+              "complete": 1
+            },
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 1,
+              "value": 0.25
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {
+              "SMT_DISCHARGED": 6
+            },
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          }
+        ],
+        "attempted": 1,
+        "not_attempted": 0,
+        "fixed_input_environment_intact": false,
+        "quantile_method": "nearest_rank; no interpolation",
+        "scope": [
+          "n20 per workload with uncontrolled cache/load",
+          "debug binary and one host/tool set",
+          "CLI timing excludes model authoring and LLM/human time",
+          "no auto-refinement or repair success-rate measurement",
+          "no cold-start or stable tail-latency estimate",
+          "no new source correctness proof or overall Phase1 success"
+        ]
+      }
+    },
+    "F1_host_unavailable": {
+      "exception": null,
+      "campaign": {
+        "task_id": "C-02",
+        "started_at_utc": "2026-11-27T05:06:05.270386+00:00",
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass"
+          }
+        ],
+        "attempts": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass",
+            "command": [
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/fake-tool",
+              "gate",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/models/counter",
+              "--model-id",
+              "MODEL-004",
+              "--policy",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/project.json",
+              "--timeout-secs",
+              "10",
+              "--out",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/runtime/runs/001-small_pass/report.json"
+            ],
+            "invocation_state": "returned",
+            "wall_seconds": 0.25,
+            "exit_code": 0,
+            "outer_timeout": false,
+            "launch_error": null,
+            "runtime_path": "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/runtime/runs/001-small_pass",
+            "archive_status": "complete",
+            "archive": "evidence/experiments/C-02/runs/001-small_pass",
+            "wall_ns": 250000000,
+            "cleanup_error": null,
+            "stdout_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "stderr_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "report": {
+              "valid": true,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              },
+              "po_total": 6,
+              "errors": [],
+              "inputs": [
+                {
+                  "original": "/tmp/intentower-c02-r2-independent-ynb66b1x/F1_host_unavailable/runtime/runs/001-small_pass/probe.bpo",
+                  "archived": "evidence/experiments/C-02/runs/001-small_pass/probe.bpo",
+                  "sha256": "5dd1758045705f08b5e9e987e0f0391682bb9c6c25edec62635d2187755d7e43",
+                  "role": "po_artifact"
+                }
+              ],
+              "report_sha256": "a5baa3bf07e40a031db2772d0db4e6ede6b4fd409663ad6457c482359fbc9264",
+              "build_ok": true,
+              "po_signature_sha256": "77ce66c8467258cff382f5c437d865d0c10fbee4643b024eda47cb2fb424e011"
+            },
+            "po_signature_matches_reference": true,
+            "expected_outcome": true
+          }
+        ],
+        "not_attempted": [],
+        "stop_reason": null,
+        "freeze_sha256": "0fcd9f2770a2ac291f1bc3d49896c13ff374a66dca1c700b0e0c4bed6fb6702a",
+        "protocol_used": {
+          "task_id": "C-02",
+          "version": 1,
+          "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+          "cases": [
+            {
+              "id": "small_pass",
+              "directory": "models/counter",
+              "model_id": "MODEL-004",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              }
+            },
+            {
+              "id": "gate_m0_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-007",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 96
+              }
+            },
+            {
+              "id": "gate_m1_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-008",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 270
+              }
+            },
+            {
+              "id": "counter_fail",
+              "directory": "models/counter",
+              "model_id": "MODEL-002",
+              "exit_code": 1,
+              "gate": "FAIL",
+              "counts": {
+                "SMT_DISCHARGED": 18,
+                "NOT_DISCHARGED": 1,
+                "UNSUPPORTED": 1
+              }
+            },
+            {
+              "id": "counter_incomplete",
+              "directory": "models/counter",
+              "model_id": "MODEL-001",
+              "exit_code": 2,
+              "gate": "INCOMPLETE",
+              "counts": {
+                "SMT_DISCHARGED": 19,
+                "UNSUPPORTED": 1
+              }
+            }
+          ],
+          "repetitions": {
+            "first_observed_per_case": 1,
+            "subsequent_per_case": 20,
+            "planned_total": 105
+          },
+          "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+          "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+          "limits": {
+            "tool_timeout_seconds": 10,
+            "outer_timeout_seconds": 120,
+            "termination_grace_seconds": 5,
+            "campaign_budget_seconds": 900,
+            "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+          },
+          "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+          "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+          "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+          "outcomes": {
+            "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+            "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+            "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+            "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+            "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+            "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+            "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+            "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+            "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+          },
+          "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+          "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+          "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+          "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+          "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+          "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+          "limits_of_conclusion": [
+            "n20 per workload with uncontrolled cache/load",
+            "debug binary and one host/tool set",
+            "CLI timing excludes model authoring and LLM/human time",
+            "no auto-refinement or repair success-rate measurement",
+            "no cold-start or stable tail-latency estimate",
+            "no new source correctness proof or overall Phase1 success"
+          ]
+        },
+        "protocol_used_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+        "ended_at_utc": "2026-11-27T05:06:05.275169+00:00",
+        "elapsed_seconds": 0.0043725986033678055,
+        "repository_drift_at_end": [],
+        "executable_drift_at_end": [],
+        "freeze_drift_at_end": [],
+        "prior_workspace_drift_at_end": [],
+        "host_at_end": {
+          "observation_error": "synthetic host unavailable"
+        },
+        "fixed_input_environment_intact": true
+      },
+      "summary": {
+        "task_id": "C-02",
+        "campaign_sha256": "31244bcd10e99fdae778414aa5fc0cbc2710f2ecda4888b6e20d1f86270d2f0c",
+        "groups": [
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 1,
+            "valid_reports": 1,
+            "expected_outcomes": 1,
+            "pass_count": 1,
+            "gate_counts": {
+              "PASS": 1
+            },
+            "exit_counts": {
+              "0": 1
+            },
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {
+              "complete": 1
+            },
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 1,
+              "value": 0.25
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {
+              "SMT_DISCHARGED": 6
+            },
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          }
+        ],
+        "attempted": 1,
+        "not_attempted": 0,
+        "fixed_input_environment_intact": true,
+        "quantile_method": "nearest_rank; no interpolation",
+        "scope": [
+          "n20 per workload with uncontrolled cache/load",
+          "debug binary and one host/tool set",
+          "CLI timing excludes model authoring and LLM/human time",
+          "no auto-refinement or repair success-rate measurement",
+          "no cold-start or stable tail-latency estimate",
+          "no new source correctness proof or overall Phase1 success"
+        ]
+      }
+    },
+    "F2_final_protocol_change": {
+      "exception": null,
+      "campaign": {
+        "task_id": "C-02",
+        "started_at_utc": "2026-11-27T05:06:05.278503+00:00",
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass"
+          }
+        ],
+        "attempts": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass",
+            "command": [
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/fake-tool",
+              "gate",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/models/counter",
+              "--model-id",
+              "MODEL-004",
+              "--policy",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/project.json",
+              "--timeout-secs",
+              "10",
+              "--out",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/runtime/runs/001-small_pass/report.json"
+            ],
+            "invocation_state": "returned",
+            "wall_seconds": 0.25,
+            "exit_code": 0,
+            "outer_timeout": false,
+            "launch_error": null,
+            "runtime_path": "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/runtime/runs/001-small_pass",
+            "archive_status": "complete",
+            "archive": "evidence/experiments/C-02/runs/001-small_pass",
+            "wall_ns": 250000000,
+            "cleanup_error": null,
+            "stdout_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "stderr_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "report": {
+              "valid": true,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              },
+              "po_total": 6,
+              "errors": [],
+              "inputs": [
+                {
+                  "original": "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_final_protocol_change/runtime/runs/001-small_pass/probe.bpo",
+                  "archived": "evidence/experiments/C-02/runs/001-small_pass/probe.bpo",
+                  "sha256": "5dd1758045705f08b5e9e987e0f0391682bb9c6c25edec62635d2187755d7e43",
+                  "role": "po_artifact"
+                }
+              ],
+              "report_sha256": "f90027cc4d2a2a33a0a011e41ed6b7172eb3111e7123f4eed05c63a341fdb7b8",
+              "build_ok": true,
+              "po_signature_sha256": "77ce66c8467258cff382f5c437d865d0c10fbee4643b024eda47cb2fb424e011"
+            },
+            "po_signature_matches_reference": true,
+            "expected_outcome": true
+          }
+        ],
+        "not_attempted": [],
+        "stop_reason": null,
+        "freeze_sha256": "0fcd9f2770a2ac291f1bc3d49896c13ff374a66dca1c700b0e0c4bed6fb6702a",
+        "protocol_used": {
+          "task_id": "C-02",
+          "version": 1,
+          "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+          "cases": [
+            {
+              "id": "small_pass",
+              "directory": "models/counter",
+              "model_id": "MODEL-004",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              }
+            },
+            {
+              "id": "gate_m0_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-007",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 96
+              }
+            },
+            {
+              "id": "gate_m1_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-008",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 270
+              }
+            },
+            {
+              "id": "counter_fail",
+              "directory": "models/counter",
+              "model_id": "MODEL-002",
+              "exit_code": 1,
+              "gate": "FAIL",
+              "counts": {
+                "SMT_DISCHARGED": 18,
+                "NOT_DISCHARGED": 1,
+                "UNSUPPORTED": 1
+              }
+            },
+            {
+              "id": "counter_incomplete",
+              "directory": "models/counter",
+              "model_id": "MODEL-001",
+              "exit_code": 2,
+              "gate": "INCOMPLETE",
+              "counts": {
+                "SMT_DISCHARGED": 19,
+                "UNSUPPORTED": 1
+              }
+            }
+          ],
+          "repetitions": {
+            "first_observed_per_case": 1,
+            "subsequent_per_case": 20,
+            "planned_total": 105
+          },
+          "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+          "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+          "limits": {
+            "tool_timeout_seconds": 10,
+            "outer_timeout_seconds": 120,
+            "termination_grace_seconds": 5,
+            "campaign_budget_seconds": 900,
+            "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+          },
+          "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+          "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+          "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+          "outcomes": {
+            "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+            "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+            "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+            "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+            "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+            "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+            "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+            "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+            "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+          },
+          "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+          "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+          "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+          "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+          "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+          "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+          "limits_of_conclusion": [
+            "n20 per workload with uncontrolled cache/load",
+            "debug binary and one host/tool set",
+            "CLI timing excludes model authoring and LLM/human time",
+            "no auto-refinement or repair success-rate measurement",
+            "no cold-start or stable tail-latency estimate",
+            "no new source correctness proof or overall Phase1 success"
+          ]
+        },
+        "protocol_used_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+        "ended_at_utc": "2026-11-27T05:06:05.283402+00:00",
+        "elapsed_seconds": 0.00449264794588089,
+        "repository_drift_at_end": [],
+        "executable_drift_at_end": [],
+        "freeze_drift_at_end": [
+          "evidence/experiments/C-02/protocol.json"
+        ],
+        "prior_workspace_drift_at_end": [],
+        "host_at_end": {
+          "synthetic_host": true
+        },
+        "fixed_input_environment_intact": false
+      },
+      "summary": {
+        "task_id": "C-02",
+        "campaign_sha256": "1a35e629cacaa02a596871e0f5d0c88286988b3bc56ddbb44bd63e4103b94507",
+        "groups": [
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 1,
+            "valid_reports": 1,
+            "expected_outcomes": 1,
+            "pass_count": 1,
+            "gate_counts": {
+              "PASS": 1
+            },
+            "exit_counts": {
+              "0": 1
+            },
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {
+              "complete": 1
+            },
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 1,
+              "value": 0.25
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {
+              "SMT_DISCHARGED": 6
+            },
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          }
+        ],
+        "attempted": 1,
+        "not_attempted": 0,
+        "fixed_input_environment_intact": false,
+        "quantile_method": "nearest_rank; no interpolation",
+        "scope": [
+          "n20 per workload with uncontrolled cache/load",
+          "debug binary and one host/tool set",
+          "CLI timing excludes model authoring and LLM/human time",
+          "no auto-refinement or repair success-rate measurement",
+          "no cold-start or stable tail-latency estimate",
+          "no new source correctness proof or overall Phase1 success"
+        ]
+      }
+    },
+    "F2_manifest_deleted": {
+      "exception": null,
+      "campaign": {
+        "task_id": "C-02",
+        "started_at_utc": "2026-11-27T05:06:05.286569+00:00",
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass"
+          }
+        ],
+        "attempts": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass",
+            "command": [
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/fake-tool",
+              "gate",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/models/counter",
+              "--model-id",
+              "MODEL-004",
+              "--policy",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/project.json",
+              "--timeout-secs",
+              "10",
+              "--out",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/runtime/runs/001-small_pass/report.json"
+            ],
+            "invocation_state": "returned",
+            "wall_seconds": 0.25,
+            "exit_code": 0,
+            "outer_timeout": false,
+            "launch_error": null,
+            "runtime_path": "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/runtime/runs/001-small_pass",
+            "archive_status": "complete",
+            "archive": "evidence/experiments/C-02/runs/001-small_pass",
+            "wall_ns": 250000000,
+            "cleanup_error": null,
+            "stdout_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "stderr_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "report": {
+              "valid": true,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              },
+              "po_total": 6,
+              "errors": [],
+              "inputs": [
+                {
+                  "original": "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/runtime/runs/001-small_pass/probe.bpo",
+                  "archived": "evidence/experiments/C-02/runs/001-small_pass/probe.bpo",
+                  "sha256": "5dd1758045705f08b5e9e987e0f0391682bb9c6c25edec62635d2187755d7e43",
+                  "role": "po_artifact"
+                }
+              ],
+              "report_sha256": "7cae35103ea7abc599dc2867606e7e429c521db35a811d51f84e9e3e75c78cfe",
+              "build_ok": true,
+              "po_signature_sha256": "77ce66c8467258cff382f5c437d865d0c10fbee4643b024eda47cb2fb424e011"
+            },
+            "po_signature_matches_reference": true,
+            "expected_outcome": true
+          }
+        ],
+        "not_attempted": [],
+        "stop_reason": null,
+        "freeze_sha256": "0fcd9f2770a2ac291f1bc3d49896c13ff374a66dca1c700b0e0c4bed6fb6702a",
+        "protocol_used": {
+          "task_id": "C-02",
+          "version": 1,
+          "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+          "cases": [
+            {
+              "id": "small_pass",
+              "directory": "models/counter",
+              "model_id": "MODEL-004",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              }
+            },
+            {
+              "id": "gate_m0_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-007",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 96
+              }
+            },
+            {
+              "id": "gate_m1_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-008",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 270
+              }
+            },
+            {
+              "id": "counter_fail",
+              "directory": "models/counter",
+              "model_id": "MODEL-002",
+              "exit_code": 1,
+              "gate": "FAIL",
+              "counts": {
+                "SMT_DISCHARGED": 18,
+                "NOT_DISCHARGED": 1,
+                "UNSUPPORTED": 1
+              }
+            },
+            {
+              "id": "counter_incomplete",
+              "directory": "models/counter",
+              "model_id": "MODEL-001",
+              "exit_code": 2,
+              "gate": "INCOMPLETE",
+              "counts": {
+                "SMT_DISCHARGED": 19,
+                "UNSUPPORTED": 1
+              }
+            }
+          ],
+          "repetitions": {
+            "first_observed_per_case": 1,
+            "subsequent_per_case": 20,
+            "planned_total": 105
+          },
+          "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+          "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+          "limits": {
+            "tool_timeout_seconds": 10,
+            "outer_timeout_seconds": 120,
+            "termination_grace_seconds": 5,
+            "campaign_budget_seconds": 900,
+            "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+          },
+          "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+          "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+          "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+          "outcomes": {
+            "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+            "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+            "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+            "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+            "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+            "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+            "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+            "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+            "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+          },
+          "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+          "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+          "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+          "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+          "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+          "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+          "limits_of_conclusion": [
+            "n20 per workload with uncontrolled cache/load",
+            "debug binary and one host/tool set",
+            "CLI timing excludes model authoring and LLM/human time",
+            "no auto-refinement or repair success-rate measurement",
+            "no cold-start or stable tail-latency estimate",
+            "no new source correctness proof or overall Phase1 success"
+          ]
+        },
+        "protocol_used_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+        "ended_at_utc": "2026-11-27T05:06:05.291383+00:00",
+        "elapsed_seconds": 0.00440298393368721,
+        "repository_drift_at_end": [],
+        "executable_drift_at_end": [],
+        "freeze_drift_at_end": [
+          "/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/evidence/experiments/C-02/freeze.json: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/intentower-c02-r2-independent-ynb66b1x/F2_manifest_deleted/evidence/experiments/C-02/freeze.json'"
+        ],
+        "prior_workspace_drift_at_end": [],
+        "host_at_end": {
+          "synthetic_host": true
+        },
+        "fixed_input_environment_intact": false
+      },
+      "summary": {
+        "task_id": "C-02",
+        "campaign_sha256": "3b40c7544130fb0c088adb829dd24543d9440208da952cbbab91a39435241101",
+        "groups": [
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 1,
+            "valid_reports": 1,
+            "expected_outcomes": 1,
+            "pass_count": 1,
+            "gate_counts": {
+              "PASS": 1
+            },
+            "exit_counts": {
+              "0": 1
+            },
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {
+              "complete": 1
+            },
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 1,
+              "value": 0.25
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {
+              "SMT_DISCHARGED": 6
+            },
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          }
+        ],
+        "attempted": 1,
+        "not_attempted": 0,
+        "fixed_input_environment_intact": false,
+        "quantile_method": "nearest_rank; no interpolation",
+        "scope": [
+          "n20 per workload with uncontrolled cache/load",
+          "debug binary and one host/tool set",
+          "CLI timing excludes model authoring and LLM/human time",
+          "no auto-refinement or repair success-rate measurement",
+          "no cold-start or stable tail-latency estimate",
+          "no new source correctness proof or overall Phase1 success"
+        ]
+      }
+    },
+    "F3_archive_failure": {
+      "exception": "SystemExit:2",
+      "campaign": {
+        "task_id": "C-02",
+        "started_at_utc": "2026-11-27T05:06:05.294546+00:00",
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass"
+          },
+          {
+            "slot": 2,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 3,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 4,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 5,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 6,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "small_pass"
+          },
+          {
+            "slot": 7,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 8,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 9,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 10,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 11,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 12,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 13,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 14,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 15,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "small_pass"
+          },
+          {
+            "slot": 16,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 17,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 18,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 19,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "small_pass"
+          },
+          {
+            "slot": 20,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 21,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 22,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 23,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "small_pass"
+          },
+          {
+            "slot": 24,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 25,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 26,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 27,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "small_pass"
+          },
+          {
+            "slot": 28,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 29,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 30,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 31,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "small_pass"
+          },
+          {
+            "slot": 32,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 33,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 34,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 35,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 36,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 37,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 38,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 39,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 40,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "small_pass"
+          },
+          {
+            "slot": 41,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 42,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 43,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 44,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "small_pass"
+          },
+          {
+            "slot": 45,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 46,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 47,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 48,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "small_pass"
+          },
+          {
+            "slot": 49,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 50,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 51,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 52,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "small_pass"
+          },
+          {
+            "slot": 53,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 54,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 55,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 56,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "small_pass"
+          },
+          {
+            "slot": 57,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 58,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 59,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 60,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 61,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 62,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 63,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 64,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 65,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "small_pass"
+          },
+          {
+            "slot": 66,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 67,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 68,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 69,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "small_pass"
+          },
+          {
+            "slot": 70,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 71,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 72,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 73,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "small_pass"
+          },
+          {
+            "slot": 74,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 75,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 76,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 77,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "small_pass"
+          },
+          {
+            "slot": 78,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 79,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 80,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 81,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "small_pass"
+          },
+          {
+            "slot": 82,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 83,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 84,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 85,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 86,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 87,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 88,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 89,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 90,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "small_pass"
+          },
+          {
+            "slot": 91,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 92,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 93,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 94,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "small_pass"
+          },
+          {
+            "slot": 95,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 96,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "counter_fail"
+          },
+          {
+            "slot": 97,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 98,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "small_pass"
+          },
+          {
+            "slot": 99,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 100,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 101,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "counter_incomplete"
+          },
+          {
+            "slot": 102,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "small_pass"
+          },
+          {
+            "slot": 103,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "gate_m0_pass"
+          },
+          {
+            "slot": 104,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "gate_m1_pass"
+          },
+          {
+            "slot": 105,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "counter_fail"
+          }
+        ],
+        "attempts": [
+          {
+            "slot": 1,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "small_pass",
+            "command": [
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/fake-tool",
+              "gate",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/models/counter",
+              "--model-id",
+              "MODEL-004",
+              "--policy",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/project.json",
+              "--timeout-secs",
+              "10",
+              "--out",
+              "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/runtime/runs/001-small_pass/report.json"
+            ],
+            "invocation_state": "returned",
+            "wall_seconds": 0.25,
+            "exit_code": 0,
+            "outer_timeout": false,
+            "launch_error": null,
+            "runtime_path": "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/runtime/runs/001-small_pass",
+            "archive_status": "failed",
+            "archive": "evidence/experiments/C-02/runs/001-small_pass",
+            "wall_ns": 250000000,
+            "cleanup_error": null,
+            "stdout_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "stderr_sha256": "0ba45b855f07f92146796ee7ea1a55f8e109047c7e55d62a7f9e0bfddf2d665c",
+            "report": {
+              "valid": true,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              },
+              "po_total": 6,
+              "errors": [],
+              "inputs": [
+                {
+                  "original": "/tmp/intentower-c02-r2-independent-ynb66b1x/F3_archive_failure/runtime/runs/001-small_pass/probe.bpo",
+                  "archived": "evidence/experiments/C-02/runs/001-small_pass/probe.bpo",
+                  "sha256": "5dd1758045705f08b5e9e987e0f0391682bb9c6c25edec62635d2187755d7e43",
+                  "role": "po_artifact"
+                }
+              ],
+              "report_sha256": "065fa2b6f1e4b037d8b492b7419a6b8a234f444dae8397eeb14183b87a8c4ac4",
+              "build_ok": true,
+              "po_signature_sha256": "77ce66c8467258cff382f5c437d865d0c10fbee4643b024eda47cb2fb424e011"
+            },
+            "po_signature_matches_reference": true,
+            "expected_outcome": true,
+            "archive_error": "synthetic archive failure"
+          }
+        ],
+        "not_attempted": [
+          {
+            "slot": 2,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 3,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 4,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 5,
+            "phase": "first_observed",
+            "repetition": 0,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 6,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 7,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 8,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 9,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 10,
+            "phase": "repeated",
+            "repetition": 1,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 11,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 12,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 13,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 14,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 15,
+            "phase": "repeated",
+            "repetition": 2,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 16,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 17,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 18,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 19,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 20,
+            "phase": "repeated",
+            "repetition": 3,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 21,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 22,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 23,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 24,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 25,
+            "phase": "repeated",
+            "repetition": 4,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 26,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 27,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 28,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 29,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 30,
+            "phase": "repeated",
+            "repetition": 5,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 31,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 32,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 33,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 34,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 35,
+            "phase": "repeated",
+            "repetition": 6,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 36,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 37,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 38,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 39,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 40,
+            "phase": "repeated",
+            "repetition": 7,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 41,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 42,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 43,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 44,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 45,
+            "phase": "repeated",
+            "repetition": 8,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 46,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 47,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 48,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 49,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 50,
+            "phase": "repeated",
+            "repetition": 9,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 51,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 52,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 53,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 54,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 55,
+            "phase": "repeated",
+            "repetition": 10,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 56,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 57,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 58,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 59,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 60,
+            "phase": "repeated",
+            "repetition": 11,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 61,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 62,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 63,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 64,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 65,
+            "phase": "repeated",
+            "repetition": 12,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 66,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 67,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 68,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 69,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 70,
+            "phase": "repeated",
+            "repetition": 13,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 71,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 72,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 73,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 74,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 75,
+            "phase": "repeated",
+            "repetition": 14,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 76,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 77,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 78,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 79,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 80,
+            "phase": "repeated",
+            "repetition": 15,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 81,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 82,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 83,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 84,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 85,
+            "phase": "repeated",
+            "repetition": 16,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 86,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 87,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 88,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 89,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 90,
+            "phase": "repeated",
+            "repetition": 17,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 91,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 92,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 93,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 94,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 95,
+            "phase": "repeated",
+            "repetition": 18,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 96,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 97,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 98,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 99,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 100,
+            "phase": "repeated",
+            "repetition": 19,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 101,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "counter_incomplete",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 102,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "small_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 103,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "gate_m0_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 104,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "gate_m1_pass",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          },
+          {
+            "slot": 105,
+            "phase": "repeated",
+            "repetition": 20,
+            "case": "counter_fail",
+            "reason": "harness_exception:OSError('synthetic archive failure')"
+          }
+        ],
+        "stop_reason": "harness_exception:OSError('synthetic archive failure')",
+        "freeze_sha256": "0fcd9f2770a2ac291f1bc3d49896c13ff374a66dca1c700b0e0c4bed6fb6702a",
+        "protocol_used": {
+          "task_id": "C-02",
+          "version": 1,
+          "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+          "cases": [
+            {
+              "id": "small_pass",
+              "directory": "models/counter",
+              "model_id": "MODEL-004",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 6
+              }
+            },
+            {
+              "id": "gate_m0_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-007",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 96
+              }
+            },
+            {
+              "id": "gate_m1_pass",
+              "directory": "models/gate",
+              "model_id": "MODEL-008",
+              "exit_code": 0,
+              "gate": "PASS",
+              "counts": {
+                "SMT_DISCHARGED": 270
+              }
+            },
+            {
+              "id": "counter_fail",
+              "directory": "models/counter",
+              "model_id": "MODEL-002",
+              "exit_code": 1,
+              "gate": "FAIL",
+              "counts": {
+                "SMT_DISCHARGED": 18,
+                "NOT_DISCHARGED": 1,
+                "UNSUPPORTED": 1
+              }
+            },
+            {
+              "id": "counter_incomplete",
+              "directory": "models/counter",
+              "model_id": "MODEL-001",
+              "exit_code": 2,
+              "gate": "INCOMPLETE",
+              "counts": {
+                "SMT_DISCHARGED": 19,
+                "UNSUPPORTED": 1
+              }
+            }
+          ],
+          "repetitions": {
+            "first_observed_per_case": 1,
+            "subsequent_per_case": 20,
+            "planned_total": 105
+          },
+          "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+          "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+          "limits": {
+            "tool_timeout_seconds": 10,
+            "outer_timeout_seconds": 120,
+            "termination_grace_seconds": 5,
+            "campaign_budget_seconds": 900,
+            "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+          },
+          "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+          "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+          "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+          "outcomes": {
+            "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+            "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+            "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+            "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+            "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+            "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+            "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+            "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+            "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+          },
+          "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+          "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+          "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+          "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+          "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+          "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+          "limits_of_conclusion": [
+            "n20 per workload with uncontrolled cache/load",
+            "debug binary and one host/tool set",
+            "CLI timing excludes model authoring and LLM/human time",
+            "no auto-refinement or repair success-rate measurement",
+            "no cold-start or stable tail-latency estimate",
+            "no new source correctness proof or overall Phase1 success"
+          ]
+        },
+        "protocol_used_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+        "ended_at_utc": "2026-11-27T05:06:05.298440+00:00",
+        "elapsed_seconds": 0.0033351387828588486,
+        "repository_drift_at_end": [],
+        "executable_drift_at_end": [],
+        "freeze_drift_at_end": [],
+        "prior_workspace_drift_at_end": [],
+        "host_at_end": {
+          "synthetic_host": true
+        },
+        "fixed_input_environment_intact": true
+      },
+      "summary": {
+        "task_id": "C-02",
+        "campaign_sha256": "ab95fc8df1d2e25d357321b17e3abdc3620c614d65ffa478dff651d3ff4fc3b4",
+        "groups": [
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 1,
+            "valid_reports": 1,
+            "expected_outcomes": 1,
+            "pass_count": 1,
+            "gate_counts": {
+              "PASS": 1
+            },
+            "exit_counts": {
+              "0": 1
+            },
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {
+              "failed": 1
+            },
+            "po_sample_runs_missing": [
+              {
+                "slot": 1,
+                "reason": "Archive not complete: failed"
+              }
+            ],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 1,
+              "value": 0.25
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {
+              "SMT_DISCHARGED": 6
+            },
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "small_pass",
+            "model_id": "MODEL-004",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m0_pass",
+            "model_id": "MODEL-007",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "gate_m1_pass",
+            "model_id": "MODEL-008",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_fail",
+            "model_id": "MODEL-002",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "first_observed",
+            "planned": 1,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "value": null
+            },
+            "conditional_valid_report_wall_seconds": null,
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": null
+          },
+          {
+            "case": "counter_incomplete",
+            "model_id": "MODEL-001",
+            "phase": "repeated",
+            "planned": 20,
+            "attempted": 0,
+            "valid_reports": 0,
+            "expected_outcomes": 0,
+            "pass_count": 0,
+            "gate_counts": {},
+            "exit_counts": {},
+            "outer_timeouts": 0,
+            "missing_wall_observations": 0,
+            "launch_errors": 0,
+            "archive_status_counts": {},
+            "po_sample_runs_missing": [],
+            "report_error_counts": {},
+            "observed_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "conditional_valid_report_wall_seconds": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "min": null,
+              "max": null
+            },
+            "exceeds_10s": 0,
+            "exceeds_15s": 0,
+            "po_status_counts": {},
+            "per_po_elapsed_ms_by_status": {}
+          }
+        ],
+        "attempted": 1,
+        "not_attempted": 104,
+        "fixed_input_environment_intact": true,
+        "quantile_method": "nearest_rank; no interpolation",
+        "scope": [
+          "n20 per workload with uncontrolled cache/load",
+          "debug binary and one host/tool set",
+          "CLI timing excludes model authoring and LLM/human time",
+          "no auto-refinement or repair success-rate measurement",
+          "no cold-start or stable tail-latency estimate",
+          "no new source correctness proof or overall Phase1 success"
+        ]
+      }
+    },
+    "mixed_summary": {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 4,
+      "valid_reports": 2,
+      "expected_outcomes": 2,
+      "pass_count": 2,
+      "gate_counts": {
+        "PASS": 2,
+        "INCOMPLETE": 1,
+        "NO_VALID_GATE_FIELD": 1
+      },
+      "exit_counts": {
+        "0": 2,
+        "2": 1,
+        "None": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 1,
+      "launch_errors": 1,
+      "archive_status_counts": {
+        "complete": 2,
+        "failed": 1,
+        "pending": 1
+      },
+      "po_sample_runs_missing": [
+        {
+          "slot": 7,
+          "reason": "Archive not complete: failed"
+        }
+      ],
+      "report_error_counts": {
+        "synthetic_report_error": 1
+      },
+      "observed_wall_seconds": {
+        "n": 3,
+        "p50": 2,
+        "p95": 3,
+        "min": 1,
+        "max": 3
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 2,
+        "p50": 1,
+        "p95": 3,
+        "min": 1,
+        "max": 3
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 12
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 6,
+          "p50": 3,
+          "p95": 6,
+          "min": 1,
+          "max": 6
+        }
+      }
+    }
+  },
+  "calibration_binding": {
+    "controller": true,
+    "protocol": true
+  },
+  "reviewed_files_unchanged": true
+}
