@@ -1,0 +1,435 @@
+{
+  "command": "python3 -B evidence/experiments/JUDGE-DRIFT/replay.py",
+  "sources_sha256": {
+    "crates/intentower-cli/src/gate/policy.rs": "77059ce71b22afc65282a38eb1f331041482e47592fd522a33e0c3634042086d",
+    "crates/intentower-cli/src/gate_context.rs": "7cbe77bf13640de8a9e791548dcd5d882f12ba1bafdba2fa5c20cc4db65bfee2",
+    "crates/intentower-cli/src/main.rs": "85c734040b45cc909060eb3067c97c55442e76baad1f22557ffc7cdba9b9080a"
+  },
+  "mutations": {
+    "A_skip_counterexample": {
+      "path": "crates/intentower-cli/src/gate/policy.rs",
+      "before": "            outcome.mark_stale(&reason);",
+      "after": "            if outcome.status != Status::NotDischarged { outcome.mark_stale(&reason); }"
+    },
+    "B_restore_old_verdict": {
+      "path": "crates/intentower-cli/src/gate_context.rs",
+      "before": "        stale.reasons.extend(changed);",
+      "after": "        stale.reasons.extend(changed);\n        stale.verdict = decision.verdict;"
+    }
+  },
+  "trace_fields": {
+    "A": [
+      "detected",
+      "added_bpo_reason",
+      "incoming_statuses"
+    ],
+    "judge_input": [
+      "current_statuses"
+    ],
+    "B": [
+      "detected",
+      "unreadable_manifest_reason",
+      "incoming_verdict"
+    ],
+    "final": [
+      "decision.verdict after finish, before reporting"
+    ]
+  },
+  "runs": [
+    {
+      "variant": "original",
+      "rows": "good",
+      "A": false,
+      "B": false,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "B",
+          false,
+          false,
+          "PASS"
+        ],
+        [
+          "final",
+          "PASS"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 0
+    },
+    {
+      "variant": "original",
+      "rows": "mixed",
+      "A": false,
+      "B": false,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "B",
+          false,
+          false,
+          "FAIL"
+        ],
+        [
+          "final",
+          "FAIL"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 1
+    },
+    {
+      "variant": "original",
+      "rows": "good",
+      "A": true,
+      "B": false,
+      "trace": [
+        [
+          "A",
+          true,
+          true,
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "B",
+          false,
+          false,
+          "INCOMPLETE"
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "original",
+      "rows": "mixed",
+      "A": true,
+      "B": false,
+      "trace": [
+        [
+          "A",
+          true,
+          true,
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "B",
+          false,
+          false,
+          "INCOMPLETE"
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "original",
+      "rows": "good",
+      "A": false,
+      "B": true,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "B",
+          true,
+          true,
+          "PASS"
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "original",
+      "rows": "mixed",
+      "A": false,
+      "B": true,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "B",
+          true,
+          true,
+          "FAIL"
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "original",
+      "rows": "undecided",
+      "A": false,
+      "B": true,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "UNKNOWN",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "UNKNOWN",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "B",
+          true,
+          true,
+          "INCOMPLETE"
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "original",
+      "rows": "mixed",
+      "A": true,
+      "B": true,
+      "trace": [
+        [
+          "A",
+          true,
+          true,
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "B",
+          true,
+          true,
+          "INCOMPLETE"
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "final",
+          "INCOMPLETE"
+        ]
+      ],
+      "final_field_satisfies_contract": true,
+      "cli_exit_after_observation": 2
+    },
+    {
+      "variant": "A_skip_counterexample",
+      "rows": "mixed",
+      "A": true,
+      "B": false,
+      "trace": [
+        [
+          "A",
+          true,
+          true,
+          [
+            "NOT_DISCHARGED",
+            "UNKNOWN"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "NOT_DISCHARGED",
+            "STALE"
+          ]
+        ],
+        [
+          "B",
+          false,
+          false,
+          "FAIL"
+        ],
+        [
+          "final",
+          "FAIL"
+        ]
+      ],
+      "final_field_satisfies_contract": false,
+      "cli_exit_after_observation": 1
+    },
+    {
+      "variant": "B_restore_old_verdict",
+      "rows": "good",
+      "A": false,
+      "B": true,
+      "trace": [
+        [
+          "A",
+          false,
+          false,
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "judge_input",
+          [
+            "SMT_DISCHARGED",
+            "SMT_DISCHARGED"
+          ]
+        ],
+        [
+          "B",
+          true,
+          true,
+          "PASS"
+        ],
+        [
+          "judge_input",
+          [
+            "STALE",
+            "STALE"
+          ]
+        ],
+        [
+          "final",
+          "PASS"
+        ]
+      ],
+      "final_field_satisfies_contract": false,
+      "cli_exit_after_observation": 2
+    }
+  ]
+}

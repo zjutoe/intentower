@@ -1,0 +1,288 @@
+{
+  "task": "JUDGE-DRIFT",
+  "reviewed_inputs": {
+    "docs/INT-005.md": "0bacfc2af944286c3f4a029ed9e5d029dcdbfa34ed90b012388f863ce85c0018",
+    "docs/SPEC-005.md": "721912e3c604349cc07a40550d87bf1f1ceb0bb593f65fc0dce7bf2892717375",
+    "crates/intentower-cli/src/main.rs": "85c734040b45cc909060eb3067c97c55442e76baad1f22557ffc7cdba9b9080a",
+    "crates/intentower-cli/src/gate/inventory.rs": "f12239cdd0ace5d5bea72f09bc2b154d28726cad55fb09a2cef4248dddd0a604",
+    "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8"
+  },
+  "judge_full_source_sha256": "020c25be5815845c27aa7d0e199e18e19239b1fddfc3549968595d04debf52c7",
+  "projection": {
+    "variants": {
+      "original": {
+        "A": {
+          "clear": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "Stale",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        },
+        "B": {
+          "clear": {
+            "probes": 108,
+            "returns": "incoming",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 108,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "Stale",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        }
+      },
+      "skip_counterexample": {
+        "A": {
+          "clear": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        },
+        "B": {
+          "clear": {
+            "probes": 108,
+            "returns": "incoming",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 108,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "Stale",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        }
+      },
+      "old_verdict": {
+        "A": {
+          "clear": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 36,
+            "returns": "rejudged",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "Stale",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        },
+        "B": {
+          "clear": {
+            "probes": 108,
+            "returns": "incoming",
+            "rows": {
+              "Missing": "Missing",
+              "NotDischarged": "NotDischarged",
+              "SmtDischarged": "SmtDischarged",
+              "Stale": "Stale",
+              "Timeout": "Timeout",
+              "ToolError": "ToolError",
+              "Unknown": "Unknown",
+              "Unsupported": "Unsupported"
+            }
+          },
+          "detected": {
+            "probes": 108,
+            "returns": "incoming",
+            "rows": {
+              "Missing": "Stale",
+              "NotDischarged": "Stale",
+              "SmtDischarged": "Stale",
+              "Stale": "Stale",
+              "Timeout": "Stale",
+              "ToolError": "Stale",
+              "Unknown": "Stale",
+              "Unsupported": "Stale"
+            }
+          }
+        }
+      }
+    },
+    "source_sha256": {
+      "crates/intentower-cli/src/gate/policy.rs": "77059ce71b22afc65282a38eb1f331041482e47592fd522a33e0c3634042086d",
+      "crates/intentower-cli/src/gate_context.rs": "7cbe77bf13640de8a9e791548dcd5d882f12ba1bafdba2fa5c20cc4db65bfee2",
+      "crates/intentower-cli/src/gate/inventory.rs": "f12239cdd0ace5d5bea72f09bc2b154d28726cad55fb09a2cef4248dddd0a604",
+      "crates/intentower-cli/src/main.rs": "85c734040b45cc909060eb3067c97c55442e76baad1f22557ffc7cdba9b9080a",
+      "crates/intentower-cli/src/verify.rs": "ada2c1c46cf4e5d06915053ac5611f3ec5d42982e48599db3b7127883282b08c"
+    },
+    "spans_inclusive": {
+      "A": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        425,
+        453
+      ],
+      "B": [
+        "crates/intentower-cli/src/gate_context.rs",
+        227,
+        250
+      ]
+    },
+    "mutations": {
+      "skip_counterexample": [
+        "A",
+        "            outcome.mark_stale(&reason);",
+        "            if outcome.status != Status::NotDischarged { outcome.mark_stale(&reason); }"
+      ],
+      "old_verdict": [
+        "B",
+        "        stale.reasons.extend(changed);",
+        "        stale.reasons.extend(changed);\n        stale.verdict = decision.verdict;"
+      ]
+    },
+    "generated_probe_sha256": {
+      "original": "27c861729ca343a62480537a2813b58d9f245ea224aa3515719878b7a162d1c2",
+      "skip_counterexample": "d73a8d70f83b0936e5647c74cc256900f35de3a85eeee9739420d3df91113c90",
+      "old_verdict": "1f4e3a45fa3446bd944c8577087c4bc75817effd3dbfef526f122e064fd0732b"
+    }
+  },
+  "checker_sha256": "445162276f82f4262fc7f5be07d2049abb6df5b2cd521194334f0c15744f4a0f",
+  "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+  "obligations": [
+    {
+      "id": "empty-prefix",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(assert (or (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct (+ 0 0 0 0 0 0 0 0) 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct 0 0) (distinct (+ 0 0 0 0 0 0 0 0) 0) (distinct 0 0)))\n(check-sat)\n"
+    },
+    {
+      "id": "A-prefix-step",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const detected Bool)\n(declare-const slot Int)\n(assert (and (<= 0 slot) (< slot 8)))\n(define-fun keep () Int (ite (= slot 0) 0 (ite (= slot 1) 1 (ite (= slot 2) 2 (ite (= slot 3) 3 (ite (= slot 4) 4 (ite (= slot 5) 5 (ite (= slot 6) 6 7))))))))\n(define-fun mark () Int (ite (= slot 0) 6 (ite (= slot 1) 6 (ite (= slot 2) 6 (ite (= slot 3) 6 (ite (= slot 4) 6 (ite (= slot 5) 6 (ite (= slot 6) 6 6))))))))\n(define-fun updated () Int (ite detected mark keep))\n(assert (or (distinct (+ (ite detected 0 num_SmtDischarged) (ite (= updated 0) 1 0)) (ite detected 0 (+ num_SmtDischarged (ite (= slot 0) 1 0)))) (distinct (+ (ite detected 0 num_NotDischarged) (ite (= updated 1) 1 0)) (ite detected 0 (+ num_NotDischarged (ite (= slot 1) 1 0)))) (distinct (+ (ite detected 0 num_Unknown) (ite (= updated 2) 1 0)) (ite detected 0 (+ num_Unknown (ite (= slot 2) 1 0)))) (distinct (+ (ite detected 0 num_Timeout) (ite (= updated 3) 1 0)) (ite detected 0 (+ num_Timeout (ite (= slot 3) 1 0)))) (distinct (+ (ite detected 0 num_Unsupported) (ite (= updated 4) 1 0)) (ite detected 0 (+ num_Unsupported (ite (= slot 4) 1 0)))) (distinct (+ (ite detected 0 num_ToolError) (ite (= updated 5) 1 0)) (ite detected 0 (+ num_ToolError (ite (= slot 5) 1 0)))) (distinct (+ (ite detected (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing) num_Stale) (ite (= updated 6) 1 0)) (ite detected (+ (+ num_SmtDischarged (ite (= slot 0) 1 0)) (+ num_NotDischarged (ite (= slot 1) 1 0)) (+ num_Unknown (ite (= slot 2) 1 0)) (+ num_Timeout (ite (= slot 3) 1 0)) (+ num_Unsupported (ite (= slot 4) 1 0)) (+ num_ToolError (ite (= slot 5) 1 0)) (+ num_Stale (ite (= slot 6) 1 0)) (+ num_Missing (ite (= slot 7) 1 0))) (+ num_Stale (ite (= slot 6) 1 0)))) (distinct (+ (ite detected 0 num_Missing) (ite (= updated 7) 1 0)) (ite detected 0 (+ num_Missing (ite (= slot 7) 1 0))))))\n(check-sat)\n"
+    },
+    {
+      "id": "B-prefix-step",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const detected Bool)\n(declare-const slot Int)\n(assert (and (<= 0 slot) (< slot 8)))\n(define-fun keep () Int (ite (= slot 0) 0 (ite (= slot 1) 1 (ite (= slot 2) 2 (ite (= slot 3) 3 (ite (= slot 4) 4 (ite (= slot 5) 5 (ite (= slot 6) 6 7))))))))\n(define-fun mark () Int (ite (= slot 0) 6 (ite (= slot 1) 6 (ite (= slot 2) 6 (ite (= slot 3) 6 (ite (= slot 4) 6 (ite (= slot 5) 6 (ite (= slot 6) 6 6))))))))\n(define-fun updated () Int (ite detected mark keep))\n(assert (or (distinct (+ (ite detected 0 num_SmtDischarged) (ite (= updated 0) 1 0)) (ite detected 0 (+ num_SmtDischarged (ite (= slot 0) 1 0)))) (distinct (+ (ite detected 0 num_NotDischarged) (ite (= updated 1) 1 0)) (ite detected 0 (+ num_NotDischarged (ite (= slot 1) 1 0)))) (distinct (+ (ite detected 0 num_Unknown) (ite (= updated 2) 1 0)) (ite detected 0 (+ num_Unknown (ite (= slot 2) 1 0)))) (distinct (+ (ite detected 0 num_Timeout) (ite (= updated 3) 1 0)) (ite detected 0 (+ num_Timeout (ite (= slot 3) 1 0)))) (distinct (+ (ite detected 0 num_Unsupported) (ite (= updated 4) 1 0)) (ite detected 0 (+ num_Unsupported (ite (= slot 4) 1 0)))) (distinct (+ (ite detected 0 num_ToolError) (ite (= updated 5) 1 0)) (ite detected 0 (+ num_ToolError (ite (= slot 5) 1 0)))) (distinct (+ (ite detected (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing) num_Stale) (ite (= updated 6) 1 0)) (ite detected (+ (+ num_SmtDischarged (ite (= slot 0) 1 0)) (+ num_NotDischarged (ite (= slot 1) 1 0)) (+ num_Unknown (ite (= slot 2) 1 0)) (+ num_Timeout (ite (= slot 3) 1 0)) (+ num_Unsupported (ite (= slot 4) 1 0)) (+ num_ToolError (ite (= slot 5) 1 0)) (+ num_Stale (ite (= slot 6) 1 0)) (+ num_Missing (ite (= slot 7) 1 0))) (+ num_Stale (ite (= slot 6) 1 0)))) (distinct (+ (ite detected 0 num_Missing) (ite (= updated 7) 1 0)) (ite detected 0 (+ num_Missing (ite (= slot 7) 1 0))))))\n(check-sat)\n"
+    },
+    {
+      "id": "A-only",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int 0)\n(define-fun a1 () Int 0)\n(define-fun a2 () Int 0)\n(define-fun a3 () Int 0)\n(define-fun a4 () Int 0)\n(define-fun a5 () Int 0)\n(define-fun a6 () Int (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing))\n(define-fun a7 () Int 0)\n(define-fun b0 () Int a0)\n(define-fun b1 () Int a1)\n(define-fun b2 () Int a2)\n(define-fun b3 () Int a3)\n(define-fun b4 () Int a4)\n(define-fun b5 () Int a5)\n(define-fun b6 () Int a6)\n(define-fun b7 () Int a7)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(assert (distinct aVerdict 2))\n(check-sat)\n"
+    },
+    {
+      "id": "B-only",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int num_SmtDischarged)\n(define-fun a1 () Int num_NotDischarged)\n(define-fun a2 () Int num_Unknown)\n(define-fun a3 () Int num_Timeout)\n(define-fun a4 () Int num_Unsupported)\n(define-fun a5 () Int num_ToolError)\n(define-fun a6 () Int num_Stale)\n(define-fun a7 () Int num_Missing)\n(define-fun b0 () Int 0)\n(define-fun b1 () Int 0)\n(define-fun b2 () Int 0)\n(define-fun b3 () Int 0)\n(define-fun b4 () Int 0)\n(define-fun b5 () Int 0)\n(define-fun b6 () Int (+ a0 a1 a2 a3 a4 a5 a6 a7))\n(define-fun b7 () Int 0)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(declare-const incoming Int)\n(assert (and (<= 0 incoming) (<= incoming 2)))\n(assert (distinct rejudged 2))\n(check-sat)\n"
+    },
+    {
+      "id": "both",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int 0)\n(define-fun a1 () Int 0)\n(define-fun a2 () Int 0)\n(define-fun a3 () Int 0)\n(define-fun a4 () Int 0)\n(define-fun a5 () Int 0)\n(define-fun a6 () Int (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing))\n(define-fun a7 () Int 0)\n(define-fun b0 () Int 0)\n(define-fun b1 () Int 0)\n(define-fun b2 () Int 0)\n(define-fun b3 () Int 0)\n(define-fun b4 () Int 0)\n(define-fun b5 () Int 0)\n(define-fun b6 () Int (+ a0 a1 a2 a3 a4 a5 a6 a7))\n(define-fun b7 () Int 0)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(assert (distinct rejudged 2))\n(check-sat)\n"
+    },
+    {
+      "id": "clear-control",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int num_SmtDischarged)\n(define-fun a1 () Int num_NotDischarged)\n(define-fun a2 () Int num_Unknown)\n(define-fun a3 () Int num_Timeout)\n(define-fun a4 () Int num_Unsupported)\n(define-fun a5 () Int num_ToolError)\n(define-fun a6 () Int num_Stale)\n(define-fun a7 () Int num_Missing)\n(define-fun b0 () Int a0)\n(define-fun b1 () Int a1)\n(define-fun b2 () Int a2)\n(define-fun b3 () Int a3)\n(define-fun b4 () Int a4)\n(define-fun b5 () Int a5)\n(define-fun b6 () Int a6)\n(define-fun b7 () Int a7)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(assert (distinct aVerdict (ite (> num_NotDischarged 0) 1 (ite (and buildA completeA (> (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing) 0) (= num_SmtDischarged (+ num_SmtDischarged num_NotDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing))) 0 2))))\n(check-sat)\n"
+    }
+  ],
+  "mutant_controls": [
+    {
+      "id": "skip-counterexample",
+      "result": "sat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int 0)\n(define-fun a1 () Int num_NotDischarged)\n(define-fun a2 () Int 0)\n(define-fun a3 () Int 0)\n(define-fun a4 () Int 0)\n(define-fun a5 () Int 0)\n(define-fun a6 () Int (+ num_SmtDischarged num_Unknown num_Timeout num_Unsupported num_ToolError num_Stale num_Missing))\n(define-fun a7 () Int 0)\n(define-fun b0 () Int a0)\n(define-fun b1 () Int a1)\n(define-fun b2 () Int a2)\n(define-fun b3 () Int a3)\n(define-fun b4 () Int a4)\n(define-fun b5 () Int a5)\n(define-fun b6 () Int a6)\n(define-fun b7 () Int a7)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(assert (= num_SmtDischarged 0))\n(assert (= num_NotDischarged 1))\n(assert (= num_Unknown 1))\n(assert (= num_Timeout 0))\n(assert (= num_Unsupported 0))\n(assert (= num_ToolError 0))\n(assert (= num_Stale 0))\n(assert (= num_Missing 0))\n(assert (and buildA completeA buildB completeB))\n(assert (distinct aVerdict 2))\n(check-sat)\n"
+    },
+    {
+      "id": "old-verdict",
+      "result": "sat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const num_SmtDischarged Int)\n(assert (>= num_SmtDischarged 0))\n(declare-const num_NotDischarged Int)\n(assert (>= num_NotDischarged 0))\n(declare-const num_Unknown Int)\n(assert (>= num_Unknown 0))\n(declare-const num_Timeout Int)\n(assert (>= num_Timeout 0))\n(declare-const num_Unsupported Int)\n(assert (>= num_Unsupported 0))\n(declare-const num_ToolError Int)\n(assert (>= num_ToolError 0))\n(declare-const num_Stale Int)\n(assert (>= num_Stale 0))\n(declare-const num_Missing Int)\n(assert (>= num_Missing 0))\n(declare-const buildA Bool)\n(declare-const completeA Bool)\n(declare-const buildB Bool)\n(declare-const completeB Bool)\n(define-fun a0 () Int num_SmtDischarged)\n(define-fun a1 () Int num_NotDischarged)\n(define-fun a2 () Int num_Unknown)\n(define-fun a3 () Int num_Timeout)\n(define-fun a4 () Int num_Unsupported)\n(define-fun a5 () Int num_ToolError)\n(define-fun a6 () Int num_Stale)\n(define-fun a7 () Int num_Missing)\n(define-fun b0 () Int 0)\n(define-fun b1 () Int 0)\n(define-fun b2 () Int 0)\n(define-fun b3 () Int 0)\n(define-fun b4 () Int 0)\n(define-fun b5 () Int 0)\n(define-fun b6 () Int (+ a0 a1 a2 a3 a4 a5 a6 a7))\n(define-fun b7 () Int 0)\n(define-fun aVerdict () Int (ite (> a1 0) 1 (ite (and buildA completeA (> (+ a0 a1 a2 a3 a4 a5 a6 a7) 0) (= a0 (+ a0 a1 a2 a3 a4 a5 a6 a7))) 0 2)))\n(define-fun rejudged () Int (ite (> b1 0) 1 (ite (and buildB completeB (> (+ b0 b1 b2 b3 b4 b5 b6 b7) 0) (= b0 (+ b0 b1 b2 b3 b4 b5 b6 b7))) 0 2)))\n(assert (= num_SmtDischarged 1))\n(assert (= num_NotDischarged 0))\n(assert (= num_Unknown 0))\n(assert (= num_Timeout 0))\n(assert (= num_Unsupported 0))\n(assert (= num_ToolError 0))\n(assert (= num_Stale 0))\n(assert (= num_Missing 0))\n(assert (and buildA completeA buildB completeB))\n(assert (distinct aVerdict 2))\n(check-sat)\n"
+    }
+  ]
+}
