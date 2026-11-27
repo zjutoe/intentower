@@ -35,6 +35,18 @@
 - **检验**：正常 `verify` 后删除 `artifacts/counter/*.bpo`，重跑 `intentower verify models/counter --out artifacts/counter`。
 - **断言**：退出码 `= 2`；`report.json` 中对应义务 `status == "MISSING"`；`po_total` 仍如实记录（不得为凑数补造义务）。对应 N02。
 
+#### 从 INT 独立推导验收场景
+
+以 Gate 为例，非作者可先从获批 INT 推出以下预期。这里只演示怎样选择能揭露错误规则的场景。[INT-003 §2](INT-003.md#2-意图陈述intent-statements)
+
+| INT 条款 | 场景 | 人类可观察的预期 | 能发现的 SPEC 缺口 |
+|---|---|---|---|
+| I-01、I-02 | 本轮基线、策略、版本和证据均有效，Gate 重新构建得到完整清单，唯一一条 PO 经本轮求解为 `SMT_DISCHARGED` | PASS | 若一律返回 INCOMPLETE，系统无法兑现正面承诺 |
+| I-02、I-03 | 其余前提有效，合法模型构建成功，清单有零条 PO | INCOMPLETE | “所有 PO 都已证明”在空集上也成立，须另外检查非空 |
+| I-03、I-04 | 本轮前置条件通过、证据有效；两个不同 PO 分别为 NOT_DISCHARGED 和 UNSUPPORTED | FAIL | 从单个 PO 汇总到整轮时，不确定结果可能遮盖有效反例 |
+
+再读候选 SPEC，逐行用其规则推出结果。若规则允许空清单 PASS，I-02 已足以确定修正方向。若 INT 留下了会影响对用户承诺的重要选择，就把能区分选项的场景交给人类。例如，重复 PO 退出后是否保留旧报告，现已由 Q-07 明确裁定。记录比对结论时，写明覆盖的条款、所依赖的假设和仍待检查的组合。[INT-003 §7.1](INT-003.md#71-r8-用户裁定来源agent-忠实回填非新签署)
+
 ### 2.3 Refinement
 
 - **例子**：`models/counter` 的 M0 用单个抽象计数，M1 用两个整数状态加粘合不变量 `abstract_count = a + b`（T13）。

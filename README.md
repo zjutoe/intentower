@@ -30,7 +30,8 @@ A checked Event-B model is **not** automatically a proof that separately written
 Human reviews Intent and resolves open choices
                    |
                    v
- Coding agent derives and reviews Specification
+ Agent drafts Spec and an independent reviewer
+ checks it against scenarios derived from Intent
                    |
                    v
       Event-B models M0 -> M1 -> ...

@@ -179,6 +179,7 @@ P1 技术核验 M0 后可提议冻结 `approvals/baseline.json`（至少记录 I
 - Status: proposed | reviewed（技术审查状态，不是人类批准或证明状态）
 - Parent Intent revision: <获批 INT 的版本或 SHA256>
 - Traceability: <逐项关联 INT 条款及人类裁定>
+- Independent scenarios: <引用非作者先据获批 INT 与裁定写下的场景及预期，再记录对应 SPEC 条款、比对结果和缺口；流程见 AGENTS.md §3>
 - Open decisions: <无，或列出阻塞相关展开的选择>
 - Technical review: <审查者、检查证据、结论与未验证边界>
 - Observable behavior: <不含实现细节的一句话>

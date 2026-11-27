@@ -29,12 +29,19 @@ Human-approved **Intent is the content authority**. Humans review Intent, includ
 
 **Intent decision loop (human-directed revision, 2026-11-09):**
 
-1. Trace each Spec requirement and relevant assumption to approved Intent clauses and recorded decisions. Complete the task's actual checks and use independent technical review for material correctness risks. Record unverified downstream work honestly.
+1. Trace each Spec requirement and relevant assumption to approved Intent clauses and recorded decisions. Complete the task's actual checks and use independent technical review for material correctness risks. For a new Spec or a Spec revision affecting observable behavior, use the independent scenario review below. Limit a revision review to affected commitments and their interactions.
 2. If derivation exposes ambiguity, a consequential choice not settled by Intent, a new assumption, a narrower scope, or a changed observable commitment, pause only the dependent work. Present the relevant Intent clauses, the unresolved choice, options with effects, and a recommendation. Do not choose on the human's behalf while waiting.
 3. After an explicit human decision, the agent may faithfully backfill that decision into the relevant Intent and record its source. Do not invent a signature, identity or date. Then update the Spec and its traceability; do not request approval of the same decision again. A further change beyond the decision requires another decision.
 4. Resolve task-local implementation details that preserve Intent autonomously. A new Spec uses `proposed` until its technical review and task-scoped checks are complete and all consequential choices are settled, then `reviewed`. Record the parent Intent revision, traceability, reviewer/check evidence and remaining limits. `reviewed` does not mean formally proved or implemented.
 
 Preserve historical human signatures and `approved` statuses as historical facts; do not add new human Spec/model approval blocks. Deriving a Spec is not proof that natural-language Intent has been captured correctly. Content approval and approval of a concrete protected operation are separate.
+
+**Independent review of a derived Spec**
+
+1. The author drafts the Spec. Give a non-author reviewer the approved Intent revision, its recorded human decisions and the scope. Before seeing the candidate Spec, model, implementation or their tests, the reviewer records scenarios with the source clause, input or starting state, and required or forbidden observable outcome. Mark outcomes the Intent leaves open. Keep this first record so the later comparison can expose omissions on either side.
+2. Compare the candidate Spec with those scenarios. For each in-scope commitment, locate the Spec rule that delivers it and check that a promised outcome can actually occur. Look for a behavior the Spec permits that the Intent forbids. Trace new defaults, exceptions, priorities and restrictions back to the authority for them. Include relevant boundaries and combined cases across modules, especially where failures propagate or rules compete.
+3. If the Intent settles a mismatch, correct the Spec or the reviewer's expectation as appropriate and recheck the affected cases. If competing outcomes would change a user-visible commitment and the Intent leaves the choice open, follow the human decision loop above. Preserve the decision source when updating the expectations.
+4. In the task's existing review record, link each affected commitment to its Spec clause, scenario, result and remaining gap. Give a reachable example for a promised outcome. Use an executable decision table or assertion when required by the task or when it can resolve a material uncertainty about a rule. Label what was reviewed, executed or formally proved, with its assumptions. Record outstanding checks before assigning review status under §3.
 
 Protected after approval, technical review or baseline freezing, as applicable:
 
