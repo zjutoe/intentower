@@ -1,0 +1,419 @@
+{
+  "projection": {
+    "branches": [
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": false,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "PASS"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": false,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": false,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": false,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": false,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": false,
+        "inventory_complete": true,
+        "verdict": "INCOMPLETE"
+      },
+      {
+        "all_discharged": true,
+        "build_ok": true,
+        "empty": true,
+        "has_counterexample": true,
+        "inventory_complete": true,
+        "verdict": "FAIL"
+      }
+    ],
+    "empty_observations": {
+      "all_discharged": true,
+      "counts": {},
+      "has_counterexample": false
+    },
+    "statuses": [
+      {
+        "all_discharged": true,
+        "count_key": "SMT_DISCHARGED",
+        "has_counterexample": false,
+        "status_key": "SMT_DISCHARGED",
+        "variant": "SmtDischarged"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "NOT_DISCHARGED",
+        "has_counterexample": true,
+        "status_key": "NOT_DISCHARGED",
+        "variant": "NotDischarged"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "UNKNOWN",
+        "has_counterexample": false,
+        "status_key": "UNKNOWN",
+        "variant": "Unknown"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "TIMEOUT",
+        "has_counterexample": false,
+        "status_key": "TIMEOUT",
+        "variant": "Timeout"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "UNSUPPORTED",
+        "has_counterexample": false,
+        "status_key": "UNSUPPORTED",
+        "variant": "Unsupported"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "TOOL_ERROR",
+        "has_counterexample": false,
+        "status_key": "TOOL_ERROR",
+        "variant": "ToolError"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "STALE",
+        "has_counterexample": false,
+        "status_key": "STALE",
+        "variant": "Stale"
+      },
+      {
+        "all_discharged": false,
+        "count_key": "MISSING",
+        "has_counterexample": false,
+        "status_key": "MISSING",
+        "variant": "Missing"
+      }
+    ],
+    "usize_max": 18446744073709551615,
+    "source_sha256": {
+      "crates/intentower-cli/src/gate/policy.rs": "77059ce71b22afc65282a38eb1f331041482e47592fd522a33e0c3634042086d",
+      "crates/intentower-cli/src/verify.rs": "ada2c1c46cf4e5d06915053ac5611f3ec5d42982e48599db3b7127883282b08c"
+    },
+    "policy_line_spans": {
+      "COUNT": [
+        99,
+        102
+      ],
+      "NAMED": [
+        104,
+        110
+      ],
+      "COUNTEREXAMPLES": [
+        123,
+        123
+      ],
+      "ALL": [
+        150,
+        152
+      ],
+      "VERDICT": [
+        154,
+        160
+      ]
+    },
+    "generated_probe_sha256": "776d55585b7de964d5fe236b972f34c9b0bc29f514f89f56b24632769128a2aa"
+  },
+  "induction_sha256": "f6c0db450352f5865410349cbce1f107ef3f790389c51e503ca0e107a404e76b",
+  "solver": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+  "proof_obligations": [
+    {
+      "id": "prefix.empty",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(assert (not (and (<= 0 0) (<= 0 0) (<= 0 0) (<= 0 0) (<= 0 0) (<= 0 0) (<= 0 0) (<= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 0) (= 0 (+ 0 0 0 0 0 0 0 0)) (= 0 0) (= true (= 0 0)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.SmtDischarged",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 1)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 1) (+ expected_SMT_DISCHARGED 1)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 1) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d true) (= (+ expected_SMT_DISCHARGED 1) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 1) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.NotDischarged",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 1)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 1) (+ expected_NOT_DISCHARGED 1)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 1) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 1) (+ expected_NOT_DISCHARGED 1)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 1) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 1) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.Unknown",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 1)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 1) (+ expected_UNKNOWN 1)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 1) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 1) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.Timeout",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 1)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 1) (+ expected_TIMEOUT 1)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 1) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 1) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.Unsupported",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 1)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 1) (+ expected_UNSUPPORTED 1)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 1) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 1) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.ToolError",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 1)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 1) (+ expected_TOOL_ERROR 1)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 1) (+ expected_STALE 0) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 1) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.Stale",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 1)) (<= 0 (+ expected_MISSING 0)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 1) (+ expected_STALE 1)) (= (+ count_MISSING 0) (+ expected_MISSING 0)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 1) (+ expected_MISSING 0))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 1) 18446744073709551615) (<= (+ count_MISSING 0) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "prefix.append.Missing",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (not (and (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 1)) (= (+ count_SMT_DISCHARGED 0) (+ expected_SMT_DISCHARGED 0)) (= (+ count_NOT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0)) (= (+ count_UNKNOWN 0) (+ expected_UNKNOWN 0)) (= (+ count_TIMEOUT 0) (+ expected_TIMEOUT 0)) (= (+ count_UNSUPPORTED 0) (+ expected_UNSUPPORTED 0)) (= (+ count_TOOL_ERROR 0) (+ expected_TOOL_ERROR 0)) (= (+ count_STALE 0) (+ expected_STALE 0)) (= (+ count_MISSING 1) (+ expected_MISSING 1)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 1))) (= (+ matches 0) (+ expected_NOT_DISCHARGED 0)) (= (and all_d false) (= (+ expected_SMT_DISCHARGED 0) (+ n 1)))) (and (<= (+ count_SMT_DISCHARGED 0) 18446744073709551615) (<= (+ count_NOT_DISCHARGED 0) 18446744073709551615) (<= (+ count_UNKNOWN 0) 18446744073709551615) (<= (+ count_TIMEOUT 0) 18446744073709551615) (<= (+ count_UNSUPPORTED 0) 18446744073709551615) (<= (+ count_TOOL_ERROR 0) 18446744073709551615) (<= (+ count_STALE 0) 18446744073709551615) (<= (+ count_MISSING 1) 18446744073709551615) (<= (+ matches 0) 18446744073709551615) (<= (+ n 1) 18446744073709551615)))))\n(check-sat)\n"
+    },
+    {
+      "id": "judge.verdict",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(declare-const build Bool)\n(declare-const complete Bool)\n(declare-const spec Int)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (= spec (ite (> expected_NOT_DISCHARGED 0) 1 (ite (and build complete (> n 0) (= expected_SMT_DISCHARGED n)) 0 2))))\n(assert (not (not (or (and (and (= (> matches 0) false) (= build false) (= complete false) (= (= n 0) false) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete false) (= (= n 0) false) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete false) (= (= n 0) false) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete false) (= (= n 0) false) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete true) (= (= n 0) false) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete true) (= (= n 0) false) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete true) (= (= n 0) false) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete true) (= (= n 0) false) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete false) (= (= n 0) true) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete false) (= (= n 0) true) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete false) (= (= n 0) true) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete false) (= (= n 0) true) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete true) (= (= n 0) true) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete true) (= (= n 0) true) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete true) (= (= n 0) true) (= all_d false)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete true) (= (= n 0) true) (= all_d false)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete false) (= (= n 0) false) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete false) (= (= n 0) false) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete false) (= (= n 0) false) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete false) (= (= n 0) false) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete true) (= (= n 0) false) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete true) (= (= n 0) false) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete true) (= (= n 0) false) (= all_d true)) (distinct 0 spec)) (and (and (= (> matches 0) true) (= build true) (= complete true) (= (= n 0) false) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete false) (= (= n 0) true) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete false) (= (= n 0) true) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete false) (= (= n 0) true) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete false) (= (= n 0) true) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build false) (= complete true) (= (= n 0) true) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build false) (= complete true) (= (= n 0) true) (= all_d true)) (distinct 1 spec)) (and (and (= (> matches 0) false) (= build true) (= complete true) (= (= n 0) true) (= all_d true)) (distinct 2 spec)) (and (and (= (> matches 0) true) (= build true) (= complete true) (= (= n 0) true) (= all_d true)) (distinct 1 spec))))))\n(check-sat)\n"
+    }
+  ],
+  "controls": [
+    {
+      "id": "last_increment_reachable",
+      "result": "sat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (= length 18446744073709551615))\n(assert (= (+ n 1) length))\n(assert (not false))\n(check-sat)\n"
+    },
+    {
+      "id": "omitted_missing_detected",
+      "result": "sat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const expected_SMT_DISCHARGED Int)\n(declare-const expected_NOT_DISCHARGED Int)\n(declare-const expected_UNKNOWN Int)\n(declare-const expected_TIMEOUT Int)\n(declare-const expected_UNSUPPORTED Int)\n(declare-const expected_TOOL_ERROR Int)\n(declare-const expected_STALE Int)\n(declare-const expected_MISSING Int)\n(declare-const count_SMT_DISCHARGED Int)\n(declare-const count_NOT_DISCHARGED Int)\n(declare-const count_UNKNOWN Int)\n(declare-const count_TIMEOUT Int)\n(declare-const count_UNSUPPORTED Int)\n(declare-const count_TOOL_ERROR Int)\n(declare-const count_STALE Int)\n(declare-const count_MISSING Int)\n(declare-const n Int)\n(declare-const length Int)\n(declare-const matches Int)\n(declare-const all_d Bool)\n(assert (and (<= 0 expected_SMT_DISCHARGED) (<= 0 expected_NOT_DISCHARGED) (<= 0 expected_UNKNOWN) (<= 0 expected_TIMEOUT) (<= 0 expected_UNSUPPORTED) (<= 0 expected_TOOL_ERROR) (<= 0 expected_STALE) (<= 0 expected_MISSING) (= count_SMT_DISCHARGED expected_SMT_DISCHARGED) (= count_NOT_DISCHARGED expected_NOT_DISCHARGED) (= count_UNKNOWN expected_UNKNOWN) (= count_TIMEOUT expected_TIMEOUT) (= count_UNSUPPORTED expected_UNSUPPORTED) (= count_TOOL_ERROR expected_TOOL_ERROR) (= count_STALE expected_STALE) (= count_MISSING expected_MISSING) (= n (+ expected_SMT_DISCHARGED expected_NOT_DISCHARGED expected_UNKNOWN expected_TIMEOUT expected_UNSUPPORTED expected_TOOL_ERROR expected_STALE expected_MISSING)) (= matches expected_NOT_DISCHARGED) (= all_d (= expected_SMT_DISCHARGED n))))\n(assert (< n length))\n(assert (<= length 18446744073709551615))\n(assert (= n 0))\n(assert (not (and (<= 0 (+ expected_SMT_DISCHARGED 0)) (<= 0 (+ expected_NOT_DISCHARGED 0)) (<= 0 (+ expected_UNKNOWN 0)) (<= 0 (+ expected_TIMEOUT 0)) (<= 0 (+ expected_UNSUPPORTED 0)) (<= 0 (+ expected_TOOL_ERROR 0)) (<= 0 (+ expected_STALE 0)) (<= 0 (+ expected_MISSING 1)) (= count_SMT_DISCHARGED (+ expected_SMT_DISCHARGED 0)) (= count_NOT_DISCHARGED (+ expected_NOT_DISCHARGED 0)) (= count_UNKNOWN (+ expected_UNKNOWN 0)) (= count_TIMEOUT (+ expected_TIMEOUT 0)) (= count_UNSUPPORTED (+ expected_UNSUPPORTED 0)) (= count_TOOL_ERROR (+ expected_TOOL_ERROR 0)) (= count_STALE (+ expected_STALE 0)) (= count_MISSING (+ expected_MISSING 1)) (= (+ n 1) (+ (+ expected_SMT_DISCHARGED 0) (+ expected_NOT_DISCHARGED 0) (+ expected_UNKNOWN 0) (+ expected_TIMEOUT 0) (+ expected_UNSUPPORTED 0) (+ expected_TOOL_ERROR 0) (+ expected_STALE 0) (+ expected_MISSING 1))) (= matches (+ expected_NOT_DISCHARGED 0)) (= false (= (+ expected_SMT_DISCHARGED 0) (+ n 1))))))\n(check-sat)\n"
+    }
+  ]
+}

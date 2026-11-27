@@ -1,0 +1,53 @@
+{
+  "task": "JUDGE-EMPTY",
+  "head": "a968ef00385378e56ffa6f933d67a53527e030e0",
+  "input_sha256": {
+    "Cargo.toml": "2cb34c26d0bc20a862968c785d9be684b91f165f297242247e1391a448d6b795",
+    "Cargo.lock": "ce2ea65e3bf607cb7e175b7bf6e327217a01794a5d6098abfa7e4bc8c84a899f",
+    "docs/INT-004.md": "feeef184b16dccdd44bb32a83331ab7a60c37943b31ed7584102b3ec8419d098",
+    "docs/SPEC-004.md": "0b4f730d20e687749fe1af3181722a6ebd57045e89afdd9866f2a1dfa1e75e81",
+    "models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3",
+    "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+    "evidence/experiments/JUDGE-EMPTY/probe.rs": "47ca132b27ec9217b4f44b61672f9dd930e811088daa7d9f989ac2c5cd34042b",
+    "evidence/experiments/JUDGE-EMPTY/replay.rs": "735d156bc46c8d3c92b97f25b190a7d563c552a663f16d9f0bfe77650240e7cb",
+    "evidence/experiments/JUDGE-EMPTY/check.py": "6dafbc46435b97489a760e24043fee2940f1e0f751d63cf9997a87489d0316a5"
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "llvm_library": "libLLVM.so.23.1-rust-1.99.1-stable",
+  "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+  "mutation": "--- crates/intentower-cli/src/gate/policy.rs\n+++ mutant/crates/intentower-cli/src/gate/policy.rs\n@@ -153,7 +153,7 @@\n \n     let verdict = if !counterexamples.is_empty() {\n         Verdict::Fail\n-    } else if build_ok && inventory_complete && !outcomes.is_empty() && all_discharged {\n+    } else if build_ok && inventory_complete && all_discharged {\n         Verdict::Pass\n     } else {\n         Verdict::Incomplete\n",
+  "original": {
+    "policy_body_sha256": "77059ce71b22afc65282a38eb1f331041482e47592fd522a33e0c3634042086d",
+    "compiled_policy_sha256": "6803ad86e97b5fdf19a962d2878f11c0c82f759097e268e60744047a5ba4b725",
+    "compiled_lib_root_sha256": "496fba2a30859dbaa8ecf10177475ff6f458dfb2a8b083aaed7197ad5c1a844f",
+    "returns_i1": [
+      "false"
+    ],
+    "smt2": "(set-logic QF_UF)\n(declare-const arbitrary_bool Bool)\n(assert (or false false))\n(check-sat)\n",
+    "cvc5": "unsat",
+    "replay": [
+      "false false INCOMPLETE false",
+      "false true INCOMPLETE false",
+      "true false INCOMPLETE false",
+      "true true INCOMPLETE false"
+    ]
+  },
+  "mutant": {
+    "policy_body_sha256": "31852d27bfa2ac2b17f2eac6bb176af7d4c5bb7fa4f284b5d2709e5aebd3b390",
+    "compiled_policy_sha256": "01a1a49295f67ca5e45ae2640efdcb57a6cce461e81a5867bf95baa25fa9a047",
+    "compiled_lib_root_sha256": "496fba2a30859dbaa8ecf10177475ff6f458dfb2a8b083aaed7197ad5c1a844f",
+    "returns_i1": [
+      "arbitrary_bool"
+    ],
+    "smt2": "(set-logic QF_UF)\n(declare-const arbitrary_bool Bool)\n(assert (or false arbitrary_bool))\n(check-sat)\n",
+    "cvc5": "sat",
+    "replay": [
+      "false false INCOMPLETE false",
+      "false true INCOMPLETE false",
+      "true false INCOMPLETE false",
+      "true true PASS true"
+    ]
+  }
+}

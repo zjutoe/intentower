@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "assertion": "(not (= (+ (ite assess_pass 1 0) (ite assess_fail 1 0) (ite assess_incomplete 1 0)) 1))",
+      "expected": "Unsat",
+      "id": "partition",
+      "query_sha256": "697dd3594295c29866e50c57f03d24a018144ec32e728a803da320746c105b64",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "(not (= assess_pass spec_pass))",
+      "expected": "Unsat",
+      "id": "pass-equivalence",
+      "query_sha256": "6ffe795adfa29827921bde5f588aa5ffd5d9031110e712d8ab052bd8fbc1e92a",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "(and assess_pass (distinct assess_pass_decision 0))",
+      "expected": "Unsat",
+      "id": "pass-decision",
+      "query_sha256": "d25c82e3203a31a14dcae563e6bce50341a645c41fd34a232b31111463e69865",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "assess_pass",
+      "expected": "Sat",
+      "id": "pass-reachable",
+      "query_sha256": "1569499c34d0faa86f5b1cdc6ea5ed8b1a2ccd3be1ed2f87e82fe33fa63b4799",
+      "result": "Sat"
+    },
+    {
+      "assertion": "(not (= assess_fail spec_fail))",
+      "expected": "Unsat",
+      "id": "fail-equivalence",
+      "query_sha256": "1ea7164cb78910bce4e1e1a0f1658bb424890fcc9a8f2c85f01f64dce28b5449",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "(and assess_fail (distinct assess_fail_decision 1))",
+      "expected": "Unsat",
+      "id": "fail-decision",
+      "query_sha256": "e778c58afa056a70e162d953aaa74d565e6336b322a14f39b4651afb990a0cd9",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "assess_fail",
+      "expected": "Sat",
+      "id": "fail-reachable",
+      "query_sha256": "c05a8490aa72cef9bcc759bd2670db66bc64bef25fcca23a6af04abbca749073",
+      "result": "Sat"
+    },
+    {
+      "assertion": "(not (= assess_incomplete spec_incomplete))",
+      "expected": "Unsat",
+      "id": "incomplete-equivalence",
+      "query_sha256": "2caa23359e61c939286cf2c5943a939006afa1dd1f4acb6df773067dd9879829",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "(and assess_incomplete (distinct assess_incomplete_decision 2))",
+      "expected": "Unsat",
+      "id": "incomplete-decision",
+      "query_sha256": "7982583cc0a9824a7b91289df6dce4edd8bde66cd4122d05527385bfc8779176",
+      "result": "Unsat"
+    },
+    {
+      "assertion": "assess_incomplete",
+      "expected": "Sat",
+      "id": "incomplete-reachable",
+      "query_sha256": "a70c5d66cf2a4dbf1127865b5c20e23d02158189877e7e575b0e5c545c5fe00e",
+      "result": "Sat"
+    }
+  ],
+  "command": "cargo run --locked --offline -p intentower-cli --example judge_full_model",
+  "common_smt2": "(set-logic QF_LIA)\n(declare-const build Bool)\n(declare-const inventory Bool)\n(declare-const intentower_next_smt_discharged Int)\n(assert (>= intentower_next_smt_discharged 0))\n(declare-const intentower_next_not_discharged Int)\n(assert (>= intentower_next_not_discharged 0))\n(declare-const intentower_next_unknown Int)\n(assert (>= intentower_next_unknown 0))\n(declare-const intentower_next_timeout Int)\n(assert (>= intentower_next_timeout 0))\n(declare-const intentower_next_unsupported Int)\n(assert (>= intentower_next_unsupported 0))\n(declare-const intentower_next_tool_error Int)\n(assert (>= intentower_next_tool_error 0))\n(declare-const intentower_next_stale Int)\n(assert (>= intentower_next_stale 0))\n(declare-const intentower_next_missing Int)\n(assert (>= intentower_next_missing 0))\n(define-fun intentower_next_required () Int (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing))\n(define-fun intentower_next_discharged () Int intentower_next_smt_discharged)\n(define-fun intentower_next_counterexample () Int (ite (> intentower_next_not_discharged 0) 1 0))\n(define-fun intentower_next_baseline () Int 1)\n(define-fun intentower_next_policy () Int 1)\n(define-fun intentower_next_versions () Int 1)\n(define-fun intentower_next_fresh () Int 1)\n(define-fun intentower_next_build () Int (ite build 1 0))\n(define-fun intentower_next_inventory () Int (ite inventory 1 0))\n(define-fun assess_pass () Bool (and true (>= intentower_next_smt_discharged 0) (>= intentower_next_not_discharged 0) (>= intentower_next_unknown 0) (>= intentower_next_timeout 0) (>= intentower_next_unsupported 0) (>= intentower_next_tool_error 0) (>= intentower_next_stale 0) (>= intentower_next_missing 0) (or (= intentower_next_baseline 0) (= intentower_next_baseline 1)) (or (= intentower_next_policy 0) (= intentower_next_policy 1)) (or (= intentower_next_versions 0) (= intentower_next_versions 1)) (or (= intentower_next_fresh 0) (= intentower_next_fresh 1)) (or (= intentower_next_build 0) (= intentower_next_build 1)) (or (= intentower_next_inventory 0) (= intentower_next_inventory 1)) (= intentower_next_required (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing)) (= intentower_next_discharged intentower_next_smt_discharged) (or (and (= intentower_next_counterexample 0) (= intentower_next_not_discharged 0)) (and (= intentower_next_counterexample 1) (> intentower_next_not_discharged 0))) (and (= intentower_next_baseline 1) (= intentower_next_policy 1) (= intentower_next_versions 1) (= intentower_next_fresh 1)) (and (= intentower_next_build 1) (= intentower_next_inventory 1)) (> (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing) 0) (= intentower_next_not_discharged 0) (= intentower_next_unknown 0) (= intentower_next_timeout 0) (= intentower_next_unsupported 0) (= intentower_next_tool_error 0) (= intentower_next_stale 0) (= intentower_next_missing 0)))\n(define-fun assess_pass_decision () Int 0)\n(define-fun assess_fail () Bool (and true (>= intentower_next_smt_discharged 0) (>= intentower_next_not_discharged 0) (>= intentower_next_unknown 0) (>= intentower_next_timeout 0) (>= intentower_next_unsupported 0) (>= intentower_next_tool_error 0) (>= intentower_next_stale 0) (>= intentower_next_missing 0) (or (= intentower_next_baseline 0) (= intentower_next_baseline 1)) (or (= intentower_next_policy 0) (= intentower_next_policy 1)) (or (= intentower_next_versions 0) (= intentower_next_versions 1)) (or (= intentower_next_fresh 0) (= intentower_next_fresh 1)) (or (= intentower_next_build 0) (= intentower_next_build 1)) (or (= intentower_next_inventory 0) (= intentower_next_inventory 1)) (= intentower_next_required (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing)) (= intentower_next_discharged intentower_next_smt_discharged) (or (and (= intentower_next_counterexample 0) (= intentower_next_not_discharged 0)) (and (= intentower_next_counterexample 1) (> intentower_next_not_discharged 0))) (and (= intentower_next_baseline 1) (= intentower_next_policy 1) (= intentower_next_versions 1) (= intentower_next_fresh 1)) (> intentower_next_not_discharged 0)))\n(define-fun assess_fail_decision () Int 1)\n(define-fun assess_incomplete () Bool (and true (>= intentower_next_smt_discharged 0) (>= intentower_next_not_discharged 0) (>= intentower_next_unknown 0) (>= intentower_next_timeout 0) (>= intentower_next_unsupported 0) (>= intentower_next_tool_error 0) (>= intentower_next_stale 0) (>= intentower_next_missing 0) (or (= intentower_next_baseline 0) (= intentower_next_baseline 1)) (or (= intentower_next_policy 0) (= intentower_next_policy 1)) (or (= intentower_next_versions 0) (= intentower_next_versions 1)) (or (= intentower_next_fresh 0) (= intentower_next_fresh 1)) (or (= intentower_next_build 0) (= intentower_next_build 1)) (or (= intentower_next_inventory 0) (= intentower_next_inventory 1)) (= intentower_next_required (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing)) (= intentower_next_discharged intentower_next_smt_discharged) (or (and (= intentower_next_counterexample 0) (= intentower_next_not_discharged 0)) (and (= intentower_next_counterexample 1) (> intentower_next_not_discharged 0))) (or (= intentower_next_baseline 0) (= intentower_next_policy 0) (= intentower_next_versions 0) (= intentower_next_fresh 0) (and (= intentower_next_not_discharged 0) (or (= intentower_next_build 0) (= intentower_next_inventory 0) (= (+ intentower_next_smt_discharged intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing) 0) (> (+ intentower_next_not_discharged intentower_next_unknown intentower_next_timeout intentower_next_unsupported intentower_next_tool_error intentower_next_stale intentower_next_missing) 0))))))\n(define-fun assess_incomplete_decision () Int 2)\n(define-fun spec_pass () Bool (and build inventory (> intentower_next_required 0) (= intentower_next_discharged intentower_next_required)))\n(define-fun spec_fail () Bool (> intentower_next_not_discharged 0))\n(define-fun spec_incomplete () Bool (not (or spec_pass spec_fail)))\n",
+  "logic": "QF_LIA",
+  "model": "models/gate/models.json#MODEL-008",
+  "query_construction": "common_smt2 followed by (assert <assertion>) and (check-sat), each with LF",
+  "source_sha256": {
+    "models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+    "models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3"
+  },
+  "success": true
+}
