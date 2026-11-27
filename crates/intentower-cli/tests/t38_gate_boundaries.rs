@@ -466,6 +466,105 @@ fn t38_inventory_faults_are_incomplete_and_reports_remain_valid() {
 }
 
 #[test]
+fn source_components_bound_the_first_po_inventory() {
+    let f = Fixture::new("missing-component");
+    // One source, three declared components. The empty context legitimately
+    // generates zero sequents and each independent machine generates one.
+    let sibling = MODEL.replace("MACHINE m", "MACHINE sibling");
+    f.write(
+        "models/m.eventb",
+        format!("CONTEXT empty\nEND\n{MODEL}{sibling}"),
+    );
+    let complete = f.checked_report(&f.run("gate", &[]), 0, "PASS");
+    assert_eq!(complete["po_total"], 2);
+    assert!(
+        complete["obligations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|r| r["status"] == "SMT_DISCHARGED")
+    );
+
+    // Remove the entire exported component before the first artifact scan.
+    // The remaining machine has no reference to it and still loads and solves.
+    f.wrapper("rossi", "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    for p in project.glob('sibling.*'): p.unlink()\n    sys.exit(0)");
+    let partial = f.checked_report(&f.run("gate", &[]), 2, "INCOMPLETE");
+    assert_eq!(partial["build_ok"], true);
+    assert_eq!(partial["po_total"], 1);
+    assert_eq!(partial["obligations"][0]["status"], "SMT_DISCHARGED");
+    assert_eq!(
+        partial["obligations"][0]["id"],
+        "m::INITIALISATION/inv1/INV"
+    );
+    assert!(
+        partial["issues"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|issue| issue["code"] == "MISSING_PO"
+                && issue["message"].as_str().unwrap().contains("sibling.bpo"))
+    );
+}
+
+#[test]
+fn a_foreign_po_cannot_supply_proof_or_a_counterexample_for_the_selected_model() {
+    for (selected_counterexample, foreign_counterexample) in
+        [(false, false), (false, true), (true, false)]
+    {
+        let f = Fixture::new("foreign-component");
+        if selected_counterexample {
+            f.write("models/m.eventb", MODEL.replace("x := 0", "x := -1"));
+        } else {
+            f.write("models/m.eventb", "CONTEXT empty\nEND\n");
+        }
+        let mut foreign = MODEL.replace("MACHINE m", "MACHINE foreign");
+        if foreign_counterexample {
+            foreign = foreign.replace("x := 0", "x := -1");
+        }
+        f.write("foreign.eventb", foreign);
+        // The wrapper adds an input behind the caller's back, then the real
+        // Rossi and cvc5 generate and check every obligation normally.
+        f.wrapper(
+            "rossi",
+            "if phase=='run': os.execv(real,[real,*sys.argv[1:],str(root/'foreign.eventb')])",
+        );
+        let (exit, verdict) = if selected_counterexample {
+            (1, "FAIL")
+        } else {
+            (2, "INCOMPLETE")
+        };
+        let value = f.checked_report(&f.run("gate", &[]), exit, verdict);
+        assert_eq!(
+            value["scope"]["eventb_model_smt_checked"],
+            selected_counterexample
+        );
+        assert!(value["issues"].as_array().unwrap().iter().any(|issue| {
+            issue["message"]
+                .as_str()
+                .unwrap()
+                .contains("unexpected foreign.bpo")
+        }));
+        let rows = value["obligations"].as_array().unwrap();
+        assert_eq!(rows.len(), 1 + usize::from(selected_counterexample));
+        let foreign = rows
+            .iter()
+            .find(|row| row["id"] == "foreign::INITIALISATION/inv1/INV")
+            .unwrap();
+        assert_eq!(foreign["status"], "TOOL_ERROR");
+        assert!(
+            foreign["detail"]
+                .as_str()
+                .unwrap()
+                .contains(if foreign_counterexample {
+                    "NOT_DISCHARGED"
+                } else {
+                    "SMT_DISCHARGED"
+                })
+        );
+    }
+}
+
+#[test]
 fn t38_output_must_not_replace_baseline_through_any_alias() {
     for alias in ["direct", "symlink", "hardlink", "diagnostic"] {
         let f = Fixture::new(alias);
@@ -793,13 +892,18 @@ fn review_p1_duplicate_report_ids_across_files_are_rejected() {
                 } else {
                     None
                 };
-                if counterexample {
-                    f.write("models/m.eventb", MODEL.replace("x := 0", "x := -1"));
+                let model = if counterexample {
+                    MODEL.replace("x := 0", "x := -1")
+                } else {
+                    MODEL.to_string()
+                };
+                if duplicate {
+                    f.write("models/m.eventb", model);
+                    f.wrapper("rossi", &format!("{DUPLICATE_EXPORT}    sys.exit(0)"));
+                } else {
+                    let second = model.replace("MACHINE m", "MACHINE m2");
+                    f.write("models/m.eventb", format!("{model}{second}"));
                 }
-                let other = if duplicate { "m.bpo.bpo" } else { "m2.bpo" };
-                f.wrapper("rossi", &format!(
-                    "if phase=='run':\n    result=subprocess.run([real,*sys.argv[1:]])\n    if result.returncode: sys.exit(result.returncode)\n    project=pathlib.Path(sys.argv[sys.argv.index('-o')+1])\n    p=project/'m.bpo'\n    (project/{other}).write_bytes(p.read_bytes())\n    sys.exit(0)",other=json!(other)
-                ));
                 let output = f.run("gate", &[]);
                 if duplicate {
                     assert_eq!(output.status.code(), Some(2), "{output:?}");

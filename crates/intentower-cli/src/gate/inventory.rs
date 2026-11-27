@@ -1,8 +1,8 @@
 //! T24: complete enumeration of a POG, plus the failures that must never be
 //! mistaken for a pass.
 //!
-//! Two independent oracles must agree before any obligation count is
-//! trusted:
+//! A live run first derives the required artifact names from the selected
+//! source components. Two counts must then agree for each emitted file:
 //!
 //! * Rossi's typed loader (`po::load_project`), which resolves hypotheses and
 //!   types, and
@@ -15,7 +15,7 @@
 //! unreadable `.bpo` are all issues too, and `is_complete()` is false for
 //! every one of them.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use crate::po;
@@ -62,6 +62,40 @@ pub struct Inventory {
 }
 
 impl Inventory {
+    /// Even a component with no sequents has a .bpo in a Rossi build.
+    /// Check presence separately from counting sequents in the files we saw.
+    pub(super) fn check_components(
+        &mut self,
+        expected: Result<BTreeSet<String>, String>,
+    ) -> BTreeSet<String> {
+        let observed: BTreeSet<_> = self
+            .per_file
+            .iter()
+            .map(|(name, _, _)| name.clone())
+            .collect();
+        let expected = match expected {
+            Ok(files) => files,
+            Err(message) => {
+                self.issues.push(issue(PARSE_FAILURE, message));
+                return observed;
+            }
+        };
+        for file in expected.difference(&observed) {
+            self.issues.push(issue(
+                MISSING_PO,
+                format!("missing {file}: required by a selected source component"),
+            ));
+        }
+        let unexpected: BTreeSet<_> = observed.difference(&expected).cloned().collect();
+        for file in &unexpected {
+            self.issues.push(issue(
+                MISSING_PO,
+                format!("unexpected {file}: no matching component in selected sources"),
+            ));
+        }
+        unexpected
+    }
+
     /// True only when every oracle agrees and nothing is missing. T25 turns
     /// this into part of the PASS condition; it is not a PASS by itself.
     pub fn is_complete(&self) -> bool {
@@ -84,6 +118,27 @@ impl Inventory {
     pub fn codes(&self) -> Vec<&'static str> {
         self.issues.iter().map(|i| i.code).collect()
     }
+}
+
+/// Use the same frozen text supplied to Rossi. A single source may declare
+/// several machines and contexts, none of which need match its basename.
+pub(super) fn expected_artifacts(snapshots: &[PathBuf]) -> Result<BTreeSet<String>, String> {
+    let mut expected = BTreeSet::new();
+    for path in snapshots {
+        let text = std::fs::read_to_string(path)
+            .map_err(|e| format!("cannot read component declarations in {path:?}: {e}"))?;
+        for component in rossi::parse_components(&text)
+            .map_err(|e| format!("cannot parse component declarations in {path:?}: {e}"))?
+        {
+            let artifact = format!("{}.bpo", component.name());
+            if !expected.insert(artifact.clone()) {
+                return Err(format!(
+                    "multiple source components require the same {artifact}"
+                ));
+            }
+        }
+    }
+    Ok(expected)
 }
 
 /// Read a `.bpo` file and count its obligation declarations straight from the

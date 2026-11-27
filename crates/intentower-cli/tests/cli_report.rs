@@ -154,6 +154,21 @@ fn the_committed_incomplete_report_renders_the_unsupported_obligation() {
 }
 
 #[test]
+fn a_missing_component_remains_identifiable_in_a_review_summary() {
+    let path = repo("tests/fixtures/report/counter-m0m1-incomplete.json");
+    let mut value = intentower_cli::report::read(&path).unwrap();
+    value["issues"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "code": "MISSING_PO",
+            "message": "missing sibling.bpo: required by a selected source component"
+        }));
+    let md = intentower_cli::report::render_md(&value, &path, &[]);
+    assert!(md.contains("MISSING_PO × 1: missing sibling.bpo"));
+}
+
+#[test]
 fn a_pass_summary_lists_no_obligation_as_unproved_but_still_authorizes_nothing() {
     let dir = out_dir("pass");
     let report = gate("MODEL-004", &dir);

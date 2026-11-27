@@ -548,3 +548,23 @@ fn a_verdict_that_no_longer_traces_to_its_inputs_is_never_left_as_no_action() {
     );
     assert!(text.contains("STALE"), "{text}");
 }
+
+#[test]
+fn zero_obligations_route_inventory_failure_to_review() {
+    let mut value = report(INCOMPLETE);
+    value["obligations"] = serde_json::json!([]);
+    value["po_total"] = serde_json::json!(0);
+    value["issues"] = serde_json::json!([{"code":"ZERO_PO","message":"zero obligations"}]);
+    assert_eq!(
+        decided(&escalation(&value, "esc-zero", &[])),
+        "EXPERT_OR_SHRINK"
+    );
+    value["issues"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({"code":"PARSE_FAILURE","message":"invalid POG"}));
+    assert_eq!(
+        decided(&escalation(&value, "esc-zero-parse", &[])),
+        "TOOLCHAIN_FIRST"
+    );
+}

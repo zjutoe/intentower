@@ -389,7 +389,7 @@ pub fn build(operation: Operation, model_id: &str, decision: &Decision, tools: V
         "issues": issues,
         "scope": {
             // Retain actual attempt evidence even after freshness normalization.
-            "eventb_model_smt_checked": decision.raw_outcomes.iter().any(|row| row.smt_checked),
+            "eventb_model_smt_checked": decision.outcomes.iter().any(|row| row.smt_checked),
             "implementation_formally_verified": false,
         },
     });
@@ -744,7 +744,7 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
     md.push_str(
         "\n## Evidence boundary\n\n\
          - `SMT_DISCHARGED` means cvc5 answered `unsat` to (hypotheses ∧ ¬goal) under the F0 (QF_LIA) encoding; it is not a kernel-checked certificate\n\
-         - obligations come only from Rossi's POG: the kinds listed above are all it generated, so any obligation Rossi did not generate is outside this evidence\n\
+         - the listed rows and kinds come from the observed Rossi POG artifacts; inventory issues identify detected gaps\n\
          - assumption consistency not established: a vacuous hypothesis set still yields `SMT_DISCHARGED`\n",
     );
     for (key, value) in [
@@ -769,7 +769,7 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
             .push(
                 issue["obligation_id"]
                     .as_str()
-                    .unwrap_or("(model level)")
+                    .unwrap_or_else(|| issue["message"].as_str().expect("validated issue"))
                     .to_string(),
             );
     }

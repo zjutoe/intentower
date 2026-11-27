@@ -169,7 +169,9 @@ The last full implementation check at `25838eb` passed **210 Rust tests and 97 P
 
 ## Evidence and acceptance
 
-Intentower records all inventoried obligations, including unsupported ones. Gate accepts only when the baseline and pinned policy are valid, tool versions match, the current build succeeds, the nonempty PO inventory is complete, every obligation is `SMT_DISCHARGED`, and bound inputs remain current. Reports follow [schema 1.0](schemas/report.schema.json), with count, uniqueness and PASS-consistency checks.
+Intentower records all inventoried obligations, including unsupported ones. Gate compares the components declared by the selected sources with the emitted PO files, including files for zero-obligation components. Acceptance also requires a valid baseline and pinned policy, matching tool versions, a successful build, a complete nonempty inventory, every obligation discharged, and current inputs.
+
+Gate writes its verdict in `gate.status` (schema 1.0). Standalone verification writes `operation: "verify"` and `verification.status` (schema 1.1), with values `ALL_DISCHARGED`, `CANDIDATE_COUNTEREXAMPLE` or `INCOMPLETE`. Historical 1.0 reports from either command remain readable. The reader identifies Gate by its recorded baseline, model manifest and policy inputs; when that evidence is missing, the summary labels the command unknown. [Report schema](schemas/report.schema.json)
 
 An obligation may be reported as `SMT_DISCHARGED`, `NOT_DISCHARGED`, `UNKNOWN`, `TIMEOUT`, `UNSUPPORTED`, `TOOL_ERROR`, `STALE`, or `MISSING`. A `sat` result for the negated PO is initially a **candidate counterexample**, not an automatically validated Event-B trace. `SMT_DISCHARGED` is **not** a Lean-kernel-checked proof certificate.
 

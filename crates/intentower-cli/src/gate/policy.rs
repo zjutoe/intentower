@@ -285,6 +285,7 @@ fn build_and_verify(
         }
     };
 
+    let expected = inventory::expected_artifacts(&snapshots);
     let mut args: Vec<OsString> = ["export", "--build", "-o"].map(OsString::from).to_vec();
     args.push(dir.as_os_str().to_owned());
     args.extend(snapshots.iter().map(|source| source.as_os_str().to_owned()));
@@ -361,7 +362,8 @@ fn build_and_verify(
             return decision;
         }
     }
-    let inv = inventory::collect(&dir);
+    let mut inv = inventory::collect(&dir);
+    let unexpected = inv.check_components(expected);
     let solver = Cvc5 {
         bin: std::env::var("INTENTOWER_CVC5")
             .map(PathBuf::from)
@@ -370,6 +372,23 @@ fn build_and_verify(
     };
     let mut outcomes = outcomes_of(&inv, &solver, retain.then_some(root));
     let raw_outcomes = outcomes.clone();
+    // Duplicates have a dedicated rejection carrying the unmodified occurrences.
+    // Other foreign results cannot decide a model that did not declare them.
+    // Unloaded rows are already TOOL_ERROR and were never sent to the solver.
+    if !unexpected.is_empty() && !inv.codes().contains(&inventory::DUPLICATE_PO) {
+        for (outcome, po) in outcomes.iter_mut().zip(&inv.obligations) {
+            if unexpected.contains(&po.source.bpo) {
+                let detail = outcome.detail.take().unwrap_or_default();
+                outcome.detail = Some(format!(
+                    "{} observed in {} without a matching selected component; {detail}",
+                    outcome.status.as_str(),
+                    po.source.bpo
+                ));
+                outcome.status = Status::ToolError;
+                outcome.smt_checked = false;
+            }
+        }
+    }
     let mut changed = changed_inputs(&inputs);
     // Hashes of known files cannot detect an added obligation artifact.
     // Re-enumerate only this run's POG, without treating new files as checked.
