@@ -1,0 +1,931 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="baseline_ok" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="build_ok" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="counterexample" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="discharged_count" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="evidence_fresh" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="inventory_complete" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="policy_pinned" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="required_count" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="versions_match" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="INITIALISATION/required_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/required_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/discharged_bounds/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0∧0≤0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/discharged_bounds\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/counterexample_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/counterexample_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/counterexample_not_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒0&lt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/counterexample_not_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/baseline_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/baseline_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/policy_pinned_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/policy_pinned_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/versions_match_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/versions_match_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD6"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/evidence_fresh_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/evidence_fresh_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD7"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/build_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/build_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD8"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/inventory_complete_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/inventory_complete_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD9"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/verdict_domain/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2≥0∧2≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/verdict_domain\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD10"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/pass_nonempty/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒0&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/pass_nonempty\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD11"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/pass_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒0=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/pass_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD12"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/pass_build_inventory/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒0=1∧0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/pass_build_inventory\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD13"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/pass_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒0=1∧0=1∧0=1∧0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/pass_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD14"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/fail_counterexample/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/fail_counterexample\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD15"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/fail_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒0=1∧0=1∧0=1∧0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/fail_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD16"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/invalid_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=0∨0=0∨0=0⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/invalid_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD17"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/pass_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1∧0=1∧0=1∧0=1∧0=1∧0=1∧0&gt;0∧0=0⇒2=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/pass_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD18"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/fail_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1∧0=1∧0=1∧0=1∧0=1⇒2=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/fail_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD19"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/other_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completf"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1∧0=1∧0=1∧0=1∧0=0∧(0=0∨0=0∨0=0∨0&lt;0)⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#INITIALISATION\/other_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD20"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTinventory_completf" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="baseline_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="build_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="counterexample'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="discharged_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="evidence_fresh'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="inventory_complete'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="policy_pinned'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="required_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="versions_match'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPinventory_completf" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTIDENTinventory_completf" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poSequent name="assess_pass/required_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/required_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/discharged_bounds/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/discharged_bounds\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/counterexample_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/counterexample_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/counterexample_not_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/counterexample_not_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/baseline_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/baseline_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/policy_pinned_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/policy_pinned_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/versions_match_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/versions_match_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD6"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/evidence_fresh_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/evidence_fresh_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD7"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/build_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/build_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD8"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/inventory_complete_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/inventory_complete_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD9"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/verdict_domain/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0∧0≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/verdict_domain\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD10"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/pass_nonempty/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0⇒next_required&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/pass_nonempty\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD11"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/pass_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0⇒next_discharged=next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/pass_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD12"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/pass_build_inventory/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0⇒next_build=1∧next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/pass_build_inventory\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD13"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/pass_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/pass_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD14"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/fail_counterexample/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/fail_counterexample\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD15"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/fail_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=1⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/fail_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD16"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/invalid_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_policy=0∨next_versions=0∨next_fresh=0⇒0=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/invalid_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD17"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/pass_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_build=1∧next_inventory=1∧next_required&gt;0∧next_discharged=next_required⇒0=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/pass_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD18"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/fail_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=1⇒0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/fail_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD19"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_pass/other_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completg"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=0∧(next_build=0∨next_inventory=0∨next_required=0∨next_discharged&lt;next_required)⇒0=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_pass\/other_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD20"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTinventory_completg" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="next_baseline" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_build" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_counterexample" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_discharged" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_fresh" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_inventory" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_policy" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_required" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_versions" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="baseline_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="build_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="counterexample'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="discharged_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="evidence_fresh'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="inventory_complete'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="policy_pinned'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="required_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="versions_match'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPinventory_completg" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTIDENTinventory_completg" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_required"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_discharged"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_counterexample"/>
+<org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_disjoint"/>
+<org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_baseline"/>
+<org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_policy"/>
+<org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_versions"/>
+<org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_fresh"/>
+<org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_build"/>
+<org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#domain_next_inventory"/>
+<org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#case_current_context"/>
+<org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="next_build=1∧next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#case_build_inventory"/>
+<org.eventb.core.poPredicate name="PRD12" org.eventb.core.predicate="next_required&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#case_nonempty"/>
+<org.eventb.core.poPredicate name="PRD13" org.eventb.core.predicate="next_discharged=next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_pass|org.eventb.core.guard#case_all_discharged"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="assess_fail/required_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/required_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/discharged_bounds/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/discharged_bounds\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/counterexample_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/counterexample_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/counterexample_not_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/counterexample_not_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/baseline_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/baseline_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/policy_pinned_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/policy_pinned_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/versions_match_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/versions_match_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD6"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/evidence_fresh_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/evidence_fresh_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD7"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/build_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/build_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD8"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/inventory_complete_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/inventory_complete_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD9"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/verdict_domain/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1≥0∧1≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/verdict_domain\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD10"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/pass_nonempty/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=0⇒next_required&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/pass_nonempty\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD11"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/pass_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=0⇒next_discharged=next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/pass_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD12"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/pass_build_inventory/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=0⇒next_build=1∧next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/pass_build_inventory\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD13"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/pass_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=0⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/pass_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD14"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/fail_counterexample/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=1⇒next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/fail_counterexample\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD15"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/fail_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="1=1⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/fail_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD16"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/invalid_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_policy=0∨next_versions=0∨next_fresh=0⇒1=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/invalid_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD17"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/pass_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_build=1∧next_inventory=1∧next_required&gt;0∧next_discharged=next_required⇒1=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/pass_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD18"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/fail_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=1⇒1=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/fail_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD19"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_fail/other_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completh"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=0∧(next_build=0∨next_inventory=0∨next_required=0∨next_discharged&lt;next_required)⇒1=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_fail\/other_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD20"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTinventory_completh" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="next_baseline" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_build" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_counterexample" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_discharged" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_fresh" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_inventory" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_policy" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_required" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_versions" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="baseline_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="build_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="counterexample'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="discharged_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="evidence_fresh'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="inventory_complete'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="policy_pinned'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="required_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="versions_match'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPinventory_completh" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTIDENTinventory_completh" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_required"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_discharged"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_counterexample"/>
+<org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_disjoint"/>
+<org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_baseline"/>
+<org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_policy"/>
+<org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_versions"/>
+<org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_fresh"/>
+<org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_build"/>
+<org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#domain_next_inventory"/>
+<org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#case_current_context"/>
+<org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_fail|org.eventb.core.guard#case_counterexample_exists"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="assess_incomplete/required_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/required_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/discharged_bounds/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/discharged_bounds\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/counterexample_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/counterexample_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/counterexample_not_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/counterexample_not_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/baseline_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/baseline_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD4"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/policy_pinned_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/policy_pinned_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD5"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/versions_match_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/versions_match_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD6"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/evidence_fresh_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/evidence_fresh_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD7"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/build_ok_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/build_ok_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD8"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/inventory_complete_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/inventory_complete_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD9"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/verdict_domain/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2≥0∧2≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/verdict_domain\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD10"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/pass_nonempty/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒next_required&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/pass_nonempty\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD11"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/pass_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒next_discharged=next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/pass_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD12"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/pass_build_inventory/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒next_build=1∧next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/pass_build_inventory\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD13"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/pass_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/pass_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD14"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/fail_counterexample/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/fail_counterexample\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD15"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/fail_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/fail_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD16"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/invalid_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=0∨next_policy=0∨next_versions=0∨next_fresh=0⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/invalid_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD17"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/pass_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_build=1∧next_inventory=1∧next_required&gt;0∧next_discharged=next_required⇒2=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/pass_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD18"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/fail_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=1⇒2=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/fail_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD19"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="assess_incomplete/other_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completi"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="next_baseline=1∧next_policy=1∧next_versions=1∧next_fresh=1∧next_counterexample=0∧(next_build=0∨next_inventory=0∨next_required=0∨next_discharged&lt;next_required)⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#assess_incomplete\/other_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD20"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTinventory_completi" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="next_baseline" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_build" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_counterexample" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_discharged" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_fresh" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_inventory" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_policy" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_required" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="next_versions" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="baseline_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="build_ok'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="counterexample'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="discharged_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="evidence_fresh'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="inventory_complete'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="policy_pinned'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="required_count'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="versions_match'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPinventory_completi" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTIDENTinventory_completi" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="next_required≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_required"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="next_discharged≥0∧next_discharged≤next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_discharged"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="next_counterexample=0∨next_counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_counterexample"/>
+<org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="next_counterexample=1⇒next_discharged&lt;next_required" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_disjoint"/>
+<org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="next_baseline=0∨next_baseline=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_baseline"/>
+<org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="next_policy=0∨next_policy=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_policy"/>
+<org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="next_versions=0∨next_versions=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_versions"/>
+<org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="next_fresh=0∨next_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_fresh"/>
+<org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="next_build=0∨next_build=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_build"/>
+<org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="next_inventory=0∨next_inventory=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#domain_next_inventory"/>
+<org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="next_baseline=0∨next_policy=0∨next_versions=0∨next_fresh=0∨(next_counterexample=0∧(next_build=0∨next_inventory=0∨next_required=0∨next_discharged&lt;next_required))" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#assess_incomplete|org.eventb.core.guard#case_remaining_case"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="invalidate/evidence_fresh_boolean/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0=0∨0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/evidence_fresh_boolean\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD7"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/verdict_domain/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2≥0∧2≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/verdict_domain\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD10"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/pass_nonempty/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒required_count&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/pass_nonempty\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD11"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/pass_all/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒discharged_count=required_count" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/pass_all\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD12"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/pass_build_inventory/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒build_ok=1∧inventory_complete=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/pass_build_inventory\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD13"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/pass_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=0⇒baseline_ok=1∧policy_pinned=1∧versions_match=1∧0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/pass_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD14"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/fail_counterexample/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/fail_counterexample\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD15"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/fail_context/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="2=1⇒baseline_ok=1∧policy_pinned=1∧versions_match=1∧0=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/fail_context\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD16"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/invalid_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="baseline_ok=0∨policy_pinned=0∨versions_match=0∨0=0⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/invalid_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD17"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/pass_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧0=1∧build_ok=1∧inventory_complete=1∧required_count&gt;0∧discharged_count=required_count⇒2=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/pass_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD18"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/fail_sufficient/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧0=1∧counterexample=1⇒2=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/fail_sufficient\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD19"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="invalidate/other_incomplete/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTALLHYPinventory_completj"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧0=1∧counterexample=0∧(build_ok=0∨inventory_complete=0∨required_count=0∨discharged_count&lt;required_count)⇒2=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.event#invalidate"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poSequent#invalidate\/other_incomplete\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD20"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTinventory_completj" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="evidence_fresh'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="verdict'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPinventory_completj" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#EVTIDENTinventory_completj" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/model-008/m0.bpo|org.eventb.core.poFile#m0|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="required_count≥0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#required_nonnegative"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="discharged_count≥0∧discharged_count≤required_count" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#discharged_bounds"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="counterexample=0∨counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_boolean"/>
+<org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="counterexample=1⇒discharged_count&lt;required_count" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#counterexample_not_all"/>
+<org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="baseline_ok=0∨baseline_ok=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#baseline_ok_boolean"/>
+<org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="policy_pinned=0∨policy_pinned=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#policy_pinned_boolean"/>
+<org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="versions_match=0∨versions_match=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#versions_match_boolean"/>
+<org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="evidence_fresh=0∨evidence_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#evidence_fresh_boolean"/>
+<org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="build_ok=0∨build_ok=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#build_ok_boolean"/>
+<org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="inventory_complete=0∨inventory_complete=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#inventory_complete_boolean"/>
+<org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="verdict≥0∧verdict≤2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#verdict_domain"/>
+<org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="verdict=0⇒required_count&gt;0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_nonempty"/>
+<org.eventb.core.poPredicate name="PRD12" org.eventb.core.predicate="verdict=0⇒discharged_count=required_count" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_all"/>
+<org.eventb.core.poPredicate name="PRD13" org.eventb.core.predicate="verdict=0⇒build_ok=1∧inventory_complete=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_build_inventory"/>
+<org.eventb.core.poPredicate name="PRD14" org.eventb.core.predicate="verdict=0⇒baseline_ok=1∧policy_pinned=1∧versions_match=1∧evidence_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_context"/>
+<org.eventb.core.poPredicate name="PRD15" org.eventb.core.predicate="verdict=1⇒counterexample=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_counterexample"/>
+<org.eventb.core.poPredicate name="PRD16" org.eventb.core.predicate="verdict=1⇒baseline_ok=1∧policy_pinned=1∧versions_match=1∧evidence_fresh=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_context"/>
+<org.eventb.core.poPredicate name="PRD17" org.eventb.core.predicate="baseline_ok=0∨policy_pinned=0∨versions_match=0∨evidence_fresh=0⇒verdict=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#invalid_incomplete"/>
+<org.eventb.core.poPredicate name="PRD18" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧evidence_fresh=1∧build_ok=1∧inventory_complete=1∧required_count&gt;0∧discharged_count=required_count⇒verdict=0" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#pass_sufficient"/>
+<org.eventb.core.poPredicate name="PRD19" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧evidence_fresh=1∧counterexample=1⇒verdict=1" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#fail_sufficient"/>
+<org.eventb.core.poPredicate name="PRD20" org.eventb.core.predicate="baseline_ok=1∧policy_pinned=1∧versions_match=1∧evidence_fresh=1∧counterexample=0∧(build_ok=0∨inventory_complete=0∨required_count=0∨discharged_count&lt;required_count)⇒verdict=2" org.eventb.core.source="/model-008/m0.bum|org.eventb.core.machineFile#m0|org.eventb.core.invariant#other_incomplete"/>
+</org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

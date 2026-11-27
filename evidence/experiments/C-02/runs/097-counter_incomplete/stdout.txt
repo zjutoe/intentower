@@ -1,0 +1,3 @@
+INCOMPLETE 20 obligations, inputs 7
+  - 1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS
+report: "/tmp/intentower-c02-6ubop1vn/runs/097-counter_incomplete/report.json"

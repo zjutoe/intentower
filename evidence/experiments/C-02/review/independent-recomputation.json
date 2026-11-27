@@ -1,0 +1,601 @@
+{
+  "reviewed_core_sha256": {
+    "evidence/experiments/C-02/protocol.json": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+    "evidence/experiments/C-02/freeze.json": "968ac15ab2e804058f95a42e49b98abd9f2a446465c6afb824a2ffb8e7e93329",
+    "evidence/experiments/C-02/input-state.json": "667eb09e980ed380126773e932264d59924a8999fc962b0b90ccf0390b59894a",
+    "evidence/experiments/C-02/campaign.json": "82cef71d1aac6dc8c17bb84a715005619ab0be04c6d65706a592cf241f2c9717",
+    "evidence/experiments/C-02/summary.json": "0da226f0979cb27742efb7ea59a4d19d170aaeb9bf69a55e5127c1f444121e2a",
+    "evidence/experiments/C-02/data-manifest.json": "25ee006bf0360a2f38d342d53e4d199809cb4031b70a865ce8da8f6f7d633917",
+    "evidence/experiments/C-02/result.md": "765649562ebc75febc344f761900c2cac99f6e993f00ca412c2d514d67d00dfd",
+    "evidence/experiments/C-02/review/preparation-round2.json": "c923094304b573651a3c1a083af9e6a87d30c210f9e0235c29f01c7cdb2267a4"
+  },
+  "manifest_entries_verified": 1472,
+  "manifest_exact_data_file_set": true,
+  "frozen_in_scope_checks": {
+    "evidence/experiments/C-02/input-state.json": true,
+    "evidence/experiments/C-02/inputs/AGENTS.md": true,
+    "evidence/experiments/C-02/inputs/Intentower_Phase1_Research_Development_Plan.md": true,
+    "evidence/experiments/C-02/inputs/approvals/MODEL-005.md": true,
+    "evidence/experiments/C-02/inputs/approvals/P3-GATE-R2.md": true,
+    "evidence/experiments/C-02/inputs/approvals/P3-GATE.md": true,
+    "evidence/experiments/C-02/inputs/approvals/P4-GATE.md": true,
+    "evidence/experiments/C-02/inputs/approvals/baseline.json": true,
+    "evidence/experiments/C-02/inputs/docs/INT-001.md": true,
+    "evidence/experiments/C-02/inputs/docs/INT-003.md": true,
+    "evidence/experiments/C-02/inputs/docs/SPEC-001.md": true,
+    "evidence/experiments/C-02/inputs/docs/SPEC-003.md": true,
+    "evidence/experiments/C-02/inputs/docs/phase1-closeout.md": true,
+    "evidence/experiments/C-02/inputs/models/counter/counter.bum": true,
+    "evidence/experiments/C-02/inputs/models/counter/counter.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/counter_ctx.buc": true,
+    "evidence/experiments/C-02/inputs/models/counter/counter_machine.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/m0.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/m1.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/m1_badadd.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/m1_broken.eventb": true,
+    "evidence/experiments/C-02/inputs/models/counter/models.json": true,
+    "evidence/experiments/C-02/inputs/models/gate/MODEL-008.md": true,
+    "evidence/experiments/C-02/inputs/models/gate/README.md": true,
+    "evidence/experiments/C-02/inputs/models/gate/m0.eventb": true,
+    "evidence/experiments/C-02/inputs/models/gate/m1.eventb": true,
+    "evidence/experiments/C-02/inputs/models/gate/models.json": true,
+    "evidence/experiments/C-02/inputs/project.json": true,
+    "evidence/experiments/C-02/inputs/schemas/report.schema.json": true,
+    "evidence/experiments/C-02/protocol.json": true,
+    "evidence/experiments/C-02/review/preparation-round2.json": true
+  },
+  "frozen_out_of_scope_not_reread": [
+    "tasks/TASK-C-02.md",
+    "evidence/experiments/C-02/benchmark.py",
+    "evidence/experiments/C-02/calibration-initial.json",
+    "evidence/experiments/C-02/calibration-logs/current/fast/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/current/fast/stdout.txt",
+    "evidence/experiments/C-02/calibration-logs/current/timeout/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/current/timeout/stdout.txt",
+    "evidence/experiments/C-02/calibration-logs/initial/fast/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/initial/fast/stdout.txt",
+    "evidence/experiments/C-02/calibration-logs/initial/timeout/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/initial/timeout/stdout.txt",
+    "evidence/experiments/C-02/calibration-logs/round1/fast/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/round1/fast/stdout.txt",
+    "evidence/experiments/C-02/calibration-logs/round1/timeout/stderr.txt",
+    "evidence/experiments/C-02/calibration-logs/round1/timeout/stdout.txt",
+    "evidence/experiments/C-02/calibration.json",
+    "evidence/experiments/C-02/preflight.json",
+    "evidence/experiments/C-02/review/benchmark-round1.py",
+    "evidence/experiments/C-02/review/calibration-round1.json",
+    "evidence/experiments/C-02/review/preparation-round1.json",
+    "evidence/experiments/C-02/review/protocol-round1.json"
+  ],
+  "snapshots_verified": 28,
+  "attempt_count": 105,
+  "schedule_exact": true,
+  "xml_po_ids_and_report_total_checks": 105,
+  "report_input_hash_checks": 693,
+  "total_po_observations": 8652,
+  "exit_counts": {
+    "0": 63,
+    "1": 21,
+    "2": 21
+  },
+  "gate_counts": {
+    "PASS": 63,
+    "FAIL": 21,
+    "INCOMPLETE": 21
+  },
+  "expected_outcomes": 105,
+  "groups": [
+    {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.134459417
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 6
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.131576056,
+        "p95": 0.133133808,
+        "min": 0.129122553,
+        "max": 0.135641259
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.131576056,
+        "p95": 0.133133808,
+        "min": 0.129122553,
+        "max": 0.135641259
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 120
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 120,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        }
+      }
+    },
+    {
+      "case": "gate_m0_pass",
+      "model_id": "MODEL-007",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 1.356488585
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 96
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "gate_m0_pass",
+      "model_id": "MODEL-007",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 1.350478688,
+        "p95": 1.356060666,
+        "min": 1.34129993,
+        "max": 1.364540802
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 1.350478688,
+        "p95": 1.356060666,
+        "min": 1.34129993,
+        "max": 1.364540802
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 1920
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 1920,
+          "p50": 9,
+          "p95": 10,
+          "min": 8,
+          "max": 13
+        }
+      }
+    },
+    {
+      "case": "gate_m1_pass",
+      "model_id": "MODEL-008",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 4.267090627
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 270
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "gate_m1_pass",
+      "model_id": "MODEL-008",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 4.24860521,
+        "p95": 4.261323589,
+        "min": 4.241491057,
+        "max": 4.261472967
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 4.24860521,
+        "p95": 4.261323589,
+        "min": 4.241491057,
+        "max": 4.261472967
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 5400
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 5400,
+          "p50": 10,
+          "p95": 17,
+          "min": 8,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "counter_fail",
+      "model_id": "MODEL-002",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 0,
+      "gate_counts": {
+        "FAIL": 1
+      },
+      "exit_counts": {
+        "1": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.291203187
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 18,
+        "UNSUPPORTED": 1,
+        "NOT_DISCHARGED": 1
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "counter_fail",
+      "model_id": "MODEL-002",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 0,
+      "gate_counts": {
+        "FAIL": 20
+      },
+      "exit_counts": {
+        "1": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.289510279,
+        "p95": 0.291543777,
+        "min": 0.287960993,
+        "max": 0.291854054
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.289510279,
+        "p95": 0.291543777,
+        "min": 0.287960993,
+        "max": 0.291854054
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 360,
+        "UNSUPPORTED": 20,
+        "NOT_DISCHARGED": 20
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 360,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        },
+        "UNSUPPORTED": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "NOT_DISCHARGED": {
+          "n": 20,
+          "p50": 10,
+          "p95": 10,
+          "min": 9,
+          "max": 10
+        }
+      }
+    },
+    {
+      "case": "counter_incomplete",
+      "model_id": "MODEL-001",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 0,
+      "gate_counts": {
+        "INCOMPLETE": 1
+      },
+      "exit_counts": {
+        "2": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.287514353
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 19,
+        "UNSUPPORTED": 1
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "counter_incomplete",
+      "model_id": "MODEL-001",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 0,
+      "gate_counts": {
+        "INCOMPLETE": 20
+      },
+      "exit_counts": {
+        "2": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.286437369,
+        "p95": 0.288368752,
+        "min": 0.28505172,
+        "max": 0.289519253
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.286437369,
+        "p95": 0.288368752,
+        "min": 0.28505172,
+        "max": 0.289519253
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 380,
+        "UNSUPPORTED": 20
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 380,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        },
+        "UNSUPPORTED": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "markdown_latency_table": [
+    {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "first": 0.134459417,
+      "p50": 0.131576056,
+      "p95": 0.133133808
+    },
+    {
+      "case": "gate_m0_pass",
+      "model_id": "MODEL-007",
+      "first": 1.356488585,
+      "p50": 1.350478688,
+      "p95": 1.356060666
+    },
+    {
+      "case": "gate_m1_pass",
+      "model_id": "MODEL-008",
+      "first": 4.267090627,
+      "p50": 4.24860521,
+      "p95": 4.261323589
+    },
+    {
+      "case": "counter_fail",
+      "model_id": "MODEL-002",
+      "first": 0.291203187,
+      "p50": 0.289510279,
+      "p95": 0.291543777
+    },
+    {
+      "case": "counter_incomplete",
+      "model_id": "MODEL-001",
+      "first": 0.287514353,
+      "p50": 0.286437369,
+      "p95": 0.288368752
+    }
+  ],
+  "unsupported_unique_details": [
+    {
+      "id": "m0::sub/act1/FIS",
+      "elapsed_ms": 0,
+      "detail": "node outside F0: quantifier Exists"
+    }
+  ],
+  "campaign_elapsed_seconds": 135.70925756916404,
+  "sum_cli_wall_seconds": 132.562448403,
+  "all_recomputed_summary_fields_equal": true,
+  "terminal_audit_recorded_no_drift": true,
+  "reviewed_inputs_unchanged": true,
+  "data_manifest_sha256": "25ee006bf0360a2f38d342d53e4d199809cb4031b70a865ce8da8f6f7d633917"
+}

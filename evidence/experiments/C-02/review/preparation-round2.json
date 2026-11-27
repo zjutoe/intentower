@@ -1,0 +1,85 @@
+{
+  "task_id": "C-02",
+  "stage": "pre-execution round2 bounded independent re-review",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "timestamp_utc": "2026-11-27T05:06:39.851439+00:00",
+  "verdict": "accept",
+  "reviewed_sha256": {
+    "evidence/experiments/C-02/benchmark.py": "d0af0126d2a3300bc228c69382ddbf106aed3290ca8951a67d0b5ca052e3f054",
+    "evidence/experiments/C-02/protocol.json": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+    "evidence/experiments/C-02/calibration.json": "5de202652a5fa29f14b506c71bd13e682b9e10b79b29f1a3c44fdd3e98005e8d",
+    "evidence/experiments/C-02/review/benchmark-round1.py": "8917c907aaa7582c3769c0a4ad43f144b4cf728fa2d9e55cc202d166d9c1b9c5",
+    "evidence/experiments/C-02/review/protocol-round1.json": "eda42d5b5e5ddec9b34392f49817db1c5fcf516673291fad75ad3591e07f079d",
+    "evidence/experiments/C-02/review/preparation-round1.json": "98179175ec69f8e3642f7dada2464284aa9a1f213ba8910bab815040afd4363b"
+  },
+  "original_review": "evidence/experiments/C-02/review/preparation-round1.json",
+  "resolved_findings": [
+    {
+      "id": "F1",
+      "status": "resolved",
+      "verification": "Deleted fake executable is recorded as executable drift and comparability=false, while campaign/summary both persist. Injected host OSError becomes observation_error and no longer aborts final save. Normal final drift flags need not cause nonzero per frozen protocol; no valid fixed-environment claim remains on executable mismatch."
+    },
+    {
+      "id": "F2",
+      "status": "resolved",
+      "verification": "Last synthetic invocation changes protocol file to empty cases and altered scope. Final frozen-input drift detected; fixed_input_environment_intact=false. Persisted protocol_used and summary retain original five workloads/ten groups/scope. Separately deleting freeze manifest is detected and does not crash save."
+    },
+    {
+      "id": "F3",
+      "status": "resolved",
+      "verification": "Real inspector validates a synthetic six-PO report, then injected copytree OSError causes explicit archive_status=failed and exit2. Runtime report path remains available. Summary persists attempt1, valid1, expected1, PASS1, .25s wall, all6 observed status counts, one missing PO-sample run and104 unattempted slots."
+    }
+  ],
+  "new_findings": [],
+  "denominator_check": {
+    "fixture": "Four synthetic repeated attempts: complete archive, validated-but-failed archive, invalid report, incomplete invocation with missing wall. No actual model observations.",
+    "attempted": 4,
+    "not_attempted": 101,
+    "observed_wall_n": 3,
+    "missing_wall": 1,
+    "observed_wall_p50": 2,
+    "observed_wall_p95": 3,
+    "valid_reports": 2,
+    "conditional_valid_wall_n": 2,
+    "expected_outcomes": 2,
+    "pass_count": 2,
+    "observed_po_status_count": 12,
+    "available_per_po_timing_n": 6,
+    "missing_po_sample_runs": 1,
+    "conclusion": "No wall denominator or validated status count lost. Missing archive reduces only durable PO timing sample count and is explicitly disclosed."
+  },
+  "protocol_delta_review": "Only archive-failure accounting and final-frozen-integrity/original-protocol summary behavior added. Sampling, targets, failure denominators, limits and quantiles unchanged. Existing timing semantics and round1 passed tests reused; no repeat model or source tests.",
+  "calibration_binding": {
+    "controller": true,
+    "protocol": true
+  },
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c02-round2-check.py",
+      "exit_code": 0,
+      "result": "Six isolated synthetic probes/assertions pass: deleted tool, host unavailable, last protocol change, freeze deleted, archive failure, mixed denominator summary."
+    },
+    {
+      "command": "diff -u evidence/experiments/C-02/review/benchmark-round1.py evidence/experiments/C-02/benchmark.py",
+      "exit_code": 1,
+      "result": "Expected nonempty diff manually reviewed; modifications address bounded findings and verify archived bytes."
+    },
+    {
+      "command": "diff -u evidence/experiments/C-02/review/protocol-round1.json evidence/experiments/C-02/protocol.json",
+      "exit_code": 1,
+      "result": "Expected nonempty diff; no new measurement success threshold."
+    }
+  ],
+  "raw_results": "/tmp/intentower-c02-r2-independent-ynb66b1x/results.json",
+  "probe_script": "/tmp/intentower-c02-round2-check.py",
+  "author_files_modified": false,
+  "formal_gate_model_samples_executed": 0,
+  "reviewed_files_unchanged": true,
+  "remaining_limits": [
+    "Acceptance is for pre-execution protocol/controller preparation, not measured105-run results.",
+    "Synthetic invocation hooks and report fixtures exercise bookkeeping/failure branches; not evidence that any Event-B PO was solved.",
+    "Use frozen accepted bytes for formal campaign; independently audit resulting raw records, inputs, quantiles and classification before research conclusions.",
+    "Irrecoverable output-storage failure cannot guarantee durable evidence; these probes cover readable/writable campaign directory with tool/input/host/archive failures."
+  ],
+  "next_step": "Freeze accepted protocol/controller/material hashes as already planned, then authorized105-slot campaign; independent results review afterward."
+}

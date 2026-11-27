@@ -1,0 +1,4 @@
+FAIL 20 obligations, inputs 7
+  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): m1_badadd::add/inv3/INV
+  - 1 obligation(s) UNSUPPORTED (not decided): m0::sub/act1/FIS
+report: "/tmp/intentower-c02-6ubop1vn/runs/042-counter_fail/report.json"

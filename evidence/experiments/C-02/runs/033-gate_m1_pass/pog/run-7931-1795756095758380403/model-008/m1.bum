@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile version="5" org.eventb.core.configuration="org.eventb.core.fwd">
+    <org.eventb.core.refinesMachine name="m0" org.eventb.core.target="m0"/>
+    <org.eventb.core.variable name="smt_discharged_count" org.eventb.core.identifier="smt_discharged_count"/>
+    <org.eventb.core.variable name="not_discharged_count" org.eventb.core.identifier="not_discharged_count"/>
+    <org.eventb.core.variable name="unknown_count" org.eventb.core.identifier="unknown_count"/>
+    <org.eventb.core.variable name="timeout_count" org.eventb.core.identifier="timeout_count"/>
+    <org.eventb.core.variable name="unsupported_count" org.eventb.core.identifier="unsupported_count"/>
+    <org.eventb.core.variable name="tool_error_count" org.eventb.core.identifier="tool_error_count"/>
+    <org.eventb.core.variable name="stale_count" org.eventb.core.identifier="stale_count"/>
+    <org.eventb.core.variable name="missing_count" org.eventb.core.identifier="missing_count"/>
+    <org.eventb.core.variable name="baseline_flag" org.eventb.core.identifier="baseline_flag"/>
+    <org.eventb.core.variable name="policy_flag" org.eventb.core.identifier="policy_flag"/>
+    <org.eventb.core.variable name="versions_flag" org.eventb.core.identifier="versions_flag"/>
+    <org.eventb.core.variable name="fresh_flag" org.eventb.core.identifier="fresh_flag"/>
+    <org.eventb.core.variable name="build_flag" org.eventb.core.identifier="build_flag"/>
+    <org.eventb.core.variable name="inventory_flag" org.eventb.core.identifier="inventory_flag"/>
+    <org.eventb.core.variable name="decision" org.eventb.core.identifier="decision"/>
+    <org.eventb.core.invariant name="smt_discharged_count_nonnegative" org.eventb.core.label="smt_discharged_count_nonnegative" org.eventb.core.predicate="smt_discharged_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="not_discharged_count_nonnegative" org.eventb.core.label="not_discharged_count_nonnegative" org.eventb.core.predicate="not_discharged_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="unknown_count_nonnegative" org.eventb.core.label="unknown_count_nonnegative" org.eventb.core.predicate="unknown_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="timeout_count_nonnegative" org.eventb.core.label="timeout_count_nonnegative" org.eventb.core.predicate="timeout_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="unsupported_count_nonnegative" org.eventb.core.label="unsupported_count_nonnegative" org.eventb.core.predicate="unsupported_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="tool_error_count_nonnegative" org.eventb.core.label="tool_error_count_nonnegative" org.eventb.core.predicate="tool_error_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="stale_count_nonnegative" org.eventb.core.label="stale_count_nonnegative" org.eventb.core.predicate="stale_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="missing_count_nonnegative" org.eventb.core.label="missing_count_nonnegative" org.eventb.core.predicate="missing_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="baseline_flag_boolean" org.eventb.core.label="baseline_flag_boolean" org.eventb.core.predicate="baseline_flag = 0 ∨ baseline_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="policy_flag_boolean" org.eventb.core.label="policy_flag_boolean" org.eventb.core.predicate="policy_flag = 0 ∨ policy_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="versions_flag_boolean" org.eventb.core.label="versions_flag_boolean" org.eventb.core.predicate="versions_flag = 0 ∨ versions_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fresh_flag_boolean" org.eventb.core.label="fresh_flag_boolean" org.eventb.core.predicate="fresh_flag = 0 ∨ fresh_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="build_flag_boolean" org.eventb.core.label="build_flag_boolean" org.eventb.core.predicate="build_flag = 0 ∨ build_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="inventory_flag_boolean" org.eventb.core.label="inventory_flag_boolean" org.eventb.core.predicate="inventory_flag = 0 ∨ inventory_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="decision_domain" org.eventb.core.label="decision_domain" org.eventb.core.predicate="decision ≥ 0 ∧ decision ≤ 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_required" org.eventb.core.label="glue_required" org.eventb.core.predicate="required_count = smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_discharged" org.eventb.core.label="glue_discharged" org.eventb.core.predicate="discharged_count = smt_discharged_count" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_counter_zero" org.eventb.core.label="glue_counter_zero" org.eventb.core.predicate="counterexample = 0 ⇔ not_discharged_count = 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_counter_positive" org.eventb.core.label="glue_counter_positive" org.eventb.core.predicate="counterexample = 1 ⇔ not_discharged_count &gt; 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_baseline_ok" org.eventb.core.label="glue_baseline_ok" org.eventb.core.predicate="baseline_ok = baseline_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_policy_pinned" org.eventb.core.label="glue_policy_pinned" org.eventb.core.predicate="policy_pinned = policy_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_versions_match" org.eventb.core.label="glue_versions_match" org.eventb.core.predicate="versions_match = versions_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_evidence_fresh" org.eventb.core.label="glue_evidence_fresh" org.eventb.core.predicate="evidence_fresh = fresh_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_build_ok" org.eventb.core.label="glue_build_ok" org.eventb.core.predicate="build_ok = build_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_inventory_complete" org.eventb.core.label="glue_inventory_complete" org.eventb.core.predicate="inventory_complete = inventory_flag" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="glue_verdict" org.eventb.core.label="glue_verdict" org.eventb.core.predicate="verdict = decision" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_nonempty" org.eventb.core.label="pass_nonempty" org.eventb.core.predicate="decision = 0 ⇒ smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count &gt; 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_all" org.eventb.core.label="pass_all" org.eventb.core.predicate="decision = 0 ⇒ not_discharged_count = 0 ∧ unknown_count = 0 ∧ timeout_count = 0 ∧ unsupported_count = 0 ∧ tool_error_count = 0 ∧ stale_count = 0 ∧ missing_count = 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_build_inventory" org.eventb.core.label="pass_build_inventory" org.eventb.core.predicate="decision = 0 ⇒ build_flag = 1 ∧ inventory_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_context" org.eventb.core.label="pass_context" org.eventb.core.predicate="decision = 0 ⇒ baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_count" org.eventb.core.label="fail_count" org.eventb.core.predicate="decision = 1 ⇒ not_discharged_count &gt; 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_context" org.eventb.core.label="fail_context" org.eventb.core.predicate="decision = 1 ⇒ baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="invalid_incomplete" org.eventb.core.label="invalid_incomplete" org.eventb.core.predicate="baseline_flag = 0 ∨ policy_flag = 0 ∨ versions_flag = 0 ∨ fresh_flag = 0 ⇒ decision = 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_sufficient" org.eventb.core.label="pass_sufficient" org.eventb.core.predicate="baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1 ∧ build_flag = 1 ∧ inventory_flag = 1 ∧ smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count &gt; 0 ∧ (not_discharged_count = 0 ∧ unknown_count = 0 ∧ timeout_count = 0 ∧ unsupported_count = 0 ∧ tool_error_count = 0 ∧ stale_count = 0 ∧ missing_count = 0) ⇒ decision = 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_sufficient" org.eventb.core.label="fail_sufficient" org.eventb.core.predicate="baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1 ∧ not_discharged_count &gt; 0 ⇒ decision = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="other_incomplete" org.eventb.core.label="other_incomplete" org.eventb.core.predicate="baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1 ∧ not_discharged_count = 0 ∧ (build_flag = 0 ∨ inventory_flag = 0 ∨ smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count = 0 ∨ not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count &gt; 0) ⇒ decision = 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.event name="INITIALISATION" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="init_smt_discharged_count" org.eventb.core.label="init_smt_discharged_count" org.eventb.core.assignment="smt_discharged_count ≔ 0"/>
+        <org.eventb.core.action name="init_not_discharged_count" org.eventb.core.label="init_not_discharged_count" org.eventb.core.assignment="not_discharged_count ≔ 0"/>
+        <org.eventb.core.action name="init_unknown_count" org.eventb.core.label="init_unknown_count" org.eventb.core.assignment="unknown_count ≔ 0"/>
+        <org.eventb.core.action name="init_timeout_count" org.eventb.core.label="init_timeout_count" org.eventb.core.assignment="timeout_count ≔ 0"/>
+        <org.eventb.core.action name="init_unsupported_count" org.eventb.core.label="init_unsupported_count" org.eventb.core.assignment="unsupported_count ≔ 0"/>
+        <org.eventb.core.action name="init_tool_error_count" org.eventb.core.label="init_tool_error_count" org.eventb.core.assignment="tool_error_count ≔ 0"/>
+        <org.eventb.core.action name="init_stale_count" org.eventb.core.label="init_stale_count" org.eventb.core.assignment="stale_count ≔ 0"/>
+        <org.eventb.core.action name="init_missing_count" org.eventb.core.label="init_missing_count" org.eventb.core.assignment="missing_count ≔ 0"/>
+        <org.eventb.core.action name="init_baseline_flag" org.eventb.core.label="init_baseline_flag" org.eventb.core.assignment="baseline_flag ≔ 0"/>
+        <org.eventb.core.action name="init_policy_flag" org.eventb.core.label="init_policy_flag" org.eventb.core.assignment="policy_flag ≔ 0"/>
+        <org.eventb.core.action name="init_versions_flag" org.eventb.core.label="init_versions_flag" org.eventb.core.assignment="versions_flag ≔ 0"/>
+        <org.eventb.core.action name="init_fresh_flag" org.eventb.core.label="init_fresh_flag" org.eventb.core.assignment="fresh_flag ≔ 0"/>
+        <org.eventb.core.action name="init_build_flag" org.eventb.core.label="init_build_flag" org.eventb.core.assignment="build_flag ≔ 0"/>
+        <org.eventb.core.action name="init_inventory_flag" org.eventb.core.label="init_inventory_flag" org.eventb.core.assignment="inventory_flag ≔ 0"/>
+        <org.eventb.core.action name="init_decision" org.eventb.core.label="init_decision" org.eventb.core.assignment="decision ≔ 2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_pass" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_pass">
+        <org.eventb.core.refinesEvent name="assess_pass" org.eventb.core.target="assess_pass"/>
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.parameter name="next_smt_discharged" org.eventb.core.identifier="next_smt_discharged"/>
+        <org.eventb.core.parameter name="next_not_discharged" org.eventb.core.identifier="next_not_discharged"/>
+        <org.eventb.core.parameter name="next_unknown" org.eventb.core.identifier="next_unknown"/>
+        <org.eventb.core.parameter name="next_timeout" org.eventb.core.identifier="next_timeout"/>
+        <org.eventb.core.parameter name="next_unsupported" org.eventb.core.identifier="next_unsupported"/>
+        <org.eventb.core.parameter name="next_tool_error" org.eventb.core.identifier="next_tool_error"/>
+        <org.eventb.core.parameter name="next_stale" org.eventb.core.identifier="next_stale"/>
+        <org.eventb.core.parameter name="next_missing" org.eventb.core.identifier="next_missing"/>
+        <org.eventb.core.guard name="domain_next_smt_discharged" org.eventb.core.label="domain_next_smt_discharged" org.eventb.core.predicate="next_smt_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_not_discharged" org.eventb.core.label="domain_next_not_discharged" org.eventb.core.predicate="next_not_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unknown" org.eventb.core.label="domain_next_unknown" org.eventb.core.predicate="next_unknown ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_timeout" org.eventb.core.label="domain_next_timeout" org.eventb.core.predicate="next_timeout ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unsupported" org.eventb.core.label="domain_next_unsupported" org.eventb.core.predicate="next_unsupported ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_tool_error" org.eventb.core.label="domain_next_tool_error" org.eventb.core.predicate="next_tool_error ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_stale" org.eventb.core.label="domain_next_stale" org.eventb.core.predicate="next_stale ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_missing" org.eventb.core.label="domain_next_missing" org.eventb.core.predicate="next_missing ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="domain_aggregate_required" org.eventb.core.label="domain_aggregate_required" org.eventb.core.predicate="next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing"/>
+        <org.eventb.core.guard name="domain_aggregate_discharged" org.eventb.core.label="domain_aggregate_discharged" org.eventb.core.predicate="next_discharged = next_smt_discharged"/>
+        <org.eventb.core.guard name="domain_aggregate_counterexample" org.eventb.core.label="domain_aggregate_counterexample" org.eventb.core.predicate="(next_counterexample = 0 ∧ next_not_discharged = 0) ∨ (next_counterexample = 1 ∧ next_not_discharged &gt; 0)"/>
+        <org.eventb.core.guard name="case_current_context" org.eventb.core.label="case_current_context" org.eventb.core.predicate="next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1"/>
+        <org.eventb.core.guard name="case_build_inventory" org.eventb.core.label="case_build_inventory" org.eventb.core.predicate="next_build = 1 ∧ next_inventory = 1"/>
+        <org.eventb.core.guard name="case_nonempty" org.eventb.core.label="case_nonempty" org.eventb.core.predicate="next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing &gt; 0"/>
+        <org.eventb.core.guard name="case_not_discharged_zero" org.eventb.core.label="case_not_discharged_zero" org.eventb.core.predicate="next_not_discharged = 0"/>
+        <org.eventb.core.guard name="case_unknown_zero" org.eventb.core.label="case_unknown_zero" org.eventb.core.predicate="next_unknown = 0"/>
+        <org.eventb.core.guard name="case_timeout_zero" org.eventb.core.label="case_timeout_zero" org.eventb.core.predicate="next_timeout = 0"/>
+        <org.eventb.core.guard name="case_unsupported_zero" org.eventb.core.label="case_unsupported_zero" org.eventb.core.predicate="next_unsupported = 0"/>
+        <org.eventb.core.guard name="case_tool_error_zero" org.eventb.core.label="case_tool_error_zero" org.eventb.core.predicate="next_tool_error = 0"/>
+        <org.eventb.core.guard name="case_stale_zero" org.eventb.core.label="case_stale_zero" org.eventb.core.predicate="next_stale = 0"/>
+        <org.eventb.core.guard name="case_missing_zero" org.eventb.core.label="case_missing_zero" org.eventb.core.predicate="next_missing = 0"/>
+        <org.eventb.core.action name="set_smt_discharged_count" org.eventb.core.label="set_smt_discharged_count" org.eventb.core.assignment="smt_discharged_count ≔ next_smt_discharged"/>
+        <org.eventb.core.action name="set_not_discharged_count" org.eventb.core.label="set_not_discharged_count" org.eventb.core.assignment="not_discharged_count ≔ next_not_discharged"/>
+        <org.eventb.core.action name="set_unknown_count" org.eventb.core.label="set_unknown_count" org.eventb.core.assignment="unknown_count ≔ next_unknown"/>
+        <org.eventb.core.action name="set_timeout_count" org.eventb.core.label="set_timeout_count" org.eventb.core.assignment="timeout_count ≔ next_timeout"/>
+        <org.eventb.core.action name="set_unsupported_count" org.eventb.core.label="set_unsupported_count" org.eventb.core.assignment="unsupported_count ≔ next_unsupported"/>
+        <org.eventb.core.action name="set_tool_error_count" org.eventb.core.label="set_tool_error_count" org.eventb.core.assignment="tool_error_count ≔ next_tool_error"/>
+        <org.eventb.core.action name="set_stale_count" org.eventb.core.label="set_stale_count" org.eventb.core.assignment="stale_count ≔ next_stale"/>
+        <org.eventb.core.action name="set_missing_count" org.eventb.core.label="set_missing_count" org.eventb.core.assignment="missing_count ≔ next_missing"/>
+        <org.eventb.core.action name="set_baseline_flag" org.eventb.core.label="set_baseline_flag" org.eventb.core.assignment="baseline_flag ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_flag" org.eventb.core.label="set_policy_flag" org.eventb.core.assignment="policy_flag ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_flag" org.eventb.core.label="set_versions_flag" org.eventb.core.assignment="versions_flag ≔ next_versions"/>
+        <org.eventb.core.action name="set_fresh_flag" org.eventb.core.label="set_fresh_flag" org.eventb.core.assignment="fresh_flag ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_flag" org.eventb.core.label="set_build_flag" org.eventb.core.assignment="build_flag ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_flag" org.eventb.core.label="set_inventory_flag" org.eventb.core.assignment="inventory_flag ≔ next_inventory"/>
+        <org.eventb.core.action name="set_decision" org.eventb.core.label="set_decision" org.eventb.core.assignment="decision ≔ 0"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_fail" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_fail">
+        <org.eventb.core.refinesEvent name="assess_fail" org.eventb.core.target="assess_fail"/>
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.parameter name="next_smt_discharged" org.eventb.core.identifier="next_smt_discharged"/>
+        <org.eventb.core.parameter name="next_not_discharged" org.eventb.core.identifier="next_not_discharged"/>
+        <org.eventb.core.parameter name="next_unknown" org.eventb.core.identifier="next_unknown"/>
+        <org.eventb.core.parameter name="next_timeout" org.eventb.core.identifier="next_timeout"/>
+        <org.eventb.core.parameter name="next_unsupported" org.eventb.core.identifier="next_unsupported"/>
+        <org.eventb.core.parameter name="next_tool_error" org.eventb.core.identifier="next_tool_error"/>
+        <org.eventb.core.parameter name="next_stale" org.eventb.core.identifier="next_stale"/>
+        <org.eventb.core.parameter name="next_missing" org.eventb.core.identifier="next_missing"/>
+        <org.eventb.core.guard name="domain_next_smt_discharged" org.eventb.core.label="domain_next_smt_discharged" org.eventb.core.predicate="next_smt_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_not_discharged" org.eventb.core.label="domain_next_not_discharged" org.eventb.core.predicate="next_not_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unknown" org.eventb.core.label="domain_next_unknown" org.eventb.core.predicate="next_unknown ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_timeout" org.eventb.core.label="domain_next_timeout" org.eventb.core.predicate="next_timeout ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unsupported" org.eventb.core.label="domain_next_unsupported" org.eventb.core.predicate="next_unsupported ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_tool_error" org.eventb.core.label="domain_next_tool_error" org.eventb.core.predicate="next_tool_error ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_stale" org.eventb.core.label="domain_next_stale" org.eventb.core.predicate="next_stale ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_missing" org.eventb.core.label="domain_next_missing" org.eventb.core.predicate="next_missing ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="domain_aggregate_required" org.eventb.core.label="domain_aggregate_required" org.eventb.core.predicate="next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing"/>
+        <org.eventb.core.guard name="domain_aggregate_discharged" org.eventb.core.label="domain_aggregate_discharged" org.eventb.core.predicate="next_discharged = next_smt_discharged"/>
+        <org.eventb.core.guard name="domain_aggregate_counterexample" org.eventb.core.label="domain_aggregate_counterexample" org.eventb.core.predicate="(next_counterexample = 0 ∧ next_not_discharged = 0) ∨ (next_counterexample = 1 ∧ next_not_discharged &gt; 0)"/>
+        <org.eventb.core.guard name="case_current_context" org.eventb.core.label="case_current_context" org.eventb.core.predicate="next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1"/>
+        <org.eventb.core.guard name="case_counterexample_count" org.eventb.core.label="case_counterexample_count" org.eventb.core.predicate="next_not_discharged &gt; 0"/>
+        <org.eventb.core.action name="set_smt_discharged_count" org.eventb.core.label="set_smt_discharged_count" org.eventb.core.assignment="smt_discharged_count ≔ next_smt_discharged"/>
+        <org.eventb.core.action name="set_not_discharged_count" org.eventb.core.label="set_not_discharged_count" org.eventb.core.assignment="not_discharged_count ≔ next_not_discharged"/>
+        <org.eventb.core.action name="set_unknown_count" org.eventb.core.label="set_unknown_count" org.eventb.core.assignment="unknown_count ≔ next_unknown"/>
+        <org.eventb.core.action name="set_timeout_count" org.eventb.core.label="set_timeout_count" org.eventb.core.assignment="timeout_count ≔ next_timeout"/>
+        <org.eventb.core.action name="set_unsupported_count" org.eventb.core.label="set_unsupported_count" org.eventb.core.assignment="unsupported_count ≔ next_unsupported"/>
+        <org.eventb.core.action name="set_tool_error_count" org.eventb.core.label="set_tool_error_count" org.eventb.core.assignment="tool_error_count ≔ next_tool_error"/>
+        <org.eventb.core.action name="set_stale_count" org.eventb.core.label="set_stale_count" org.eventb.core.assignment="stale_count ≔ next_stale"/>
+        <org.eventb.core.action name="set_missing_count" org.eventb.core.label="set_missing_count" org.eventb.core.assignment="missing_count ≔ next_missing"/>
+        <org.eventb.core.action name="set_baseline_flag" org.eventb.core.label="set_baseline_flag" org.eventb.core.assignment="baseline_flag ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_flag" org.eventb.core.label="set_policy_flag" org.eventb.core.assignment="policy_flag ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_flag" org.eventb.core.label="set_versions_flag" org.eventb.core.assignment="versions_flag ≔ next_versions"/>
+        <org.eventb.core.action name="set_fresh_flag" org.eventb.core.label="set_fresh_flag" org.eventb.core.assignment="fresh_flag ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_flag" org.eventb.core.label="set_build_flag" org.eventb.core.assignment="build_flag ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_flag" org.eventb.core.label="set_inventory_flag" org.eventb.core.assignment="inventory_flag ≔ next_inventory"/>
+        <org.eventb.core.action name="set_decision" org.eventb.core.label="set_decision" org.eventb.core.assignment="decision ≔ 1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_incomplete" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_incomplete">
+        <org.eventb.core.refinesEvent name="assess_incomplete" org.eventb.core.target="assess_incomplete"/>
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.parameter name="next_smt_discharged" org.eventb.core.identifier="next_smt_discharged"/>
+        <org.eventb.core.parameter name="next_not_discharged" org.eventb.core.identifier="next_not_discharged"/>
+        <org.eventb.core.parameter name="next_unknown" org.eventb.core.identifier="next_unknown"/>
+        <org.eventb.core.parameter name="next_timeout" org.eventb.core.identifier="next_timeout"/>
+        <org.eventb.core.parameter name="next_unsupported" org.eventb.core.identifier="next_unsupported"/>
+        <org.eventb.core.parameter name="next_tool_error" org.eventb.core.identifier="next_tool_error"/>
+        <org.eventb.core.parameter name="next_stale" org.eventb.core.identifier="next_stale"/>
+        <org.eventb.core.parameter name="next_missing" org.eventb.core.identifier="next_missing"/>
+        <org.eventb.core.guard name="domain_next_smt_discharged" org.eventb.core.label="domain_next_smt_discharged" org.eventb.core.predicate="next_smt_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_not_discharged" org.eventb.core.label="domain_next_not_discharged" org.eventb.core.predicate="next_not_discharged ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unknown" org.eventb.core.label="domain_next_unknown" org.eventb.core.predicate="next_unknown ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_timeout" org.eventb.core.label="domain_next_timeout" org.eventb.core.predicate="next_timeout ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_unsupported" org.eventb.core.label="domain_next_unsupported" org.eventb.core.predicate="next_unsupported ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_tool_error" org.eventb.core.label="domain_next_tool_error" org.eventb.core.predicate="next_tool_error ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_stale" org.eventb.core.label="domain_next_stale" org.eventb.core.predicate="next_stale ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_missing" org.eventb.core.label="domain_next_missing" org.eventb.core.predicate="next_missing ≥ 0"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="domain_aggregate_required" org.eventb.core.label="domain_aggregate_required" org.eventb.core.predicate="next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing"/>
+        <org.eventb.core.guard name="domain_aggregate_discharged" org.eventb.core.label="domain_aggregate_discharged" org.eventb.core.predicate="next_discharged = next_smt_discharged"/>
+        <org.eventb.core.guard name="domain_aggregate_counterexample" org.eventb.core.label="domain_aggregate_counterexample" org.eventb.core.predicate="(next_counterexample = 0 ∧ next_not_discharged = 0) ∨ (next_counterexample = 1 ∧ next_not_discharged &gt; 0)"/>
+        <org.eventb.core.guard name="case_remaining_case" org.eventb.core.label="case_remaining_case" org.eventb.core.predicate="next_baseline = 0 ∨ next_policy = 0 ∨ next_versions = 0 ∨ next_fresh = 0 ∨ (next_not_discharged = 0 ∧ (next_build = 0 ∨ next_inventory = 0 ∨ next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing = 0 ∨ next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing &gt; 0))"/>
+        <org.eventb.core.action name="set_smt_discharged_count" org.eventb.core.label="set_smt_discharged_count" org.eventb.core.assignment="smt_discharged_count ≔ next_smt_discharged"/>
+        <org.eventb.core.action name="set_not_discharged_count" org.eventb.core.label="set_not_discharged_count" org.eventb.core.assignment="not_discharged_count ≔ next_not_discharged"/>
+        <org.eventb.core.action name="set_unknown_count" org.eventb.core.label="set_unknown_count" org.eventb.core.assignment="unknown_count ≔ next_unknown"/>
+        <org.eventb.core.action name="set_timeout_count" org.eventb.core.label="set_timeout_count" org.eventb.core.assignment="timeout_count ≔ next_timeout"/>
+        <org.eventb.core.action name="set_unsupported_count" org.eventb.core.label="set_unsupported_count" org.eventb.core.assignment="unsupported_count ≔ next_unsupported"/>
+        <org.eventb.core.action name="set_tool_error_count" org.eventb.core.label="set_tool_error_count" org.eventb.core.assignment="tool_error_count ≔ next_tool_error"/>
+        <org.eventb.core.action name="set_stale_count" org.eventb.core.label="set_stale_count" org.eventb.core.assignment="stale_count ≔ next_stale"/>
+        <org.eventb.core.action name="set_missing_count" org.eventb.core.label="set_missing_count" org.eventb.core.assignment="missing_count ≔ next_missing"/>
+        <org.eventb.core.action name="set_baseline_flag" org.eventb.core.label="set_baseline_flag" org.eventb.core.assignment="baseline_flag ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_flag" org.eventb.core.label="set_policy_flag" org.eventb.core.assignment="policy_flag ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_flag" org.eventb.core.label="set_versions_flag" org.eventb.core.assignment="versions_flag ≔ next_versions"/>
+        <org.eventb.core.action name="set_fresh_flag" org.eventb.core.label="set_fresh_flag" org.eventb.core.assignment="fresh_flag ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_flag" org.eventb.core.label="set_build_flag" org.eventb.core.assignment="build_flag ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_flag" org.eventb.core.label="set_inventory_flag" org.eventb.core.assignment="inventory_flag ≔ next_inventory"/>
+        <org.eventb.core.action name="set_decision" org.eventb.core.label="set_decision" org.eventb.core.assignment="decision ≔ 2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="invalidate" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="invalidate">
+        <org.eventb.core.refinesEvent name="invalidate" org.eventb.core.target="invalidate"/>
+        <org.eventb.core.action name="invalidate_fresh" org.eventb.core.label="invalidate_fresh" org.eventb.core.assignment="fresh_flag ≔ 0"/>
+        <org.eventb.core.action name="invalidate_decision" org.eventb.core.label="invalidate_decision" org.eventb.core.assignment="decision ≔ 2"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

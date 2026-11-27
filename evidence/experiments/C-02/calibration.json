@@ -1,0 +1,57 @@
+{
+  "task_id": "C-02",
+  "type": "controller calibration only, not model observations",
+  "created_at_utc": "2026-11-27T05:04:24.789417+00:00",
+  "root": "/tmp/intentower-c02-calibration-xhn52oe2",
+  "quantiles_and_schedule_and_classification": "passed",
+  "controller_sha256": "d0af0126d2a3300bc228c69382ddbf106aed3290ca8951a67d0b5ca052e3f054",
+  "protocol_sha256": "086ab28694d64b74391d2cc094cf42ec6bd075c4d232341d4cd3c598e71674be",
+  "real_commands": [
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print('calibration only')"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T05:04:24.718502+00:00",
+      "wall_ns": 18969995,
+      "wall_seconds": 0.018969995,
+      "exit_code": 0,
+      "outer_timeout": false,
+      "right_censored": false,
+      "launch_error": null,
+      "cleanup_error": null,
+      "loadavg_before": [
+        1.77,
+        1.72,
+        1.82
+      ],
+      "stdout_sha256": "c543494de8339b57e695e68e909e59766bab0a40c70e2094f26dc90336712557",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "import time; time.sleep(10)"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T05:04:24.738143+00:00",
+      "wall_ns": 50974301,
+      "wall_seconds": 0.050974301,
+      "exit_code": -15,
+      "outer_timeout": true,
+      "right_censored": true,
+      "launch_error": null,
+      "cleanup_error": null,
+      "loadavg_before": [
+        1.77,
+        1.72,
+        1.82
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

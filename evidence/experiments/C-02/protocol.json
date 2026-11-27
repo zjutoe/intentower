@@ -1,0 +1,102 @@
+{
+  "task_id": "C-02",
+  "version": 1,
+  "question": "Bounded current Gate CLI feedback latency on existing representative supported/negative/incomplete models; partial RQ-03 evidence",
+  "cases": [
+    {
+      "id": "small_pass",
+      "directory": "models/counter",
+      "model_id": "MODEL-004",
+      "exit_code": 0,
+      "gate": "PASS",
+      "counts": {
+        "SMT_DISCHARGED": 6
+      }
+    },
+    {
+      "id": "gate_m0_pass",
+      "directory": "models/gate",
+      "model_id": "MODEL-007",
+      "exit_code": 0,
+      "gate": "PASS",
+      "counts": {
+        "SMT_DISCHARGED": 96
+      }
+    },
+    {
+      "id": "gate_m1_pass",
+      "directory": "models/gate",
+      "model_id": "MODEL-008",
+      "exit_code": 0,
+      "gate": "PASS",
+      "counts": {
+        "SMT_DISCHARGED": 270
+      }
+    },
+    {
+      "id": "counter_fail",
+      "directory": "models/counter",
+      "model_id": "MODEL-002",
+      "exit_code": 1,
+      "gate": "FAIL",
+      "counts": {
+        "SMT_DISCHARGED": 18,
+        "NOT_DISCHARGED": 1,
+        "UNSUPPORTED": 1
+      }
+    },
+    {
+      "id": "counter_incomplete",
+      "directory": "models/counter",
+      "model_id": "MODEL-001",
+      "exit_code": 2,
+      "gate": "INCOMPLETE",
+      "counts": {
+        "SMT_DISCHARGED": 19,
+        "UNSUPPORTED": 1
+      }
+    }
+  ],
+  "repetitions": {
+    "first_observed_per_case": 1,
+    "subsequent_per_case": 20,
+    "planned_total": 105
+  },
+  "schedule": "First pass in listed order; subsequent round r=1..20 rotates listed order left by (r-1) modulo5. Sequential, no retries, no replacement observations.",
+  "cache_condition": "Every Gate is a new process, fresh output directory and fresh POG/solver run. OS/filesystem caches are uncontrolled and previously exercised. First observation is not cold boot. Subsequent20 are repeated-process observations, not independent samples or guaranteed steady state.",
+  "limits": {
+    "tool_timeout_seconds": 10,
+    "outer_timeout_seconds": 120,
+    "termination_grace_seconds": 5,
+    "campaign_budget_seconds": 900,
+    "termination_detail": "At120s send process-group TERM, wait at most5s; then KILL and wait at most5s for pipe closure. Cleanup failure stops campaign after retaining attempt."
+  },
+  "primary_metric": "Monotonic elapsed seconds from Popen immediately before launch to child completion/termination: complete Gate including preflight/version calls/POG/solver/report. Excludes compile, mkdir, report validation, hashing, archival, agent/LLM time.",
+  "quantiles": "nearest_rank: sorted ascending sample x, Pp=x[ceil(p*n)-1]; report n, P50 and P95 with no interpolation; n20 P95 is19th sorted observation. No tail-confidence or significance claim.",
+  "groups": "Compute per-case subsequent20 distributions; first-observed n1 separate with no P95 claim. Never pool differently sized models into a claimed representative latency. Explicit unattempted count when stopped.",
+  "outcomes": {
+    "all_attempts": "Every started command remains in wall-to-exit distribution, including FAIL/INCOMPLETE/nonzero/report errors/outer timeouts. Timeouts are flagged right-censored and observed wall time includes termination grace; such distributions are not completed-verification percentiles.",
+    "completed_valid_report_distribution": "Additional clearly labelled conditional distribution for attempts with valid fresh schema/input/version/ID report and exit matching its Gate status, excluding outer timeouts; report its denominator alongside all attempts",
+    "pass_rate": "Valid PASS/exit0 attempts divided by all started commands in that case/phase; does not equal expected behavior rate or synthesis success",
+    "expected_outcome_rate": "Valid report, exit/Gate/count signature matches predeclared case and same PO id/kind/status set as its first matching observation; divided by all started commands; expected FAIL/INCOMPLETE are valid expected behavior",
+    "missing_report": "Explicit classification, stderr/diagnostic retained; not treated as zero-latency success",
+    "zero_or_duplicate_po": "Invalid report contract, never valid PASS",
+    "failure_statuses": "Record every PO status count and every exit/Gate/result classification, including UNKNOWN/TIMEOUT/UNSUPPORTED/TOOL_ERROR/STALE/MISSING/NOT_DISCHARGED; no manual removal of difficult observations",
+    "missing_measurement": "A harness failure after invocation begins retains the attempted slot even if elapsed time is unavailable. Report missing timing count; no fabricated0, no replacement; quantile n counts only observed values, alongside attempted denominator.",
+    "archive_failure": "Retain attempted wall time, observed report metadata and archive error; stop remaining campaign slots. Conditional valid-report timing refers to validation at measurement, while PO-time distributions explicitly mark runs lacking durable verified report bytes. Never silently lose their status counts or wall-time denominator."
+  },
+  "per_po_metric": "Report elapsed_ms grouped by case and status for subsequent runs with valid reports. As implemented in verify.rs, solver.check_sat wall time after encoding, rounded down to milliseconds; includes subprocess/I/O overhead, not pure solver CPU time. Encoding rejection gives0 without calling solver: keep UNSUPPORTED separate. Repeated identical PO observations are not independent theorems.",
+  "environment": "Record commit+tracked source hashes, debug build, executable hashes/versions, Python/jsonschema, kernel/CPU model/count/affinity/memory/cgroup limits and per-attempt load average. No core pinning, exclusive-host control, frequency control or cache clearing; disclose contention limits.",
+  "integrity": "Before each command hash frozen repository inputs; compare actual report input hashes with current/archived bytes and versions with pinned policy. Compare input/tool/source hashes at campaign end; drift invalidates whole-campaign fixed-environment claim, not silently dropped observations. Preserve raw reports without rewriting absolute paths; archive mapping recorded. Final audit also checks frozen controller/protocol/material and the freeze manifest itself; unreadable/missing files are explicit audit failures. Summaries use the protocol captured in campaign at launch, never a later edited file.",
+  "stop_rules": "Preflight fails -> no measured campaign. Input byte drift or900s campaign budget -> stop before next command and mark all remaining scheduled slots unattempted. Tool/source drift at final audit marks comparability false. Actual unexpected output, nonzero exit or timeout alone does not trigger replacement/retry or remove data. Harness exception preserves completed records and marks remaining slots, campaign incomplete.",
+  "calibration": "Before human-approved task measurement, non-author reviews protocol/controller; deterministic nearest-rank and expected/nonexpected classifications plus a real short timeout self-check are separate synthetic/harness records, not model observations. No human content approval gate for this derived protocol.",
+  "reference_target": "Plan4.3 10-15s small-case full verification is an exploratory reference; report observed exceedance counts for >10s and>15s. Do not weaken semantics or claim a new product SLA.",
+  "limits_of_conclusion": [
+    "n20 per workload with uncontrolled cache/load",
+    "debug binary and one host/tool set",
+    "CLI timing excludes model authoring and LLM/human time",
+    "no auto-refinement or repair success-rate measurement",
+    "no cold-start or stable tail-latency estimate",
+    "no new source correctness proof or overall Phase1 success"
+  ]
+}

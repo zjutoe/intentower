@@ -1,0 +1,629 @@
+{
+  "build_ok": true,
+  "gate": {
+    "reasons": [],
+    "status": "PASS"
+  },
+  "inputs": [
+    {
+      "path": "/home/mye/src/llm/intentower/models/gate/m0.eventb",
+      "role": "model_source",
+      "sha256": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d"
+    },
+    {
+      "path": "/tmp/intentower-c02-6ubop1vn/runs/074-gate_m0_pass/pog/run-17942-1795756146656167120/model-007/m0.bpo",
+      "role": "po_artifact",
+      "sha256": "24bfd1de2f39b0dcdeedf5123c6a41d692c03c94ca6b35f4208468bf3f21102c"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/approvals/baseline.json",
+      "role": "other",
+      "sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/project.json",
+      "role": "policy",
+      "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/models/gate/models.json",
+      "role": "other",
+      "sha256": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3"
+    }
+  ],
+  "issues": [
+    {
+      "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+      "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+    }
+  ],
+  "model_id": "MODEL-007",
+  "obligations": [
+    {
+      "elapsed_ms": 9,
+      "id": "m0::INITIALISATION/baseline_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/build_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/counterexample_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/counterexample_not_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/discharged_bounds/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/evidence_fresh_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/fail_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/fail_counterexample/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/fail_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/invalid_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/inventory_complete_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/other_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/pass_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/pass_build_inventory/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/pass_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/pass_nonempty/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/pass_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/policy_pinned_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/required_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/verdict_domain/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "m0::INITIALISATION/versions_match_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/baseline_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/build_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/counterexample_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/counterexample_not_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/discharged_bounds/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/evidence_fresh_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/fail_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/fail_counterexample/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/fail_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/invalid_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/inventory_complete_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/other_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/pass_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/pass_build_inventory/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/pass_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/pass_nonempty/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/pass_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/policy_pinned_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/required_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_fail/verdict_domain/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_fail/versions_match_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/baseline_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/build_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/counterexample_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/counterexample_not_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_incomplete/discharged_bounds/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_incomplete/evidence_fresh_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/fail_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/fail_counterexample/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_incomplete/fail_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/invalid_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/inventory_complete_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/other_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_incomplete/pass_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/pass_build_inventory/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/pass_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/pass_nonempty/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 12,
+      "id": "m0::assess_incomplete/pass_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/policy_pinned_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_incomplete/required_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/verdict_domain/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_incomplete/versions_match_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/baseline_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/build_ok_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/counterexample_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/counterexample_not_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/discharged_bounds/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/evidence_fresh_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/fail_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/fail_counterexample/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_pass/fail_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_pass/invalid_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/inventory_complete_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 12,
+      "id": "m0::assess_pass/other_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_pass/pass_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_pass/pass_build_inventory/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 10,
+      "id": "m0::assess_pass/pass_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/pass_nonempty/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/pass_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/policy_pinned_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/required_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/verdict_domain/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::assess_pass/versions_match_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/evidence_fresh_boolean/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/fail_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/fail_counterexample/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/fail_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/invalid_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/other_incomplete/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/pass_all/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/pass_build_inventory/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/pass_context/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/pass_nonempty/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/pass_sufficient/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "m0::invalidate/verdict_domain/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    }
+  ],
+  "po_total": 96,
+  "schema_version": "1.0",
+  "scope": {
+    "eventb_model_smt_checked": true,
+    "implementation_formally_verified": false
+  },
+  "tools": {
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "rossi": "rossi 0.2.3"
+  }
+}

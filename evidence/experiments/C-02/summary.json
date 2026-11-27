@@ -1,0 +1,480 @@
+{
+  "task_id": "C-02",
+  "campaign_sha256": "82cef71d1aac6dc8c17bb84a715005619ab0be04c6d65706a592cf241f2c9717",
+  "groups": [
+    {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.134459417
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 6
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "small_pass",
+      "model_id": "MODEL-004",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.131576056,
+        "p95": 0.133133808,
+        "min": 0.129122553,
+        "max": 0.135641259
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.131576056,
+        "p95": 0.133133808,
+        "min": 0.129122553,
+        "max": 0.135641259
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 120
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 120,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        }
+      }
+    },
+    {
+      "case": "gate_m0_pass",
+      "model_id": "MODEL-007",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 1.356488585
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 96
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "gate_m0_pass",
+      "model_id": "MODEL-007",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 1.350478688,
+        "p95": 1.356060666,
+        "min": 1.34129993,
+        "max": 1.364540802
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 1.350478688,
+        "p95": 1.356060666,
+        "min": 1.34129993,
+        "max": 1.364540802
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 1920
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 1920,
+          "p50": 9,
+          "p95": 10,
+          "min": 8,
+          "max": 13
+        }
+      }
+    },
+    {
+      "case": "gate_m1_pass",
+      "model_id": "MODEL-008",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 1,
+      "gate_counts": {
+        "PASS": 1
+      },
+      "exit_counts": {
+        "0": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 4.267090627
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 270
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "gate_m1_pass",
+      "model_id": "MODEL-008",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 20,
+      "gate_counts": {
+        "PASS": 20
+      },
+      "exit_counts": {
+        "0": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 4.24860521,
+        "p95": 4.261323589,
+        "min": 4.241491057,
+        "max": 4.261472967
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 4.24860521,
+        "p95": 4.261323589,
+        "min": 4.241491057,
+        "max": 4.261472967
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 5400
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 5400,
+          "p50": 10,
+          "p95": 17,
+          "min": 8,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "counter_fail",
+      "model_id": "MODEL-002",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 0,
+      "gate_counts": {
+        "FAIL": 1
+      },
+      "exit_counts": {
+        "1": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.291203187
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 18,
+        "UNSUPPORTED": 1,
+        "NOT_DISCHARGED": 1
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "counter_fail",
+      "model_id": "MODEL-002",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 0,
+      "gate_counts": {
+        "FAIL": 20
+      },
+      "exit_counts": {
+        "1": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.289510279,
+        "p95": 0.291543777,
+        "min": 0.287960993,
+        "max": 0.291854054
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.289510279,
+        "p95": 0.291543777,
+        "min": 0.287960993,
+        "max": 0.291854054
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 360,
+        "UNSUPPORTED": 20,
+        "NOT_DISCHARGED": 20
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 360,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        },
+        "UNSUPPORTED": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "NOT_DISCHARGED": {
+          "n": 20,
+          "p50": 10,
+          "p95": 10,
+          "min": 9,
+          "max": 10
+        }
+      }
+    },
+    {
+      "case": "counter_incomplete",
+      "model_id": "MODEL-001",
+      "phase": "first_observed",
+      "planned": 1,
+      "attempted": 1,
+      "valid_reports": 1,
+      "expected_outcomes": 1,
+      "pass_count": 0,
+      "gate_counts": {
+        "INCOMPLETE": 1
+      },
+      "exit_counts": {
+        "2": 1
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 1
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 1,
+        "value": 0.287514353
+      },
+      "conditional_valid_report_wall_seconds": null,
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 19,
+        "UNSUPPORTED": 1
+      },
+      "per_po_elapsed_ms_by_status": null
+    },
+    {
+      "case": "counter_incomplete",
+      "model_id": "MODEL-001",
+      "phase": "repeated",
+      "planned": 20,
+      "attempted": 20,
+      "valid_reports": 20,
+      "expected_outcomes": 20,
+      "pass_count": 0,
+      "gate_counts": {
+        "INCOMPLETE": 20
+      },
+      "exit_counts": {
+        "2": 20
+      },
+      "outer_timeouts": 0,
+      "missing_wall_observations": 0,
+      "launch_errors": 0,
+      "archive_status_counts": {
+        "complete": 20
+      },
+      "po_sample_runs_missing": [],
+      "report_error_counts": {},
+      "observed_wall_seconds": {
+        "n": 20,
+        "p50": 0.286437369,
+        "p95": 0.288368752,
+        "min": 0.28505172,
+        "max": 0.289519253
+      },
+      "conditional_valid_report_wall_seconds": {
+        "n": 20,
+        "p50": 0.286437369,
+        "p95": 0.288368752,
+        "min": 0.28505172,
+        "max": 0.289519253
+      },
+      "exceeds_10s": 0,
+      "exceeds_15s": 0,
+      "po_status_counts": {
+        "SMT_DISCHARGED": 380,
+        "UNSUPPORTED": 20
+      },
+      "per_po_elapsed_ms_by_status": {
+        "SMT_DISCHARGED": {
+          "n": 380,
+          "p50": 9,
+          "p95": 9,
+          "min": 8,
+          "max": 10
+        },
+        "UNSUPPORTED": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "attempted": 105,
+  "not_attempted": 0,
+  "fixed_input_environment_intact": true,
+  "quantile_method": "nearest_rank; no interpolation",
+  "scope": [
+    "n20 per workload with uncontrolled cache/load",
+    "debug binary and one host/tool set",
+    "CLI timing excludes model authoring and LLM/human time",
+    "no auto-refinement or repair success-rate measurement",
+    "no cold-start or stable tail-latency estimate",
+    "no new source correctness proof or overall Phase1 success"
+  ]
+}

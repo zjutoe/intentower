@@ -1,0 +1,99 @@
+{
+  "build_ok": true,
+  "gate": {
+    "reasons": [],
+    "status": "PASS"
+  },
+  "inputs": [
+    {
+      "path": "/home/mye/src/llm/intentower/models/counter/counter.eventb",
+      "role": "model_source",
+      "sha256": "a07b0aada41af79d1a0b588c2d37207e0cee47dd46a743bed1cf10b149cf2859"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/models/counter/counter_machine.eventb",
+      "role": "model_source",
+      "sha256": "2ba914a48c03ed5da934d25262a1d09ccb1a7f23f30344eaf22ce17669245488"
+    },
+    {
+      "path": "/tmp/intentower-c02-6ubop1vn/runs/031-small_pass/pog/run-7553-1795756094222846422/model-004/counter.bpo",
+      "role": "po_artifact",
+      "sha256": "ec15507458609629600cf501425cc8eb0adf07c0fc8cf85568c1c5d11db7eca2"
+    },
+    {
+      "path": "/tmp/intentower-c02-6ubop1vn/runs/031-small_pass/pog/run-7553-1795756094222846422/model-004/counter_ctx.bpo",
+      "role": "po_artifact",
+      "sha256": "a4ac227748e4aac1edc871f1bd3072f76c53ad30056f9e8a9e6948594f36554a"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/approvals/baseline.json",
+      "role": "other",
+      "sha256": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/project.json",
+      "role": "policy",
+      "sha256": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1"
+    },
+    {
+      "path": "/home/mye/src/llm/intentower/models/counter/models.json",
+      "role": "other",
+      "sha256": "4073b0df6e95a07a648fba2915684d141d2ae15623aa8b45790f805be4028e32"
+    }
+  ],
+  "issues": [
+    {
+      "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+      "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+    }
+  ],
+  "model_id": "MODEL-004",
+  "obligations": [
+    {
+      "elapsed_ms": 10,
+      "id": "counter::INITIALISATION/inv1/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "counter::INITIALISATION/inv2/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "counter::decrement/inv1/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "counter::decrement/inv2/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "counter::increment/inv1/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 9,
+      "id": "counter::increment/inv2/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    }
+  ],
+  "po_total": 6,
+  "schema_version": "1.0",
+  "scope": {
+    "eventb_model_smt_checked": true,
+    "implementation_formally_verified": false
+  },
+  "tools": {
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "rossi": "rossi 0.2.3"
+  }
+}

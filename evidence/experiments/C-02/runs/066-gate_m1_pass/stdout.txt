@@ -1,0 +1,2 @@
+PASS 270 obligations, inputs 7
+report: "/tmp/intentower-c02-6ubop1vn/runs/066-gate_m1_pass/report.json"

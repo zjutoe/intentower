@@ -1,0 +1,167 @@
+MACHINE m0
+VARIABLES
+    required_count
+    discharged_count
+    counterexample
+    baseline_ok
+    policy_pinned
+    versions_match
+    evidence_fresh
+    build_ok
+    inventory_complete
+    verdict
+INVARIANTS
+    @required_nonnegative required_count >= 0
+    @discharged_bounds discharged_count >= 0 ∧ discharged_count <= required_count
+    @counterexample_boolean counterexample = 0 ∨ counterexample = 1
+    @counterexample_not_all (counterexample = 1) ⇒ (discharged_count < required_count)
+    @baseline_ok_boolean baseline_ok = 0 ∨ baseline_ok = 1
+    @policy_pinned_boolean policy_pinned = 0 ∨ policy_pinned = 1
+    @versions_match_boolean versions_match = 0 ∨ versions_match = 1
+    @evidence_fresh_boolean evidence_fresh = 0 ∨ evidence_fresh = 1
+    @build_ok_boolean build_ok = 0 ∨ build_ok = 1
+    @inventory_complete_boolean inventory_complete = 0 ∨ inventory_complete = 1
+    @verdict_domain verdict >= 0 ∧ verdict <= 2
+    @pass_nonempty (verdict = 0) ⇒ (required_count > 0)
+    @pass_all (verdict = 0) ⇒ (discharged_count = required_count)
+    @pass_build_inventory (verdict = 0) ⇒ (build_ok = 1 ∧ inventory_complete = 1)
+    @pass_context (verdict = 0) ⇒ (baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1)
+    @fail_counterexample (verdict = 1) ⇒ (counterexample = 1)
+    @fail_context (verdict = 1) ⇒ (baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1)
+    @invalid_incomplete (baseline_ok = 0 ∨ policy_pinned = 0 ∨ versions_match = 0 ∨ evidence_fresh = 0) ⇒ (verdict = 2)
+    @pass_sufficient ((baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1) ∧ build_ok = 1 ∧ inventory_complete = 1 ∧ required_count > 0 ∧ discharged_count = required_count) ⇒ (verdict = 0)
+    @fail_sufficient ((baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1) ∧ counterexample = 1) ⇒ (verdict = 1)
+    @other_incomplete ((baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1) ∧ counterexample = 0 ∧ (build_ok = 0 ∨ inventory_complete = 0 ∨ required_count = 0 ∨ discharged_count < required_count)) ⇒ (verdict = 2)
+EVENTS
+    EVENT INITIALISATION
+    THEN
+        @init_required_count required_count := 0
+        @init_discharged_count discharged_count := 0
+        @init_counterexample counterexample := 0
+        @init_baseline_ok baseline_ok := 0
+        @init_policy_pinned policy_pinned := 0
+        @init_versions_match versions_match := 0
+        @init_evidence_fresh evidence_fresh := 0
+        @init_build_ok build_ok := 0
+        @init_inventory_complete inventory_complete := 0
+        @init_verdict verdict := 2
+    END
+
+    EVENT assess_pass
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+    WHERE
+        @domain_required next_required >= 0
+        @domain_discharged next_discharged >= 0 ∧ next_discharged <= next_required
+        @domain_counterexample next_counterexample = 0 ∨ next_counterexample = 1
+        @domain_disjoint (next_counterexample = 1) ⇒ (next_discharged < next_required)
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @case_current_context (next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1)
+        @case_build_inventory next_build = 1 ∧ next_inventory = 1
+        @case_nonempty next_required > 0
+        @case_all_discharged next_discharged = next_required
+    THEN
+        @set_required_count required_count := next_required
+        @set_discharged_count discharged_count := next_discharged
+        @set_counterexample counterexample := next_counterexample
+        @set_baseline_ok baseline_ok := next_baseline
+        @set_policy_pinned policy_pinned := next_policy
+        @set_versions_match versions_match := next_versions
+        @set_evidence_fresh evidence_fresh := next_fresh
+        @set_build_ok build_ok := next_build
+        @set_inventory_complete inventory_complete := next_inventory
+        @set_verdict verdict := 0
+    END
+
+    EVENT assess_fail
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+    WHERE
+        @domain_required next_required >= 0
+        @domain_discharged next_discharged >= 0 ∧ next_discharged <= next_required
+        @domain_counterexample next_counterexample = 0 ∨ next_counterexample = 1
+        @domain_disjoint (next_counterexample = 1) ⇒ (next_discharged < next_required)
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @case_current_context (next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1)
+        @case_counterexample_exists next_counterexample = 1
+    THEN
+        @set_required_count required_count := next_required
+        @set_discharged_count discharged_count := next_discharged
+        @set_counterexample counterexample := next_counterexample
+        @set_baseline_ok baseline_ok := next_baseline
+        @set_policy_pinned policy_pinned := next_policy
+        @set_versions_match versions_match := next_versions
+        @set_evidence_fresh evidence_fresh := next_fresh
+        @set_build_ok build_ok := next_build
+        @set_inventory_complete inventory_complete := next_inventory
+        @set_verdict verdict := 1
+    END
+
+    EVENT assess_incomplete
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+    WHERE
+        @domain_required next_required >= 0
+        @domain_discharged next_discharged >= 0 ∧ next_discharged <= next_required
+        @domain_counterexample next_counterexample = 0 ∨ next_counterexample = 1
+        @domain_disjoint (next_counterexample = 1) ⇒ (next_discharged < next_required)
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @case_remaining_case (next_baseline = 0 ∨ next_policy = 0 ∨ next_versions = 0 ∨ next_fresh = 0) ∨ (next_counterexample = 0 ∧ (next_build = 0 ∨ next_inventory = 0 ∨ next_required = 0 ∨ next_discharged < next_required))
+    THEN
+        @set_required_count required_count := next_required
+        @set_discharged_count discharged_count := next_discharged
+        @set_counterexample counterexample := next_counterexample
+        @set_baseline_ok baseline_ok := next_baseline
+        @set_policy_pinned policy_pinned := next_policy
+        @set_versions_match versions_match := next_versions
+        @set_evidence_fresh evidence_fresh := next_fresh
+        @set_build_ok build_ok := next_build
+        @set_inventory_complete inventory_complete := next_inventory
+        @set_verdict verdict := 2
+    END
+
+    EVENT invalidate
+    THEN
+        @invalidate_fresh evidence_fresh := 0
+        @invalidate_verdict verdict := 2
+    END
+END

@@ -1,0 +1,264 @@
+MACHINE m1
+REFINES
+    m0
+VARIABLES
+    smt_discharged_count
+    not_discharged_count
+    unknown_count
+    timeout_count
+    unsupported_count
+    tool_error_count
+    stale_count
+    missing_count
+    baseline_flag
+    policy_flag
+    versions_flag
+    fresh_flag
+    build_flag
+    inventory_flag
+    decision
+INVARIANTS
+    @smt_discharged_count_nonnegative smt_discharged_count >= 0
+    @not_discharged_count_nonnegative not_discharged_count >= 0
+    @unknown_count_nonnegative unknown_count >= 0
+    @timeout_count_nonnegative timeout_count >= 0
+    @unsupported_count_nonnegative unsupported_count >= 0
+    @tool_error_count_nonnegative tool_error_count >= 0
+    @stale_count_nonnegative stale_count >= 0
+    @missing_count_nonnegative missing_count >= 0
+    @baseline_flag_boolean baseline_flag = 0 ∨ baseline_flag = 1
+    @policy_flag_boolean policy_flag = 0 ∨ policy_flag = 1
+    @versions_flag_boolean versions_flag = 0 ∨ versions_flag = 1
+    @fresh_flag_boolean fresh_flag = 0 ∨ fresh_flag = 1
+    @build_flag_boolean build_flag = 0 ∨ build_flag = 1
+    @inventory_flag_boolean inventory_flag = 0 ∨ inventory_flag = 1
+    @decision_domain decision >= 0 ∧ decision <= 2
+    @glue_required required_count = smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count
+    @glue_discharged discharged_count = smt_discharged_count
+    @glue_counter_zero (counterexample = 0) ⇔ (not_discharged_count = 0)
+    @glue_counter_positive (counterexample = 1) ⇔ (not_discharged_count > 0)
+    @glue_baseline_ok baseline_ok = baseline_flag
+    @glue_policy_pinned policy_pinned = policy_flag
+    @glue_versions_match versions_match = versions_flag
+    @glue_evidence_fresh evidence_fresh = fresh_flag
+    @glue_build_ok build_ok = build_flag
+    @glue_inventory_complete inventory_complete = inventory_flag
+    @glue_verdict verdict = decision
+    @pass_nonempty (decision = 0) ⇒ (smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count > 0)
+    @pass_all (decision = 0) ⇒ (not_discharged_count = 0 ∧ unknown_count = 0 ∧ timeout_count = 0 ∧ unsupported_count = 0 ∧ tool_error_count = 0 ∧ stale_count = 0 ∧ missing_count = 0)
+    @pass_build_inventory (decision = 0) ⇒ (build_flag = 1 ∧ inventory_flag = 1)
+    @pass_context (decision = 0) ⇒ (baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1)
+    @fail_count (decision = 1) ⇒ (not_discharged_count > 0)
+    @fail_context (decision = 1) ⇒ (baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1)
+    @invalid_incomplete (baseline_flag = 0 ∨ policy_flag = 0 ∨ versions_flag = 0 ∨ fresh_flag = 0) ⇒ (decision = 2)
+    @pass_sufficient ((baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1) ∧ build_flag = 1 ∧ inventory_flag = 1 ∧ smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count > 0 ∧ (not_discharged_count = 0 ∧ unknown_count = 0 ∧ timeout_count = 0 ∧ unsupported_count = 0 ∧ tool_error_count = 0 ∧ stale_count = 0 ∧ missing_count = 0)) ⇒ (decision = 0)
+    @fail_sufficient ((baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1) ∧ not_discharged_count > 0) ⇒ (decision = 1)
+    @other_incomplete ((baseline_flag = 1 ∧ policy_flag = 1 ∧ versions_flag = 1 ∧ fresh_flag = 1) ∧ not_discharged_count = 0 ∧ (build_flag = 0 ∨ inventory_flag = 0 ∨ smt_discharged_count + not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count = 0 ∨ not_discharged_count + unknown_count + timeout_count + unsupported_count + tool_error_count + stale_count + missing_count > 0)) ⇒ (decision = 2)
+EVENTS
+    EVENT INITIALISATION
+    THEN
+        @init_smt_discharged_count smt_discharged_count := 0
+        @init_not_discharged_count not_discharged_count := 0
+        @init_unknown_count unknown_count := 0
+        @init_timeout_count timeout_count := 0
+        @init_unsupported_count unsupported_count := 0
+        @init_tool_error_count tool_error_count := 0
+        @init_stale_count stale_count := 0
+        @init_missing_count missing_count := 0
+        @init_baseline_flag baseline_flag := 0
+        @init_policy_flag policy_flag := 0
+        @init_versions_flag versions_flag := 0
+        @init_fresh_flag fresh_flag := 0
+        @init_build_flag build_flag := 0
+        @init_inventory_flag inventory_flag := 0
+        @init_decision decision := 2
+    END
+
+    EVENT assess_pass
+    REFINES assess_pass
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+        next_smt_discharged
+        next_not_discharged
+        next_unknown
+        next_timeout
+        next_unsupported
+        next_tool_error
+        next_stale
+        next_missing
+    WHERE
+        @domain_next_smt_discharged next_smt_discharged >= 0
+        @domain_next_not_discharged next_not_discharged >= 0
+        @domain_next_unknown next_unknown >= 0
+        @domain_next_timeout next_timeout >= 0
+        @domain_next_unsupported next_unsupported >= 0
+        @domain_next_tool_error next_tool_error >= 0
+        @domain_next_stale next_stale >= 0
+        @domain_next_missing next_missing >= 0
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @domain_aggregate_required next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing
+        @domain_aggregate_discharged next_discharged = next_smt_discharged
+        @domain_aggregate_counterexample ((next_counterexample = 0) ∧ (next_not_discharged = 0)) ∨ ((next_counterexample = 1) ∧ (next_not_discharged > 0))
+        @case_current_context (next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1)
+        @case_build_inventory next_build = 1 ∧ next_inventory = 1
+        @case_nonempty next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing > 0
+        @case_not_discharged_zero next_not_discharged = 0
+        @case_unknown_zero next_unknown = 0
+        @case_timeout_zero next_timeout = 0
+        @case_unsupported_zero next_unsupported = 0
+        @case_tool_error_zero next_tool_error = 0
+        @case_stale_zero next_stale = 0
+        @case_missing_zero next_missing = 0
+    THEN
+        @set_smt_discharged_count smt_discharged_count := next_smt_discharged
+        @set_not_discharged_count not_discharged_count := next_not_discharged
+        @set_unknown_count unknown_count := next_unknown
+        @set_timeout_count timeout_count := next_timeout
+        @set_unsupported_count unsupported_count := next_unsupported
+        @set_tool_error_count tool_error_count := next_tool_error
+        @set_stale_count stale_count := next_stale
+        @set_missing_count missing_count := next_missing
+        @set_baseline_flag baseline_flag := next_baseline
+        @set_policy_flag policy_flag := next_policy
+        @set_versions_flag versions_flag := next_versions
+        @set_fresh_flag fresh_flag := next_fresh
+        @set_build_flag build_flag := next_build
+        @set_inventory_flag inventory_flag := next_inventory
+        @set_decision decision := 0
+    END
+
+    EVENT assess_fail
+    REFINES assess_fail
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+        next_smt_discharged
+        next_not_discharged
+        next_unknown
+        next_timeout
+        next_unsupported
+        next_tool_error
+        next_stale
+        next_missing
+    WHERE
+        @domain_next_smt_discharged next_smt_discharged >= 0
+        @domain_next_not_discharged next_not_discharged >= 0
+        @domain_next_unknown next_unknown >= 0
+        @domain_next_timeout next_timeout >= 0
+        @domain_next_unsupported next_unsupported >= 0
+        @domain_next_tool_error next_tool_error >= 0
+        @domain_next_stale next_stale >= 0
+        @domain_next_missing next_missing >= 0
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @domain_aggregate_required next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing
+        @domain_aggregate_discharged next_discharged = next_smt_discharged
+        @domain_aggregate_counterexample ((next_counterexample = 0) ∧ (next_not_discharged = 0)) ∨ ((next_counterexample = 1) ∧ (next_not_discharged > 0))
+        @case_current_context (next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1)
+        @case_counterexample_count next_not_discharged > 0
+    THEN
+        @set_smt_discharged_count smt_discharged_count := next_smt_discharged
+        @set_not_discharged_count not_discharged_count := next_not_discharged
+        @set_unknown_count unknown_count := next_unknown
+        @set_timeout_count timeout_count := next_timeout
+        @set_unsupported_count unsupported_count := next_unsupported
+        @set_tool_error_count tool_error_count := next_tool_error
+        @set_stale_count stale_count := next_stale
+        @set_missing_count missing_count := next_missing
+        @set_baseline_flag baseline_flag := next_baseline
+        @set_policy_flag policy_flag := next_policy
+        @set_versions_flag versions_flag := next_versions
+        @set_fresh_flag fresh_flag := next_fresh
+        @set_build_flag build_flag := next_build
+        @set_inventory_flag inventory_flag := next_inventory
+        @set_decision decision := 1
+    END
+
+    EVENT assess_incomplete
+    REFINES assess_incomplete
+    ANY
+        next_required
+        next_discharged
+        next_counterexample
+        next_baseline
+        next_policy
+        next_versions
+        next_fresh
+        next_build
+        next_inventory
+        next_smt_discharged
+        next_not_discharged
+        next_unknown
+        next_timeout
+        next_unsupported
+        next_tool_error
+        next_stale
+        next_missing
+    WHERE
+        @domain_next_smt_discharged next_smt_discharged >= 0
+        @domain_next_not_discharged next_not_discharged >= 0
+        @domain_next_unknown next_unknown >= 0
+        @domain_next_timeout next_timeout >= 0
+        @domain_next_unsupported next_unsupported >= 0
+        @domain_next_tool_error next_tool_error >= 0
+        @domain_next_stale next_stale >= 0
+        @domain_next_missing next_missing >= 0
+        @domain_next_baseline next_baseline = 0 ∨ next_baseline = 1
+        @domain_next_policy next_policy = 0 ∨ next_policy = 1
+        @domain_next_versions next_versions = 0 ∨ next_versions = 1
+        @domain_next_fresh next_fresh = 0 ∨ next_fresh = 1
+        @domain_next_build next_build = 0 ∨ next_build = 1
+        @domain_next_inventory next_inventory = 0 ∨ next_inventory = 1
+        @domain_aggregate_required next_required = next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing
+        @domain_aggregate_discharged next_discharged = next_smt_discharged
+        @domain_aggregate_counterexample ((next_counterexample = 0) ∧ (next_not_discharged = 0)) ∨ ((next_counterexample = 1) ∧ (next_not_discharged > 0))
+        @case_remaining_case (next_baseline = 0 ∨ next_policy = 0 ∨ next_versions = 0 ∨ next_fresh = 0) ∨ (next_not_discharged = 0 ∧ (next_build = 0 ∨ next_inventory = 0 ∨ next_smt_discharged + next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing = 0 ∨ next_not_discharged + next_unknown + next_timeout + next_unsupported + next_tool_error + next_stale + next_missing > 0))
+    THEN
+        @set_smt_discharged_count smt_discharged_count := next_smt_discharged
+        @set_not_discharged_count not_discharged_count := next_not_discharged
+        @set_unknown_count unknown_count := next_unknown
+        @set_timeout_count timeout_count := next_timeout
+        @set_unsupported_count unsupported_count := next_unsupported
+        @set_tool_error_count tool_error_count := next_tool_error
+        @set_stale_count stale_count := next_stale
+        @set_missing_count missing_count := next_missing
+        @set_baseline_flag baseline_flag := next_baseline
+        @set_policy_flag policy_flag := next_policy
+        @set_versions_flag versions_flag := next_versions
+        @set_fresh_flag fresh_flag := next_fresh
+        @set_build_flag build_flag := next_build
+        @set_inventory_flag inventory_flag := next_inventory
+        @set_decision decision := 2
+    END
+
+    EVENT invalidate
+    REFINES invalidate
+    THEN
+        @invalidate_fresh fresh_flag := 0
+        @invalidate_decision decision := 2
+    END
+END

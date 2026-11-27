@@ -1,0 +1,129 @@
+{
+  "task_id": "C-02",
+  "stage": "independent pre-measurement protocol/controller review",
+  "reviewer": "non-author /root/p2_occurrence_design_review",
+  "reviewed_at_utc": "2026-11-27T05:01:45.066017+00:00",
+  "verdict": "needs_changes",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "location": "evidence/experiments/C-02/benchmark.py:269-278",
+      "title": "Final audit may raise before saving incomplete campaign state",
+      "evidence": "Isolated synthetic invocation removes its fake executable. sha(p) in final executable audit raises FileNotFoundError; run exits by exception before finalized campaign fields/summary are saved. probe deleted_executable retains attempt but lacks fixed_input_environment_intact and summary. Similar unchecked final host/hash failures have same control-flow risk (not separately injected).",
+      "required_change": "Make final audits record unavailable/missing/unreadable inputs as drift/errors; persist stop reason and not-attempted slots even when audit collection fails. No valid fixed-environment claim on incomplete audit. Retain invocation measurements and terminate bounded campaign explicitly.",
+      "reproduce": "/tmp/intentower-c02-independent-check.py -> deleted_executable",
+      "scope_note": "All executable deletion occurred in exclusive temporary synthetic fixture; no actual tool changed."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "location": "evidence/experiments/C-02/benchmark.py:273-277",
+      "title": "Frozen protocol/controller inputs are not audited at campaign end",
+      "evidence": "In final_freeze_mutation isolated one-slot synthetic schedule, callback modifies frozen protocol after pre-invocation check. Run returns normally with fixed_input_environment_intact=true. Final audit checks repository and executable hashes only, not freeze.sha256; summarize re-reads changed protocol. Same gap affects last real slot or change before budget-stop check.",
+      "required_change": "Include frozen experiment inputs in final drift audit and invalidate comparability when changed; summarize using the actual originally executed protocol snapshot rather than silently adopting edited protocol. Preserve raw attempt records.",
+      "reproduce": "/tmp/intentower-c02-independent-check.py -> final_freeze_mutation",
+      "scope_note": "One-slot schedule is an injected shortened controller test, not an observation from any Gate/model."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "location": "evidence/experiments/C-02/benchmark.py:260,296-297",
+      "title": "Archival failure triggers second unhandled error during summary",
+      "evidence": "archive_exception injects an OSError at copytree after synthetic invocation and a valid-info hook. Campaign correctly records harness_exception and104 unattempted slots, but summarize follows valid=true to nonexistent archived report and raises FileNotFoundError; no summary is written.",
+      "required_change": "Persist archive completion/failure explicitly. Summary must retain all attempted wall samples and denominators despite missing archive, recording unavailable PO details instead of raising or inventing data. Stop campaign as already planned and keep original runtime path for recovery/audit.",
+      "reproduce": "/tmp/intentower-c02-independent-check.py -> archive_exception",
+      "scope_note": "Validity hook is synthetic, used only to reach archive-failure branch; no model validity claim is made."
+    }
+  ],
+  "reviewed_sha256": {
+    "tasks/TASK-C-02.md": "eacd0f9bd55c15f53c3b60d4637a921a05319c4113f2660a331e37b6b5d0af47",
+    "evidence/experiments/C-02/protocol.json": "eda42d5b5e5ddec9b34392f49817db1c5fcf516673291fad75ad3591e07f079d",
+    "evidence/experiments/C-02/benchmark.py": "8917c907aaa7582c3769c0a4ad43f144b4cf728fa2d9e55cc202d166d9c1b9c5",
+    "evidence/experiments/C-02/preflight.json": "30a3113604fd8be14ec773e358d6c13a938e3a26d5f1c3c58580c3a7ed36bbfd",
+    "evidence/experiments/C-02/input-state.json": "667eb09e980ed380126773e932264d59924a8999fc962b0b90ccf0390b59894a",
+    "evidence/experiments/C-02/calibration-initial.json": "791e3fadb23980d63b1fdbddd9132264c1cb99b226ad95383b986e853b887c8e",
+    "evidence/experiments/C-02/calibration.json": "09e64a03626be1e5a24cc9d72d6ea0543a280992d8838f5014edf68b3d0184e8",
+    "evidence/experiments/C-02/inputs/AGENTS.md": "b49a102f95a2dd60842c6ebe5c7a3dd33bbe71d84b6dd86f509935039ba36ed9",
+    "evidence/experiments/C-02/inputs/Intentower_Phase1_Research_Development_Plan.md": "17f67bb0319b220303a7728580b4b711fb9f5acf636d2bab85541a64fab0877e",
+    "evidence/experiments/C-02/inputs/project.json": "8bf5814c6380d4c921c2c5c1c8cd30e82ce9e9aa78ff2c5780c1dcb9710cdff1",
+    "evidence/experiments/C-02/inputs/approvals/MODEL-005.md": "ec613381b15317a7fca42b0d9ba29798639bd317d94897b37a72ed0fef5b63ef",
+    "evidence/experiments/C-02/inputs/approvals/P3-GATE-R2.md": "ed5a47aeab9fe633aa7b4eab6a08e7d0b30b4e5d6dbcfb7d44fc1fc39c1484a1",
+    "evidence/experiments/C-02/inputs/approvals/P3-GATE.md": "1119d216e073cde5ecc75c061dae8e49aedde09e7b2fc5357841ec7ac42aa7c3",
+    "evidence/experiments/C-02/inputs/approvals/P4-GATE.md": "94b11e4eb1a650228fca58171c532971e91c1bab0977f3cdb177b8c601b9cc68",
+    "evidence/experiments/C-02/inputs/approvals/baseline.json": "2eeb16cab60809997809a69e3e71622017ac86fcb7515a10e8f1e785330a7ced",
+    "evidence/experiments/C-02/inputs/docs/INT-001.md": "a578966bdd5172a56d8892b173d0362bdbea5ba8e625783fb1f64e06f758e511",
+    "evidence/experiments/C-02/inputs/docs/INT-003.md": "a84039533ded677161d186412391e7d4521b5049875fef446b7b9106f8be21e3",
+    "evidence/experiments/C-02/inputs/docs/SPEC-001.md": "df75138af1a98fb81541f5ba05b71b6d645649f232b78a7ef13547acb5a7154e",
+    "evidence/experiments/C-02/inputs/docs/SPEC-003.md": "14bb62abd73539abb27177896068261e488c324c71147a71c82a03b56bf9d999",
+    "evidence/experiments/C-02/inputs/docs/phase1-closeout.md": "712c22511d8d0bc73b9f23b802d32132e61f0025ef093e791a3e77d5b39cb1f9",
+    "evidence/experiments/C-02/inputs/schemas/report.schema.json": "b1006cf44542caa61c84fb25726ad564981901300864c7a353dca478fd5fec09",
+    "evidence/experiments/C-02/inputs/models/counter/counter.bum": "2f7d8de9086e0360a86e9cfbbaa29af169c97288a3249b7172e3ef9704c2fe86",
+    "evidence/experiments/C-02/inputs/models/counter/counter.eventb": "a07b0aada41af79d1a0b588c2d37207e0cee47dd46a743bed1cf10b149cf2859",
+    "evidence/experiments/C-02/inputs/models/counter/counter_ctx.buc": "aaf7e6762633a31418e8a7eb960939bf4e91488188bff70c9549abb9f78b917c",
+    "evidence/experiments/C-02/inputs/models/counter/counter_machine.eventb": "2ba914a48c03ed5da934d25262a1d09ccb1a7f23f30344eaf22ce17669245488",
+    "evidence/experiments/C-02/inputs/models/counter/m0.eventb": "48560e02cadd9f454e3a4f0bb0c88bed195a93fb340ad6258b0f43f6132c618f",
+    "evidence/experiments/C-02/inputs/models/counter/m1.eventb": "c244d65ce846201b29ad747c10f91eae393cbbf308f9a683061b9a2659e8e301",
+    "evidence/experiments/C-02/inputs/models/counter/m1_badadd.eventb": "5afb7f7a985695adc048e56e48e9bd35f701efbc4d7bc2043c9cec6752cc0d8e",
+    "evidence/experiments/C-02/inputs/models/counter/m1_broken.eventb": "c4a1ee49e2d0db5fa326d7e47ab7339ce82e2eaa099f7f6f715103699cee610b",
+    "evidence/experiments/C-02/inputs/models/counter/models.json": "4073b0df6e95a07a648fba2915684d141d2ae15623aa8b45790f805be4028e32",
+    "evidence/experiments/C-02/inputs/models/gate/MODEL-008.md": "efdaa6d90dbc358349141d8e7b4531e744c393aba8b460cca7f1598bce79c558",
+    "evidence/experiments/C-02/inputs/models/gate/README.md": "d089b80f80d699916891792034dd9ce79f9738eba7fa682c8ce869dea67a1bef",
+    "evidence/experiments/C-02/inputs/models/gate/m0.eventb": "206ac991e8ec3f7af4681119c561c9b0292a9e97dc9901f20062d995d9af449d",
+    "evidence/experiments/C-02/inputs/models/gate/m1.eventb": "1386183165704426ceabdb6115eab98a28da044887ef5163ab5f8924dbd288f8",
+    "evidence/experiments/C-02/inputs/models/gate/models.json": "60c773a7d999d3526f1a349d5dd5cab21feb36379b3a1dccf21261196f7fdef3"
+  },
+  "additional_source_read": {
+    "crates/intentower-cli/src/verify.rs": "7fb49eeaeba85c1c7588a40e98861ccc3bbd6fd42e78cfaeabb67e6c16801174"
+  },
+  "reviewed_files_unchanged": true,
+  "statistical_review": {
+    "sampling": "105 slots: five first observations and20 subsequent per case. Independent count and rotation check shows each workload occupies each repeated-round position four times. Fixed process output each time; no cold/independence claim.",
+    "quantiles": "Nearest-rank implementation matches n20 P50=10th and P95=19th; empty/singleton tested. First observed is separate without P95.",
+    "denominators": "All attempt wall measurements remain in per-case phase distributions, including negative/incomplete/timeout. Missing wall values get explicit count. Valid-report conditional denominator separated. Counts permit pass/expected outcome rates with attempted denominator; expected FAIL and INCOMPLETE not called synthesis success.",
+    "timeouts": "Real Python sleep is terminated by TERM; separate ignore-TERM probe reaches KILL with exit-9, bounded grace. Timeouts marked right-censored; conditional valid excludes them.",
+    "time_boundary": "run_command monotonic starts immediately before Popen and ends after communicate/termination, before stdout/stderr file writes/hash. Includes child pipeline and output capture completion. verify.rs starts elapsed_ms after encode and before check_sat, rounded to ms; encoding errors give0. Unsupported separate by status; pooled per-PO distributions descriptive only.",
+    "budget": "Checks900s before next invocation, so not a strict total wall cap; overhead and an in-progress outer120+5+5 can extend total. Stated protocol accurately describes before-next-call bound.",
+    "research_limits": "One debug host, n20/process repetition, no independent samples, no causal/generic SLA/tail guarantee, no repair-success measure; consistent with exploratory plan4.3 and partial RQ03."
+  },
+  "passed_checks": [
+    "Imported original controller with no source edits and redirected BASE/REPO into exclusive temporary fixtures.",
+    "Controller self_check: nearest rank,105 slot counts, expected-match with FAIL/INCOMPLETE, real fast subprocess and timeout.",
+    "Independent rotation check:20 repeated per workload, four occurrences at each position.",
+    "Additional real ignore-SIGTERM subprocess reached KILL and exited-9; missing executable returned launch_error.",
+    "Budget0 leaves all105 slots unattempted, explicit stop and summary.",
+    "Injected invocation exception preserves attempted slot with missing wall, marks104 unattempted and produces summary.",
+    "Report inspector synthetic JSON accepts consistent schema fixture; rejects duplicate/count mismatch/wrong model/bad input hash/unproved PASS/exit mismatch/outer timeout/missing report.",
+    "All28 archived input snapshots match preparation repository guard hashes.",
+    "Manual check of protocol/task limits and Gate/plan contracts; local verify elapsed measurement code inspected."
+  ],
+  "raw_probe_results": "/tmp/intentower-c02-independent-0q_2qjjt/probe-results.json",
+  "inspector_probe_results": "/tmp/intentower-c02-independent-0q_2qjjt/inspector/results.json",
+  "commands_run": [
+    {
+      "command": "python3 /tmp/intentower-c02-independent-check.py",
+      "exit_code": 0,
+      "purpose": "Isolated controller calibration, actual small Python subprocess timeout checks, synthetic fault-injection and archive SHA checks; expected defects recorded, not assertions that implementation passed."
+    },
+    {
+      "command": "python3 /tmp/intentower-c02-inspector-check.py",
+      "exit_code": 0,
+      "purpose": "Nine schema/semantic input and output classification probes with synthetic reports, no model invocation."
+    },
+    {
+      "command": "rg -n -A 10 -B 8 elapsed_ms/check_sat/Instant::now crates/intentower-cli/src/verify.rs",
+      "exit_code": 0,
+      "purpose": "Read actual per-PO timer boundary."
+    }
+  ],
+  "formal_gate_model_samples_executed": 0,
+  "not_run": [
+    "105 planned model samples",
+    "Any Gate/model run",
+    "Unrelated source tests",
+    "LLM",
+    "Full current old-work hash reread (preparation manifest only read; archived input hashes checked)"
+  ],
+  "author_files_modified": false,
+  "next_step": "Resolve three controller findings, preserve initial review and calibration, review only material corrections with isolated failure probes; then freeze accepted protocol/controller before campaign. No new human product-content approval is required."
+}

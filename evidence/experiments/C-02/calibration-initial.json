@@ -1,0 +1,53 @@
+{
+  "task_id": "C-02",
+  "type": "controller calibration only, not model observations",
+  "created_at_utc": "2026-11-27T04:57:30.961451+00:00",
+  "root": "/tmp/intentower-c02-calibration-mll2hv56",
+  "quantiles_and_schedule_and_classification": "passed",
+  "real_commands": [
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "print('calibration only')"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:57:30.890137+00:00",
+      "wall_ns": 19324024,
+      "wall_seconds": 0.019324024,
+      "exit_code": 0,
+      "outer_timeout": false,
+      "right_censored": false,
+      "launch_error": null,
+      "loadavg_before": [
+        1.78,
+        1.89,
+        1.88
+      ],
+      "stdout_sha256": "c543494de8339b57e695e68e909e59766bab0a40c70e2094f26dc90336712557",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python3",
+        "-c",
+        "import time; time.sleep(10)"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at_utc": "2026-11-27T04:57:30.910134+00:00",
+      "wall_ns": 50998377,
+      "wall_seconds": 0.050998377,
+      "exit_code": -15,
+      "outer_timeout": true,
+      "right_censored": true,
+      "launch_error": null,
+      "loadavg_before": [
+        1.78,
+        1.89,
+        1.88
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

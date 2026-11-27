@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile version="5" org.eventb.core.configuration="org.eventb.core.fwd">
+    <org.eventb.core.variable name="required_count" org.eventb.core.identifier="required_count"/>
+    <org.eventb.core.variable name="discharged_count" org.eventb.core.identifier="discharged_count"/>
+    <org.eventb.core.variable name="counterexample" org.eventb.core.identifier="counterexample"/>
+    <org.eventb.core.variable name="baseline_ok" org.eventb.core.identifier="baseline_ok"/>
+    <org.eventb.core.variable name="policy_pinned" org.eventb.core.identifier="policy_pinned"/>
+    <org.eventb.core.variable name="versions_match" org.eventb.core.identifier="versions_match"/>
+    <org.eventb.core.variable name="evidence_fresh" org.eventb.core.identifier="evidence_fresh"/>
+    <org.eventb.core.variable name="build_ok" org.eventb.core.identifier="build_ok"/>
+    <org.eventb.core.variable name="inventory_complete" org.eventb.core.identifier="inventory_complete"/>
+    <org.eventb.core.variable name="verdict" org.eventb.core.identifier="verdict"/>
+    <org.eventb.core.invariant name="required_nonnegative" org.eventb.core.label="required_nonnegative" org.eventb.core.predicate="required_count ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="discharged_bounds" org.eventb.core.label="discharged_bounds" org.eventb.core.predicate="discharged_count ≥ 0 ∧ discharged_count ≤ required_count" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="counterexample_boolean" org.eventb.core.label="counterexample_boolean" org.eventb.core.predicate="counterexample = 0 ∨ counterexample = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="counterexample_not_all" org.eventb.core.label="counterexample_not_all" org.eventb.core.predicate="counterexample = 1 ⇒ discharged_count &lt; required_count" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="baseline_ok_boolean" org.eventb.core.label="baseline_ok_boolean" org.eventb.core.predicate="baseline_ok = 0 ∨ baseline_ok = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="policy_pinned_boolean" org.eventb.core.label="policy_pinned_boolean" org.eventb.core.predicate="policy_pinned = 0 ∨ policy_pinned = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="versions_match_boolean" org.eventb.core.label="versions_match_boolean" org.eventb.core.predicate="versions_match = 0 ∨ versions_match = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="evidence_fresh_boolean" org.eventb.core.label="evidence_fresh_boolean" org.eventb.core.predicate="evidence_fresh = 0 ∨ evidence_fresh = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="build_ok_boolean" org.eventb.core.label="build_ok_boolean" org.eventb.core.predicate="build_ok = 0 ∨ build_ok = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="inventory_complete_boolean" org.eventb.core.label="inventory_complete_boolean" org.eventb.core.predicate="inventory_complete = 0 ∨ inventory_complete = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="verdict_domain" org.eventb.core.label="verdict_domain" org.eventb.core.predicate="verdict ≥ 0 ∧ verdict ≤ 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_nonempty" org.eventb.core.label="pass_nonempty" org.eventb.core.predicate="verdict = 0 ⇒ required_count &gt; 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_all" org.eventb.core.label="pass_all" org.eventb.core.predicate="verdict = 0 ⇒ discharged_count = required_count" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_build_inventory" org.eventb.core.label="pass_build_inventory" org.eventb.core.predicate="verdict = 0 ⇒ build_ok = 1 ∧ inventory_complete = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_context" org.eventb.core.label="pass_context" org.eventb.core.predicate="verdict = 0 ⇒ baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_counterexample" org.eventb.core.label="fail_counterexample" org.eventb.core.predicate="verdict = 1 ⇒ counterexample = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_context" org.eventb.core.label="fail_context" org.eventb.core.predicate="verdict = 1 ⇒ baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="invalid_incomplete" org.eventb.core.label="invalid_incomplete" org.eventb.core.predicate="baseline_ok = 0 ∨ policy_pinned = 0 ∨ versions_match = 0 ∨ evidence_fresh = 0 ⇒ verdict = 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="pass_sufficient" org.eventb.core.label="pass_sufficient" org.eventb.core.predicate="baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1 ∧ build_ok = 1 ∧ inventory_complete = 1 ∧ required_count &gt; 0 ∧ discharged_count = required_count ⇒ verdict = 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="fail_sufficient" org.eventb.core.label="fail_sufficient" org.eventb.core.predicate="baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1 ∧ counterexample = 1 ⇒ verdict = 1" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="other_incomplete" org.eventb.core.label="other_incomplete" org.eventb.core.predicate="baseline_ok = 1 ∧ policy_pinned = 1 ∧ versions_match = 1 ∧ evidence_fresh = 1 ∧ counterexample = 0 ∧ (build_ok = 0 ∨ inventory_complete = 0 ∨ required_count = 0 ∨ discharged_count &lt; required_count) ⇒ verdict = 2" org.eventb.core.theorem="false"/>
+    <org.eventb.core.event name="INITIALISATION" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="init_required_count" org.eventb.core.label="init_required_count" org.eventb.core.assignment="required_count ≔ 0"/>
+        <org.eventb.core.action name="init_discharged_count" org.eventb.core.label="init_discharged_count" org.eventb.core.assignment="discharged_count ≔ 0"/>
+        <org.eventb.core.action name="init_counterexample" org.eventb.core.label="init_counterexample" org.eventb.core.assignment="counterexample ≔ 0"/>
+        <org.eventb.core.action name="init_baseline_ok" org.eventb.core.label="init_baseline_ok" org.eventb.core.assignment="baseline_ok ≔ 0"/>
+        <org.eventb.core.action name="init_policy_pinned" org.eventb.core.label="init_policy_pinned" org.eventb.core.assignment="policy_pinned ≔ 0"/>
+        <org.eventb.core.action name="init_versions_match" org.eventb.core.label="init_versions_match" org.eventb.core.assignment="versions_match ≔ 0"/>
+        <org.eventb.core.action name="init_evidence_fresh" org.eventb.core.label="init_evidence_fresh" org.eventb.core.assignment="evidence_fresh ≔ 0"/>
+        <org.eventb.core.action name="init_build_ok" org.eventb.core.label="init_build_ok" org.eventb.core.assignment="build_ok ≔ 0"/>
+        <org.eventb.core.action name="init_inventory_complete" org.eventb.core.label="init_inventory_complete" org.eventb.core.assignment="inventory_complete ≔ 0"/>
+        <org.eventb.core.action name="init_verdict" org.eventb.core.label="init_verdict" org.eventb.core.assignment="verdict ≔ 2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_pass" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_pass">
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.guard name="domain_required" org.eventb.core.label="domain_required" org.eventb.core.predicate="next_required ≥ 0"/>
+        <org.eventb.core.guard name="domain_discharged" org.eventb.core.label="domain_discharged" org.eventb.core.predicate="next_discharged ≥ 0 ∧ next_discharged ≤ next_required"/>
+        <org.eventb.core.guard name="domain_counterexample" org.eventb.core.label="domain_counterexample" org.eventb.core.predicate="next_counterexample = 0 ∨ next_counterexample = 1"/>
+        <org.eventb.core.guard name="domain_disjoint" org.eventb.core.label="domain_disjoint" org.eventb.core.predicate="next_counterexample = 1 ⇒ next_discharged &lt; next_required"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="case_current_context" org.eventb.core.label="case_current_context" org.eventb.core.predicate="next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1"/>
+        <org.eventb.core.guard name="case_build_inventory" org.eventb.core.label="case_build_inventory" org.eventb.core.predicate="next_build = 1 ∧ next_inventory = 1"/>
+        <org.eventb.core.guard name="case_nonempty" org.eventb.core.label="case_nonempty" org.eventb.core.predicate="next_required &gt; 0"/>
+        <org.eventb.core.guard name="case_all_discharged" org.eventb.core.label="case_all_discharged" org.eventb.core.predicate="next_discharged = next_required"/>
+        <org.eventb.core.action name="set_required_count" org.eventb.core.label="set_required_count" org.eventb.core.assignment="required_count ≔ next_required"/>
+        <org.eventb.core.action name="set_discharged_count" org.eventb.core.label="set_discharged_count" org.eventb.core.assignment="discharged_count ≔ next_discharged"/>
+        <org.eventb.core.action name="set_counterexample" org.eventb.core.label="set_counterexample" org.eventb.core.assignment="counterexample ≔ next_counterexample"/>
+        <org.eventb.core.action name="set_baseline_ok" org.eventb.core.label="set_baseline_ok" org.eventb.core.assignment="baseline_ok ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_pinned" org.eventb.core.label="set_policy_pinned" org.eventb.core.assignment="policy_pinned ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_match" org.eventb.core.label="set_versions_match" org.eventb.core.assignment="versions_match ≔ next_versions"/>
+        <org.eventb.core.action name="set_evidence_fresh" org.eventb.core.label="set_evidence_fresh" org.eventb.core.assignment="evidence_fresh ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_ok" org.eventb.core.label="set_build_ok" org.eventb.core.assignment="build_ok ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_complete" org.eventb.core.label="set_inventory_complete" org.eventb.core.assignment="inventory_complete ≔ next_inventory"/>
+        <org.eventb.core.action name="set_verdict" org.eventb.core.label="set_verdict" org.eventb.core.assignment="verdict ≔ 0"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_fail" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_fail">
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.guard name="domain_required" org.eventb.core.label="domain_required" org.eventb.core.predicate="next_required ≥ 0"/>
+        <org.eventb.core.guard name="domain_discharged" org.eventb.core.label="domain_discharged" org.eventb.core.predicate="next_discharged ≥ 0 ∧ next_discharged ≤ next_required"/>
+        <org.eventb.core.guard name="domain_counterexample" org.eventb.core.label="domain_counterexample" org.eventb.core.predicate="next_counterexample = 0 ∨ next_counterexample = 1"/>
+        <org.eventb.core.guard name="domain_disjoint" org.eventb.core.label="domain_disjoint" org.eventb.core.predicate="next_counterexample = 1 ⇒ next_discharged &lt; next_required"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="case_current_context" org.eventb.core.label="case_current_context" org.eventb.core.predicate="next_baseline = 1 ∧ next_policy = 1 ∧ next_versions = 1 ∧ next_fresh = 1"/>
+        <org.eventb.core.guard name="case_counterexample_exists" org.eventb.core.label="case_counterexample_exists" org.eventb.core.predicate="next_counterexample = 1"/>
+        <org.eventb.core.action name="set_required_count" org.eventb.core.label="set_required_count" org.eventb.core.assignment="required_count ≔ next_required"/>
+        <org.eventb.core.action name="set_discharged_count" org.eventb.core.label="set_discharged_count" org.eventb.core.assignment="discharged_count ≔ next_discharged"/>
+        <org.eventb.core.action name="set_counterexample" org.eventb.core.label="set_counterexample" org.eventb.core.assignment="counterexample ≔ next_counterexample"/>
+        <org.eventb.core.action name="set_baseline_ok" org.eventb.core.label="set_baseline_ok" org.eventb.core.assignment="baseline_ok ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_pinned" org.eventb.core.label="set_policy_pinned" org.eventb.core.assignment="policy_pinned ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_match" org.eventb.core.label="set_versions_match" org.eventb.core.assignment="versions_match ≔ next_versions"/>
+        <org.eventb.core.action name="set_evidence_fresh" org.eventb.core.label="set_evidence_fresh" org.eventb.core.assignment="evidence_fresh ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_ok" org.eventb.core.label="set_build_ok" org.eventb.core.assignment="build_ok ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_complete" org.eventb.core.label="set_inventory_complete" org.eventb.core.assignment="inventory_complete ≔ next_inventory"/>
+        <org.eventb.core.action name="set_verdict" org.eventb.core.label="set_verdict" org.eventb.core.assignment="verdict ≔ 1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="assess_incomplete" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assess_incomplete">
+        <org.eventb.core.parameter name="next_required" org.eventb.core.identifier="next_required"/>
+        <org.eventb.core.parameter name="next_discharged" org.eventb.core.identifier="next_discharged"/>
+        <org.eventb.core.parameter name="next_counterexample" org.eventb.core.identifier="next_counterexample"/>
+        <org.eventb.core.parameter name="next_baseline" org.eventb.core.identifier="next_baseline"/>
+        <org.eventb.core.parameter name="next_policy" org.eventb.core.identifier="next_policy"/>
+        <org.eventb.core.parameter name="next_versions" org.eventb.core.identifier="next_versions"/>
+        <org.eventb.core.parameter name="next_fresh" org.eventb.core.identifier="next_fresh"/>
+        <org.eventb.core.parameter name="next_build" org.eventb.core.identifier="next_build"/>
+        <org.eventb.core.parameter name="next_inventory" org.eventb.core.identifier="next_inventory"/>
+        <org.eventb.core.guard name="domain_required" org.eventb.core.label="domain_required" org.eventb.core.predicate="next_required ≥ 0"/>
+        <org.eventb.core.guard name="domain_discharged" org.eventb.core.label="domain_discharged" org.eventb.core.predicate="next_discharged ≥ 0 ∧ next_discharged ≤ next_required"/>
+        <org.eventb.core.guard name="domain_counterexample" org.eventb.core.label="domain_counterexample" org.eventb.core.predicate="next_counterexample = 0 ∨ next_counterexample = 1"/>
+        <org.eventb.core.guard name="domain_disjoint" org.eventb.core.label="domain_disjoint" org.eventb.core.predicate="next_counterexample = 1 ⇒ next_discharged &lt; next_required"/>
+        <org.eventb.core.guard name="domain_next_baseline" org.eventb.core.label="domain_next_baseline" org.eventb.core.predicate="next_baseline = 0 ∨ next_baseline = 1"/>
+        <org.eventb.core.guard name="domain_next_policy" org.eventb.core.label="domain_next_policy" org.eventb.core.predicate="next_policy = 0 ∨ next_policy = 1"/>
+        <org.eventb.core.guard name="domain_next_versions" org.eventb.core.label="domain_next_versions" org.eventb.core.predicate="next_versions = 0 ∨ next_versions = 1"/>
+        <org.eventb.core.guard name="domain_next_fresh" org.eventb.core.label="domain_next_fresh" org.eventb.core.predicate="next_fresh = 0 ∨ next_fresh = 1"/>
+        <org.eventb.core.guard name="domain_next_build" org.eventb.core.label="domain_next_build" org.eventb.core.predicate="next_build = 0 ∨ next_build = 1"/>
+        <org.eventb.core.guard name="domain_next_inventory" org.eventb.core.label="domain_next_inventory" org.eventb.core.predicate="next_inventory = 0 ∨ next_inventory = 1"/>
+        <org.eventb.core.guard name="case_remaining_case" org.eventb.core.label="case_remaining_case" org.eventb.core.predicate="next_baseline = 0 ∨ next_policy = 0 ∨ next_versions = 0 ∨ next_fresh = 0 ∨ (next_counterexample = 0 ∧ (next_build = 0 ∨ next_inventory = 0 ∨ next_required = 0 ∨ next_discharged &lt; next_required))"/>
+        <org.eventb.core.action name="set_required_count" org.eventb.core.label="set_required_count" org.eventb.core.assignment="required_count ≔ next_required"/>
+        <org.eventb.core.action name="set_discharged_count" org.eventb.core.label="set_discharged_count" org.eventb.core.assignment="discharged_count ≔ next_discharged"/>
+        <org.eventb.core.action name="set_counterexample" org.eventb.core.label="set_counterexample" org.eventb.core.assignment="counterexample ≔ next_counterexample"/>
+        <org.eventb.core.action name="set_baseline_ok" org.eventb.core.label="set_baseline_ok" org.eventb.core.assignment="baseline_ok ≔ next_baseline"/>
+        <org.eventb.core.action name="set_policy_pinned" org.eventb.core.label="set_policy_pinned" org.eventb.core.assignment="policy_pinned ≔ next_policy"/>
+        <org.eventb.core.action name="set_versions_match" org.eventb.core.label="set_versions_match" org.eventb.core.assignment="versions_match ≔ next_versions"/>
+        <org.eventb.core.action name="set_evidence_fresh" org.eventb.core.label="set_evidence_fresh" org.eventb.core.assignment="evidence_fresh ≔ next_fresh"/>
+        <org.eventb.core.action name="set_build_ok" org.eventb.core.label="set_build_ok" org.eventb.core.assignment="build_ok ≔ next_build"/>
+        <org.eventb.core.action name="set_inventory_complete" org.eventb.core.label="set_inventory_complete" org.eventb.core.assignment="inventory_complete ≔ next_inventory"/>
+        <org.eventb.core.action name="set_verdict" org.eventb.core.label="set_verdict" org.eventb.core.assignment="verdict ≔ 2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="invalidate" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="invalidate">
+        <org.eventb.core.action name="invalidate_fresh" org.eventb.core.label="invalidate_fresh" org.eventb.core.assignment="evidence_fresh ≔ 0"/>
+        <org.eventb.core.action name="invalidate_verdict" org.eventb.core.label="invalidate_verdict" org.eventb.core.assignment="verdict ≔ 2"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

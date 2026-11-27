@@ -1,0 +1,36 @@
+{
+  "task_id": "C-02",
+  "checked_at_utc": "2026-11-27T05:17:35.861772+00:00",
+  "new_checks": {
+    "reviewed_core_hashes_or_archived_reviewed_report": "passed",
+    "report_change_only_records_review_verdict": "passed",
+    "independent_script_and_full_calculation_archived_byte_exact": "passed",
+    "result_links": "passed"
+  },
+  "unchanged_data_checks_reused": "Independent final review verifies1472 sealed data files,693 report input hashes and all105 PO XML sets; no second solver or broad-test rerun",
+  "commands_run": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "final_report_sha256": "f8b97def917d4ccfe7be44490cc27922ca6c240ca860b1a23851d51bf5145209",
+  "review_sha256": "3f0cc4f383e7368d004b40012e0277d5ca796e57461a893f18d8ff8d9e84c10e"
+}
