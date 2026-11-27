@@ -168,7 +168,7 @@ while [ "$verify" -lt "$MAX_VERIFY" ]; do
     prompt+="自查命令: $BIN gate $MODEL_DIR --model-id $MODEL_ID --out $SCRATCH/round-$verify.json"$'\n'
   fi
   prompt+="自查报告只准写到上面 $SCRATCH 路径；不得读写 artifacts/refine/ 下的任何文件（包括编排器的 report.json、packet.md、run.json），那是编排器的证据目录。"$'\n'
-  prompt+="这是第 $verify / $MAX_VERIFY 次候选验证，已用 $repairs / $MAX_REPAIR 次自动修复。"$'\n'
+  prompt+="编排器即将执行第 $verify / $MAX_VERIFY 次候选验证，已用 $repairs / $MAX_REPAIR 次自动修复。Agent 回合内的自检单独计算。"$'\n'
   prompt+="只允许新建或修改这一个模型文件：$M1_FILE。上文提到的其它模型文件一律只读。"$'\n'
   printf '%s' "$prompt" > "$round/prompt.md"
 
