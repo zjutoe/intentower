@@ -65,6 +65,8 @@ pub struct Outcome {
 #[derive(Debug)]
 pub struct Decision {
     pub verdict: Verdict,
+    /// Exclusive directory containing this verify run's intermediate evidence.
+    pub artifact_directory: Option<PathBuf>,
     /// Why, naming the obligations involved so a reviewer can find them.
     pub reasons: Vec<String>,
     /// Every obligation, POG order.
@@ -148,6 +150,7 @@ pub fn judge(build_ok: bool, inventory_complete: bool, outcomes: Vec<Outcome>) -
 
     Decision {
         verdict,
+        artifact_directory: None,
         reasons,
         raw_outcomes: outcomes.clone(),
         outcomes,
@@ -159,7 +162,11 @@ pub fn judge(build_ok: bool, inventory_complete: bool, outcomes: Vec<Outcome>) -
 }
 
 /// Verify every obligation with the real solver.
-fn outcomes_of(inventory: &inventory::Inventory, solver: &Cvc5) -> Vec<Outcome> {
+fn outcomes_of(
+    inventory: &inventory::Inventory,
+    solver: &Cvc5,
+    artifacts: Option<&Path>,
+) -> Vec<Outcome> {
     if !inventory.unloaded_obligations.is_empty() {
         return inventory
             .unloaded_obligations
@@ -180,8 +187,10 @@ fn outcomes_of(inventory: &inventory::Inventory, solver: &Cvc5) -> Vec<Outcome> 
     inventory
         .obligations
         .iter()
-        .map(|po| {
-            let verdict = verify::verify(po, solver);
+        .enumerate()
+        .map(|(index, po)| {
+            let path = artifacts.map(|dir| dir.join(format!("po-{:04}.smt2", index + 1)));
+            let verdict = verify::verify_with_artifact(po, solver, path.as_deref());
             let kind = match po.kind.as_str() {
                 "INV" | "GRD" | "SIM" | "FIS" | "SEQ" => po.kind.as_str().to_string(),
                 // The schema allows no other kind name.
@@ -223,6 +232,28 @@ pub fn run_with(
     policy: Option<&Path>,
     timeout: Duration,
 ) -> Decision {
+    run_with_evidence(sources, project, work, policy, timeout, false)
+}
+
+/// SPEC-001 retains the exact SMT inputs, raw tool streams and ordered PO list.
+pub fn verify_with(
+    sources: &[PathBuf],
+    project: &str,
+    work: &Path,
+    policy: Option<&Path>,
+    timeout: Duration,
+) -> Decision {
+    run_with_evidence(sources, project, work, policy, timeout, true)
+}
+
+fn run_with_evidence(
+    sources: &[PathBuf],
+    project: &str,
+    work: &Path,
+    policy: Option<&Path>,
+    timeout: Duration,
+    retain: bool,
+) -> Decision {
     let root = match run_directory(work, project) {
         Ok(root) => root,
         Err(err) => {
@@ -231,8 +262,21 @@ pub fn run_with(
             return decision;
         }
     };
+    let mut decision = build_and_verify(sources, project, &root, policy, timeout, retain);
+    decision.artifact_directory = retain.then_some(root);
+    decision
+}
+
+fn build_and_verify(
+    sources: &[PathBuf],
+    project: &str,
+    root: &Path,
+    policy: Option<&Path>,
+    timeout: Duration,
+    retain: bool,
+) -> Decision {
     let dir = root.join(project);
-    let (snapshots, mut inputs) = match snapshot_inputs(sources, policy, &root) {
+    let (snapshots, mut inputs) = match snapshot_inputs(sources, policy, root) {
         Ok(inputs) => inputs,
         Err(err) => {
             let mut decision = judge(false, false, Vec::new());
@@ -244,7 +288,26 @@ pub fn run_with(
     let mut args: Vec<OsString> = ["export", "--build", "-o"].map(OsString::from).to_vec();
     args.push(dir.as_os_str().to_owned());
     args.extend(snapshots.iter().map(|source| source.as_os_str().to_owned()));
-    let build = match bounded_output("rossi", &args, timeout) {
+    let result = bounded_output("rossi", &args, timeout);
+    if retain
+        && let Ok(run) = &result
+        && let Err(err) = run.save_logs(&root.join("rossi"))
+    {
+        let mut decision = judge(
+            !run.timed_out && run.output.status.success(),
+            false,
+            Vec::new(),
+        );
+        decision.inputs = inputs;
+        decision.reasons.push(format!(
+            "cannot retain Rossi build logs: {err}; {}; stdout: {}; stderr: {}",
+            run.output.status,
+            String::from_utf8_lossy(&run.output.stdout),
+            String::from_utf8_lossy(&run.output.stderr)
+        ));
+        return decision;
+    }
+    let build = match result {
         Ok(result) if result.timed_out => {
             let mut decision = judge(false, false, Vec::new());
             decision.inputs = inputs;
@@ -305,7 +368,7 @@ pub fn run_with(
             .unwrap_or_else(|_| PathBuf::from("cvc5")),
         timeout,
     };
-    let mut outcomes = outcomes_of(&inv, &solver);
+    let mut outcomes = outcomes_of(&inv, &solver, retain.then_some(root));
     let raw_outcomes = outcomes.clone();
     let mut changed = changed_inputs(&inputs);
     // Hashes of known files cannot detect an added obligation artifact.
@@ -344,6 +407,23 @@ pub fn run_with(
     decision.inputs = inputs;
     decision.inventory_issues = inv.issues.clone();
     decision.reasons.extend(changed);
+    if retain {
+        use std::io::Write;
+        let ids: Vec<_> = decision.raw_outcomes.iter().map(|po| &po.id).collect();
+        let list = root.join("obligations.json");
+        let saved = std::fs::File::create_new(&list).and_then(|mut file| {
+            serde_json::to_writer_pretty(&mut file, &ids)?;
+            file.write_all(b"\n")
+        });
+        if let Err(err) = saved {
+            if decision.verdict == Verdict::Pass {
+                decision.verdict = Verdict::Incomplete;
+            }
+            decision
+                .reasons
+                .push(format!("cannot save ordered PO list {list:?}: {err}"));
+        }
+    }
     decision
 }
 

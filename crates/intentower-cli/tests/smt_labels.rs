@@ -97,8 +97,12 @@ fn labels_cannot_turn_a_broken_initialisation_into_a_proof() {
             "{case}"
         );
         assert_eq!(
-            report["gate"]["status"],
-            if initial == 0 { "PASS" } else { "FAIL" },
+            report["verification"]["status"],
+            if initial == 0 {
+                "ALL_DISCHARGED"
+            } else {
+                "CANDIDATE_COUNTEREXAMPLE"
+            },
             "{case}"
         );
     }

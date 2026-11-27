@@ -143,6 +143,9 @@ fn the_committed_incomplete_report_renders_the_unsupported_obligation() {
 
     let md = read_md(&md_path);
     assert_eq!(not_proved_rows(&md), vec!["m0::sub/act1/FIS".to_string()]);
+    assert!(md.contains("Historical result (command unknown; Gate acceptance unconfirmed)"));
+    assert!(md.contains("The original command is unknown"));
+    assert!(!md.contains("intentower gate models"));
     assert!(md.contains("node outside F0: quantifier Exists"));
     assert!(md.contains("OUTSIDE_F0 × 1: m0::sub/act1/FIS"));
     assert!(md.contains("assumption consistency not established"));
@@ -162,6 +165,34 @@ fn a_pass_summary_lists_no_obligation_as_unproved_but_still_authorizes_nothing()
     assert_eq!(not_proved_rows(&md), Vec::<String>::new());
     assert!(md.contains("- none"));
     assert!(md.contains("authorizes nothing"));
+}
+
+#[test]
+fn a_verify_summary_replays_verify_with_the_output_directory() {
+    let dir = out_dir("verify");
+    let (code, _, err) = run(&[
+        "verify",
+        repo("models/counter").to_str().unwrap(),
+        "--model-id",
+        "MODEL-004",
+        "--out",
+        dir.to_str().unwrap(),
+    ]);
+    assert_eq!(code, Some(0), "{err}");
+    let path = dir.join("report.json");
+    let value: serde_json::Value = serde_json::from_str(&read_md(&path)).unwrap();
+    assert_eq!(value["operation"], "verify");
+    assert_eq!(value["verification"]["status"], "ALL_DISCHARGED");
+    assert!(value.get("gate").is_none());
+    let (code, _, md) = summary(&path, &dir);
+    assert_eq!(code, Some(0));
+    let text = read_md(&md);
+    assert!(text.contains("Model verification: **ALL_DISCHARGED**"));
+    assert!(!text.contains("Recorded verdict"));
+    let replay = intentower_cli::report::reproduce(&value, &path);
+    assert!(replay.starts_with("intentower verify "));
+    assert!(replay.ends_with(&format!("--out {}", dir.display())));
+    assert!(text.contains(&replay));
 }
 
 #[test]
@@ -286,4 +317,23 @@ fn report_runs_nothing_and_cannot_take_a_model_directory() {
     assert_eq!(code, Some(2));
     assert!(stderr.contains("Is a directory"), "{stderr}");
     assert!(!dir.join("summary.md").exists());
+}
+
+#[test]
+fn replay_uses_the_recorded_manifest_directory_for_nested_sources() {
+    let report = serde_json::json!({
+        "schema_version": "1.0",
+        "model_id": "MODEL-990",
+        "inputs": [
+            {"role":"model_source","path":"my project/sub/a.eventb","sha256":"a"},
+            {"role":"other","path":"my project/models.json","sha256":"b"},
+            {"role":"other","path":"approvals/baseline.json","sha256":"c"},
+            {"role":"policy","path":"project.json","sha256":"d"}
+        ]
+    });
+    let replay = intentower_cli::report::reproduce(&report, std::path::Path::new("out.json"));
+    assert!(
+        replay.starts_with("intentower gate 'my project' --model-id MODEL-990"),
+        "{replay}"
+    );
 }

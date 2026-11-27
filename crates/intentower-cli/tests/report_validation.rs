@@ -115,6 +115,70 @@ fn cases() -> Vec<Case> {
             valid: true,
         },
     ];
+    let mut verify = pass.clone();
+    verify.as_object_mut().unwrap().remove("gate");
+    verify["schema_version"] = json!("1.1");
+    verify["operation"] = json!("verify");
+    verify["verification"] = json!({"status":"ALL_DISCHARGED", "reasons":[]});
+    for (name, field, value, valid) in [
+        ("verify-success", "operation", json!("verify"), true),
+        (
+            "verify-impersonates-gate",
+            "operation",
+            json!("gate"),
+            false,
+        ),
+        ("verify-with-gate", "gate", pass["gate"].clone(), false),
+        (
+            "verify-labeled-historical",
+            "schema_version",
+            json!("1.0"),
+            false,
+        ),
+        (
+            "verify-with-artifacts",
+            "artifact_directory",
+            json!("pog/run-1"),
+            true,
+        ),
+        (
+            "verify-empty-artifact-path",
+            "artifact_directory",
+            json!(""),
+            false,
+        ),
+        (
+            "verify-success-build-failed",
+            "build_ok",
+            json!(false),
+            false,
+        ),
+        (
+            "verify-success-unsupported",
+            "obligations",
+            incomplete["obligations"].clone(),
+            false,
+        ),
+        (
+            "verify-counterexample-missing",
+            "verification",
+            json!({"status":"CANDIDATE_COUNTEREXAMPLE", "reasons":["claimed"]}),
+            false,
+        ),
+    ] {
+        variant(&mut cases, &verify, name, valid, |v| v[field] = value);
+    }
+    for field in ["operation", "verification"] {
+        variant(
+            &mut cases,
+            &verify,
+            format!("verify-missing-{field}"),
+            false,
+            |v| {
+                v.as_object_mut().unwrap().remove(field);
+            },
+        );
+    }
     for name in [
         "missing-status.invalid",
         "pass-with-unsupported.invalid",
@@ -612,7 +676,12 @@ fn real_pass_fail_and_incomplete_reports_remain_displayable_without_tools() {
             String::from_utf8_lossy(&result.stderr)
         );
         let summary = std::fs::read_to_string(out).unwrap();
-        assert!(summary.contains(&format!("Recorded verdict: **{verdict}**")));
+        let label = if name == "pass" {
+            "Recorded verdict"
+        } else {
+            "Historical result (command unknown; Gate acceptance unconfirmed)"
+        };
+        assert!(summary.contains(&format!("{label}: **{verdict}**")));
         assert!(summary.contains("authorizes nothing"));
         assert!(summary.contains("— FRESH"));
     }

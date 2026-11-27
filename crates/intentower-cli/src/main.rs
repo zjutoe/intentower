@@ -30,7 +30,7 @@ use intentower_cli::baseline;
 use intentower_cli::feedback;
 use intentower_cli::gate::policy::{self, Verdict};
 use intentower_cli::gate::provenance::{self, Input};
-use intentower_cli::report;
+use intentower_cli::report::{self, Operation};
 use intentower_cli::solver::cvc5::DEFAULT_TIMEOUT;
 
 mod gate_context;
@@ -55,9 +55,13 @@ fn run(name: &'static str, about: &'static str) -> Command {
         .arg(
             Arg::new("out")
                 .long("out")
-                .required(true)
+                .required(name == "gate")
                 .value_name("PATH")
-                .help("verify: output directory; gate: report file"),
+                .help(if name == "gate" {
+                    "report file"
+                } else {
+                    "output directory (default: artifacts/<model directory name>/)"
+                }),
         )
         .arg(
             Arg::new("policy")
@@ -244,13 +248,14 @@ fn escalate_command(sub: &clap::ArgMatches) -> ExitCode {
     };
 
     if sub.get_flag("next_step_only") {
+        if report::operation(&value) != Some(Operation::Gate) {
+            return fail(
+                "the automated next step requires a report from a current Gate run; run intentower gate",
+            );
+        }
         println!(
             "{}",
-            feedback::next_step(
-                &feedback::grouped(&value),
-                &stop_reason,
-                feedback::is_stale(&value)
-            )
+            feedback::next_step(&value, &stop_reason, feedback::is_stale(&value))
         );
         return ExitCode::SUCCESS;
     }
@@ -267,11 +272,7 @@ fn escalate_command(sub: &clap::ArgMatches) -> ExitCode {
     println!(
         "ESCALATE {} next={}",
         value["model_id"].as_str().unwrap_or("?"),
-        feedback::next_step(
-            &feedback::grouped(&value),
-            &stop_reason,
-            feedback::is_stale(&value),
-        )
+        feedback::next_step(&value, &stop_reason, feedback::is_stale(&value),)
     );
     ExitCode::SUCCESS
 }
@@ -324,6 +325,12 @@ fn write_review_output(
             .into_iter()
             .map(|input| PathBuf::from(input.path)),
     );
+    if let Some(directory) = value["artifact_directory"].as_str() {
+        inputs.extend(output_paths::verify_artifacts(
+            std::path::Path::new(directory),
+            value["obligations"].as_array().unwrap().len(),
+        ));
+    }
     output_paths::check(&[out], &inputs)?;
     if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
         std::fs::create_dir_all(parent)
@@ -349,7 +356,7 @@ fn report_command(sub: &clap::ArgMatches) -> ExitCode {
         return fail(err);
     }
 
-    let verdict = value["gate"]["status"].as_str().unwrap();
+    let verdict = report::result(&value)["status"].as_str().unwrap();
     let not_proved = value["obligations"]
         .as_array()
         .map(|rows| {
@@ -358,8 +365,13 @@ fn report_command(sub: &clap::ArgMatches) -> ExitCode {
                 .count()
         })
         .unwrap_or(0);
+    let origin = match report::operation(&value) {
+        Some(Operation::Gate) => "gate",
+        Some(Operation::Verify) => "verify",
+        None => "historical result (operation unknown)",
+    };
     println!(
-        "{verdict} {} obligations, {not_proved} not proved",
+        "{origin}: {verdict}, {} obligations, {not_proved} not proved",
         value["obligations"]
             .as_array()
             .map(|rows| rows.len())
@@ -374,8 +386,8 @@ fn report_command(sub: &clap::ArgMatches) -> ExitCode {
         return ExitCode::from(2);
     }
     match verdict {
-        "PASS" => ExitCode::SUCCESS,
-        "FAIL" => ExitCode::from(1),
+        "PASS" | "ALL_DISCHARGED" => ExitCode::SUCCESS,
+        "FAIL" | "CANDIDATE_COUNTEREXAMPLE" => ExitCode::from(1),
         _ => ExitCode::from(2),
     }
 }
@@ -397,7 +409,6 @@ fn main() -> ExitCode {
     }
     let model_dir = PathBuf::from(sub.get_one::<String>("model_dir").unwrap());
     let model_id = sub.get_one::<String>("model_id").unwrap().clone();
-    let out = PathBuf::from(sub.get_one::<String>("out").unwrap());
     let root = match std::env::current_dir() {
         Ok(root) => root,
         Err(err) => return fail(format!("cannot determine project root: {err}")),
@@ -413,12 +424,6 @@ fn main() -> ExitCode {
             Some(path)
         }
     };
-    let report_path = if name == "verify" {
-        out.join("report.json")
-    } else {
-        out
-    };
-
     // A report is evidence about one run, never an input. Accepting one would
     // let an old or edited JSON authorize a PASS.
     if model_dir.extension().is_some_and(|ext| ext == "json")
@@ -435,6 +440,32 @@ fn main() -> ExitCode {
     if !model_dir.is_dir() {
         return fail(format!("model directory not found: {model_dir:?}"));
     }
+
+    let operation = if name == "gate" {
+        Operation::Gate
+    } else {
+        Operation::Verify
+    };
+    let report_path = match sub.get_one::<String>("out") {
+        Some(path) if name == "gate" => PathBuf::from(path),
+        Some(path) => PathBuf::from(path).join("report.json"),
+        None => {
+            let directory = match model_dir.canonicalize() {
+                Ok(path) => path,
+                Err(err) => {
+                    return fail(format!(
+                        "cannot resolve model directory {model_dir:?}: {err}"
+                    ));
+                }
+            };
+            let Some(model_name) = model_dir.file_name().or_else(|| directory.file_name()) else {
+                return fail("model directory has no name for the default output; supply --out");
+            };
+            PathBuf::from("artifacts")
+                .join(model_name)
+                .join("report.json")
+        }
+    };
 
     let manifest_path = model_dir.join("models.json");
     match std::fs::metadata(&manifest_path) {
@@ -597,20 +628,25 @@ fn main() -> ExitCode {
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or(std::path::Path::new("."))
         .join("pog");
-    let decision = policy::run_with(
-        &sources,
-        &model_id.to_lowercase(),
-        &work,
-        if context.is_some() {
-            None
-        } else {
-            policy_path.as_deref()
-        },
-        timeout,
-    );
+    let mut decision = if name == "verify" {
+        policy::verify_with(
+            &sources,
+            &model_id.to_lowercase(),
+            &root.join(work),
+            policy_path.as_deref(),
+            timeout,
+        )
+    } else {
+        policy::run_with(&sources, &model_id.to_lowercase(), &work, None, timeout)
+    };
     let decision = match &context {
         Some(context) => context.finish(decision, manifest_input),
-        None => decision,
+        None => {
+            // Standalone verify also selects sources from this manifest. Keep
+            // its location for report replay, without requiring a Gate baseline.
+            decision.inputs.push(manifest_input);
+            decision
+        }
     };
     // POG artifacts only exist after verification. Protect these actual
     // inputs too: neither writer may invalidate the evidence it publishes.
@@ -620,6 +656,12 @@ fn main() -> ExitCode {
             .iter()
             .map(|input| PathBuf::from(&input.path)),
     );
+    if let Some(directory) = &decision.artifact_directory {
+        input_paths.extend(output_paths::verify_artifacts(
+            directory,
+            decision.outcomes.len(),
+        ));
+    }
     if let Err(error) = output_paths::check(
         &[report_path.as_path(), failure_path.as_path()],
         &input_paths,
@@ -644,7 +686,7 @@ fn main() -> ExitCode {
             )),
         };
     }
-    let report = report::build(&model_id, &decision, tools);
+    let report = report::build(operation, &model_id, &decision, tools);
     if let Err(err) = report::validate(&report) {
         let failure = json!({
             "artifact_type": "report_format_failure",
@@ -669,16 +711,25 @@ fn main() -> ExitCode {
         ));
     }
 
-    println!(
-        "{} {} obligations, inputs {}",
-        decision.verdict.as_str(),
-        decision.outcomes.len(),
-        decision.inputs.len()
-    );
-    for reason in &decision.reasons {
-        println!("  - {reason}");
+    if name == "verify" {
+        println!(
+            "verify {}: {} obligations, counts {:?}, report {report_path:?}",
+            report::result(&report)["status"].as_str().unwrap(),
+            decision.outcomes.len(),
+            decision.counts,
+        );
+    } else {
+        println!(
+            "{} {} obligations, inputs {}",
+            decision.verdict.as_str(),
+            decision.outcomes.len(),
+            decision.inputs.len()
+        );
+        for reason in &decision.reasons {
+            println!("  - {reason}");
+        }
+        println!("report: {report_path:?}");
     }
-    println!("report: {report_path:?}");
 
     match decision.verdict {
         Verdict::Pass => ExitCode::SUCCESS,
@@ -707,14 +758,10 @@ mod tests {
     }
 
     #[test]
-    fn both_subcommands_require_a_model_dir_and_an_out() {
+    fn both_subcommands_require_a_model_dir_and_only_gate_requires_an_out() {
         for name in ["verify", "gate"] {
             let cases = [
                 (vec!["intentower", name], ErrorKind::MissingRequiredArgument),
-                (
-                    vec!["intentower", name, "models/counter"],
-                    ErrorKind::MissingRequiredArgument,
-                ),
                 (
                     vec!["intentower", name, "models/counter", "--out"],
                     ErrorKind::InvalidValue,
@@ -736,6 +783,18 @@ mod tests {
                 ])
                 .expect("{name} with a model dir and --out must parse");
         }
+        assert!(
+            command()
+                .try_get_matches_from(["intentower", "verify", "models/counter"])
+                .is_ok()
+        );
+        assert_eq!(
+            command()
+                .try_get_matches_from(["intentower", "gate", "models/counter"])
+                .unwrap_err()
+                .kind(),
+            ErrorKind::MissingRequiredArgument
+        );
     }
 
     #[test]

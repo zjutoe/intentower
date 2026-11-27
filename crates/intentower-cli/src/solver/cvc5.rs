@@ -48,6 +48,22 @@ impl Cvc5 {
     ///
     /// `label` is diagnostic text, never part of a filesystem name.
     pub fn check_sat(&self, label: &str, script: &str) -> Outcome {
+        self.check_sat_with_artifact(label, script, None)
+    }
+
+    pub(crate) fn check_sat_with_artifact(
+        &self,
+        label: &str,
+        script: &str,
+        retained_path: Option<&Path>,
+    ) -> Outcome {
+        // Preserve the submitted bytes independently of the private working
+        // copy that the solver receives and this call must clean up.
+        if let Some(path) = retained_path
+            && let Err(err) = write_script(path, script)
+        {
+            return Outcome::ToolError(format!("cannot retain SMT input for {label}: {err}"));
+        }
         let nonce = match SystemTime::now().duration_since(UNIX_EPOCH) {
             Ok(now) => now.as_nanos(),
             Err(err) => {
@@ -75,8 +91,20 @@ impl Cvc5 {
             ],
             self.timeout,
         );
+        let mut errors = Vec::new();
         if let Err(err) = std::fs::remove_file(&script_path) {
-            let reason = format!("cannot remove temporary SMT input {script_path:?}: {err}");
+            errors.push(format!(
+                "cannot remove temporary SMT input {script_path:?}: {err}"
+            ));
+        }
+        if let Some(path) = retained_path
+            && let Ok(run) = &result
+            && let Err(err) = run.save_logs(path)
+        {
+            errors.push(format!("cannot retain solver logs for {label}: {err}"));
+        }
+        if !errors.is_empty() {
+            let reason = errors.join("; ");
             return match &result {
                 Ok(run) => tool_error(
                     &format!(
@@ -172,12 +200,12 @@ fn write_script(path: &Path, script: &str) -> Result<(), String> {
         .create_new(true)
         .mode(0o600)
         .open(path)
-        .map_err(|err| format!("cannot create temporary SMT input {path:?}: {err}"))?;
+        .map_err(|err| format!("cannot create SMT input {path:?}: {err}"))?;
     if let Err(err) = file.write_all(script.as_bytes()) {
         drop(file);
         let cleanup = std::fs::remove_file(path);
         return Err(format!(
-            "cannot write temporary SMT input {path:?}: {err}; cleanup: {cleanup:?}"
+            "cannot write SMT input {path:?}: {err}; cleanup: {cleanup:?}"
         ));
     }
     Ok(())

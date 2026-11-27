@@ -1,4 +1,4 @@
-//! The frozen report 1.0 contract, without a new runtime dependency.
+//! The historical 1.0 and standalone verification 1.1 report contracts.
 //! Independent Draft202012Validator tests keep these explicit checks aligned
 //! with schemas/report.schema.json and scripts/validate-report.py.
 
@@ -7,6 +7,15 @@ use std::collections::BTreeSet;
 use serde_json::Value;
 
 pub(super) fn validate(report: &Value) -> Result<(), String> {
+    let (section, statuses): (&str, &[&str]) = match report["schema_version"].as_str() {
+        Some("1.0") => ("gate", &["PASS", "FAIL", "INCOMPLETE"]),
+        Some("1.1") => (
+            "verification",
+            &["ALL_DISCHARGED", "CANDIDATE_COUNTEREXAMPLE", "INCOMPLETE"],
+        ),
+        _ => return Err("schema_version must be 1.0 or 1.1".into()),
+    };
+    let verify = section == "verification";
     fields(
         report,
         "report",
@@ -19,13 +28,20 @@ pub(super) fn validate(report: &Value) -> Result<(), String> {
             "po_total",
             "obligations",
             "issues",
-            "gate",
+            section,
             "scope",
         ],
-        &[],
+        if verify {
+            &["operation", "artifact_directory"]
+        } else {
+            &[]
+        },
     )?;
-    if report["schema_version"] != "1.0" {
-        return Err("schema_version must be 1.0".to_string());
+    if verify {
+        choice(&report["operation"], "operation", &["verify"])?;
+        if let Some(directory) = report.get("artifact_directory") {
+            text(directory, "artifact_directory")?;
+        }
     }
     let model = pattern_text(&report["model_id"], "model_id")?;
     if !model
@@ -155,20 +171,16 @@ pub(super) fn validate(report: &Value) -> Result<(), String> {
         }
     }
 
-    let gate = &report["gate"];
-    fields(gate, "gate", &["status", "reasons"], &[])?;
-    let verdict = choice(
-        &gate["status"],
-        "gate/status",
-        &["PASS", "FAIL", "INCOMPLETE"],
-    )?;
-    let reasons = array(&gate["reasons"], "gate/reasons")?;
+    let result = &report[section];
+    fields(result, section, &["status", "reasons"], &[])?;
+    let verdict = choice(&result["status"], &format!("{section}/status"), statuses)?;
+    let reasons = array(&result["reasons"], &format!("{section}/reasons"))?;
     for reason in reasons {
-        text(reason, "gate/reasons entry")?;
+        text(reason, &format!("{section}/reasons entry"))?;
     }
-    if verdict == "PASS" {
+    if matches!(verdict, "PASS" | "ALL_DISCHARGED") {
         if !reasons.is_empty() {
-            return Err("gate/reasons must be empty for PASS".to_string());
+            return Err(format!("{section}/reasons must be empty for {verdict}"));
         }
         if !build_ok
             || obligations.is_empty()
@@ -176,13 +188,18 @@ pub(super) fn validate(report: &Value) -> Result<(), String> {
                 .iter()
                 .any(|row| row["status"] != "SMT_DISCHARGED")
         {
-            return Err(
-                "PASS requires build_ok, nonzero po_total and all obligations SMT_DISCHARGED"
-                    .to_string(),
-            );
+            return Err(format!(
+                "{verdict} requires build_ok, nonzero po_total and all obligations SMT_DISCHARGED"
+            ));
         }
     } else if reasons.is_empty() {
-        return Err("gate/reasons must explain a non-PASS verdict".to_string());
+        return Err(format!("{section}/reasons must explain {verdict}"));
+    } else if verdict == "CANDIDATE_COUNTEREXAMPLE"
+        && !obligations
+            .iter()
+            .any(|row| row["status"] == "NOT_DISCHARGED")
+    {
+        return Err("CANDIDATE_COUNTEREXAMPLE requires a NOT_DISCHARGED obligation".into());
     }
 
     let scope = &report["scope"];

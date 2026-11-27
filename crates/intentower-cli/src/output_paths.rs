@@ -76,6 +76,23 @@ impl Target {
     }
 }
 
+/// Derived reports must preserve the verify evidence named by the run.
+/// Use the fixed filenames and recorded PO count, including paths for any
+/// attempted call whose streams could not be saved.
+pub fn verify_artifacts(directory: &Path, obligations: usize) -> Vec<PathBuf> {
+    let mut paths = vec![
+        directory.join("rossi.stdout"),
+        directory.join("rossi.stderr"),
+        directory.join("obligations.json"),
+    ];
+    for index in 1..=obligations {
+        for extension in ["smt2", "stdout", "stderr"] {
+            paths.push(directory.join(format!("po-{index:04}.{extension}")));
+        }
+    }
+    paths
+}
+
 pub fn check(outputs: &[&Path], inputs: &[PathBuf]) -> Result<(), String> {
     let mut protected = inputs
         .iter()

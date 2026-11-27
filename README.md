@@ -142,11 +142,11 @@ T41 reproduced M0 96/96 and the M0+M1 project 270/270 discharged; the latter inc
 | Command | Current behavior |
 | --- | --- |
 | `gate` | Rebuild/reverify the selected model. Check the baseline, pinned policy and exact tool versions before proof, then recheck the bound context and inputs before delivery. Uses the current working directory as project root. |
-| `verify` | Rebuild/reverify without Gate's baseline/policy/version-match preconditions. Captures actual tool versions; `--out` is a directory rather than Gate's report file. |
+| `verify` | Check the selected model's proof obligations. The default output directory is `artifacts/<model directory name>/`. Use `--out` to select another directory. The report identifies this run's ordered PO list, SMT inputs and tool logs through its artifact directory. |
 | `report` | Strictly read a historical report, recheck input freshness and render Markdown without POG or SMT. A valid fresh report echoes its recorded 0/1/2 verdict; stale/invalid input exits 2. It cannot authorize a current PASS. |
 | `baseline` | Read-only hash and model-mapping comparison; 0 if unchanged, 2 on mismatch/error. No automatic refresh. |
 | `feedback` | Render one bounded packet from a non-PASS report with usable current refinement evidence; fail rather than truncate an oversized packet. |
-| `escalate` | Classify the report using the existing failure-priority table. `--next-step-only` prints one token for scripts; `--out` writes Markdown. |
+| `escalate` | Classify failures and explain the next step. `--next-step-only` requires an identifiable Gate report and prints one token for scripts. `--out` writes Markdown. |
 
 `doctor` and `po` are not implemented. Tool-call deadlines use `--timeout-secs`, then `INTENTOWER_TIMEOUT_SECS`, then 30 seconds by default; `INTENTOWER_CVC5` selects the solver executable. Gate still requires the selected solver's version to match policy. See each subcommand's `--help` for flags.
 

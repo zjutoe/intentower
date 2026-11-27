@@ -219,16 +219,17 @@ class MissingToolTests(unittest.TestCase):
         (self.bin / "rossi").unlink()  # only this test's own symlink
         self.diagnostic(self.run_cli(), "rossi", previous_report=original)
 
-    def test_real_success_after_failure_uses_frozen_report_and_real_versions(self):
+    def test_real_verify_success_after_failure_records_operation_and_real_versions(self):
         self.install("rossi", "timeout")
         self.diagnostic(self.run_cli("verify"), "cvc5", "verify")
         historical_failure = self.failure.read_bytes()
         self.install("cvc5")
         self.run_cli("verify", expected=0)
         report = json.loads(self.report.read_text())
-        self.assertEqual(report["schema_version"], "1.0")
+        self.assertEqual(report["schema_version"], "1.1")
         self.assertEqual(report["tools"], self.versions)
-        self.assertEqual(report["gate"]["status"], "PASS")
+        self.assertNotIn("gate", report)
+        self.assertEqual(report["verification"]["status"], "ALL_DISCHARGED")
         self.assertEqual(report["po_total"], 1)
         self.assertEqual(report["obligations"][0]["status"], "SMT_DISCHARGED")
         source = next(row for row in report["inputs"] if row["role"] == "model_source")

@@ -107,16 +107,37 @@ pub fn is_stale(report: &Value) -> bool {
 /// 6. the loop ran out of verifications or repairs, or Pi failed -> Codex
 ///    Review, because repeating the same attempt is not a plan
 /// 7. otherwise -> another repair round, if the loop still has budget
-pub fn next_step(
-    groups: &BTreeMap<String, Vec<String>>,
-    stop_reason: &str,
-    stale: bool,
-) -> &'static str {
+pub fn next_step(report: &Value, stop_reason: &str, stale: bool) -> &'static str {
     if stale {
         return "TOOLCHAIN_FIRST";
     }
+    let groups = grouped(report);
     if groups.is_empty() {
-        return "NONE";
+        if matches!(
+            report::result(report)["status"].as_str(),
+            Some("PASS" | "ALL_DISCHARGED")
+        ) {
+            return if report::operation(report) == Some(report::Operation::Gate) {
+                "NONE"
+            } else {
+                "RUN_GATE"
+            };
+        }
+        let has_issue = |code: &str| {
+            report["issues"]
+                .as_array()
+                .is_some_and(|issues| issues.iter().any(|issue| issue["code"] == code))
+        };
+        if report["build_ok"] == true
+            && !has_issue("PARSE_FAILURE")
+            && !has_issue("TOOL_ERROR")
+            && ["ZERO_PO", "MISSING_PO", "NO_BPO_FILE"]
+                .iter()
+                .any(|code| has_issue(code))
+        {
+            return "EXPERT_OR_SHRINK";
+        }
+        return "TOOLCHAIN_FIRST";
     }
     if groups
         .keys()
@@ -146,17 +167,22 @@ pub fn escalation(
     repairs: usize,
 ) -> String {
     let groups = grouped(report);
-    let verdict = report["gate"]["status"].as_str().unwrap_or("?");
-    let step = next_step(&groups, stop_reason, is_stale(report));
+    let result = report::result(report);
+    let verdict = result["status"].as_str().unwrap_or("?");
+    let step = next_step(report, stop_reason, is_stale(report));
     let mut out = String::new();
     out.push_str("# 下一步（升级路径）\n\n");
     out.push_str(&format!(
         "- 模型：`{}`，本轮判定 `{verdict}`\n- 编排器用量：验证 {verifications} 次，修复 {repairs} 次\n- 停止原因：`{stop_reason}`\n- **下一步：`{step}`**\n\n",
         report["model_id"].as_str().unwrap_or("?")
     ));
-    out.push_str(
-        "下一步只由 gate 报告与编排器计数器决定。Agent 自述“已解决”不改变下面任何一行；\n只有重新运行 gate 得到的新报告才能改变它。\n\n",
-    );
+    match report::operation(report) {
+        Some(report::Operation::Gate) => out.push_str("依据为 Gate 报告与编排器计数器。\n\n"),
+        Some(report::Operation::Verify) => {
+            out.push_str("依据为 verify 的模型义务检查。验收需运行 gate。\n\n")
+        }
+        None => out.push_str("历史报告的运行命令无法确认。验收需运行 gate。\n\n"),
+    }
 
     let stale_note = report::freshness(report);
     if !stale_note.is_empty() {
@@ -166,7 +192,12 @@ pub fn escalation(
         ));
     }
 
-    if groups.is_empty() {
+    if groups.is_empty() && !matches!(verdict, "PASS" | "ALL_DISCHARGED") {
+        out.push_str("需检查整轮判定理由：\n");
+        for reason in result["reasons"].as_array().into_iter().flatten() {
+            out.push_str(&format!("- {}\n", reason.as_str().unwrap_or("?")));
+        }
+    } else if groups.is_empty() {
         out.push_str("本轮没有未通过的义务，没有需要升级的失败类别。\n\n");
     } else {
         out.push_str("| 状态 | 条数 | 确定下一步 |\n|---|---|---|\n");
@@ -184,12 +215,14 @@ pub fn escalation(
         out.push('\n');
     }
 
-    if verdict == "PASS" && repairs > 0 {
+    if step == "NONE" && repairs > 0 {
         out.push_str(&format!(
             "本轮之前已修复 {repairs} 次并通过：改动的是 M1，闭环要人类读过 diff 才算成立，不由 Agent 自行认定。\n"
         ));
     }
-    if verdict != "PASS" && (repairs > 0 || stop_reason.contains("cap_exhausted")) {
+    if !matches!(verdict, "PASS" | "ALL_DISCHARGED")
+        && (repairs > 0 || stop_reason.contains("cap_exhausted"))
+    {
         out.push_str(&format!(
             "重复失败：已修复 {repairs} 次、验证 {verifications} 次仍未通过。自动修复到此为止，交 Codex Review / 人类复核，并保留全部轮次证据。\n"
         ));
@@ -295,8 +328,9 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
     }
     if groups.is_empty() {
         return Err(format!(
-            "every obligation of {} is discharged: there is no failure to repair, and a PASS report is not a repair input",
-            report["model_id"].as_str().unwrap_or("?")
+            "{} has no unproved obligation to quote in a repair packet (recorded result: {}); consult the report's run-level reasons",
+            report["model_id"].as_str().unwrap_or("?"),
+            report::result(report)["status"].as_str().unwrap_or("?"),
         ));
     }
 
@@ -304,17 +338,18 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
     let quoted = quoted_statuses(&groups);
     let round = PathBuf::from(ROUND_OUT);
     let reproduce = report::reproduce(report, &round);
+    let rerun_gate = report::rerun_command(report::Operation::Gate, report, &round);
+    let status = report::result(report)["status"].as_str().unwrap_or("?");
 
     let mut out = String::new();
     out.push_str("# 修复反馈包（本轮唯一输入）\n\n");
 
     out.push_str("## 1. 本轮判定\n\n");
     out.push_str(&format!(
-        "- 判定：`{}`（退出码 `{}`）\n- 义务总数：{}，未通过：{}\n- 复现：\n\n```sh\n{}\n```\n\n",
-        report["gate"]["status"].as_str().unwrap_or("?"),
-        match report["gate"]["status"].as_str() {
-            Some("PASS") => 0,
-            Some("FAIL") => 1,
+        "- 判定：`{status}`（退出码 `{}`）\n- 义务总数：{}，未通过：{}\n- 复现：\n\n{}\n\n",
+        match status {
+            "PASS" | "ALL_DISCHARGED" => 0,
+            "FAIL" | "CANDIDATE_COUNTEREXAMPLE" => 1,
             _ => 2,
         },
         report["po_total"],
@@ -412,8 +447,8 @@ pub fn render(report: &Value, budget: usize) -> Result<String, String> {
     );
     out.push_str("- 禁止改测试、schema、策略、基线；禁止扩大 F0\n\n");
 
-    out.push_str("## 6. 修完必须重跑（口头声明无效）\n\n```sh\n");
-    out.push_str(&reproduce);
+    out.push_str("## 6. 修完后运行 Gate 验收\n\n```sh\n");
+    out.push_str(&rerun_gate);
     out.push_str("\n./target/debug/intentower baseline\n```\n");
 
     let bytes = out.len();

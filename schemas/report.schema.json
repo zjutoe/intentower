@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://intentower.local/schemas/report.schema.json",
-  "title": "Intentower verification report (T23, frozen for Phase 1)",
+  "title": "Intentower Gate and standalone verification reports",
   "description": "One report per verification run. Every obligation carries a status; a result without a status is invalid. A report is evidence about a run, never an authorization: only `gate` (T25/T27) may conclude PASS, and it re-runs the POG and the solver instead of trusting this file.",
   "type": "object",
   "additionalProperties": false,
@@ -14,14 +14,25 @@
     "po_total",
     "obligations",
     "issues",
-    "gate",
     "scope"
+  ],
+  "oneOf": [
+    {
+      "properties": { "schema_version": { "const": "1.0" }, "operation": false, "artifact_directory": false, "verification": false },
+      "required": ["gate"]
+    },
+    {
+      "properties": { "schema_version": { "const": "1.1" }, "gate": false },
+      "required": ["operation", "verification"]
+    }
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0",
-      "description": "Frozen by T23. A report with any other value is not this schema."
+      "enum": ["1.0", "1.1"],
+      "description": "1.0 preserves the frozen Gate format and historical reports. 1.1 records standalone model verification."
     },
+    "operation": { "const": "verify" },
+    "artifact_directory": { "type": "string", "minLength": 1 },
     "model_id": {
       "type": "string",
       "pattern": "^MODEL-[0-9]{3}$",
@@ -65,6 +76,7 @@
       "description": "Every non-success condition a reviewer must see: outside F0, tool errors, stale inputs, duplicate or missing obligations."
     },
     "gate": { "$ref": "#/$defs/gate" },
+    "verification": { "$ref": "#/$defs/verification" },
     "scope": { "$ref": "#/$defs/scope" }
   },
   "$defs": {
@@ -149,6 +161,18 @@
           "then": { "properties": { "reasons": { "minItems": 1 } } }
         }
       ]
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reasons"],
+      "properties": {
+        "status": { "enum": ["ALL_DISCHARGED", "CANDIDATE_COUNTEREXAMPLE", "INCOMPLETE"] },
+        "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      },
+      "if": { "properties": { "status": { "const": "ALL_DISCHARGED" } } },
+      "then": { "properties": { "reasons": { "maxItems": 0 } } },
+      "else": { "properties": { "reasons": { "minItems": 1 } } }
     },
     "scope": {
       "type": "object",

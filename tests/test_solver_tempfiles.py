@@ -70,7 +70,7 @@ sys.exit(result.returncode)
         self.assertEqual(p.returncode, 2, p)
         self.assertNotIn("panicked", p.stderr)
         report = json.loads((root / "out/report.json").read_text())
-        self.assertEqual(report["gate"]["status"], "INCOMPLETE")
+        self.assertEqual(report["verification"]["status"], "INCOMPLETE")
         self.assertEqual(report["obligations"][0]["status"], "TOOL_ERROR")
         self.assertIn("unsat", report["obligations"][0]["detail"])
         self.assertIn("solver-cleanup-marker", report["obligations"][0]["detail"])
@@ -96,10 +96,19 @@ result=subprocess.run([real,*sys.argv[1:]],timeout=4)
 sys.exit(result.returncode)
 """)
                 processes.append(subprocess.Popen(self.command(), cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
-            for root, process, code, verdict in zip(roots, processes, [0, 1], ["PASS", "FAIL"]):
+            for root, process, code, verdict in zip(roots, processes, [0, 1], ["ALL_DISCHARGED", "CANDIDATE_COUNTEREXAMPLE"]):
                 stdout, stderr = process.communicate(timeout=15)
                 self.assertEqual(process.returncode, code, (stdout, stderr))
-                self.assertEqual(json.loads((root / "out/report.json").read_text())["gate"]["status"], verdict)
+                report = json.loads((root / "out/report.json").read_text())
+                self.assertEqual(report["verification"]["status"], verdict)
+                artifacts = root / report["artifact_directory"]
+                ids = json.loads((artifacts / "obligations.json").read_text())
+                self.assertEqual(ids, [row["id"] for row in report["obligations"]])
+                self.assertEqual((artifacts / "po-0001.smt2").read_bytes(), (root / "script-before").read_bytes())
+                self.assertEqual((artifacts / "po-0001.stdout").read_text().strip(), "unsat" if code == 0 else "sat")
+                self.assertEqual((artifacts / "po-0001.stderr").read_bytes(), b"")
+                self.assertTrue((artifacts / "rossi.stdout").is_file())
+                self.assertTrue((artifacts / "rossi.stderr").is_file())
                 self.assertEqual((root / "script-before").read_bytes(), (root / "script-after").read_bytes())
                 self.assertFalse(Path((root / "script-path").read_text()).exists())
             self.assertNotEqual(
@@ -111,6 +120,26 @@ sys.exit(result.returncode)
                 if process.poll() is None:
                     process.kill()
                     process.communicate(timeout=10)
+
+    def test_artifact_write_failure_is_visible_and_retry_keeps_the_failed_run(self):
+        root = self.fixture("blocked-log")
+        # A preexisting entry in the exclusively created run cannot be replaced.
+        env = self.wrapper(root, """run = next((root/'out/pog').glob('run-*'))
+(run/'po-0001.stdout').write_text('reserved')
+""")
+        refused = subprocess.run(self.command(), cwd=root, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(refused.returncode, 2, refused)
+        report = json.loads((root / "out/report.json").read_text())
+        self.assertEqual(report["verification"]["status"], "INCOMPLETE")
+        self.assertIn("cannot retain solver logs", report["obligations"][0]["detail"])
+        first = root / report["artifact_directory"]
+        self.assertEqual((first / "po-0001.stdout").read_text(), "reserved")
+        succeeded = subprocess.run(self.command(), cwd=root, env=self.env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(succeeded.returncode, 0, succeeded)
+        second = root / json.loads((root / "out/report.json").read_text())["artifact_directory"]
+        self.assertNotEqual(first, second)
+        self.assertEqual((first / "po-0001.stdout").read_text(), "reserved")
+        self.assertEqual((second / "po-0001.stdout").read_bytes(), b"unsat\n")
 
     def test_long_legal_label_does_not_become_a_filename(self):
         root = self.fixture("long-label", MODEL.replace("inv1", "i" * 230))
@@ -129,7 +158,11 @@ sys.exit(7)
 """)
         p = subprocess.run(self.command(), cwd=root, env=env, capture_output=True, text=True, timeout=15)
         self.assertEqual(p.returncode, 2, p)
-        row = json.loads((root / "out/report.json").read_text())["obligations"][0]
+        report = json.loads((root / "out/report.json").read_text())
+        row = report["obligations"][0]
+        artifacts = root / report["artifact_directory"]
+        self.assertEqual((artifacts / "po-0001.stdout").read_bytes(), b"unsat\n\xff")
+        self.assertEqual((artifacts / "po-0001.stderr").read_bytes(), b"\xfe")
         self.assertEqual(row["status"], "TOOL_ERROR")
         for detail in ("cannot remove", "ff", "fe", "unsat", "exit status: 7"):
             self.assertIn(detail, row["detail"])
@@ -149,7 +182,7 @@ sys.exit({exit_code})
                     report = json.loads((root / "out/report.json").read_text())
                     row = report["obligations"][0]
                     self.assertEqual(row["status"], "TOOL_ERROR")
-                    self.assertEqual(report["gate"]["status"], "INCOMPLETE")
+                    self.assertEqual(report["verification"]["status"], "INCOMPLETE")
                     for detail in ("not UTF-8", "ff", "unsat", "original-byte-marker"):
                         self.assertIn(detail, row["detail"])
 

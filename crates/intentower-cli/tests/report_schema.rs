@@ -129,7 +129,10 @@ fn the_schema_offers_exactly_the_statuses_and_kinds_the_code_produces() {
     // OTHER is the normalized spelling of po::Kind::Other.
     assert_eq!(kinds, ["INV", "GRD", "SIM", "FIS", "SEQ", "OTHER"]);
 
-    assert_eq!(s["properties"]["schema_version"]["const"], "1.0");
+    assert_eq!(
+        s["properties"]["schema_version"]["enum"],
+        serde_json::json!(["1.0", "1.1"])
+    );
     let required: Vec<&str> = s["$defs"]["obligation"]["required"]
         .as_array()
         .unwrap()

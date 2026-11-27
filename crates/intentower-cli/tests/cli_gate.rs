@@ -91,25 +91,37 @@ fn gate_exits_zero_only_when_every_obligation_is_discharged() {
     assert_eq!(report["schema_version"], "1.0");
     assert_eq!(report["scope"]["implementation_formally_verified"], false);
     assert_valid(&dir.join("gate.json"));
+    let (code, escalation, _) = run(&[
+        "escalate",
+        dir.join("gate.json").to_str().unwrap(),
+        "--repairs",
+        "1",
+    ]);
+    assert_eq!(code, Some(0));
+    assert!(escalation.contains("next=NONE"));
+    assert!(escalation.contains("闭环要人类读过 diff 才算成立"));
 }
 
 // SPEC-001 §13, revision R1 (human-approved 2026-11-03): the positive
 // acceptance case is MODEL-004, every obligation discharged, exit 0.
 #[test]
 fn the_spec_13_positive_case_is_verify_model_004_exiting_zero() {
-    let dir = out_dir("spec13-positive");
-    let (code, stdout, stderr) = run(&[
-        "verify",
-        repo("models/counter").to_str().unwrap(),
-        "--model-id",
-        "MODEL-004",
-        "--out",
-        dir.to_str().unwrap(),
-    ]);
-    println!("{stdout}{stderr}");
-    assert_eq!(code, Some(0), "the §13 positive case must exit 0");
+    let root = out_dir("spec13-positive");
+    let output = Command::new(BIN)
+        .current_dir(&root)
+        .arg("verify")
+        .arg(repo("models/counter"))
+        .args(["--model-id", "MODEL-004"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0), "{output:?}");
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert_eq!(stdout.lines().count(), 1);
+    assert!(stdout.contains("ALL_DISCHARGED"));
+    let dir = root.join("artifacts/counter");
     let report = report_at(&dir);
-    assert_eq!(report["gate"]["status"], "PASS");
+    assert_eq!(report["verification"]["status"], "ALL_DISCHARGED");
+    assert!(report.get("gate").is_none());
     assert!(
         report["po_total"].as_u64().unwrap() > 0,
         "zero obligations is never a pass"
@@ -122,6 +134,31 @@ fn the_spec_13_positive_case_is_verify_model_004_exiting_zero() {
         );
     }
     assert_valid(&dir.join("report.json"));
+    let artifacts = Path::new(report["artifact_directory"].as_str().unwrap());
+    let script = artifacts.join("po-0001.smt2");
+    let original = std::fs::read(&script).unwrap();
+    let alias = dir.join("script-alias.md");
+    std::fs::hard_link(&script, &alias).unwrap();
+    for out in [&script, &alias] {
+        let output = Command::new(BIN)
+            .current_dir(&root)
+            .arg("report")
+            .arg(dir.join("report.json"))
+            .arg("--out")
+            .arg(out)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2), "{output:?}");
+        assert!(String::from_utf8_lossy(&output.stderr).contains("overlaps"));
+        assert_eq!(std::fs::read(&script).unwrap(), original);
+    }
+    let (code, stdout, stderr) = run(&[
+        "escalate",
+        dir.join("report.json").to_str().unwrap(),
+        "--next-step-only",
+    ]);
+    assert_eq!(code, Some(2), "{stdout}{stderr}");
+    assert!(stdout.is_empty());
 }
 
 // SPEC-001 §13, revision R1: MODEL-001 is the named INCOMPLETE negative case.
@@ -139,7 +176,7 @@ fn verify_writes_a_valid_report_and_exits_two_for_an_undecided_obligation() {
     println!("{stdout}{stderr}");
     assert_eq!(code, Some(2), "INCOMPLETE must exit 2");
     let report = report_at(&dir);
-    assert_eq!(report["gate"]["status"], "INCOMPLETE");
+    assert_eq!(report["verification"]["status"], "INCOMPLETE");
     assert_eq!(report["po_total"], 20);
     assert_eq!(report["build_ok"], true);
     let statuses: Vec<&str> = report["obligations"]

@@ -89,6 +89,14 @@ pub fn status_for_encoding(error: &SmtError) -> Status {
 /// `MISSING`: those describe the evidence, not a solver answer, and are the
 /// gate's job (T25/T26).
 pub fn verify(po: &Po, solver: &Cvc5) -> Verdict {
+    verify_with_artifact(po, solver, None)
+}
+
+pub(crate) fn verify_with_artifact(
+    po: &Po,
+    solver: &Cvc5,
+    script_path: Option<&std::path::Path>,
+) -> Verdict {
     let script = match encode(po) {
         Ok(script) => script,
         Err(error) => {
@@ -102,7 +110,7 @@ pub fn verify(po: &Po, solver: &Cvc5) -> Verdict {
     };
 
     let started = std::time::Instant::now();
-    let outcome = solver.check_sat(&po.full_id(), &script);
+    let outcome = solver.check_sat_with_artifact(&po.full_id(), &script, script_path);
     let elapsed_ms = started.elapsed().as_millis();
 
     let detail = match &outcome {

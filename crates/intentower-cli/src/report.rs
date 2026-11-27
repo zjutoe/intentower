@@ -20,7 +20,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
 
-use crate::gate::policy::{Decision, Outcome};
+use crate::gate::policy::{Decision, Outcome, Verdict};
 use crate::gate::provenance::{self, Input};
 use crate::verify::Status;
 
@@ -159,6 +159,25 @@ pub(crate) struct ToolOutput {
     pub timed_out: bool,
 }
 
+impl ToolOutput {
+    /// Retain the exact bytes, including empty streams and non-UTF-8 diagnostics.
+    pub(crate) fn save_logs(&self, stem: &Path) -> io::Result<()> {
+        use std::io::Write;
+        for (ext, bytes) in [
+            ("stdout", &self.output.stdout),
+            ("stderr", &self.output.stderr),
+        ] {
+            let path = stem.with_extension(ext);
+            std::fs::File::create_new(&path)
+                .and_then(|mut file| file.write_all(bytes))
+                .map_err(|err| {
+                    io::Error::new(err.kind(), format!("cannot save {path:?}: {err}"))
+                })?;
+        }
+        Ok(())
+    }
+}
+
 struct ToolCapture(PathBuf);
 
 impl Drop for ToolCapture {
@@ -278,7 +297,46 @@ fn obligation_rows(outcomes: &[Outcome]) -> Vec<Value> {
         .collect()
 }
 
-pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Operation {
+    Verify,
+    Gate,
+}
+
+/// Schema 1.0 recorded both commands in the same shape. Only Gate took a
+/// baseline snapshot alongside the selected policy and manifest.
+pub fn operation(report: &Value) -> Option<Operation> {
+    if report["schema_version"] == "1.1" && report["operation"] == "verify" {
+        return Some(Operation::Verify);
+    }
+    let inputs = report["inputs"].as_array()?;
+    let pins = |role: &str, suffix: &str| {
+        inputs.iter().any(|input| {
+            input["role"] == role
+                && input["path"]
+                    .as_str()
+                    .is_some_and(|path| Path::new(path).ends_with(suffix))
+        })
+    };
+    (report["schema_version"] == "1.0"
+        && pins(provenance::OTHER, "approvals/baseline.json")
+        && pins(provenance::OTHER, "models.json")
+        && inputs
+            .iter()
+            .any(|input| input["role"] == provenance::POLICY))
+    .then_some(Operation::Gate)
+}
+
+/// Select the result section of a validated report, including historical 1.0.
+pub fn result(report: &Value) -> &Value {
+    if report["schema_version"] == "1.1" {
+        &report["verification"]
+    } else {
+        &report["gate"]
+    }
+}
+
+pub fn build(operation: Operation, model_id: &str, decision: &Decision, tools: Value) -> Value {
     let obligations = obligation_rows(&decision.outcomes);
 
     let mut issues: Vec<Value> = decision
@@ -311,8 +369,7 @@ pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
         "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state",
     }));
 
-    json!({
-        "schema_version": "1.0",
+    let mut report = json!({
         "model_id": model_id,
         "inputs": decision
             .inputs
@@ -330,22 +387,39 @@ pub fn build(model_id: &str, decision: &Decision, tools: Value) -> Value {
         "po_total": obligations.len(),
         "obligations": obligations,
         "issues": issues,
-        "gate": {
-            "status": decision.verdict.as_str(),
-            "reasons": decision.reasons,
-        },
         "scope": {
             // Retain actual attempt evidence even after freshness normalization.
             "eventb_model_smt_checked": decision.raw_outcomes.iter().any(|row| row.smt_checked),
             "implementation_formally_verified": false,
         },
-    })
+    });
+    match operation {
+        Operation::Gate => {
+            report["schema_version"] = json!("1.0");
+            report["gate"] =
+                json!({ "status": decision.verdict.as_str(), "reasons": decision.reasons });
+        }
+        Operation::Verify => {
+            report["schema_version"] = json!("1.1");
+            report["operation"] = json!("verify");
+            if let Some(directory) = &decision.artifact_directory {
+                report["artifact_directory"] = json!(directory);
+            }
+            let status = match decision.verdict {
+                Verdict::Pass => "ALL_DISCHARGED",
+                Verdict::Fail => "CANDIDATE_COUNTEREXAMPLE",
+                Verdict::Incomplete => "INCOMPLETE",
+            };
+            report["verification"] = json!({ "status": status, "reasons": decision.reasons });
+        }
+    }
+    report
 }
 
 /// An invalid ID inventory cannot be represented by report schema 1.0.
 /// Keep every original occurrence and its observed status, without a verdict.
 pub fn inventory_failure(model_id: &str, decision: &Decision, tools: Value) -> Value {
-    let mut failure = build(model_id, decision, tools);
+    let mut failure = build(Operation::Gate, model_id, decision, tools);
     let fields = failure.as_object_mut().unwrap();
     fields.remove("schema_version");
     fields.remove("gate");
@@ -490,28 +564,64 @@ fn counts(rows: &[&Value], field: &str) -> BTreeMap<String, usize> {
     tally
 }
 
-/// The command that would re-run this verdict, derived from the inputs the
-/// report itself names. Printed so a reviewer can re-check it, not stored.
+fn shell_arg(value: &str) -> String {
+    if !value.is_empty()
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_./-".contains(&b))
+    {
+        value.to_owned()
+    } else {
+        format!("'{}'", value.replace('\'', "'\\''"))
+    }
+}
+
 /// The command that would re-run this exact verdict, rebuilt from the inputs
 /// the report pins. Public because the repair packet must carry it verbatim.
 pub fn reproduce(report: &Value, report_path: &Path) -> String {
+    match operation(report) {
+        Some(source) => rerun_command(source, report, report_path),
+        None => "The original command is unknown for this historical report.".into(),
+    }
+}
+
+/// Format an explicitly selected operation using the recorded model and policy.
+pub fn rerun_command(operation: Operation, report: &Value, report_path: &Path) -> String {
     let inputs = recorded(report);
     let dir = inputs
         .iter()
-        .find(|input| input.role == provenance::MODEL_SOURCE)
+        .find(|input| {
+            input.role == provenance::OTHER && Path::new(&input.path).ends_with("models.json")
+        })
+        // Schema 1.0 reports created before manifest pinning used flat source directories.
+        .or_else(|| {
+            inputs
+                .iter()
+                .find(|input| input.role == provenance::MODEL_SOURCE)
+        })
         .and_then(|input| Path::new(&input.path).parent())
         .map(|parent| parent.to_string_lossy().to_string())
-        .filter(|parent| !parent.is_empty())
+        .map(|parent| shell_arg(if parent.is_empty() { "." } else { &parent }))
         .unwrap_or_else(|| "<MODEL_DIR>".to_string());
     let policy = inputs
         .iter()
         .find(|input| input.role == provenance::POLICY)
-        .map(|input| format!(" \\\n  --policy {}", input.path))
+        .map(|input| format!(" \\\n  --policy {}", shell_arg(&input.path)))
         .unwrap_or_default();
+    let (command, output) = match operation {
+        Operation::Gate => ("gate", report_path),
+        Operation::Verify => (
+            "verify",
+            report_path
+                .parent()
+                .filter(|dir| !dir.as_os_str().is_empty())
+                .unwrap_or(Path::new(".")),
+        ),
+    };
     format!(
-        "intentower gate {dir} --model-id {}{policy} \\\n  --out {}",
-        report["model_id"].as_str().unwrap_or("<MODEL_ID>"),
-        report_path.display()
+        "intentower {command} {dir} --model-id {}{policy} \\\n  --out {}",
+        shell_arg(report["model_id"].as_str().unwrap_or("<MODEL_ID>")),
+        shell_arg(&output.to_string_lossy())
     )
 }
 
@@ -528,11 +638,18 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
         .as_array()
         .map(|rows| rows.iter().collect())
         .unwrap_or_default();
-    let reasons: Vec<&str> = report["gate"]["reasons"]
+    let result = result(report);
+    let reasons: Vec<&str> = result["reasons"]
         .as_array()
         .map(|rows| rows.iter().filter_map(Value::as_str).collect())
         .unwrap_or_default();
-    let verdict = report["gate"]["status"].as_str().unwrap();
+    let source = operation(report);
+    let label = match source {
+        Some(Operation::Gate) => "Recorded verdict",
+        Some(Operation::Verify) => "Model verification",
+        None => "Historical result (command unknown; Gate acceptance unconfirmed)",
+    };
+    let verdict = result["status"].as_str().unwrap();
     let discharged = obligations
         .iter()
         .filter(|row| row["status"].as_str() == Some("SMT_DISCHARGED"))
@@ -545,7 +662,7 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
     let mut md = String::new();
     md.push_str(&format!(
         "# Intentower review summary — {}\n\n\
-         Recorded verdict: **{}** · {} obligations · {} discharged · build_ok={}\n\
+         {label}: **{}** · {} obligations · {} discharged · build_ok={}\n\
          Report: `{}` (schema {}) · tools: {} · {}\n\n\
          > This page restates one past run. It authorizes nothing: `intentower gate`\n\
          > re-runs the POG and cvc5 over the current files and writes its own report.\n",
@@ -562,7 +679,7 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
 
     md.push_str("\n## Why this verdict\n\n");
     if reasons.is_empty() {
-        md.push_str("- the gate recorded no reasons: every obligation was discharged\n");
+        md.push_str("- every obligation was discharged\n");
     } else {
         for reason in reasons {
             md.push_str(&format!("- {reason}\n"));
@@ -669,9 +786,12 @@ pub fn render_md(report: &Value, report_path: &Path, stale: &[String]) -> String
         md.push_str("- zero obligations: nothing at all was checked\n");
     }
 
-    md.push_str(&format!(
-        "\n## Re-run it\n\n```bash\n{}\n```\n",
-        reproduce(report, report_path)
-    ));
+    md.push_str("\n## Re-run it\n\n");
+    let replay = reproduce(report, report_path);
+    if source.is_some() {
+        md.push_str(&format!("```bash\n{replay}\n```\n"));
+    } else {
+        md.push_str(&format!("{replay}\n"));
+    }
     md
 }

@@ -155,9 +155,14 @@ os.execv({self.real[tool]!r}, [{self.real[tool]!r}, *args])
             report = c.root / report
         self.assertEqual(result.returncode, 1 if failing else 0, result.stdout + result.stderr)
         value = json.loads(report.read_text())
-        self.assertEqual(value["schema_version"], "1.0")
         self.assertTrue(value["build_ok"])
-        self.assertEqual(value["gate"]["status"], "FAIL" if failing else "PASS")
+        if result.args[1] == "verify":
+            self.assertEqual(value["schema_version"], "1.1")
+            self.assertNotIn("gate", value)
+            self.assertEqual(value["verification"]["status"], "CANDIDATE_COUNTEREXAMPLE" if failing else "ALL_DISCHARGED")
+        else:
+            self.assertEqual(value["schema_version"], "1.0")
+            self.assertEqual(value["gate"]["status"], "FAIL" if failing else "PASS")
         self.assertEqual(value["po_total"], 1)
         self.assertEqual(len(value["obligations"]), 1)
         self.assertEqual(value["obligations"][0]["status"],

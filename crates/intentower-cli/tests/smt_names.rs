@@ -81,8 +81,12 @@ fn verify(
         "Rossi must accept {case}: {report}"
     );
     assert_eq!(
-        report["gate"]["status"],
-        if bad { "FAIL" } else { "PASS" },
+        report["verification"]["status"],
+        if bad {
+            "CANDIDATE_COUNTEREXAMPLE"
+        } else {
+            "ALL_DISCHARGED"
+        },
         "{case}: {report}"
     );
     for tool in ["rossi", "cvc5"] {

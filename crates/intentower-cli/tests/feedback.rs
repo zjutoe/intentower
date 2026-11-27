@@ -215,8 +215,7 @@ fn a_pass_report_is_not_a_repair_input() {
     let (code, stdout, stderr, written) = packet_of(&value, "pass");
     assert_eq!(code, Some(2), "stdout {stdout}");
     assert!(
-        stderr.contains("no failure to repair")
-            && stderr.contains("PASS report is not a repair input"),
+        stderr.contains("no unproved obligation") && stderr.contains("recorded result: PASS"),
         "stderr: {stderr}"
     );
     assert!(written.is_none(), "a refused round leaves no packet behind");
@@ -475,7 +474,7 @@ fn a_status_that_is_not_classified_stops_instead_of_being_folded_in() {
     let value = with_status(FAIL, "WEIRD");
     let text = feedback::escalation(&value, "not_stopped", 0, 0);
     assert_eq!(
-        feedback::next_step(&feedback::grouped(&value), "not_stopped", false),
+        feedback::next_step(&value, "not_stopped", false),
         "UNCLASSIFIED_STOP"
     );
     assert!(text.contains("不在升级表内"), "{text}");
@@ -486,7 +485,7 @@ fn a_status_that_is_not_classified_stops_instead_of_being_folded_in() {
 }
 
 #[test]
-fn a_pass_after_a_repair_still_waits_for_a_human_to_read_the_diff() {
+fn a_legacy_pass_without_command_provenance_requires_a_fresh_gate() {
     let mut value = with_status(FAIL, "SMT_DISCHARGED");
     value["gate"] = serde_json::json!({ "status": "PASS", "reasons": [] });
     let text = escalation(
@@ -494,12 +493,10 @@ fn a_pass_after_a_repair_still_waits_for_a_human_to_read_the_diff() {
         "esc-pass",
         &["--stop-reason", "pass", "--repairs", "1"],
     );
-    assert_eq!(decided(&text), "NONE");
+    assert_eq!(decided(&text), "RUN_GATE");
     assert!(text.contains("没有需要升级的失败类别"), "{text}");
-    assert!(
-        text.contains("闭环要人类读过 diff 才算成立"),
-        "the agent may not declare the loop closed: {text}"
-    );
+    assert!(text.contains("运行命令无法确认"), "{text}");
+    assert!(!text.contains("次并通过"), "{text}");
 }
 
 #[test]

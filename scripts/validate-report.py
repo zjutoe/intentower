@@ -43,13 +43,17 @@ def problems(report, schema):
         yield f"duplicate obligation ids: {duplicates}"
 
     statuses = {o.get("status") for o in obligations}
-    if report.get("gate", {}).get("status") == "PASS":
+    result = report["verification"] if report["schema_version"] == "1.1" else report["gate"]
+    verdict = result["status"]
+    if verdict in ("PASS", "ALL_DISCHARGED"):
         if not report.get("build_ok"):
-            yield "PASS with build_ok false"
+            yield f"{verdict} with build_ok false"
         if report.get("po_total", 0) == 0:
-            yield "PASS with zero obligations"
+            yield f"{verdict} with zero obligations"
         if statuses - {"SMT_DISCHARGED"}:
-            yield f"PASS with non-discharged statuses: {sorted(statuses - {'SMT_DISCHARGED'})}"
+            yield f"{verdict} with non-discharged statuses: {sorted(statuses - {'SMT_DISCHARGED'})}"
+    elif verdict == "CANDIDATE_COUNTEREXAMPLE" and "NOT_DISCHARGED" not in statuses:
+        yield "CANDIDATE_COUNTEREXAMPLE requires a NOT_DISCHARGED obligation"
 
 
 def main():

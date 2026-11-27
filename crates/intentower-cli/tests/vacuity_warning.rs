@@ -92,7 +92,10 @@ fn fresh_report(
     ]);
     assert_exit(&run, expected_exit);
     let value = report::read(&report_path).unwrap();
-    assert_eq!(value["schema_version"], "1.0");
+    assert_eq!(
+        value["schema_version"],
+        if command == "verify" { "1.1" } else { "1.0" }
+    );
     assert_eq!(value["build_ok"], true);
     assert_eq!(
         value["scope"],
@@ -184,7 +187,7 @@ fn fresh_report(
     println!(
         "{label}: {} actual POs, verdict {}, warning present; evidence {}",
         rows.len(),
-        value["gate"]["status"],
+        report::result(&value)["status"],
         root.display()
     );
     (report_path, value, pos)
@@ -215,7 +218,7 @@ fn new_reports_qualify_pass_fail_and_incomplete_without_changing_verdicts() {
             "verify",
             "EVENT step THEN @act1 x := x + 1 END",
             0,
-            "PASS",
+            "ALL_DISCHARGED",
             "SMT_DISCHARGED",
         ),
         (
@@ -236,7 +239,7 @@ fn new_reports_qualify_pass_fail_and_incomplete_without_changing_verdicts() {
         ),
     ] {
         let (_, value, pos) = fresh_report(label, command, event, exit);
-        assert_eq!(value["gate"]["status"], verdict);
+        assert_eq!(report::result(&value)["status"], verdict);
         assert!(
             value["obligations"]
                 .as_array()
@@ -245,7 +248,7 @@ fn new_reports_qualify_pass_fail_and_incomplete_without_changing_verdicts() {
                 .any(|row| row["status"] == status)
         );
         if exit == 0 {
-            assert_eq!(value["gate"]["reasons"], json!([]));
+            assert_eq!(report::result(&value)["reasons"], json!([]));
             assert!(
                 value["obligations"]
                     .as_array()

@@ -179,7 +179,7 @@ impl Fixture {
             self.root.display()
         );
         let value = report::read(&self.report).unwrap();
-        assert_eq!(value["gate"]["status"], verdict);
+        assert_eq!(report::result(&value)["status"], verdict);
         assert_eq!(
             value["po_total"].as_u64().unwrap() as usize,
             value["obligations"].as_array().unwrap().len()
@@ -372,7 +372,12 @@ fn t38_valid_candidate_and_verify_isolation() {
         "rossi",
         "if phase=='version':\n    print('rossi unrelated-version')\n    sys.exit(0)",
     );
-    f.checked_report(&f.run("verify", &[]), 0, "PASS");
+    let standalone = f.checked_report(&f.run("verify", &[]), 0, "ALL_DISCHARGED");
+    assert_eq!(standalone["operation"], "verify");
+    assert!(standalone.get("gate").is_none());
+    assert!(standalone["inputs"].as_array().unwrap().iter().any(
+        |row| row["role"] == "other" && row["path"].as_str().unwrap().ends_with("models.json")
+    ));
 }
 
 #[test]
@@ -735,7 +740,12 @@ fn review_p1_outputs_preserve_current_po_artifacts() {
         for diagnostic in [false, true] {
             for hardlink in [false, true] {
                 let f = Fixture::new(&format!("po-output-{operation}-{diagnostic}-{hardlink}"));
-                f.checked_report(&f.run(operation, &[]), 0, "PASS");
+                let expected = if operation == "verify" {
+                    "ALL_DISCHARGED"
+                } else {
+                    "PASS"
+                };
+                f.checked_report(&f.run(operation, &[]), 0, expected);
                 let previous = std::fs::read(&f.report).unwrap();
                 // The diagnostic variant must exercise the duplicate-inventory writer.
                 if diagnostic && operation == "gate" {
