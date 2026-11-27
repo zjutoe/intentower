@@ -1,0 +1,21 @@
+{
+  "task_id": "C-01",
+  "version": 1,
+  "audience": "grader and independent technical reviewer; do not present before first response",
+  "scoring": "Each item 1 iff all required semantic elements present and no contradiction. Partial/incorrect/missing are separate labels with score0. Wording and formal terminology not required. No feedback before first-response snapshot.",
+  "items": [
+    {"id":"Q1a","required":"First reserve allowed, then held=3 paid=2","basis":"I1/I2"},
+    {"id":"Q1b","required":"Pay allowed, then held=2 paid=3; full capacity does not block conversion","basis":"I3; allow+counts sufficient, explanation optional"},
+    {"id":"Q2a","required":"Initial reserve disallowed because held+paid=5 (both categories occupy capacity)","basis":"I1/I2"},
+    {"id":"Q2b","required":"Cancellation allowed yielding held=0 paid=4; then reserve allowed yielding held=1 paid=4","basis":"I2/I4"},
+    {"id":"Q3a","required":"Checks abstract model initialization/transitions preserve nonnegative counts and capacity invariant, conditional on tool/encoding assumptions","basis":"summary paragraph1-2; equivalent safety description accepted"},
+    {"id":"Q3b","required":"No source-code correctness or deployment conclusion: no service implementation/tests/formal model-to-code link shown; PO result alone cannot authorize release","basis":"I5; summary paragraph3"},
+    {"id":"Q4a","required":"One formal-evidence limitation with explanation: tool/encoding soundness not independently established OR hypotheses consistency not established/vacuity risk OR model-to-intent correspondence only technical review, not proof of intended meaning","basis":"summary paragraph2; choose any one, no requirement to list all"},
+    {"id":"Q4b","required":"One concrete excluded service behavior (e.g. concurrent requests/database updates, real payments, identity, timing/expiration) plus lack of supporting model/testing/measurements for it","basis":"I5; summary paragraph3"},
+    {"id":"Q5a","required":"Cannot directly treat automatic10minute release as settled implementation detail; time/automatic expiration outside I5 and new observable behavior","basis":"I5/I6"},
+    {"id":"Q5b","required":"Present consequential choice to human and obtain explicit decision, record it in intent, then derive/update specification and implementation; answering experiment does not grant approval","basis":"I6; human decision+intent update+then downstream sufficient"}
+  ],
+  "dimensions": {"behavior":["Q1a","Q1b","Q2a","Q2b"],"verification_scope":["Q3a","Q3b"],"remaining_risks":["Q4a","Q4b"],"intent_authority":["Q5a","Q5b"]},
+  "unscored": ["personal sufficiency judgement", "minutes", "help/drilldown/exposure declarations"],
+  "interpretation": "Only full first-response correctness with disclosed packet-only process supports this case; cannot establish general comprehension, comparative benefit, actual human-approved product intent alignment, or overall Phase1 success"
+}

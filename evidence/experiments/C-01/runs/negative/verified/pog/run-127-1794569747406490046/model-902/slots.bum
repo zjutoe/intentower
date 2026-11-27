@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile version="5" org.eventb.core.configuration="org.eventb.core.fwd">
+    <org.eventb.core.variable name="held" org.eventb.core.identifier="held"/>
+    <org.eventb.core.variable name="paid" org.eventb.core.identifier="paid"/>
+    <org.eventb.core.invariant name="held_nonnegative" org.eventb.core.label="held_nonnegative" org.eventb.core.predicate="held ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="paid_nonnegative" org.eventb.core.label="paid_nonnegative" org.eventb.core.predicate="paid ≥ 0" org.eventb.core.theorem="false"/>
+    <org.eventb.core.invariant name="capacity" org.eventb.core.label="capacity" org.eventb.core.predicate="held + paid ≤ 5" org.eventb.core.theorem="false"/>
+    <org.eventb.core.event name="INITIALISATION" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="held_zero" org.eventb.core.label="held_zero" org.eventb.core.assignment="held ≔ 0"/>
+        <org.eventb.core.action name="paid_zero" org.eventb.core.label="paid_zero" org.eventb.core.assignment="paid ≔ 0"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="reserve" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="reserve">
+        <org.eventb.core.guard name="space" org.eventb.core.label="space" org.eventb.core.predicate="held + paid ≤ 5"/>
+        <org.eventb.core.action name="take" org.eventb.core.label="take" org.eventb.core.assignment="held ≔ held + 1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="pay" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="pay">
+        <org.eventb.core.guard name="has_hold" org.eventb.core.label="has_hold" org.eventb.core.predicate="held &gt; 0"/>
+        <org.eventb.core.action name="release_hold" org.eventb.core.label="release_hold" org.eventb.core.assignment="held ≔ held − 1"/>
+        <org.eventb.core.action name="confirm" org.eventb.core.label="confirm" org.eventb.core.assignment="paid ≔ paid + 1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="cancel_hold" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="cancel_hold">
+        <org.eventb.core.guard name="has_hold" org.eventb.core.label="has_hold" org.eventb.core.predicate="held &gt; 0"/>
+        <org.eventb.core.action name="release_hold" org.eventb.core.label="release_hold" org.eventb.core.assignment="held ≔ held − 1"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

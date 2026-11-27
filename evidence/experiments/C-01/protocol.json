@@ -1,0 +1,33 @@
+{
+  "task_id": "C-01",
+  "version": 1,
+  "design": "One new open-packet comprehension case; one human participant; no control arm, no randomisation, no causal or population claim",
+  "parent": ["INT-001 G-01 / U-03 / C-02 / C-06", "SPEC-001 verify contract", "phase1-closeout C-01 / DoD-08 / RQ-01"],
+  "stimulus_status": "agent-authored experimental intent, not human-approved product intent",
+  "participant_allowlist": ["participant.md", "response.json"],
+  "pre_delivery_gate": "A non-author reviews task, protocol, packet, rubric, model traceability and actual positive/negative evidence; findings resolved, hashes frozen before participant delivery",
+  "timing": {
+    "reading_minutes": "self-reported active time from case intent through summary and questions before answering",
+    "answering_minutes": "self-reported active answering time including rereading the packet",
+    "excluded": "breaks, waiting, unrelated operations; never infer from chat timestamps",
+    "missing": "null plus explanation, never guessed or filled by agent",
+    "comparison": "report both and their sum when known; <=30 minutes refers only to this packet session, not all G-01 intent/decision/approval costs"
+  },
+  "primary_outcome": {
+    "units": "10 binary content items, two per question; assess semantic equivalence, not wording",
+    "correct": "all required elements of item, without contradictory claim",
+    "incorrect": "explicit incompatible answer; retain verbatim",
+    "partial": "some required elements, not all; counts 0 but recorded distinctly",
+    "missing": "blank, null or explicitly uncertain; counts 0 but recorded distinctly",
+    "support_for_this_case": "10/10 first-response content items, self-report only allowed packet, no outside help or prior answer/model exposure, process fields complete",
+    "otherwise": "report per-item evidence and limits; no criterion relaxation or substitution of corrected answers",
+    "missing_time": "content remains assessable; timed-session outcome incomplete",
+    "ambiguous_item": "record ambiguity; no retroactive answer-key adjustment or removal to claim original success; a changed question requires a new version/case"
+  },
+  "first_response": "snapshot received response bytes/message verbatim before feedback; freeze its hash and source; score separately from any later correction",
+  "assistance": "Packet rereading allowed; other artifacts, AI and human help disclosed. May drill down if needed, but that response cannot support packet-only outcome. Filesystem is shared, no secure blinding or independent access telemetry.",
+  "exposure": "New domain/questions relative to T40, but participant has previous project knowledge; familiarity and any tool-log/answer exposure must be self-reported, not assumed absent",
+  "technical_oracle": "Actual positive model verify exit0 with 10/10 discharged; deliberate <= capacity guard mutation exit1 with one not-discharged capacity obligation. This is preparation validation, not a second human observation or a Gate approval.",
+  "after_response": "Grade fixed rubric, retain verbatim original, give feedback, record whether material understood and drilldown needed. Add C-01 result without rewriting historical T40; do not automatically mark global DoD-08/RQ-01 or Phase1 MVP closed.",
+  "not_measured": ["actual product acceptance", "implementation correctness", "comparative workflow benefit", "population comprehension accuracy", "whole-workflow cost", "Pi/Strata ability"]
+}

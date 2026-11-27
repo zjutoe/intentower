@@ -1,0 +1,41 @@
+{
+  "task_id": "C-01",
+  "scope": "Round2 delta-only review of two question clarifications before participant delivery",
+  "verdict": "accept",
+  "checks": {
+    "exact_two_requested_question_changes": true,
+    "old_packet_matches_prior_hash": true,
+    "rubric_unchanged": true,
+    "protocol_unchanged": true,
+    "all_other_original_reviewed_material_unchanged": true
+  },
+  "delta": "--- participant-before-round1.md\n+++ participant.md\n@@ -30,8 +30,8 @@\n 请按 Q1–Q5 回答，可简短说明理由。这里只考本案例，不要求形式化术语。\n \n 1. **Q1**：当前预留2、已付款2。依次“新预留1个”“将1个预留转为已付款”，每一步是否允许？每一步后两类数量各是多少？\n-2. **Q2**：当前预留1、已付款4。此时能否新预留1个？若先取消这1个预留，再尝试新预留1个，取消后、再次预留后两类数量各是多少？说明是否允许。\n-3. **Q3**：上述10条义务全通过，具体支持哪一类结论？能否据此认定一个真实预约服务的源码已被证明正确并可上线？为什么？\n+2. **Q2**：当前预留1、已付款4。此时能否新预留1个，为什么？若先取消这1个预留，再尝试新预留1个，取消后、再次预留后两类数量各是多少？说明是否允许。\n+3. **Q3**：上述10条义务全通过，具体支持哪一类结论，这一结论依赖什么工具或编码方面的前提？能否据此认定一个真实预约服务的源码已被证明正确并可上线？为什么？\n 4. **Q4**：请指出两项证据仍不能消除的风险：一项来自形式验证证据本身的限制，一项来自实际服务未覆盖的行为。分别说明目前缺少什么依据。\n 5. **Q5**：有人建议“预留10分钟未付款就自动释放”，并要求 Agent 直接补进实现。按本案例意图，能否直接视为普通实现细节执行？应先完成什么？\n \n",
+  "current_sha256": {
+    "evidence/experiments/C-01/participant.md": "ffd1602d8fb2e793eef1f910c2b5848997a51da5a88101f9208ce2ccd6793b09",
+    "evidence/experiments/C-01/rubric.json": "c09ab2131d55cfc6829b6f2689240312aecd08937f82b9dd44582cfc4b2169d0",
+    "evidence/experiments/C-01/protocol.json": "58583fc67e4eb6ec37e16a8be48ef7933b089d0d9e4b7d7cbcba390487bf2ff8"
+  },
+  "prior_technical_review": {
+    "path": "/tmp/intentower-c01-review.json",
+    "sha256": "d63eb305fe39654ddfdb56881d5e8c046f8fe92fa3d9381151d11506e9a2c978",
+    "reused_checks": [
+      "Positive real verify exit0 with10/10 discharged",
+      "Negative real verify exit1 with9 discharged and1 capacity NOT_DISCHARGED",
+      "Archived input hashes and unique capacity guard mutation",
+      "Model/summary/approval boundaries and single-case self-report limitations"
+    ]
+  },
+  "resolution": "Q2 explicitly requests why reservation is disallowed, matching Q2a. Q3 explicitly requests tool/encoding premises, matching Q3a. No rubric threshold, answer key, model, technical evidence or experiment scope changed.",
+  "commands_run": [
+    {
+      "command": "Python compare archived pre-revision participant against prior hash; exact two-string delta check; hash all originally reviewed files",
+      "exit_code": 0
+    }
+  ],
+  "findings": [],
+  "not_run": [
+    "No model/solver/full-suite rerun; unchanged passed technical evidence reused."
+  ],
+  "pre_delivery_condition": "Proceed with planned material freeze before participant delivery; freeze generation itself is not a new content review.",
+  "reviewer_check_note": "Initial exact-string probe assumed a question mark before each addition. Actual edited wording joins each addition with a comma; inspected delta is semantically equivalent and contains only the two requested question changes. Corrected the probe literal without changing author files."
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "C-01",
+  "received_at_utc": "2026-11-15T09:18:01.342363+00:00",
+  "source": "user chat response to five numbered process questions",
+  "verbatim": "1.是；2.不需要；3.没有；4.没有；5.是",
+  "question_order": [
+    "only_packet_and_response_read",
+    "drilldown_needed",
+    "outside_help_used",
+    "prior_case_or_answer_exposure",
+    "materials_sufficient_to_understand_delivery"
+  ],
+  "values": {
+    "only_packet_and_response_read": true,
+    "drilldown_needed": false,
+    "outside_help_used": false,
+    "prior_case_or_answer_exposure": false,
+    "materials_sufficient_to_understand_delivery": true
+  },
+  "first_response_raw_sha256": "0beb1431b98e2c6e7a0ffd79dc702ed3d9ec137ce4e0da98cdeb3f4dc5ddacdf",
+  "answer_content_feedback_given_before_process_supplement": false,
+  "interpretation": "Participant self-report only; no independent access telemetry. Does not overwrite null fields in original first response or imply all content criteria met."
+}

@@ -1,0 +1,37 @@
+MACHINE slots
+VARIABLES
+    held
+    paid
+INVARIANTS
+    @held_nonnegative held >= 0
+    @paid_nonnegative paid >= 0
+    @capacity held + paid <= 5
+EVENTS
+    EVENT INITIALISATION
+    THEN
+        @held_zero held := 0
+        @paid_zero paid := 0
+    END
+
+    EVENT reserve
+    WHERE
+        @space held + paid < 5
+    THEN
+        @take held := held + 1
+    END
+
+    EVENT pay
+    WHERE
+        @has_hold held > 0
+    THEN
+        @release_hold held := held - 1
+        @confirm paid := paid + 1
+    END
+
+    EVENT cancel_hold
+    WHERE
+        @has_hold held > 0
+    THEN
+        @release_hold held := held - 1
+    END
+END

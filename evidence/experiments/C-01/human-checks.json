@@ -1,0 +1,40 @@
+{
+  "task_id": "C-01",
+  "checked_at_utc": "2026-11-15T09:23:13.393794+00:00",
+  "checks": {
+    "raw_and_normalized_first_response_hashes": "passed",
+    "independent_review_input_hashes": "passed",
+    "original_answers_preserved_in_working_json": "passed",
+    "working_process_values_match_user_supplement": "passed",
+    "ten_unique_rubric_items_and_score7": "passed",
+    "self_reported_time_sum16_8": "passed",
+    "frozen_rubric_protocol_and_parent_hashes": "passed",
+    "participant_original_reconstruction_hash": "passed",
+    "result_links": "passed"
+  },
+  "known_deviation": "Current participant.md has user answer insertions; frozen reconstruction and submitted annotated snapshot preserved. Freeze not updated.",
+  "commands_run": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "no_solver_or_source_test_rerun": true
+}

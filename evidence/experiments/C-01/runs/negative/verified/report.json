@@ -1,0 +1,105 @@
+{
+  "build_ok": true,
+  "gate": {
+    "reasons": [
+      "1 obligation(s) NOT_DISCHARGED (candidate counterexample): slots::reserve/capacity/INV"
+    ],
+    "status": "FAIL"
+  },
+  "inputs": [
+    {
+      "path": "/tmp/intentower-c01-gsb1yy59/negative/model/slots.eventb",
+      "role": "model_source",
+      "sha256": "658fc0667af1eab565dc02ea1b86e7f6a6665393379b7407ff5268529b4b912b"
+    },
+    {
+      "path": "/tmp/intentower-c01-gsb1yy59/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bpo",
+      "role": "po_artifact",
+      "sha256": "882f745007672fe18259570ea34e775f1fae56e83e9cadf8994b9146d3e99c7b"
+    }
+  ],
+  "issues": [
+    {
+      "code": "COUNTEREXAMPLE",
+      "message": "NOT_DISCHARGED",
+      "obligation_id": "slots::reserve/capacity/INV"
+    },
+    {
+      "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+      "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+    }
+  ],
+  "model_id": "MODEL-902",
+  "obligations": [
+    {
+      "elapsed_ms": 8,
+      "id": "slots::INITIALISATION/capacity/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 7,
+      "id": "slots::INITIALISATION/held_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 7,
+      "id": "slots::INITIALISATION/paid_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "slots::cancel_hold/capacity/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 7,
+      "id": "slots::cancel_hold/held_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "slots::pay/capacity/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "slots::pay/held_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "slots::pay/paid_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 8,
+      "id": "slots::reserve/capacity/INV",
+      "kind": "INV",
+      "status": "NOT_DISCHARGED"
+    },
+    {
+      "elapsed_ms": 7,
+      "id": "slots::reserve/held_nonnegative/INV",
+      "kind": "INV",
+      "status": "SMT_DISCHARGED"
+    }
+  ],
+  "po_total": 10,
+  "schema_version": "1.0",
+  "scope": {
+    "eventb_model_smt_checked": true,
+    "implementation_formally_verified": false
+  },
+  "tools": {
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "rossi": "rossi 0.2.3"
+  }
+}

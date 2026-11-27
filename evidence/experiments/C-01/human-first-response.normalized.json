@@ -1,0 +1,23 @@
+{
+  "task_id": "C-01",
+  "packet_version": 1,
+  "reading_minutes": 1.3,
+  "answering_minutes": 15.5,
+  "timing_notes": "",
+  "answers": {
+    "Q1": "第一步允许，此后预留3个，已付款2个。第二步允许，此后预留2个，已付款3个。",
+    "Q2": "不能，因为预留数+已付款数不能大于5。取消后，预留0个，已付款4个。再次预留后，预留1个，已付款4个。两步操作都允许",
+    "Q3": "支持初始化、相关步骤对非负数、总容量不变量的支持。依赖Rossi、公式编码以及cvc5的正确性为前提。不能认定一个真实服务源码已被证明正确并可上线，因为:该结果依赖 Rossi、公式编码及 cvc5 的正确性；不是独立证明内核检查的证书。",
+    "Q4": "不能把工具判定扩展为所有真实场景都正确。本案例没有预约服务源码，没有源码测试、真实支付测试、数据库并发测试或响应时间测量",
+    "Q5": "不能。应先由人类裁定并补充案例意图"
+  },
+  "only_packet_and_response_read": null,
+  "drilldown_needed": null,
+  "other_materials_read": [],
+  "outside_help_used": null,
+  "help_details": "对Q4，我不是很理解问题的具体含义，给出的答案不是很有自信",
+  "prior_case_or_answer_exposure": null,
+  "exposure_details": "",
+  "materials_sufficient_to_understand_delivery": null,
+  "remaining_questions": ""
+}

@@ -1,0 +1,323 @@
+{
+  "task_id": "C-01",
+  "status": "done",
+  "stage": "human_observation_and_fixed_rubric_assessment_complete; success_criterion_not_established",
+  "changed_files": [
+    "tasks/TASK-C-01.md",
+    "tasks/C-01-results.json",
+    "evidence/experiments/C-01/#participant.md#",
+    "evidence/experiments/C-01/assessment.json",
+    "evidence/experiments/C-01/commands.json",
+    "evidence/experiments/C-01/freeze.json",
+    "evidence/experiments/C-01/human-annotated-participant.raw.md",
+    "evidence/experiments/C-01/human-checks.json",
+    "evidence/experiments/C-01/human-first-response.normalized.json",
+    "evidence/experiments/C-01/human-first-response.raw.txt",
+    "evidence/experiments/C-01/human-process-supplement.json",
+    "evidence/experiments/C-01/model/models.json",
+    "evidence/experiments/C-01/model/slots.eventb",
+    "evidence/experiments/C-01/participant-annotations.diff",
+    "evidence/experiments/C-01/participant-frozen-reconstructed.md",
+    "evidence/experiments/C-01/participant.md",
+    "evidence/experiments/C-01/participant.md~",
+    "evidence/experiments/C-01/preparation-checks.json",
+    "evidence/experiments/C-01/protocol.json",
+    "evidence/experiments/C-01/receipt.json",
+    "evidence/experiments/C-01/response.json",
+    "evidence/experiments/C-01/response.json~",
+    "evidence/experiments/C-01/result.md",
+    "evidence/experiments/C-01/review/human-assessment.json",
+    "evidence/experiments/C-01/review/participant-before-round1.md",
+    "evidence/experiments/C-01/review/round1.json",
+    "evidence/experiments/C-01/review/round2.json",
+    "evidence/experiments/C-01/rubric.json",
+    "evidence/experiments/C-01/runs/negative/model/models.json",
+    "evidence/experiments/C-01/runs/negative/model/slots.eventb",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/.project",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/.settings/org.eclipse.core.resources.prefs",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bcm",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bpo",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bps",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bum",
+    "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/sources/0/slots.eventb",
+    "evidence/experiments/C-01/runs/negative/verified/report.json",
+    "evidence/experiments/C-01/runs/positive/model/models.json",
+    "evidence/experiments/C-01/runs/positive/model/slots.eventb",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/.project",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/.settings/org.eclipse.core.resources.prefs",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bcm",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bpo",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bps",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bum",
+    "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/sources/0/slots.eventb",
+    "evidence/experiments/C-01/runs/positive/verified/report.json",
+    "evidence/experiments/C-01/technical-note.md"
+  ],
+  "commands_run": [
+    {
+      "command": [
+        "timeout",
+        "120",
+        "cargo",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.175949+00:00",
+      "seconds": 0.06959223933517933,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.245813+00:00",
+      "seconds": 0.0021637361496686935,
+      "exit_code": 0,
+      "stdout": "intentower 0.1.0\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "rossi",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.248333+00:00",
+      "seconds": 0.002668861299753189,
+      "exit_code": 0,
+      "stdout": "rossi 0.2.3\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "cvc5",
+        "--version"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.251277+00:00",
+      "seconds": 0.0030088722705841064,
+      "exit_code": 0,
+      "stdout": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]\ncompiled as a unrestricted build with GCC version 11.4.0 on Oct  8 2026 01:24:07\n\nCopyright (c) 2009-2026 by the authors and their institutional\naffiliations listed at https://cvc5.github.io/people.html\n\ncvc5 is open-source and is covered by the BSD license (modified).\n\nTHIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.\nUSE AT YOUR OWN RISK.\n\nThis version of cvc5 is linked against the following non-(L)GPL'ed\nthird party libraries.\n\n  CaDiCaL - Simplified Satisfiability Solver\n  See https://github.com/arminbiere/cadical for copyright information.\n\n  Editline Library\n  See https://thrysoee.dk/editline\n  for copyright information.\n\n  SymFPU - The Symbolic Floating Point Unit\n  See https://github.com/martin-cs/symfpu/tree/main for copyright information.\n\nThis version of cvc5 is linked against the following third party\nlibraries covered by the LGPLv3 license.\nSee licenses/lgpl-3.0.txt for more information.\n\n  GMP - Gnu Multi Precision Arithmetic Library\n  See http://gmplib.org for copyright information.\n\n  LibPoly polynomial library\n  See https://github.com/SRI-CSL/libpoly for copyright and\n  licensing information.\n\ncvc5 is statically linked against these libraries. To recompile\nthis version of cvc5 with different versions of these libraries\nfollow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md\n\nSee the file COPYING (distributed with the source code, and with\nall binaries) for the full cvc5 copyright, licensing, and (lack of)\nwarranty information.\n\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-gsb1yy59/positive/model",
+        "--model-id",
+        "MODEL-901",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-gsb1yy59/positive/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.255120+00:00",
+      "seconds": 0.13332349061965942,
+      "exit_code": 0,
+      "stdout": "PASS 10 obligations, inputs 2\nreport: \"/tmp/intentower-c01-gsb1yy59/positive/verified/report.json\"\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "timeout",
+        "120",
+        "/home/mye/src/llm/intentower/target/debug/intentower",
+        "verify",
+        "/tmp/intentower-c01-gsb1yy59/negative/model",
+        "--model-id",
+        "MODEL-902",
+        "--timeout-secs",
+        "10",
+        "--out",
+        "/tmp/intentower-c01-gsb1yy59/negative/verified"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.392194+00:00",
+      "seconds": 0.13276682421565056,
+      "exit_code": 1,
+      "stdout": "FAIL 10 obligations, inputs 2\n  - 1 obligation(s) NOT_DISCHARGED (candidate counterexample): slots::reserve/capacity/INV\nreport: \"/tmp/intentower-c01-gsb1yy59/negative/verified/report.json\"\n",
+      "stderr": "",
+      "expected_exit": 1
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "cwd": "/home/mye/src/llm/intentower",
+      "started_at": "2026-11-13T11:35:47.528232+00:00",
+      "seconds": 0.01415223814547062,
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "acceptance": {
+    "A1_real_positive_negative_evidence": "passed",
+    "A2_preregistered_material_and_independent_review": "passed",
+    "A3_protected_scope_and_frozen_material": "passed",
+    "A4_actual_human_first_response": "passed",
+    "A5_scored_case_result": "passed"
+  },
+  "proof_obligations": {
+    "status": "applicable",
+    "total": 20,
+    "discharged": 19,
+    "not_discharged": 1,
+    "unknown": 0,
+    "unsupported": 0,
+    "cases": [
+      {
+        "case": "positive",
+        "total": 10,
+        "discharged": 10,
+        "not_discharged": 0,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "case": "negative_control",
+        "total": 10,
+        "discharged": 9,
+        "not_discharged": 1,
+        "expected_exit": 1,
+        "actual_exit": 1
+      }
+    ],
+    "interpretation": "Two fixture runs, not20 independent theorems; intentional negative control detected. No implementation proof or human comprehension result."
+  },
+  "remaining_risks": [
+    "Q5 asks what to do first but rubric additionally requires explicit reason and downstream actions; the answer correctly states human decision and intent update. Strict unmet items are not evidence of misunderstanding.",
+    "Q4a has a borderline interpretation; tool assumptions appear in Q3, but specific missing basis/limitation is not explained clearly.",
+    "Q3b receives credit using explicit no-code/no-tests evidence in Q4; frozen protocol did not define answer-slot exclusivity.",
+    "Single experienced participant; packet rereading allowed; no independent access/time telemetry; personal sufficient judgement is not scored.",
+    "Predetermined10/10 content criterion not established; globalDoD08/RQ01/Phase1MVP remains open",
+    "Current participant.md contains user notes; original material reconstructed with matching frozen hash; no independent annotation-time telemetry",
+    "PO results below are preparation history, not rerun this turn; model/source correspondence remains unproved"
+  ],
+  "intent_or_spec_changed": false,
+  "protected_baseline_changed": false,
+  "experimental_material_created": true,
+  "next_task_suggestion": "Human choose whether to design a clearer new C-01 case/version or proceed to C-02 with limitations recorded; do not overwrite first answers or start another task automatically",
+  "source_tests": "not_run (no production changes)",
+  "commit": "not_run (not authorized)",
+  "evidence": {
+    "commands": "evidence/experiments/C-01/commands.json",
+    "preparation_checks": "evidence/experiments/C-01/preparation-checks.json",
+    "review": "evidence/experiments/C-01/review/round2.json",
+    "freeze": "evidence/experiments/C-01/freeze.json",
+    "human_assessment": "evidence/experiments/C-01/review/human-assessment.json",
+    "human_checks": "evidence/experiments/C-01/human-checks.json",
+    "case_result": "evidence/experiments/C-01/result.md"
+  },
+  "human_data": {
+    "first_response": "evidence/experiments/C-01/human-first-response.raw.txt",
+    "normalized_first_response": "evidence/experiments/C-01/human-first-response.normalized.json",
+    "process_supplement": "evidence/experiments/C-01/human-process-supplement.json",
+    "score": {
+      "correct": 7,
+      "partial": 3,
+      "incorrect": 0,
+      "missing": 0,
+      "total": 10
+    },
+    "timing": {
+      "reading_minutes": 1.3,
+      "answering_minutes": 15.5,
+      "sum_minutes": 16.8,
+      "measurement": "Human self-report only; normalization removes explicit min suffixes without changing values",
+      "interpretation": "16.8min describes this packet session only; not entire G01 intent/decision/approval cost, not causal/cross-workflow evidence."
+    },
+    "process_values": {
+      "only_packet_and_response_read": true,
+      "drilldown_needed": false,
+      "outside_help_used": false,
+      "prior_case_or_answer_exposure": false,
+      "materials_sufficient_to_understand_delivery": true
+    },
+    "feedback_given": true,
+    "feedback_file": "evidence/experiments/C-01/result.md",
+    "criterion_met": false,
+    "measurement_ambiguities_preserved": true
+  },
+  "independent_review": {
+    "reviewer": "/root/p2_occurrence_design_review",
+    "round1": "needs_changes: clarify two questions to match fixed rubric",
+    "author_repairs": 1,
+    "round2": "accept",
+    "source": "evidence/experiments/C-01/review/round2.json",
+    "model_rerun": "independent positive/negative verify recorded in round1; unchanged evidence reused in round2"
+  },
+  "freeze_verification": {
+    "checked_files": 32,
+    "parent_files": 7,
+    "all_sha256_match": true,
+    "freeze_sha256": "d7e2ab4856e0075c2e83b5cf6c6ab5c0b2755423126927110857d656dd12b1a9",
+    "performed_before_participant_delivery": true
+  },
+  "acceptance_explanation": "Task completion means actual observation and honest scoring delivered; it does not require or imply10/10 content success. A3 refers to preparation; user annotations after delivery are recorded in receipt and human checks.",
+  "new_checks_this_turn": {
+    "integrity_and_scoring": "passed; see human-checks.json",
+    "model_verification": "not_run (unchanged preparation evidence)",
+    "source_tests": "not_run (no production change)"
+  },
+  "phase1_mvp_success_established": false
+}

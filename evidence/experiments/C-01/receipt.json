@@ -1,0 +1,45 @@
+{
+  "task_id": "C-01",
+  "received_at_utc": "2026-11-15T09:17:21.437502+00:00",
+  "source": "response.json; user stated completed this turn",
+  "raw_snapshot": "human-first-response.raw.txt",
+  "raw_sha256": "0beb1431b98e2c6e7a0ffd79dc702ed3d9ec137ce4e0da98cdeb3f4dc5ddacdf",
+  "original_json_parse_error": "Expecting ',' delimiter: line 4 column 26 (char 71)",
+  "normalization": [
+    {
+      "field": "reading_minutes",
+      "original_token": "1.3 min",
+      "normalized_number": 1.3
+    },
+    {
+      "field": "answering_minutes",
+      "original_token": "15.5 min",
+      "normalized_number": 15.5
+    }
+  ],
+  "normalization_scope": "Only remove explicit minute-unit suffixes; answers/null fields unchanged; original response.json untouched",
+  "normalized_snapshot": "human-first-response.normalized.json",
+  "normalized_sha256": "8d79880a543da6a79e1574ac8ada10547daa272e2d9bae2f452ae77997d9694f",
+  "freeze_sha256": "d7e2ab4856e0075c2e83b5cf6c6ab5c0b2755423126927110857d656dd12b1a9",
+  "frozen_and_parent_hashes_checked": 39,
+  "mismatches": [
+    "evidence/experiments/C-01/participant.md"
+  ],
+  "mismatch_analysis": {
+    "frozen_packet_reconstructed_from_review_history": true,
+    "reconstructed_hash_matches_original_freeze": true,
+    "current_packet_only_inserts_answers_and_uncertainty_note": true,
+    "original_questions_and_summary_unchanged": true,
+    "annotation_diff": "participant-annotations.diff",
+    "annotated_packet_snapshot_sha256": "98ac242f5fb6bc9fbab4f2a608e57dd2301d3375ab73f3539dac7d25268f6131",
+    "limitation": "No independent telemetry of when annotations were added; preserve as submitted, do not re-freeze or overwrite user notes"
+  },
+  "feedback_given_before_snapshot": false,
+  "process_fields_missing": [
+    "only_packet_and_response_read",
+    "drilldown_needed",
+    "outside_help_used",
+    "prior_case_or_answer_exposure",
+    "materials_sufficient_to_understand_delivery"
+  ]
+}

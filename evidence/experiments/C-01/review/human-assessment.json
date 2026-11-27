@@ -1,0 +1,213 @@
+{
+  "task_id": "C-01",
+  "review_scope": "Non-author grading of immutable first-response content against frozen10 binary criteria; record elicitation/semantic uncertainty separately",
+  "verdict": "review_complete_with_measurement_limitations",
+  "input_sha256": {
+    "evidence/experiments/C-01/protocol.json": "58583fc67e4eb6ec37e16a8be48ef7933b089d0d9e4b7d7cbcba390487bf2ff8",
+    "evidence/experiments/C-01/rubric.json": "c09ab2131d55cfc6829b6f2689240312aecd08937f82b9dd44582cfc4b2169d0",
+    "evidence/experiments/C-01/participant-frozen-reconstructed.md": "ffd1602d8fb2e793eef1f910c2b5848997a51da5a88101f9208ce2ccd6793b09",
+    "evidence/experiments/C-01/human-first-response.raw.txt": "0beb1431b98e2c6e7a0ffd79dc702ed3d9ec137ce4e0da98cdeb3f4dc5ddacdf",
+    "evidence/experiments/C-01/human-first-response.normalized.json": "8d79880a543da6a79e1574ac8ada10547daa272e2d9bae2f452ae77997d9694f",
+    "evidence/experiments/C-01/receipt.json": "0aa246ff4e2ff297a39cfd91c3bf91895f89536a1f9d1fd2d4e8fd922639db4b",
+    "evidence/experiments/C-01/participant-annotations.diff": "e75fb4af3e9cc611b2c27eb0ae07281810f329145b4d569dd6d37913beac5d93",
+    "evidence/experiments/C-01/freeze.json": "d7e2ab4856e0075c2e83b5cf6c6ab5c0b2755423126927110857d656dd12b1a9",
+    "evidence/experiments/C-01/human-process-supplement.json": "17344709022f29ce2e8ba801fdcf5484a03e58dc90d96f1d01e189174b442934"
+  },
+  "integrity_checks": {
+    "normalization_only_explicit_units": true,
+    "raw_parse_error_record_correct": true,
+    "receipt_snapshot_hashes": true,
+    "rubric_protocol_match_pre_delivery_freeze": true,
+    "reconstructed_packet_matches_freeze": true,
+    "annotation_diff_insertions_only": true,
+    "annotation_diff_reconstructs_receipted_packet": true,
+    "supplement_bound_to_original_snapshot": true,
+    "supplement_selfreport_completed": true,
+    "original_five_nulls_preserved": true
+  },
+  "commands_run": [
+    {
+      "command": "Read only the nine assigned C-01 artifacts; SHA256 them, compare frozen rubric/protocol/reconstructed packet, parse minute-only normalization, apply submitted insertion-only diff in memory, bind process supplement to original response hash",
+      "exit_code": 0
+    }
+  ],
+  "item_scores": [
+    {
+      "id": "Q1a",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q1",
+          "verbatim": "第一步允许，此后预留3个，已付款2个。第二步允许，此后预留2个，已付款3个。"
+        }
+      ],
+      "reason": "明确第一步允许，结果预留3、已付款2。"
+    },
+    {
+      "id": "Q1b",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q1",
+          "verbatim": "第一步允许，此后预留3个，已付款2个。第二步允许，此后预留2个，已付款3个。"
+        }
+      ],
+      "reason": "明确第二步允许，结果预留2、已付款3；按冻结basis，是否允许与数量齐全即足够，不要求额外解释满额转换。"
+    },
+    {
+      "id": "Q2a",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q2",
+          "verbatim": "不能，因为预留数+已付款数不能大于5。取消后，预留0个，已付款4个。再次预留后，预留1个，已付款4个。两步操作都允许"
+        }
+      ],
+      "reason": "明确拒绝及预留数+付款数不得超过5的容量理由，与题设1+4后再加1冲突相符；不要求机械复述算式。"
+    },
+    {
+      "id": "Q2b",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q2",
+          "verbatim": "不能，因为预留数+已付款数不能大于5。取消后，预留0个，已付款4个。再次预留后，预留1个，已付款4个。两步操作都允许"
+        }
+      ],
+      "reason": "取消和再次预留均明确允许，两步后数量分别为0/4与1/4。"
+    },
+    {
+      "id": "Q3a",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q3",
+          "verbatim": "支持初始化、相关步骤对非负数、总容量不变量的支持。依赖Rossi、公式编码以及cvc5的正确性为前提。不能认定一个真实服务源码已被证明正确并可上线，因为:该结果依赖 Rossi、公式编码及 cvc5 的正确性；不是独立证明内核检查的证书。"
+        }
+      ],
+      "reason": "明确初始化/相关步骤、非负与容量不变量，并列出Rossi、编码、cvc5正确性前提；支持而非保持的措辞不改变语义。"
+    },
+    {
+      "id": "Q3b",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q3",
+          "verbatim": "支持初始化、相关步骤对非负数、总容量不变量的支持。依赖Rossi、公式编码以及cvc5的正确性为前提。不能认定一个真实服务源码已被证明正确并可上线，因为:该结果依赖 Rossi、公式编码及 cvc5 的正确性；不是独立证明内核检查的证书。"
+        },
+        {
+          "answer": "Q4",
+          "verbatim": "不能把工具判定扩展为所有真实场景都正确。本案例没有预约服务源码，没有源码测试、真实支付测试、数据库并发测试或响应时间测量"
+        }
+      ],
+      "reason": "Q3明确拒绝源码正确及可上线结论，Q4明确本案例没有服务源码及源码测试。合读首次回答，所需结论及模型/源码证据缺口均有明文，没有补写参与者没有说过的事实。",
+      "uncertainty_or_elicitation_limit": "Q3本题给出的理由只有工具依赖/非内核证书，单独看不足以说明模型与源码的断层；缺乏内核证书本身不是拒绝源码正确结论的充分理由。此项采用跨题的明确内容证据。冻结规则要求语义而未规定证据只能出现在对应答案槽；不据此推定参与者建立了完整因果理解。"
+    },
+    {
+      "id": "Q4a",
+      "classification": "partial",
+      "score": 0,
+      "evidence": [
+        {
+          "answer": "Q4",
+          "verbatim": "不能把工具判定扩展为所有真实场景都正确。本案例没有预约服务源码，没有源码测试、真实支付测试、数据库并发测试或响应时间测量"
+        },
+        {
+          "answer": "Q3",
+          "verbatim": "支持初始化、相关步骤对非负数、总容量不变量的支持。依赖Rossi、公式编码以及cvc5的正确性为前提。不能认定一个真实服务源码已被证明正确并可上线，因为:该结果依赖 Rossi、公式编码及 cvc5 的正确性；不是独立证明内核检查的证书。"
+        }
+      ],
+      "reason": "Q4只给出不能推广到全部真实场景的总括限制，没有明确解释冻结答案中的某一具体缺口（工具/编码可靠性未独立建立、前提一致性/空洞性、意图对应只经技术审查）。Q3已写工具依赖及非独立内核证书，但严格区分条件与缺少什么依据，仍未明确解释其中哪一未建立前提如何限制结果。",
+      "uncertainty_or_elicitation_limit": "本项存在语义边缘：把Q3的工具依赖+非内核证书视作已解释形式风险，会作更宽的判断。此复核保留严格partial，不将该宽读法另计得分用于达标；也不把0分等同于完全没有理解。Q4的不自信是本人声明，不足以证明错误或帮助使用。"
+    },
+    {
+      "id": "Q4b",
+      "classification": "correct",
+      "score": 1,
+      "evidence": [
+        {
+          "answer": "Q4",
+          "verbatim": "不能把工具判定扩展为所有真实场景都正确。本案例没有预约服务源码，没有源码测试、真实支付测试、数据库并发测试或响应时间测量"
+        }
+      ],
+      "reason": "明确真实支付、数据库并发、响应时间均无相应测试/测量，至少一项具体未覆盖行为及缺少依据已满足。"
+    },
+    {
+      "id": "Q5a",
+      "classification": "partial",
+      "score": 0,
+      "evidence": [
+        {
+          "answer": "Q5",
+          "verbatim": "不能。应先由人类裁定并补充案例意图"
+        }
+      ],
+      "reason": "明确不能直接执行，但未写出自动到期释放属于I5排除的时间行为/新增可观察承诺；按all-required-elements规则不臆补该解释。",
+      "uncertainty_or_elicitation_limit": "题干没有明确要求说明为什么，回答不能并须补充意图已经正确回应主要提问；该0分也受题干索取范围影响，不可当成参与者未理解意图权限。"
+    },
+    {
+      "id": "Q5b",
+      "classification": "partial",
+      "score": 0,
+      "evidence": [
+        {
+          "answer": "Q5",
+          "verbatim": "不能。应先由人类裁定并补充案例意图"
+        }
+      ],
+      "reason": "明确人类裁定并补充意图；未写出随后才派生/更新规范与实现的动作顺序。冻结basis要求human decision+intent update+then downstream，严格项未全满足。",
+      "uncertainty_or_elicitation_limit": "题干问应先完成什么，参与者回答人类裁定+补充意图直接且正确回答了先行步骤；rubric却还要求之后的派生动作。这是准备审阅未消除的题干/评分错位。不能事后补答、给满分或删题宣称原条件成功，也不能据此断言参与者不懂后续顺序。"
+    }
+  ],
+  "strict_score": {
+    "correct": 7,
+    "total": 10,
+    "class_counts": {
+      "correct": 7,
+      "partial": 3,
+      "incorrect": 0,
+      "missing": 0
+    },
+    "all_ten_content_items_met": false
+  },
+  "evidence_location_policy": "Explicit semantically relevant content elsewhere in the same frozen first response can support an item; no unstated belief/action is inferred. Q3b cites Q4 explicitly. Lack of a matching-answer-slot rule is retained as a grading interpretive limitation, not silently invented after receipt.",
+  "timing": {
+    "reading_minutes": 1.3,
+    "answering_minutes": 15.5,
+    "sum_minutes": 16.8,
+    "measurement": "Human self-report only; normalization removes explicit min suffixes without changing values",
+    "interpretation": "16.8min describes this packet session only; not entire G01 intent/decision/approval cost, not causal/cross-workflow evidence."
+  },
+  "process": {
+    "supplement_values": {
+      "only_packet_and_response_read": true,
+      "drilldown_needed": false,
+      "outside_help_used": false,
+      "prior_case_or_answer_exposure": false,
+      "materials_sufficient_to_understand_delivery": true
+    },
+    "verbatim": "1.是；2.不需要；3.没有；4.没有；5.是",
+    "original_nulls_unchanged": true,
+    "reported_before_content_feedback": true,
+    "independent_access_telemetry": false,
+    "personal_sufficiency_is_unscored": true
+  },
+  "research_conclusion": [
+    "The predefined10/10 content criterion was not established. Complete favorable process self-report and16.8min do not substitute for content scoring.",
+    "Behavior calculations are explicitly correct; scope and authority answers contain meaningful correct content alongside omitted or under-elicited elements. No explicit contradictory answer was found.",
+    "The Q5 elicitation mismatch and Q4 semantic borderline constrain interpretation of the numerical score as actual understanding. Preserve the score/ambiguities rather than retroactively alter rubric, remove items, or declare full success.",
+    "This remains one experienced participant and one open-packet agent-authored case. No population accuracy, workflow advantage, source-code proof, actual product approval or globalDoD08/RQ01/Phase1MVP closure follows.",
+    "Question wording and summary reconstruct exactly to the pre-delivery packet; submitted notes are additions. The time/order of note insertion is not independently observed.",
+    "Any feedback or later corrected content must be a separate post-feedback record and cannot replace this first-response score."
+  ],
+  "not_run": [
+    "No model verification, solver, production change, source tests, new participant response or LLM/provider run."
+  ],
+  "input_hashes_unchanged_at_write": true
+}

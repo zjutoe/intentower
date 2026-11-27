@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.scMachineFile org.eventb.core.accurate="true" org.eventb.core.configuration="org.eventb.core.fwd">
+<org.eventb.core.scInvariant name="'" org.eventb.core.label="held_nonnegative" org.eventb.core.predicate="held≥0" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative" org.eventb.core.theorem="false"/>
+<org.eventb.core.scInvariant name="(" org.eventb.core.label="paid_nonnegative" org.eventb.core.predicate="paid≥0" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative" org.eventb.core.theorem="false"/>
+<org.eventb.core.scInvariant name=")" org.eventb.core.label="capacity" org.eventb.core.predicate="held+paid≤5" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity" org.eventb.core.theorem="false"/>
+<org.eventb.core.scVariable name="held" org.eventb.core.abstract="false" org.eventb.core.concrete="true" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.variable#held" org.eventb.core.type="ℤ"/>
+<org.eventb.core.scVariable name="paid" org.eventb.core.abstract="false" org.eventb.core.concrete="true" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.variable#paid" org.eventb.core.type="ℤ"/>
+<org.eventb.core.scEvent name="paie" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION">
+<org.eventb.core.scAction name="'" org.eventb.core.assignment="held ≔ 0" org.eventb.core.label="held_zero" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION|org.eventb.core.action#held_zero"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="paid ≔ 0" org.eventb.core.label="paid_zero" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION|org.eventb.core.action#paid_zero"/>
+</org.eventb.core.scEvent>
+<org.eventb.core.scEvent name="paif" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="reserve" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve">
+<org.eventb.core.scGuard name="'" org.eventb.core.label="space" org.eventb.core.predicate="held+paid&lt;5" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve|org.eventb.core.guard#space" org.eventb.core.theorem="false"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="held ≔ held+1" org.eventb.core.label="take" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve|org.eventb.core.action#take"/>
+</org.eventb.core.scEvent>
+<org.eventb.core.scEvent name="paig" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="pay" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay">
+<org.eventb.core.scGuard name="'" org.eventb.core.label="has_hold" org.eventb.core.predicate="held&gt;0" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay|org.eventb.core.guard#has_hold" org.eventb.core.theorem="false"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="held ≔ held − 1" org.eventb.core.label="release_hold" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay|org.eventb.core.action#release_hold"/>
+<org.eventb.core.scAction name=")" org.eventb.core.assignment="paid ≔ paid+1" org.eventb.core.label="confirm" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay|org.eventb.core.action#confirm"/>
+</org.eventb.core.scEvent>
+<org.eventb.core.scEvent name="paih" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="cancel_hold" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold">
+<org.eventb.core.scGuard name="'" org.eventb.core.label="has_hold" org.eventb.core.predicate="held&gt;0" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold|org.eventb.core.guard#has_hold" org.eventb.core.theorem="false"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="held ≔ held − 1" org.eventb.core.label="release_hold" org.eventb.core.source="/model-901/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold|org.eventb.core.action#release_hold"/>
+</org.eventb.core.scEvent>
+</org.eventb.core.scMachineFile>

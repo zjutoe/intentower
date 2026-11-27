@@ -1,0 +1,104 @@
+{
+  "task_id": "C-01",
+  "checked_at": "2026-11-13T11:39:06.744773+00:00",
+  "checks": [
+    {
+      "case": "positive",
+      "po_total": 10,
+      "counts": {
+        "SMT_DISCHARGED": 10
+      },
+      "input_hash_checks": [
+        {
+          "path": "evidence/experiments/C-01/runs/positive/model/slots.eventb",
+          "sha256": "d469005d6737fbc1bc80f9a007a431114cf970e3369395b1f8897f67384eed9a",
+          "matches_report": true
+        },
+        {
+          "path": "evidence/experiments/C-01/runs/positive/verified/pog/run-19-1794569747269605241/model-901/slots.bpo",
+          "sha256": "2f09f8dc7d97345098f6386f72e22d20bdcb4db7f7cc1a00fb5e90f52304db43",
+          "matches_report": true
+        }
+      ],
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    },
+    {
+      "case": "negative",
+      "po_total": 10,
+      "counts": {
+        "SMT_DISCHARGED": 9,
+        "NOT_DISCHARGED": 1
+      },
+      "input_hash_checks": [
+        {
+          "path": "evidence/experiments/C-01/runs/negative/model/slots.eventb",
+          "sha256": "658fc0667af1eab565dc02ea1b86e7f6a6665393379b7407ff5268529b4b912b",
+          "matches_report": true
+        },
+        {
+          "path": "evidence/experiments/C-01/runs/negative/verified/pog/run-127-1794569747406490046/model-902/slots.bpo",
+          "sha256": "882f745007672fe18259570ea34e775f1fae56e83e9cadf8994b9146d3e99c7b",
+          "matches_report": true
+        }
+      ],
+      "scope": {
+        "eventb_model_smt_checked": true,
+        "implementation_formally_verified": false
+      },
+      "issues": [
+        {
+          "code": "COUNTEREXAMPLE",
+          "message": "NOT_DISCHARGED",
+          "obligation_id": "slots::reserve/capacity/INV"
+        },
+        {
+          "code": "ASSUMPTION_CONSISTENCY_NOT_ESTABLISHED",
+          "message": "assumption consistency not established: contradictory hypotheses can yield SMT_DISCHARGED without establishing the goal for a reachable state"
+        }
+      ]
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./target/debug/intentower",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "BASELINE OK: 9 hashes, 5 model ids pinned\n",
+      "stderr": ""
+    }
+  ],
+  "positive_matches_authored_source": true,
+  "negative_is_single_guard_mutation": true,
+  "human_answers_empty": true,
+  "note": "Checks before independent review and freeze; source tests not rerun; no human comprehension outcome yet"
+}

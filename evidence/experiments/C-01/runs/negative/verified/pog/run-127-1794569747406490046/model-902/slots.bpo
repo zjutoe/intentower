@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="held" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="paid" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="INITIALISATION/held_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaie"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#INITIALISATION\/held_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/paid_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaie"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#INITIALISATION\/paid_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="INITIALISATION/capacity/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaie"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0+0≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#INITIALISATION\/capacity\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpaie" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="held'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="paid'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpaie" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTIDENTpaie" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poSequent name="reserve/held_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaif"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="held+1≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#reserve\/held_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="reserve/capacity/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaif"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(held+1)+paid≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#reserve\/capacity\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpaif" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="held'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpaif" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTIDENTpaif" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="held+paid≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#reserve|org.eventb.core.guard#space"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="pay/held_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaig"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="held − 1≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#pay\/held_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="pay/paid_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaig"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="paid+1≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#pay\/paid_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="pay/capacity/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaig"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="held − 1+(paid+1)≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#pay\/capacity\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpaig" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="held'" org.eventb.core.type="ℤ"/>
+<org.eventb.core.poIdentifier name="paid'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpaig" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTIDENTpaig" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="held&gt;0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#pay|org.eventb.core.guard#has_hold"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="cancel_hold/held_nonnegative/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaih"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="held − 1≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#cancel_hold\/held_nonnegative\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poSequent name="cancel_hold/capacity/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTALLHYPpaih"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="held − 1+paid≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poSequent#cancel_hold\/capacity\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTpaih" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="held'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPpaih" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#EVTIDENTpaih" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="held&gt;0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.event#cancel_hold|org.eventb.core.guard#has_hold"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/model-902/slots.bpo|org.eventb.core.poFile#slots|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="held≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#held_nonnegative"/>
+<org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="paid≥0" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#paid_nonnegative"/>
+<org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="held+paid≤5" org.eventb.core.source="/model-902/slots.bum|org.eventb.core.machineFile#slots|org.eventb.core.invariant#capacity"/>
+</org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>
