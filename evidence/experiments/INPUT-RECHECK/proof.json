@@ -1,0 +1,281 @@
+{
+  "task": "INPUT-RECHECK",
+  "reviewed_inputs": {
+    "docs/INT-006.md": "54ee79d656ffe98415d56b69241b239953d6b06c56b9adacc890f07d542895ec",
+    "docs/SPEC-006.md": "857a5b1fe0e75276c0cc3da87d60d90f2651f47afd85a13e8252d90074d42a0d",
+    "evidence/experiments/JUDGE-DRIFT/proof.json": "cd5ca7aabcff5ffdd55efa0fecd0a60482b5d4bb357c65d8d88e6ccbcb3934c8"
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "checker_sha256": "c06daad3ba6888f5466b1a403ba357452cff08b2f94b9b83eb4ebe0ce27e7cc8",
+  "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+  "projection": {
+    "source_sha256": {
+      "crates/intentower-cli/src/gate/policy.rs": "77059ce71b22afc65282a38eb1f331041482e47592fd522a33e0c3634042086d",
+      "crates/intentower-cli/src/gate_context.rs": "7cbe77bf13640de8a9e791548dcd5d882f12ba1bafdba2fa5c20cc4db65bfee2",
+      "crates/intentower-cli/src/gate/provenance.rs": "af6157c6bb87d8dab5164353f4342d6f20e56bcd2c57b906291064aff2ab0f79"
+    },
+    "spans_inclusive": {
+      "A_READ": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        479,
+        486
+      ],
+      "A_ARTIFACTS": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        490,
+        502
+      ],
+      "A_COLLECT": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        544,
+        563
+      ],
+      "A_CALL": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        403,
+        403
+      ],
+      "A_ENUMERATE": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        404,
+        424
+      ],
+      "A_RETURN": [
+        "crates/intentower-cli/src/gate/policy.rs",
+        425,
+        453
+      ],
+      "B_READ": [
+        "crates/intentower-cli/src/gate_context.rs",
+        29,
+        36
+      ],
+      "B_LOOP": [
+        "crates/intentower-cli/src/gate_context.rs",
+        217,
+        226
+      ],
+      "B_RETURN": [
+        "crates/intentower-cli/src/gate_context.rs",
+        227,
+        250
+      ]
+    },
+    "mutations": {
+      "A_reuse_recorded_digest": [
+        "A_COLLECT",
+        "provenance::sha256(&bytes)",
+        "input.sha256.clone()"
+      ],
+      "B_ignore_read_error": [
+        "B_LOOP",
+        "Err(err) => changed.push(format!(\"STALE: cannot re-read {}: {err}\", input.path)),",
+        "Err(_) => {},"
+      ]
+    },
+    "probe_sha256": {
+      "original": "293ec8a2bed0b25caf79b3350ccf9c042f8dd0447e4089f042e76ba0c8b5378f",
+      "A_reuse_recorded_digest": "21442e4346dd01f32c7237daf813e6de8f1731aef2087b7befa6b27cdb348bbe",
+      "B_ignore_read_error": "c2659da2c594f1847222aef7685e1fa8444e48476edfd1a3cd9261455cdc9a25"
+    },
+    "increments": {
+      "A": {
+        "M": 0,
+        "D": 1,
+        "E": 1
+      },
+      "B": {
+        "M": 0,
+        "D": 1,
+        "E": 1
+      }
+    },
+    "cases": {
+      "S01": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S02": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S03": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S04": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S05": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S06": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S07": {
+        "A_local": 0,
+        "A_total": 0,
+        "A_verdict": "Pass",
+        "B_total": 0,
+        "final": "Pass"
+      },
+      "S08_A": {
+        "A_local": 0,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 0,
+        "final": "Incomplete"
+      },
+      "S08_B": {
+        "A_local": 0,
+        "A_total": 0,
+        "A_verdict": "Pass",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S09": {
+        "A_local": 0,
+        "A_total": 0,
+        "A_verdict": "Pass",
+        "B_total": 0,
+        "final": "Pass"
+      },
+      "S10_A": {
+        "A_local": 0,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 0,
+        "final": "Incomplete"
+      },
+      "S10_B": {
+        "A_local": 0,
+        "A_total": 0,
+        "A_verdict": "Pass",
+        "B_total": 1,
+        "final": "Incomplete"
+      },
+      "S11": {
+        "A_local": 1,
+        "A_total": 1,
+        "A_verdict": "Incomplete",
+        "B_total": 0,
+        "final": "Incomplete"
+      },
+      "S12": {
+        "A_local": 2,
+        "A_total": 2,
+        "A_verdict": "Incomplete",
+        "B_total": 2,
+        "final": "Incomplete"
+      },
+      "S13": {
+        "A_local": 2,
+        "A_total": 2,
+        "A_verdict": "Incomplete",
+        "B_total": 2,
+        "final": "Incomplete"
+      },
+      "only_B_deleted_last": {
+        "A_local": 0,
+        "A_total": 0,
+        "A_verdict": "Pass",
+        "B_total": 1,
+        "final": "Incomplete"
+      }
+    },
+    "empty_increments": {
+      "A": 0,
+      "B": 0
+    },
+    "controls": {
+      "A_reuse_recorded_digest": {
+        "case": "S11",
+        "observation": {
+          "A_local": 0,
+          "A_total": 0,
+          "A_verdict": "Pass",
+          "B_total": 0,
+          "final": "Pass"
+        },
+        "required": {
+          "A_local": 1,
+          "A_total": 1,
+          "B_total": 0,
+          "A_verdict": "Incomplete",
+          "final": "Incomplete"
+        }
+      },
+      "B_ignore_read_error": {
+        "case": "only_B_deleted_last",
+        "observation": {
+          "A_local": 0,
+          "A_total": 0,
+          "A_verdict": "Pass",
+          "B_total": 0,
+          "final": "Pass"
+        },
+        "required": {
+          "A_local": 0,
+          "A_total": 0,
+          "B_total": 1,
+          "A_verdict": "Pass",
+          "final": "Incomplete"
+        }
+      }
+    }
+  },
+  "obligations": [
+    {
+      "id": "A.empty",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(assert (distinct (> (+ 0 0) 0) (> 0 0)))\n(check-sat)\n"
+    },
+    {
+      "id": "A.append",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const reasons Int)\n(assert (>= reasons 0))\n(declare-const seen Bool)\n(assert (= (> reasons 0) (or (> 0 0) seen)))\n(declare-const ok Bool)\n(declare-const equal Bool)\n(define-fun after () Int (+ reasons (ite ok (ite equal 0 1) 1)))\n(assert (distinct (> after 0) (or (> 0 0) seen (not (and ok equal)))))\n(check-sat)\n"
+    },
+    {
+      "id": "B.empty",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const prior Int)\n(assert (>= prior 0))\n(assert (distinct (> (+ prior 0) 0) (> prior 0)))\n(check-sat)\n"
+    },
+    {
+      "id": "B.append",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const prior Int)\n(assert (>= prior 0))\n(declare-const reasons Int)\n(assert (>= reasons 0))\n(declare-const seen Bool)\n(assert (= (> reasons 0) (or (> prior 0) seen)))\n(declare-const ok Bool)\n(declare-const equal Bool)\n(define-fun after () Int (+ reasons (ite ok (ite equal 0 1) 1)))\n(assert (distinct (> after 0) (or (> prior 0) seen (not (and ok equal)))))\n(check-sat)\n"
+    },
+    {
+      "id": "downstream.trigger-pair",
+      "result": "unsat",
+      "smt2": "(set-logic QF_LIA)\n(declare-const aScan Int)\n(assert (>= aScan 0))\n(declare-const aOther Int)\n(assert (>= aOther 0))\n(declare-const bSeed Int)\n(assert (>= bSeed 0))\n(declare-const bFinal Int)\n(assert (>= bFinal 0))\n(declare-const aObserved Bool)\n(declare-const bObserved Bool)\n(assert (= (> aScan 0) aObserved))\n(assert (= (> bFinal 0) (or (> bSeed 0) bObserved)))\n(define-fun aTriggered () Bool (> (+ aScan aOther) 0))\n(define-fun bTriggered () Bool (> bFinal 0))\n(assert (or (distinct aTriggered (or aObserved (> aOther 0))) (distinct bTriggered (or bObserved (> bSeed 0)))))\n(check-sat)\n"
+    }
+  ],
+  "reproduced_verdict_cases": [
+    "A-only",
+    "B-only",
+    "both",
+    "clear-control"
+  ]
+}
